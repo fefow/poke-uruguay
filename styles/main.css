@@ -1503,3 +1503,7 @@ body.gb .bag-tabs span { cursor: pointer; pointer-events: auto; padding: 1.4cqi 
 @keyframes acct-fade { from { opacity: 0; } }
 @keyframes acct-pop { from { opacity: 0; transform: scale(.94) translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { .acct, .acct * { animation: none !important; transition: none !important; } }
+
+/* phones: panels opened where the pad is hidden (title, login) get their own "Volver" in place of the X button */
+.panel-back { display: none; }
+body.gb.gb-off .panel-back { display: block; position: absolute; top: 1.2cqi; right: 1.2cqi; z-index: 2; font: inherit; font-size: 2.8cqi; padding: 0.8cqi 2.2cqi; border: 0.3cqi solid var(--celeste-deep); border-radius: 1cqi; background: oklch(0.97 0.015 235); color: var(--ink); cursor: pointer; }

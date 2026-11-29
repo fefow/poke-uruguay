@@ -835,7 +835,7 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
     exitTo: { map: 'anglo_2', x: 9, y: 1 },
     warps: [{ x: 21, y: 0, to: 'anglo_4', tx: 20, ty: 10 }],
     npcs: [
-      grunt({ x: 9, y: 5 }, 'an_g7', [49, 50], 'Las oficinas son del Equipo PP.', 'No puede ser.', 'La jefa está en el último piso.', { dir: 'left', sight: 4 }),
+      grunt({ x: 12, y: 6 }, 'an_g7', [49, 50], 'Las oficinas son del Equipo PP.', 'No puede ser.', 'La jefa está en el último piso.', { dir: 'left', sight: 4 }),
       grunt({ x: 15, y: 2 }, 'an_g8', [49, 50], 'Un paso más y llamo a seguridad.', 'Llamé tarde.', 'La escalera al último piso está al fondo a la derecha.', { dir: 'down', sight: 3 }),
       tr({ x: 16, y: 9, dir: 'up' }, 'clerk', 'an_t1', 'Contador Ferrán', 'Contador PP', ['veneno', 'siniestro'], [49, 50], ['Cada planilla de la banda pasa por mi escritorio.', 'Me quedé sin balance.', 'Hay un operario encerrado en la tercera oficina. Ni el PP lo deja salir.'], { sight: 3 }),
       grunt({ x: 20, y: 2 }, 'an_g9', [50, 50], 'La escalera es solo para personal.', 'Pasá.', 'Arriba están las máquinas de niebla.', { dir: 'down', sight: 1 }),
