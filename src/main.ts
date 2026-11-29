@@ -70,7 +70,11 @@ function frame(now) {
     advanceClock(dt);
   }
   // phones: the on-screen pad only shows while walking the world (hidden on intro, title, login, save slots and in battles)
-  document.body.classList.toggle('gb-off', mode !== 'game' || battle.inBattle());
+  const padOff = mode !== 'game' || battle.inBattle();
+  document.body.classList.toggle('gb-off', padOff);
+  // pre-game panels (options, sound, controls) and the credits still need a few buttons: show only D-pad, Z and X there
+  document.body.classList.toggle('gb-mini', padOff && mode !== 'game' && !battle.inBattle()
+    && (!!document.querySelector('.panel:not(.panel-name):not(.panel-qty)') || document.body.classList.contains('gb-credits')));
   updateHud(now);
   updateSidebar(now, mode === 'game');
   render(now);

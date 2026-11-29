@@ -245,6 +245,12 @@ export function panel(cls, build): Promise<any> {
   return new Promise<any>((resolve) => {
     const el = h('section', { class: `panel ${cls}` });
     root.append(el);
+    // Phones, where the on-screen pad is hidden (title, login, save slots): a "Volver" button stands in for X
+    if (isTouch()) {
+      const back = h('button', { type: 'button', class: 'panel-back', text: '‹ Volver' });
+      back.addEventListener('click', () => input.press('b'));
+      el.append(back);
+    }
     let pop = () => {};
     const close = (v?: any) => {
       pop();
