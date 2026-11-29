@@ -17,6 +17,7 @@ import { canoeCanvas } from './ui-icons.ts';
 import { creatureSprite } from './creatures.ts';
 import { overworldCreature } from './overworld-creatures.ts';
 import { skyHour } from './screen.ts';
+import { updateFishing3D, type Fishing3D } from './fishing-3d.ts';
 
 const PHI_CAM = Math.atan2(0.95, 0.78); // inclinación de la cámara
 const RW = 1920, RH = 1080; // resolución completa: los sprites pixel art quedan nítidos
@@ -560,6 +561,8 @@ function placeFurn(tg: TexGeo, r: Rect, cv: HTMLCanvasElement, tx: number, ty: n
 interface WorldView {
   map: any; tiles: string[][] | string[]; npcs: any[]; items: any[]; legend: any; player: any;
   emote: any; lit: boolean; bike: boolean; flash: number; look: string; zoom: number;
+  /** pesca en curso (caña, línea y boya en 3D) o null */
+  fishing: Fishing3D | null;
   /** niebla: 'machine' (máquina del PP encendida, densa), 'story' (Cabo Polonio / Quebrada sin despejar), 'weather' (clima) */
   fog: 'machine' | 'story' | 'weather' | null;
   entityPos: (e: any) => { x: number; y: number };
@@ -1635,6 +1638,8 @@ export function drawWorld3D(v: WorldView, t: number) {
       sh.visible = up < 1.5 && !(k === p && inCanoe);
     }
   }
+  // caña, línea y boya mientras pesca; se oculta al terminar
+  updateFishing3D(scene, v.fishing, ppos.x / T + 0.5, ppos.y / T + 0.72, -0.06, t);
   // emoción "!" sobre un NPC
   if (v.emote) {
     if (!emoteSprite) {
