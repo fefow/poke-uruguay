@@ -62,6 +62,9 @@ export const TILE_INFO = {
   ϯ: { name: 'busto del museo', solid: true },
   Ϫ: { name: 'puerta de camarote', solid: true },
   Ϭ: { name: 'bote salvavidas', solid: true },
+  'ԡ': { name: 'frente de la caseta del barco', solid: true },
+  'Ԣ': { name: 'cubierta de la caseta del barco', solid: true },
+  'ԣ': { name: 'chimenea del barco', solid: true },
   ϭ: { name: 'salvavidas', solid: true },
   Ϣ: { name: 'flecha lanzadora' },
   Ϥ: { name: 'flecha lanzadora' },
@@ -2374,6 +2377,30 @@ DRAW['Ϫ'] = (g) => {
   B_.X = (g) => { steel(g); px(g, 3, 1, '#8a96a4', 10, 10); px(g, 4, 2, '#2a3a5a', 8, 8); px(g, 5, 3, '#8ac8f0', 6, 6); px(g, 5, 3, '#d8f0ff', 6, 1); px(g, 3, 1, '#c8d4de', 10, 1); };
   B_.F = (g, r, f) => { DRAW['~'](g, r, f); px(g, 0, 7, '#f4f8fc', T, 2); px(g, 0, 9, '#9aa8b8', T, 1); for (const x of [1, 7, 13]) { px(g, x, 3, '#f4f8fc', 2, 10); px(g, x, 3, '#ffffff', 1, 10); } };
 }
+// Barco: la puerta va en acero blanco, con marco azul oscuro, ojo de buey, manija y la luz verde de salida encima,
+// para que se lea como puerta entre las paredes con ventanas.
+(THEMES as any).barco['Ϫ'] = (g) => {
+  px(g, 0, 0, '#eef3f7', T, T); px(g, 0, 15, '#c8d4de', T, 1);
+  px(g, 5, 0, '#2a8a4a', 6, 2); px(g, 6, 0, '#5af08a', 4, 1);
+  px(g, 2, 2, '#1e2a40', 12, 14); px(g, 3, 3, '#a86a32', 10, 13); px(g, 3, 3, '#c8864a', 10, 1);
+  px(g, 6, 4, '#1e2a40', 4, 4); px(g, 7, 5, '#9ad4ff', 2, 2); px(g, 7, 5, '#e8f6ff', 1, 1);
+  px(g, 4, 10, '#8a5428', 8, 1); px(g, 4, 13, '#8a5428', 8, 1); px(g, 11, 9, '#f2c02a', 2, 2);
+};
+// Caseta de la cubierta del Buquebus: frente de acero con ventanal, techo gris con remaches y la chimenea vista de arriba.
+DRAW['ԡ'] = (g) => {
+  px(g, 0, 0, '#f2f5f8', T, T); px(g, 0, 12, '#2a5a9a', T, 2); px(g, 0, 14, '#c8d4de', T, 2);
+  px(g, 1, 3, '#1e2a40', 14, 6); px(g, 2, 4, '#2a3550', 12, 4); px(g, 2, 4, '#5a9ad8', 12, 1); px(g, 8, 4, '#1e2a40', 1, 4);
+};
+DRAW['Ԣ'] = (g) => {
+  px(g, 0, 0, '#c8d4de', T, T); px(g, 0, 0, '#dce4ec', T, 1);
+  for (const y of [5, 11]) px(g, 0, y, '#aab6c4', T, 1);
+  for (const x of [3, 11]) px(g, x, 2, '#8a96a4', 1, 1);
+};
+DRAW['ԣ'] = (g) => {
+  DRAW['Ԣ'](g);
+  px(g, 2, 2, '#1e2a40', 12, 12); px(g, 3, 3, '#f4f8fc', 10, 10); px(g, 3, 6, '#2a5a9a', 10, 2);
+  px(g, 5, 5, '#1a1a24', 6, 6); px(g, 6, 6, '#3a3a46', 4, 4);
+};
 DRAW['Ϭ'] = (g, r) => {
   const t = (THEMES as any).barco.i; t(g, r);
   px(g, 1, 5, '#2a3a5a', 14, 8); px(g, 2, 4, '#f08a2a', 12, 8); px(g, 2, 4, '#ffb060', 12, 2); px(g, 2, 9, '#c86a1a', 12, 3);

@@ -7,11 +7,14 @@
 // ni patas en el medio, así una fila se ve como un solo mueble.
 import * as THREE from 'three';
 import { paint, at, box, rnd } from './world-3d.ts';
+import { TILE_INFO } from './tiles.ts';
 
 export interface FurnCtx {
   parts: THREE.BufferGeometry[];
   /** piezas que brillan solas (pantallas, luces) */
   glow: THREE.BufferGeometry[];
+  /** piezas que se vuelven transparentes cuando el jugador camina detrás (la caseta del barco) */
+  fade?: { parts: THREE.BufferGeometry[]; zone: (x0: number, y0: number, x1: number, y1: number) => void };
   x: number; y: number;
   ch: (x: number, y: number) => string | null;
   theme: string | null;
@@ -640,5 +643,116 @@ def('Ӻ', (c) => {
     put(c.parts, box(0.05, 1.05, 1), cx + s * 0.45, 0.525, c.y + 0.5, 0x3e5468, 0.03, s);
     const rail = box(0.04, 0.04, 1.0); rail.rotateX(0.55);
     put(c.parts, rail, cx + s * 0.4, 0.75, c.y + 0.55, 0xf2c02a, 0);
+  }
+});
+
+// ---------------------------------------------------------------- Buquebus: puertas y caseta de cubierta
+const SHIP_WHITE = 0xf2f5f8, SHIP_NAVY = 0x1e2a40, SHIP_BLUE = 0x2a5a9a;
+const DECKHOUSE = 'ԡԢԣ';
+const walkable = (c: FurnCtx, x: number, y: number) => { const t = c.ch(x, y); return t != null && !TILE_INFO[t]?.solid; };
+/**
+ * Puerta de barco vista de frente: marco azul oscuro, hoja de madera con ojo de buey, manija dorada, luz verde de salida
+ * arriba y un felpudo azul delante. (cx, zf) es el medio del frente; ry la gira hacia el lado que mira.
+ */
+function shipDoor(c: FurnCtx, cx: number, zf: number, ry: number, parts = c.parts) {
+  const s = Math.sin(ry), k = Math.cos(ry);
+  // (u a lo ancho del frente, v hacia afuera) -> mundo
+  const P = (u: number, y: number, v: number, g: THREE.BufferGeometry, col: number, list = parts) =>
+    put(list, g, cx + u * k + v * s, y, zf - u * s + v * k, col, 0.03, c.x + c.y, ry);
+  P(0, 0.49, 0.03, box(0.76, 0.98, 0.06), SHIP_NAVY);
+  P(0, 0.45, 0.065, box(0.6, 0.86, 0.04), 0xa86a32);
+  P(0, 0.2, 0.09, box(0.5, 0.025, 0.01), 0x8a5428);
+  P(0, 0.33, 0.09, box(0.5, 0.025, 0.01), 0x8a5428);
+  P(0, 0.67, 0.09, cyl(0.11, 0.11, 0.02, 10).rotateX(Math.PI / 2), SHIP_NAVY);
+  P(0, 0.67, 0.1, cyl(0.08, 0.08, 0.02, 10).rotateX(Math.PI / 2), 0x9ad4ff, c.glow);
+  P(0.2, 0.42, 0.1, box(0.07, 0.035, 0.05), 0xf2c02a);
+  P(0, 1.03, 0.04, box(0.3, 0.09, 0.05), 0x3ad870, c.glow);
+  P(0, 0.008, 0.2, box(0.7, 0.016, 0.32), SHIP_BLUE);
+}
+// Puerta suelta en una pared (pasillo, comedor, cubierta de arriba): un tramo de pared blanca con la puerta al frente.
+// Las del frente de la caseta las arma la caseta.
+def('Ϫ', (c) => {
+  if (c.theme !== 'barco') return false;
+  for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0]]) if (DECKHOUSE.includes(c.ch(c.x + dx, c.y + dy) ?? '#')) return true;
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  const ry = walkable(c, c.x, c.y + 1) ? 0 : walkable(c, c.x + 1, c.y) ? Math.PI / 2 : walkable(c, c.x - 1, c.y) ? -Math.PI / 2 : Math.PI;
+  put(c.parts, box(1, 1.1, 1), cx, 0.55, cz, SHIP_WHITE, 0.03, c.x);
+  put(c.parts, box(1.01, 0.1, 1.01), cx, 0.05, cz, SHIP_BLUE, 0.02, c.x);
+  shipDoor(c, cx + 0.5 * Math.sin(ry), cz + 0.5 * Math.cos(ry), ry);
+});
+// Caseta de la cubierta principal: un solo volumen blanco con ventanales, techo con baranda, dos chimeneas, mástil con
+// radar, balsas salvavidas en sus contenedores y ventiladores. La arma el casillero de arriba a la izquierda.
+def(DECKHOUSE, (c) => {
+  const inS = (x: number, y: number) => { const t = c.ch(x, y); return t != null && (DECKHOUSE + 'Ϫ').includes(t); };
+  if (inS(c.x - 1, c.y) || inS(c.x, c.y - 1)) return; // otro casillero de la caseta: ya está armada
+  let x1 = c.x, y1 = c.y;
+  while (inS(x1 + 1, c.y)) x1++;
+  while (inS(c.x, y1 + 1)) y1++;
+  const x0 = c.x, z0 = c.y, w = x1 - x0 + 1, d = y1 - z0 + 1;
+  // detrás de la caseta el jugador queda tapado: toda la caseta se vuelve transparente mientras camina por ahí
+  const L = c.fade?.parts ?? c.parts;
+  c.fade?.zone(x0 - 1, z0 - 2, x1 + 1, y1 - 1);
+  const mx = x0 + w / 2, mz = z0 + d / 2, H = 1.05, zf = y1 + 1 - 0.05;
+  put(L, box(w - 0.1, H, d - 0.1), mx, H / 2, mz, SHIP_WHITE, 0.02, x0);
+  put(L, box(w - 0.06, 0.12, d - 0.06), mx, 0.06, mz, SHIP_BLUE, 0.02, x0);
+  put(L, box(w - 0.06, 0.05, d - 0.06), mx, 0.44, mz, SHIP_BLUE, 0.02, z0);
+  // ventanales al frente (no sobre las puertas) y ojos de buey a los costados
+  const doors: number[] = [];
+  for (let x = x0; x <= x1; x++) if (c.ch(x, y1) === 'Ϫ') doors.push(x);
+  for (let x = x0; x <= x1; x++) {
+    if (doors.includes(x)) continue;
+    put(L, box(0.78, 0.3, 0.02), x + 0.5, 0.72, zf + 0.01, SHIP_NAVY, 0.02, x);
+    put(L, box(0.7, 0.24, 0.02), x + 0.5, 0.72, zf + 0.02, 0x2a3550, 0.03, x);
+    put(L, box(0.7, 0.04, 0.02), x + 0.5, 0.82, zf + 0.025, 0x5a9ad8, 0.02, x);
+  }
+  for (const sx of [x0 + 0.05, x1 + 1 - 0.05]) for (let z = z0; z <= y1; z++) {
+    put(L, cyl(0.12, 0.12, 0.04, 10).rotateZ(Math.PI / 2), sx, 0.72, z + 0.5, SHIP_NAVY, 0.02, z);
+    put(L, cyl(0.09, 0.09, 0.05, 10).rotateZ(Math.PI / 2), sx, 0.72, z + 0.5, 0x5a9ad8, 0.02, z);
+  }
+  for (const x of doors) shipDoor(c, x + 0.5, zf, 0, L);
+  // techo con borde y baranda blanca
+  put(L, box(w + 0.04, 0.07, d + 0.04), mx, H + 0.035, mz, 0xc8d4de, 0.03, x0);
+  const top = H + 0.07, rail = 0.26;
+  for (const [ax, az, bx, bz] of [[x0, z0, x1 + 1, z0], [x0, y1 + 1, x1 + 1, y1 + 1], [x0, z0, x0, y1 + 1], [x1 + 1, z0, x1 + 1, y1 + 1]]) {
+    const len = Math.hypot(bx - ax, bz - az), along = bx !== ax;
+    const ex = (ax + bx) / 2 + (along ? 0 : ax === x0 ? 0.04 : -0.04), ez = (az + bz) / 2 + (along ? (az === z0 ? 0.04 : -0.04) : 0);
+    put(L, along ? box(len - 0.06, 0.03, 0.03) : box(0.03, 0.03, len - 0.06), ex, top + rail, ez, 0xf8fafc, 0.02);
+    put(L, along ? box(len - 0.06, 0.02, 0.02) : box(0.02, 0.02, len - 0.06), ex, top + rail * 0.5, ez, 0xf8fafc, 0.02);
+    const n = Math.round(len / 0.5);
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      put(L, box(0.03, rail, 0.03), ax + (bx - ax) * t + (along ? 0 : ex - ax), top + rail / 2, az + (bz - az) * t + (along ? ez - az : 0), 0xf8fafc, 0.02);
+    }
+  }
+  // chimeneas: blancas con franja azul y boca negra
+  const funnels: number[] = [];
+  for (let z = z0; z <= y1; z++) for (let x = x0; x <= x1; x++) {
+    if (c.ch(x, z) !== 'ԣ') continue;
+    funnels.push(x + 0.5);
+    const fx = x + 0.5, fz = z + 0.5, fh = 0.95;
+    put(L, cyl(0.3, 0.36, fh, 10).scale(1, 1, 0.78), fx, top + fh / 2, fz, 0xf4f8fc, 0.03, x);
+    put(L, cyl(0.31, 0.33, 0.16, 10).scale(1, 1, 0.78), fx, top + fh * 0.62, fz, SHIP_BLUE, 0.02, x);
+    put(L, cyl(0.31, 0.31, 0.1, 10).scale(1, 1, 0.78), fx, top + fh - 0.04, fz, 0x1a1a24, 0.02, x);
+    put(L, cyl(0.24, 0.24, 0.02, 10).scale(1, 1, 0.78), fx, top + fh + 0.01, fz, 0x0a0a10, 0);
+  }
+  // mástil con radar y luz roja, en el medio
+  const mastH = 1.25;
+  put(L, cyl(0.03, 0.045, mastH, 6), mx, top + mastH / 2, z0 + 1, 0xd8dde4, 0.02);
+  put(L, box(0.5, 0.03, 0.03), mx, top + mastH * 0.75, z0 + 1, 0xd8dde4, 0.02);
+  put(L, box(0.5, 0.05, 0.08), mx, top + mastH + 0.03, z0 + 1, 0x3a3a46, 0.03);
+  put(c.glow, sph(0.04), mx, top + mastH + 0.1, z0 + 1, 0xff4a3a, 0);
+  // balsas salvavidas en sus contenedores, en fila sobre el borde del frente (lejos de chimeneas y mástil)
+  for (let x = x0 + 0.8; x <= x1 + 0.3; x += 1.2) {
+    if (funnels.some((f) => Math.abs(f - x) < 0.6) || Math.abs(x - mx) < 0.5) continue;
+    const rz = y1 + 0.55;
+    put(L, box(0.36, 0.06, 0.22), x, top + 0.03, rz, 0x5a5e66, 0.03);
+    put(L, cyl(0.12, 0.12, 0.44, 8).rotateZ(Math.PI / 2), x, top + 0.17, rz, 0xf4f4f4, 0.03, Math.round(x * 3));
+    for (const s of [-0.12, 0.12]) put(L, cyl(0.125, 0.125, 0.05, 8).rotateZ(Math.PI / 2), x + s, top + 0.17, rz, 0xd83a3a, 0.02);
+  }
+  // ventiladores de hongo en las esquinas de atrás
+  for (const vx of [x0 + 0.5, x1 + 0.5]) {
+    put(L, cyl(0.06, 0.07, 0.32, 7), vx, top + 0.16, z0 + 0.45, 0xe8eef4, 0.03);
+    put(L, cyl(0.15, 0.1, 0.1, 8), vx, top + 0.36, z0 + 0.45, 0xe8eef4, 0.03);
+    put(L, cyl(0.11, 0.11, 0.02, 8), vx, top + 0.42, z0 + 0.45, 0x2a2a34, 0);
   }
 });
