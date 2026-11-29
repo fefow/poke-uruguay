@@ -1676,12 +1676,12 @@ for (const m of Object.values(MAPS) as any[]) {
   }
 }
 // The swimmer sprite is a person in the water: anyone standing on land or indoors (a beach-goer, a lifeguard, a
-// neighbour in a house) is drawn as a tourist instead, in the world and in battle.
+// neighbour in a house) is drawn as a tourist (a girl in a pink swim ring) instead, in the world and in battle.
 for (const m of Object.values(MAPS) as any[]) {
   for (const n of m.npcs ?? []) {
     if (n.look !== 'swimmer' || m.tiles?.[n.y]?.[n.x] === '~') continue;
     n.look = 'turista';
-    if (n.trainer) n.trainer.look = 'turista';
+    if (n.trainer) { n.trainer.look = 'turista'; n.trainer.beachGirl = true; } // the tourist is drawn as a girl in a pink ring: she gets a girl's name
   }
 }
 
