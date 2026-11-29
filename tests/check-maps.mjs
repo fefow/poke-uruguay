@@ -100,6 +100,20 @@ for (const [id, m] of Object.entries(OUTDOOR)) {
       return new Set(keyCells.map(([x, y]) => label.get(`${x},${y}`)).filter(Boolean)).size;
     };
     const base = groups(new Set());
+    // Every person must be reachable by walking when all the others stand on their start tiles (a grunt planted in the
+    // front of a doorway used to wall off the office with the Buquebus ticket in the Anglo).
+    {
+      const standing = (m.npcs ?? []).filter((d) => d.look !== null && d.look !== 'ball' && !d.gate && !d.arrive && !d.wander && !d.patrol && !(d.cond && d.look === 'ball'));
+      const start = (landings[id] ?? [])[0] ?? ((m.warps ?? [])[0] ? [m.warps[0].x, m.warps[0].y] : null);
+      // (only the Anglo floors for now: the puzzle gyms and the ferry rely on mechanics that open their own ways)
+      if (m.theme === 'frigorifico' && start && walk(start[0], start[1])) for (const d of standing) {
+        if (d.blocker || d.script === 'town_gate') continue;
+        const block = new Set(standing.filter((o) => o !== d).map((o) => `${o.x},${o.y}`));
+        block.delete(`${start[0]},${start[1]}`);
+        const seen = flood(start[0], start[1], block);
+        if (!D4.some(([ax, ay]) => seen.has(`${d.x + ax},${d.y + ay}`))) bad(`${id} ${d.trainer ? `trainer ${d.trainer.id}` : `npc ${d.id ?? d.look}`} at ${d.x},${d.y} cannot be reached: other people stand in the way`);
+      }
+    }
     const people = (m.npcs ?? []).filter((d) => d.look !== null && d.look !== 'ball' && !d.blocker && !d.gate && !d.arrive && d.script !== 'town_gate');
     for (const d of people) {
       if (!walk(d.x, d.y)) continue;
