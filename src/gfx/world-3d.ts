@@ -887,9 +887,11 @@ function build(v: WorldView) {
         const capCol = wallCap(`w|${theme}|${c}`, tileCanvas(c, 0, theme, false));
         const cap = atlas.rect(`wc|${capCol.getHexString()}`, () => solidCanvas(capCol));
         tg.add(at(box(1, hh, 1), cx, hh / 2, cz), r, 'box', { x0: x, y0: 0, z0: y, w: 1, h: hh, d: 1 }, [0, 1], x + y, cap);
+        if (theme === 'frigorifico' && m.indoor && back && outer && c === 'x') frigoPipes(parts, glow, x, y, ch);
         break;
       }
       case 'door': {
+        if (furn3D(c, x, y)) break; // puertas con modelo propio (la de la cámara de frío)
         const above = ch(x, y - 1);
         if (above && (kindOf(above) === 'wall' || kindOf(above) === 'roof')) {
           parts.push(paint(at(box(0.62, 0.95, 0.08), cx, 0.48, y + 0.04), new THREE.Color(0x5a3418), 0.04, x));
@@ -947,7 +949,7 @@ function build(v: WorldView) {
         if (c === 'П') lampSpots.push({ x: cx, y: 0.6, z: y + 0.8, color: 0xff9a40, always: true });
         break;
       }
-      case 'ground': lowPoly(c, x, y); break; // girasoles, totoras, paja brava, piedritas (sin su dibujo 2D en el suelo: has3D)
+      case 'ground': if (!furn3D(c, x, y)) lowPoly(c, x, y); break; // girasoles, totoras, paja brava, piedritas (sin su dibujo 2D en el suelo: has3D)
       default: break;
     }
   }
@@ -1167,7 +1169,24 @@ const isBld = (tiles, W: number, H: number, x: number, y: number): boolean => {
   return false;
 };
 /** La N es una maceta en la Policlínica (el tema solo le pone el color de la sala): se arma con el modelo 3D. En los gimnasios es otra cosa. */
-const sameInTheme = (theme: string | null, c: string) => SAME_IN_THEMES.has(c) || (c === 'N' && theme === 'poli');
+const sameInTheme = (theme: string | null, c: string) => SAME_IN_THEMES.has(c) || (c === 'N' && (theme === 'poli' || theme === 'barco'));
+/** Muro del fondo del frigorífico: dos caños aislados a lo largo, con abrazaderas y, de a ratos, una válvula o un termómetro. */
+function frigoPipes(parts: THREE.BufferGeometry[], glow: THREE.BufferGeometry[], x: number, y: number, ch: (x: number, y: number) => string | null) {
+  const z = y + 1.04, cx = x + 0.5;
+  const pipe = (h: number, r: number, col: number) => parts.push(paint(at(new THREE.CylinderGeometry(r, r, 1, 7).rotateZ(Math.PI / 2), cx, h, z + r - 0.02), new THREE.Color(col), 0.02, x));
+  pipe(0.86, 0.045, 0xe8f0f6);
+  pipe(0.72, 0.03, 0x9a3a3a);
+  if (x % 3 === 0) for (const h of [0.86, 0.72]) parts.push(paint(at(box(0.05, 0.11, 0.1), cx, h, z + 0.03), new THREE.Color(0x3e5468), 0.02, x));
+  const r = rnd(x, y, 11);
+  const below = ch(x, y + 1);
+  if (r > 0.8) { // válvula roja
+    parts.push(paint(at(new THREE.CylinderGeometry(0.02, 0.02, 0.1, 5).rotateX(Math.PI / 2), cx + 0.2, 0.86, z + 0.1), new THREE.Color(0x6a7280), 0.02, x));
+    parts.push(paint(at(new THREE.TorusGeometry(0.06, 0.012, 4, 10), cx + 0.2, 0.86, z + 0.15), new THREE.Color(0xd83a3a), 0.02, x));
+  } else if (r > 0.62 && below && below !== 'N') { // termómetro de la cámara, con su pantallita
+    parts.push(paint(at(box(0.2, 0.16, 0.04), cx - 0.15, 0.5, z), new THREE.Color(0xf4f4ee), 0.02, x));
+    glow.push(paint(at(box(0.14, 0.06, 0.01), cx - 0.15, 0.52, z + 0.025), new THREE.Color(0x6ae0a0), 0));
+  }
+}
 const FACADE_H = Math.tan(PHI_CAM); // así una fila de fachada se ve en pantalla igual de alta que en el mapa 2D
 /** Tiles que un tema redibuja pero siguen siendo lo mismo (la colmena y el busto de los gimnasios, la cueva). */
 const SAME_IN_THEMES = new Set(['ҳ', 'ϯ', ...Object.keys(PROPS_3D).filter((c) => /^(estalagmita|cristales)$/.test(TILE_INFO[c]?.name ?? ''))]);

@@ -547,3 +547,98 @@ def('ϼ', (c) => {
   sack(cx, 0.26, cz + 0.02, 0.05, 0xf0e6cc, 0x3f8a34, 3);
   put(c.parts, box(0.36, 0.2, 0.24), cx + 0.02, 0.1, cz - 0.24, 0xd8c8a0, 0.06, 4);
 });
+
+// ---------------------------------------------------------------- Frigorífico del Anglo
+// En el frigorífico la N es mueble de la planta: en fila, una estantería de cámara (parantes azules, largueros naranja,
+// cajas y bloques de carne envuelta); sola, un archivador de chapa con cajones y la lucecita verde de su dibujo.
+const STEEL = 0x8aa6bc, STEEL_DARK = 0x3e5468;
+def('N', (c) => {
+  if (c.theme !== 'frigorifico') return false;
+  const row = c.ch(c.x - 1, c.y) === 'N' || c.ch(c.x + 1, c.y) === 'N';
+  if (row) {
+    const { x0, x1, w, e, cx, len } = span(c, 'N', 0.03);
+    const cz = c.y + 0.5, d = 0.78, h = 1.0;
+    for (const [px, on] of [[x0 + 0.03, !w], [x1 - 0.03, true]] as const) {
+      if (!on) continue;
+      for (const pz of [cz - d / 2 + 0.03, cz + d / 2 - 0.03]) put(c.parts, box(0.05, h, 0.05), px, h / 2, pz, 0x2a5a9a, 0.03, c.x);
+    }
+    for (const sy of [0.06, 0.38, 0.7]) {
+      for (const pz of [cz - d / 2 + 0.03, cz + d / 2 - 0.03]) put(c.parts, box(len, 0.05, 0.04), cx, sy, pz, 0xf28a2a, 0.03, c.x + sy * 10);
+      put(c.parts, box(len - 0.02, 0.02, d - 0.06), cx, sy + 0.015, cz, 0xa8b4c0, 0.03, c.y);
+      // carga: cajas de cartón, bloques blancos de carne envuelta, alguna caja de plástico azul
+      let px = x0 + 0.06, i = 0;
+      while (px < x1 - 0.12) {
+        const bw = 0.2 + rnd(c.x, c.y, sy * 30 + i) * 0.14;
+        const ww = Math.min(bw, x1 - 0.06 - px);
+        const r = rnd(c.x, c.y, sy * 50 + i + 7);
+        if (r > 0.18) {
+          const col = r > 0.62 ? 0xc8945a : r > 0.32 ? 0xeef2f4 : 0x2a7ac8;
+          const bh = 0.14 + rnd(c.x, c.y, sy * 70 + i) * 0.12;
+          put(c.parts, box(ww - 0.03, bh, d - 0.16), px + ww / 2, sy + 0.03 + bh / 2, cz, col, 0.06, i + sy * 9);
+          if (col === 0xeef2f4) put(c.parts, box(ww - 0.02, 0.025, d - 0.15), px + ww / 2, sy + 0.03 + bh * 0.6, cz, 0xd85a5a, 0.03, i);
+        }
+        px += bw; i++;
+      }
+    }
+    return;
+  }
+  const cx = c.x + 0.5, cz = c.y + 0.4;
+  put(c.parts, box(0.62, 0.98, 0.52), cx, 0.49, cz, STEEL, 0.03, c.x);
+  put(c.parts, box(0.66, 0.04, 0.56), cx, 1.0, cz, 0xb0c4d4, 0.03);
+  for (let i = 0; i < 4; i++) {
+    const dy = 0.15 + i * 0.22;
+    put(c.parts, box(0.54, 0.18, 0.02), cx, dy, cz + 0.265, 0x9cb6cc, 0.03, i);
+    put(c.parts, box(0.16, 0.03, 0.03), cx, dy + 0.04, cz + 0.28, STEEL_DARK, 0);
+    put(c.parts, box(0.1, 0.04, 0.01), cx, dy - 0.03, cz + 0.28, 0xf4f4ee, 0);
+  }
+  c.glow.push(paint(at(box(0.04, 0.04, 0.02), cx + 0.22, 0.92, cz + 0.27), C(0x6ae0a0), 0));
+  // una carpeta encima, de vez en cuando
+  if (rnd(c.x, c.y, 3) > 0.5) put(c.parts, box(0.24, 0.05, 0.3), cx - 0.08, 1.045, cz, 0x2a5ab0, 0.03, c.y, 0.2);
+});
+// Riel de reses: dos parantes, el riel de arriba con sus ganchos y dos medias reses colgando (en la fila de estantes).
+def('ϻ', (c) => {
+  if (c.theme !== 'frigorifico') return false;
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  for (const s of [-1, 1]) put(c.parts, box(0.06, 1.15, 0.06), cx + s * 0.44, 0.575, cz, 0x6a7280, 0.03, s);
+  put(c.parts, box(0.96, 0.06, 0.08), cx, 1.12, cz, 0xa8b4c0, 0.03, c.x);
+  for (const s of [-1, 1]) {
+    const hx = cx + s * 0.22;
+    put(c.parts, cyl(0.008, 0.008, 0.16, 4), hx, 1.01, cz, 0xd8dee4, 0);
+    put(c.parts, new THREE.TorusGeometry(0.035, 0.008, 4, 8, Math.PI), hx, 0.92, cz, 0xd8dee4, 0);
+    // media res: un cuerpo alargado rojo, la grasa clara de un lado y el hueso arriba
+    const body = sph(0.15, 8, 6); body.scale(1, 2.3, 0.75);
+    put(c.parts, body, hx, 0.52, cz, 0xc85a5a, 0.06, c.x + s);
+    const fat = sph(0.12, 6, 5); fat.scale(0.6, 2.1, 0.7);
+    put(c.parts, fat, hx + s * 0.07, 0.55, cz + 0.04, 0xf0d8c8, 0.05, s);
+    put(c.parts, cyl(0.025, 0.03, 0.14, 5), hx, 0.88, cz, 0xf4ece0, 0.03);
+  }
+  put(c.parts, box(0.9, 0.02, 0.5), cx, 0.01, cz, 0x9a2a2a, 0.04, c.y); // la bandeja de goteo
+});
+// Puerta de la cámara de frío: marco de chapa, la hoja aislada blanca con su burlete, la manija grande y una mirilla.
+def('ӻ', (c) => {
+  if (c.theme !== 'frigorifico') return false;
+  const cx = c.x + 0.5;
+  put(c.parts, box(1, 1.05, 0.7), cx, 0.525, c.y + 0.35, 0x6f8aa2, 0.03, c.x);
+  put(c.parts, box(0.86, 0.98, 0.06), cx, 0.49, c.y + 0.73, STEEL_DARK, 0.02);
+  put(c.parts, box(0.76, 0.92, 0.1), cx, 0.47, c.y + 0.77, 0xdce8f2, 0.02, c.y);
+  put(c.parts, box(0.76, 0.04, 0.11), cx, 0.6, c.y + 0.77, 0x9cb6cc, 0);
+  put(c.parts, box(0.2, 0.12, 0.02), cx - 0.18, 0.78, c.y + 0.83, 0x8ac8f0, 0.02);
+  put(c.parts, box(0.05, 0.26, 0.05), cx + 0.26, 0.48, c.y + 0.85, 0x2a2a32, 0);
+  put(c.parts, box(0.14, 0.04, 0.05), cx + 0.21, 0.6, c.y + 0.86, 0xc8d4de, 0);
+  put(c.parts, box(0.4, 0.03, 0.02), cx - 0.12, 0.16, c.y + 0.83, 0x8ac8f0, 0);
+});
+// Escalera del frigorífico: escalones de chapa que suben hacia el fondo, con la franja amarilla y las barandas.
+def('Ӻ', (c) => {
+  if (c.theme !== 'frigorifico') return false;
+  const cx = c.x + 0.5;
+  for (let i = 0; i < 4; i++) {
+    const h = 0.12 + i * 0.15, z1 = c.y + 1 - i * 0.22;
+    put(c.parts, box(0.84, h, 0.22), cx, h / 2, z1 - 0.11, i % 2 ? 0xc2d0dc : 0xd4e0ea, 0.02, i);
+    put(c.parts, box(0.84, 0.02, 0.04), cx, h + 0.005, z1 - 0.02, 0xf2c02a, 0);
+  }
+  for (const s of [-1, 1]) {
+    put(c.parts, box(0.05, 1.05, 1), cx + s * 0.45, 0.525, c.y + 0.5, 0x3e5468, 0.03, s);
+    const rail = box(0.04, 0.04, 1.0); rail.rotateX(0.55);
+    put(c.parts, rail, cx + s * 0.4, 0.75, c.y + 0.55, 0xf2c02a, 0);
+  }
+});
