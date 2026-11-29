@@ -35,7 +35,7 @@ export function addMuelleStory(m: any) {
     G(6, 8, 33, 'down', 'Estás rodeado. Rendite.', 'Imposible.', 'Hablale al capataz.', 3),
     G(7, 8, 37, 'up', 'No pasás de acá.', 'Qué mala suerte.', 'Hablale al capataz.', 3),
     { x: 6, y: 35, look: 'pp_capataz', dir: 'right', id: 'boss_muelle', cond: (f) => done(f) && !f.muelle_clear, script: 'event_boss', event: 'muelle' },
-    { x: 6, y: 35, look: 'sailor', dir: 'right', cond: (f) => f.muelle_clear, script: 'event_owner', event: 'muelle' },
+    { x: 6, y: 35, look: 'intendente', dir: 'right', name: 'Intendente', cond: (f) => f.muelle_clear, script: 'event_owner', event: 'muelle' },
     { x: 40, y: 8, look: 'sailor', dir: 'up', name: 'Juez de pesca', script: 'ev_pesca' },
   ];
   (m.npcs ??= []).push(...list);

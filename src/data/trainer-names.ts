@@ -48,8 +48,8 @@ export const FEMALE_OLD = [
 const TAKEN = new Set(['Facundo', 'Facu', 'Tomás', 'Federico', 'Teófilo', 'Obdulio', 'Ramón', 'Sofía', 'Lucía', 'Elena',
   'Marta', 'Candelaria', 'Mariela', 'Zoraida', 'Estela', 'Dolores', 'Horacio']);
 
-/** Looks drawn as women (long hair in the character templates). Every other look is drawn as a man. */
-export const FEMALE_LOOKS = new Set(['girl', 'maestra', 'campesina', 'artesana', 'abuela']);
+/** Looks drawn as women (long hair in the character templates; the tourist is a girl in a pink swim ring). Every other look is drawn as a man. */
+export const FEMALE_LOOKS = new Set(['girl', 'maestra', 'campesina', 'artesana', 'abuela', 'turista']);
 const OLD_LOOKS = new Set(['oldman', 'abuela', 'almacenero']);
 const HONOR_LOOKS = new Set(['gaucho', 'campesina', 'artesana', 'pescador', 'sailor', 'camionero', 'cartero', 'cocinero']);
 const OLD_CLASS = /veterano|baqueano|caballero|señora|señor|pulper|almacener|paisan|colono|capitán|capitana|astrónomo|ganadero|productor/i;
@@ -136,7 +136,7 @@ export function nameTrainers(maps: Record<string, any>) {
       done.add(t);
       if (KEEP.test(t.name ?? '') || KEEP_CLASS.test(t.cls ?? '')) continue;
       let look = t.look ?? n.look;
-      const female = look !== 'swimmer' && writtenFemale(t.name ?? '', t.cls ?? '', look);
+      const female = look !== 'swimmer' && (t.beachGirl || writtenFemale(t.name ?? '', t.cls ?? '', look));
       if (female && !FEMALE_LOOKS.has(look)) { look = FEMALE_LOOK_FOR[look] ?? 'girl'; n.look = look; t.look = look; }
       if (!female && FEMALE_LOOKS.has(look)) { look = look === 'abuela' ? 'oldman' : 'boy'; n.look = look; t.look = look; }
       // Don/Doña only for someone drawn as a grown-up of the countryside or an older person (not a young tourist).

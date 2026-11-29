@@ -186,6 +186,8 @@ export const LOOKS = {
   nino: { h: '#6a3a1a', H: '#e8486a', s: '#f2c8a0', S: '#d8a880', c: '#f2e05c', C: '#c8b02a', p: '#3a5aa8', b: '#e8e8e8' },
   ciclista: { h: '#2a1a1a', H: '#e0263a', s: '#e8b890', S: '#c89870', c: '#f8d040', C: '#c8a010', p: '#14141e', b: '#e0263a' },
   champion: { h: '#2a2a2a', H: '#5aa8e8', s: '#a87a5a', S: '#8a5a3a', c: '#5aa8e8', C: '#ffffff', p: '#1a1a1a', b: '#1a1a1a' },
+  // Intendente: elegant dark suit, white shirt, celeste tie, silver hair.
+  intendente: { h: '#b8b8c4', H: '#b8b8c4', s: '#e8b890', S: '#c89870', c: '#23283c', C: '#141828', p: '#23283c', b: '#0e0e16' },
   keeper: { h: '#5a5a5a', H: '#1a2a5a', s: '#e8b890', S: '#c89870', c: '#1a2a5a', C: '#f2f2f2', p: '#3a3a3a', b: '#1a1a1a' },
 };
 // Looks made in the sprite editor start as a copy of an existing one; their drawings come from the overrides.
@@ -284,6 +286,12 @@ const DECO = {
     if (dir === 'down') { d(7, 10, '#e8e0f0', 2, 2); d(8, 10, '#14141e', 1, 2); d(3, 12, '#14141e', 10, 2); d(6, 8, '#8a2a4a', 4, 1); }
     else if (dir === 'up') d(3, 12, '#14141e', 10, 2);
     else { d(6, 10, '#e8e0f0', 1, 2); d(4, 12, '#14141e', 8, 2); }
+  },
+  // Intendente: white shirt front with a celeste tie between the dark lapels.
+  intendente: (d, dir) => {
+    if (dir === 'down') { d(6, 9, '#f4f4f4', 4, 3); d(7, 9, '#6cb4ee', 2, 3); d(4, 10, '#141828', 1, 3); d(11, 10, '#141828', 1, 3); }
+    else if (dir === 'up') d(7, 9, '#141828', 2, 3);
+    else { d(6, 9, '#f4f4f4', 2, 3); d(6, 10, '#6cb4ee', 1, 2); }
   },
   // Calima: white coat, dark round glasses, red tie and the PP badge.
   calima: (d, dir) => {
