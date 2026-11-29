@@ -281,7 +281,8 @@ export const EVENTS = {
     intro: ['El muelle del puerto es nuestro. Por acá entra el material de las torres de niebla.', 'Quien quiera pasar, va a tener que hundirse primero.'],
     lose: 'Me hundí yo solo…',
     after: ['Está bien. Levanto el campamento. Que el muelle sea de todos otra vez.'],
-    thanks: ['El muelle de Paysandú vuelve a trabajar. Gracias, {player}.', 'Tomá esta MT: la mejor arma contra el barro del río.'],
+    owner: 'Intendente',
+    thanks: ['El muelle es de toda la comunidad de Paysandú y vuelve a trabajar. Gracias, {player}.', 'Tomá esta MT: la mejor arma contra el barro del río.'],
   },
 };
 
@@ -839,7 +840,7 @@ export const SCRIPTS = {
 
   async event_boss(api, npc) {
     const E = EVENTS[npc.event];
-    if (api.flag(E.flag)) return api.say(E.thanks, { name: 'Dueño' });
+    if (api.flag(E.flag)) return api.say(E.thanks, { name: E.owner ?? 'Dueño' });
     await api.say(E.intro, { name: E.name });
     const res = await api.battle({ id: `ev_${npc.event}`, name: E.name, cls: 'Capataz PP', look: 'pp_capataz', ai: 'smart', team: E.team, prize: E.prize, lose: E.lose, items: ['mate_dulce'] });
     if (res !== 'win') return;
@@ -849,7 +850,7 @@ export const SCRIPTS = {
     await api.say(E.after, { name: E.name });
     await api.npcLeave(`boss_${npc.event}`);
     await api.ownerArrives(npc.event);
-    await api.say(E.thanks, { name: 'Dueño' });
+    await api.say(E.thanks, { name: E.owner ?? 'Dueño' });
     await api.give(E.mt, 1);
     if (E.held) { await api.say('Además, entre las cosas del capataz había un objeto que sirve para equipar a una criatura.'); await api.give(E.held, 1); }
   },
@@ -877,7 +878,7 @@ export const SCRIPTS = {
 
   async event_owner(api, npc) {
     const E = EVENTS[npc.event];
-    await api.say(['Gracias otra vez, {player}. Sin vos esto seguiría tomado.', 'Pasá cuando quieras.'], { name: 'Dueño' });
+    await api.say(['Gracias otra vez, {player}. Sin vos esto seguiría tomado.', 'Pasá cuando quieras.'], { name: E.owner ?? 'Dueño' });
   },
 
   /** Fray Bentos' lighthouse keeper: his brother captains the Buquebus docked in the terminal. */
