@@ -1079,9 +1079,9 @@ async function showStatGains(c, before) {
   const now = calcStats(c);
   const box = h('div', { class: 'stat-gain' }, STAT_KEYS.map((k) => h('div', { class: 'row' }, h('span', { text: STAT_NAMES[k] }), h('b', { text: `+${now[k] - before[k]}` }))));
   uiRoot().append(box);
-  await input.waitFor(['a', 'b']);
+  await input.waitForTap(['a', 'b']);
   box.replaceChildren(...STAT_KEYS.map((k) => h('div', { class: 'row' }, h('span', { text: STAT_NAMES[k] }), h('b', { text: String(now[k]) }))));
-  await input.waitFor(['a', 'b']);
+  await input.waitForTap(['a', 'b']);
   box.remove();
 }
 

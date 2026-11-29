@@ -66,6 +66,19 @@ export const input = {
       });
     });
   },
+  /** Like waitFor, but on phones (body.gb) a tap anywhere on the screen also counts as A, and after `autoMs` it moves on by itself
+   *  (the on-screen pad is hidden in battles and scenes, so a key-only wait would trap the player). Desktop: same as waitFor. */
+  waitForTap(actions = ['a', 'b'], autoMs = 2600) {
+    if (!document.body.classList.contains('gb')) return input.waitFor(actions);
+    return new Promise((resolve) => {
+      let timer = 0;
+      const end = (a: string) => { clearTimeout(timer); window.removeEventListener('pointerdown', tap, true); pop(); resolve(a); };
+      const tap = (e: Event) => { e.preventDefault(); end('a'); };
+      const pop = input.push((a) => { if (actions.includes(a)) end(a); });
+      window.addEventListener('pointerdown', tap, true);
+      if (autoMs > 0) timer = window.setTimeout(() => end('a'), autoMs);
+    });
+  },
   press,
   /** On-screen pad: hold and press an action as the keyboard would. */
   hold(action: string) { held.add(action); press(action); },

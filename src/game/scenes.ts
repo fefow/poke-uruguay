@@ -350,7 +350,7 @@ export async function hallOfFame() {
     await wait(700);
   }
   await wait(1500);
-  await input.waitFor(['a', 'b', 'start']);
+  await input.waitForTap(['a', 'b', 'start'], 0);
 }
 
 // ---------------------------------------------------------------- CREDITS
@@ -413,7 +413,7 @@ export async function credits() {
     text(g, '…¿o no?', W / 2, H / 2 + 12, { size: 8, align: 'center', color: '#f8d040' });
   });
   await wait(1200);
-  await input.waitFor(['a', 'b', 'start']);
+  await input.waitForTap(['a', 'b', 'start'], 0);
   document.body.classList.remove('gb-credits');
   await fadeOut(400);
 }
