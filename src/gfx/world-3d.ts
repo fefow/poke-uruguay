@@ -568,6 +568,7 @@ interface WorldView {
 
 // ---------------------------------------------------------------- peaje (ver data/toll.ts)
 let tollRoof: { mat: THREE.MeshStandardMaterial; k: number } | null = null;
+let behindFade: { mat: THREE.MeshStandardMaterial; k: number; zones: [number, number, number, number][] } | null = null;
 /** Surcos de las parcelas (casilla y su malla), que se ven u ocultan cada cuadro según el mapa. */
 let furrows: { x: number; y: number; mesh: THREE.Mesh }[] = [];
 /** Una fila del mapa con los surcos vueltos tierra: lo que el 3D arma de una vez. */
@@ -792,9 +793,12 @@ function build(v: WorldView) {
     return gen({ ...propCtx, x, y }) !== false;
   };
   // Muebles y objetos de uso con modelo propio (furniture-3d.ts); si no tienen (o no en este tema), van doblados (foldBox)
+  const behind: THREE.BufferGeometry[] = [];
+  const behindZones: [number, number, number, number][] = [];
+  const fade = { parts: behind, zone: (x0: number, y0: number, x1: number, y1: number) => { behindZones.push([x0, y0, x1, y1]); } };
   const furn3D = (c: string, x: number, y: number) => {
     const gen = FURN_3D[c];
-    return !!gen && gen({ parts, glow, ch, theme, x, y }) !== false;
+    return !!gen && gen({ parts, glow, fade, ch, theme, x, y }) !== false;
   };
   // Objetos de cada tile
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -874,6 +878,7 @@ function build(v: WorldView) {
         // muros de interiores (los edificios de afuera los arma buildBuildings): llevan su dibujo, con cuadros y relojes
         // Solo el muro del fondo de cada sala (con piso adelante) va alto y muestra su dibujo de frente; el resto
         // queda bajo, como una maqueta cortada, para que ningún muro tape al jugador ni la sala de adelante.
+        if (c === 'Ϫ' && furn3D(c, x, y)) break; // puerta de barco con modelo propio
         const [a] = colors();
         const below = ch(x, y + 1);
         // es muro de fondo si adelante no hay otro muro (un mueble contra la pared no lo baja)
@@ -1102,6 +1107,18 @@ function build(v: WorldView) {
   }
   if (bldMesh) staticGroup.add(bldMesh);
   // el techo del peaje (se vuelve transparente cuando el jugador pasa por abajo) y el cartel azul con su nombre
+  // lo que tapa al jugador cuando camina por detrás (la caseta del barco): transparente mientras está en su zona
+  behindFade = null;
+  if (behind.length) {
+    const bm = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.6, metalness: 0.1, transparent: true, opacity: 1 });
+    const mesh = new THREE.Mesh(mergeGeometries(behind.map((p) => (p.index ? p.toNonIndexed() : p)).map(onlyPosColor), false), bm);
+    mesh.geometry.computeVertexNormals();
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    staticGroup.add(mesh);
+    staticTex.push(mesh);
+    behindFade = { mat: bm, k: 1, zones: behindZones };
+  }
   tollRoof = null;
   if (tollFade.length) {
     const tm = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.6, metalness: 0.1, transparent: true, opacity: 1 });
@@ -1504,6 +1521,13 @@ export function drawWorld3D(v: WorldView, t: number) {
     tollRoof.k += ((under ? 0.3 : 1) - tollRoof.k) * 0.15;
     tollRoof.mat.opacity = tollRoof.k;
     tollRoof.mat.depthWrite = tollRoof.k > 0.95;
+  }
+  if (behindFade) {
+    const { x, y } = v.player;
+    const under = behindFade.zones.some(([x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1);
+    behindFade.k += ((under ? 0.35 : 1) - behindFade.k) * 0.15;
+    behindFade.mat.opacity = behindFade.k;
+    behindFade.mat.depthWrite = behindFade.k > 0.95;
   }
   // flechas de salida: avanzan hacia afuera y se apagan, dos por salida, una detrás de la otra
   for (const e of exitMarks) {

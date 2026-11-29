@@ -423,8 +423,9 @@ const FERRY: Record<string, any> = {
     for (let x = 2; x <= 23; x++) { set(x, 2, 'F'); set(x, 11, 'F'); }
     for (let y = 2; y <= 11; y++) { set(2, y, 'F'); set(23, y, 'F'); }
     set(11, 2, 'i'); set(12, 2, 'i'); set(11, 0, '}'); set(12, 0, '}'); set(11, 1, '}'); set(12, 1, '}');
-    for (let y = 5; y <= 8; y++) for (let x = 6; x <= 17; x++) set(x, y, y === 8 && (x - 6) % 3 === 1 ? 'X' : 'x');
-    set(9, 8, D); set(14, 8, D); set(9, 6, 'P'); set(14, 6, 'P');
+    // caseta de cubierta: techo con dos chimeneas, frente con ventanales y las dos puertas a los camarotes
+    for (let y = 5; y <= 8; y++) for (let x = 6; x <= 17; x++) set(x, y, y === 8 ? 'ԡ' : 'Ԣ');
+    set(9, 8, D); set(14, 8, D); set(10, 6, 'ԣ'); set(13, 6, 'ԣ');
     for (const [x, y] of [[7, 3], [8, 3], [17, 3], [18, 3], [4, 9], [5, 9], [20, 9], [21, 9]]) set(x, y, 'Ϭ');
     for (const [x, y] of [[3, 3], [22, 3], [3, 10]]) set(x, y, 'ϭ');
     set(22, 10, 'm');
@@ -435,7 +436,7 @@ const FERRY: Record<string, any> = {
         tr({ x: 4, y: 5 }, 'sailor', 'fe_a', 'Marinero Gómez', 'Marinero', ['agua', 'volador'], [16, 17], ['Primer viaje del barco y ya tengo que defenderlo.', 'Zozobré.', 'Los camarotes están por el pasillo: las puertas del centro de la cubierta.'], { dir: 'down', sight: 4 }),
         tr({ x: 20, y: 6 }, 'girl', 'fe_b', 'Gimena', 'Turista', ['normal', 'volador'], [16, 18], ['Viajo a Buenos Aires por el día. Pero un combate no le hace mal a nadie.', 'Qué mala suerte.', 'Si buscás al capitán, subí hasta la cubierta de arriba.'], { dir: 'down', sight: 4 }),
         { x: 12, y: 10, look: 'biologo', dir: 'up', script: 'ferry_bio' },
-        npc(7, 4, 'oldman', ['El barco se llama como la actriz China Zorrilla, una de las grandes de nuestro teatro.', 'Dicen que le hubiera gustado verlo navegar.'], { dir: 'down' }),
+        npc(5, 4, 'oldman', ['El barco se llama como la actriz China Zorrilla, una de las grandes de nuestro teatro.', 'Dicen que le hubiera gustado verlo navegar.'], { dir: 'down' }),
       ],
     });
   })(),
@@ -458,7 +459,7 @@ const FERRY: Record<string, any> = {
   ferry_c4: cabin(4, 18, 'camarote 4', [tr({ x: 4, y: 4 }, 'girl', 'fe_i', 'Ada', 'Chica', ['veneno', 'volador'], [17, 18], ['¡Atrapé criaturas por todo el país!', '¡Con lo que viajé por ellas!', 'Les hiciste daño a mis criaturas. Curalas en una Policlínica.'], { dir: 'down', sight: 3 })], { x: 7, y: 5, item: 'aloe' }),
   ferry_c5: cabin(5, 23, 'camarote 5', [tr({ x: 4, y: 4 }, 'sailor', 'fe_j', 'Pescador Beltrán', 'Pescador', ['agua'], [18, 19], ['¡Mirá lo que pesqué!', '¡Estoy acabado!', 'En el comedor hay una fiesta, o la había.'], { dir: 'down', sight: 3 })], { x: 7, y: 5, item: 'linimento' }),
   // dining room + kitchen
-  ferry_3: room(shipRows(22, 12, [[10, 0, D], [21, 5, D], ...[2, 5, 8, 11, 14, 17].flatMap((x) => [[x, 3, 'T'], [x + 1, 3, 'T'], [x, 8, 'T'], [x + 1, 8, 'T']] as [number, number, string][]), [1, 1, 'N'], [20, 1, 'N'], [1, 10, 'N']]), {
+  ferry_3: room(shipRows(22, 12, [[10, 0, D], [21, 5, D], ...[2, 5, 8, 11, 14, 17].flatMap((x) => [[x, 3, 'T'], [x + 1, 3, 'T'], [x, 8, 'T'], [x + 1, 8, 'T']] as [number, number, string][]), [1, 1, 'N'], [20, 1, 'N'], [1, 10, 'N'], [18, 1, 'P']]), {
     name: 'Buquebus China Zorrilla: comedor', music: 'town', exitTo: { map: 'ferry_2', x: 26, y: 3 },
     warps: [{ x: 10, y: 0, to: 'ferry_deck', tx: 9, ty: 7, needs: 'llave_cubierta', deny: 'La puerta a la cubierta superior está con llave. Solo la tripulación tiene una.' }, { x: 21, y: 5, to: 'ferry_cocina', tx: 4, ty: 6 }],
     npcs: [
