@@ -377,7 +377,8 @@ export async function credits() {
   const total = CREDITS.length * lineH + H + 40;
   let scroll = 0;
   let speed = 1;
-  const pop = input.push((a) => { if (a === 'a') speed = speed === 1 ? 4 : 1; });
+  document.body.classList.add('gb-credits'); // phones: shows Z and X while the credits run
+  const pop = input.push((a) => { if (a === 'a') speed = speed === 1 ? 4 : 1; else if (a === 'b') scroll = total + 1; });
   const parade = DEX_ORDER.filter((k) => !SPECIES[k].legendary);
   setRenderer((g, t) => {
     drawSky(g, t);
@@ -413,6 +414,7 @@ export async function credits() {
   });
   await wait(1200);
   await input.waitFor(['a', 'b', 'start']);
+  document.body.classList.remove('gb-credits');
   await fadeOut(400);
 }
 
