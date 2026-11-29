@@ -1,681 +1,21 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-11-28T04:33:37.140Z",
+  "exported": "2026-11-29T02:34:06.245Z",
   "build": "24cd2935740facd4",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "r_villasoriano_fraybentos (33,22)",
+    "where": "fraybentos (23,21)",
     "party": [
-      "tejufogon nv36 68PS",
+      "tejufogon nv44 125PS",
       "butia nv8 26PS",
       "pibe nv8 26PS",
       "lobito nv13 36PS"
     ],
-    "badges": 2,
-    "playtime": 8939
+    "badges": 3,
+    "playtime": 9879
   },
   "entries": [
-    {
-      "t": "2026-11-20T06:39:10.373Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Carpinchón usó Hidropulso!\" anim dmg1:41 \"¡Es súper eficaz!\" faint \"¡Hormiguero rival se debilitó!\" exp end",
-      "where": "gym_trinidad (5,4)"
-    },
-    {
-      "t": "2026-11-20T06:39:20.225Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_trinidad (5,4)"
-    },
-    {
-      "t": "2026-11-20T06:39:23.882Z",
-      "level": "info",
-      "msg": "Batalla vs Elena: mulitin nv13, tatu nv14",
-      "where": "gym_trinidad (5,2)"
-    },
-    {
-      "t": "2026-11-20T06:39:29.458Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:36 \"¡Es súper eficaz!\" faint \"¡Mulita rival se debilitó!\" exp foeNext",
-      "where": "gym_trinidad (5,2)"
-    },
-    {
-      "t": "2026-11-20T06:39:34.497Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Carpinchón usó Hidropulso!\" anim dmg1:43 \"¡Es súper eficaz!\" faint \"¡Tatú rival se debilitó!\" exp end",
-      "where": "gym_trinidad (5,2)"
-    },
-    {
-      "t": "2026-11-20T06:39:37.462Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_trinidad (5,2)"
-    },
-    {
-      "t": "2026-11-20T06:40:01.752Z",
-      "level": "info",
-      "msg": "Entró a trinidad",
-      "where": "gym_trinidad (5,11)"
-    },
-    {
-      "t": "2026-11-20T06:40:18.619Z",
-      "level": "info",
-      "msg": "Entró a casa_trinidad2",
-      "where": "trinidad (39,15)"
-    },
-    {
-      "t": "2026-11-20T06:40:25.258Z",
-      "level": "info",
-      "msg": "Entró a trinidad",
-      "where": "casa_trinidad2 (5,7)"
-    },
-    {
-      "t": "2026-11-20T06:40:56.377Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: Servidor de partidas: 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"too many saves\"}",
-      "where": "trinidad (36,10)"
-    },
-    {
-      "t": "2026-11-20T06:41:30.300Z",
-      "level": "info",
-      "msg": "Entró a shop_trinidad",
-      "where": "trinidad (30,4)"
-    },
-    {
-      "t": "2026-11-20T06:41:43.953Z",
-      "level": "info",
-      "msg": "Entró a trinidad",
-      "where": "shop_trinidad (4,7)"
-    },
-    {
-      "t": "2026-11-20T06:41:47.923Z",
-      "level": "info",
-      "msg": "Entró a casa_trinidad",
-      "where": "trinidad (25,12)"
-    },
-    {
-      "t": "2026-11-20T06:41:54.010Z",
-      "level": "info",
-      "msg": "Entró a trinidad",
-      "where": "casa_trinidad (5,7)"
-    },
-    {
-      "t": "2026-11-20T06:42:12.943Z",
-      "level": "info",
-      "msg": "Entró a poli_trinidad",
-      "where": "trinidad (7,15)"
-    },
-    {
-      "t": "2026-11-20T06:42:19.261Z",
-      "level": "info",
-      "msg": "Entró a trinidad",
-      "where": "poli_trinidad (6,7)"
-    },
-    {
-      "t": "2026-11-20T06:42:38.487Z",
-      "level": "info",
-      "msg": "Entró a palmitas",
-      "where": "trinidad (0,15)"
-    },
-    {
-      "t": "2026-11-20T06:42:44.179Z",
-      "level": "info",
-      "msg": "Entró a casa_palmitas",
-      "where": "palmitas (17,10)"
-    },
-    {
-      "t": "2026-11-20T06:42:49.429Z",
-      "level": "info",
-      "msg": "Entró a palmitas",
-      "where": "casa_palmitas (5,7)"
-    },
-    {
-      "t": "2026-11-20T06:42:56.778Z",
-      "level": "info",
-      "msg": "Batalla vs Fernanda: hornerito nv13, pararrayo nv15",
-      "where": "palmitas (13,3)"
-    },
-    {
-      "t": "2026-11-20T06:43:01.627Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:33 faint \"¡Hornero rival se debilitó!\" exp foeNext",
-      "where": "palmitas (13,3)"
-    },
-    {
-      "t": "2026-11-20T06:43:06.534Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Carpinchón usó Hidropulso!\" anim dmg1:34 \"¡Martín Pescador rival usó Placaje!\" anim dmg0:4",
-      "where": "palmitas (13,3)"
-    },
-    {
-      "t": "2026-11-20T06:43:09.674Z",
-      "level": "info",
-      "msg": "Turno 3: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:22 faint \"¡Martín Pescador rival se debilitó!\" exp end",
-      "where": "palmitas (13,3)"
-    },
-    {
-      "t": "2026-11-20T06:43:12.537Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "palmitas (13,3)"
-    },
-    {
-      "t": "2026-11-20T06:43:21.102Z",
-      "level": "info",
-      "msg": "Batalla vs Lucas: teruterito nv12, pombero nv14",
-      "where": "palmitas (3,10)"
-    },
-    {
-      "t": "2026-11-20T06:43:25.967Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:31 faint \"¡Tero rival se debilitó!\" exp foeNext",
-      "where": "palmitas (3,10)"
-    },
-    {
-      "t": "2026-11-20T06:43:32.074Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Urutaú rival usó Confusión!\" anim dmg0:7 \"¡Carpinchón usó Hidropulso!\" anim dmg1:43 faint \"¡Urutaú rival se debilitó!\" exp end",
-      "where": "palmitas (3,10)"
-    },
-    {
-      "t": "2026-11-20T06:43:36.642Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "palmitas (3,10)"
-    },
-    {
-      "t": "2026-11-20T06:43:39.159Z",
-      "level": "info",
-      "msg": "Entró a r_palmitas_mercedes",
-      "where": "palmitas (0,10)"
-    },
-    {
-      "t": "2026-11-20T06:43:44.100Z",
-      "level": "info",
-      "msg": "Batalla salvaje: luciernito nv12",
-      "where": "r_palmitas_mercedes (68,15)"
-    },
-    {
-      "t": "2026-11-20T06:43:47.223Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Carpinchón usó Hidropulso!\" anim dmg1:32 \"¡Golpe crítico!\" faint \"¡Luciérnaga salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (68,15)"
-    },
-    {
-      "t": "2026-11-20T06:43:50.368Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (68,15)"
-    },
-    {
-      "t": "2026-11-20T06:43:51.257Z",
-      "level": "info",
-      "msg": "Batalla salvaje: tortugal nv16",
-      "where": "r_palmitas_mercedes (67,13)"
-    },
-    {
-      "t": "2026-11-20T06:43:55.314Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:41 \"¡Es súper eficaz!\" \"¡Tortugal salvaje usó Placaje!\" anim dmg0:4",
-      "where": "r_palmitas_mercedes (67,13)"
-    },
-    {
-      "t": "2026-11-20T06:44:00.159Z",
-      "level": "info",
-      "msg": "Turno 2: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:10 \"¡Es súper eficaz!\" faint \"¡Tortugal salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (67,13)"
-    },
-    {
-      "t": "2026-11-20T06:44:03.230Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (67,13)"
-    },
-    {
-      "t": "2026-11-20T06:44:03.623Z",
-      "level": "info",
-      "msg": "Batalla salvaje: guijarro nv14",
-      "where": "r_palmitas_mercedes (65,13)"
-    },
-    {
-      "t": "2026-11-20T06:44:07.495Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Carpinchón usó Pistola Agua!\" anim dmg1:43 \"¡Es súper eficaz!\" faint \"¡Mulita salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (65,13)"
-    },
-    {
-      "t": "2026-11-20T06:44:10.555Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (65,13)"
-    },
-    {
-      "t": "2026-11-20T06:44:15.311Z",
-      "level": "info",
-      "msg": "Batalla salvaje: crisalida nv12",
-      "where": "r_palmitas_mercedes (63,10)"
-    },
-    {
-      "t": "2026-11-20T06:44:18.507Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchón usó Golpe Cuerpo!\" anim dmg1:37 faint \"¡Crisálida salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (63,10)"
-    },
-    {
-      "t": "2026-11-20T06:44:20.989Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (63,10)"
-    },
-    {
-      "t": "2026-11-20T06:44:23.990Z",
-      "level": "info",
-      "msg": "Batalla salvaje: luciernito nv14",
-      "where": "r_palmitas_mercedes (59,18)"
-    },
-    {
-      "t": "2026-11-20T06:44:26.842Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Carpinchón usó Pistola Agua!\" anim dmg1:35 faint \"¡Luciérnaga salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (59,18)"
-    },
-    {
-      "t": "2026-11-20T06:44:29.826Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (59,18)"
-    },
-    {
-      "t": "2026-11-20T06:44:31.203Z",
-      "level": "info",
-      "msg": "Batalla vs Bautista: mulitin nv14, cerro nv16",
-      "where": "r_palmitas_mercedes (58,19)"
-    },
-    {
-      "t": "2026-11-20T06:44:36.699Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:39 \"¡Es súper eficaz!\" faint \"¡Mulita rival se debilitó!\" exp foeNext",
-      "where": "r_palmitas_mercedes (58,19)"
-    },
-    {
-      "t": "2026-11-20T06:44:44.235Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Carpinchón usó Hidropulso!\" anim dmg1:58 \"¡Es súper eficaz!\" faint \"¡Yacaré rival se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (58,19)"
-    },
-    {
-      "t": "2026-11-20T06:44:47.349Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (58,19)"
-    },
-    {
-      "t": "2026-11-20T06:44:54.670Z",
-      "level": "info",
-      "msg": "Batalla salvaje: luciernito nv14",
-      "where": "r_palmitas_mercedes (56,19)"
-    },
-    {
-      "t": "2026-11-20T06:44:58.400Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:36 \"¡Golpe crítico!\" faint \"¡Luciérnaga salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (56,19)"
-    },
-    {
-      "t": "2026-11-20T06:45:01.302Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (56,19)"
-    },
-    {
-      "t": "2026-11-20T06:45:45.754Z",
-      "level": "info",
-      "msg": "Batalla salvaje: cangrejo nv13",
-      "where": "r_palmitas_mercedes (54,17)"
-    },
-    {
-      "t": "2026-11-20T06:45:49.023Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:38 \"¡Golpe crítico!\" \"¡Es súper eficaz!\" faint \"¡Cangrejo salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (54,17)"
-    },
-    {
-      "t": "2026-11-20T06:45:52.252Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (54,17)"
-    },
-    {
-      "t": "2026-11-20T06:45:53.829Z",
-      "level": "info",
-      "msg": "Batalla salvaje: tarantula nv14",
-      "where": "r_palmitas_mercedes (52,16)"
-    },
-    {
-      "t": "2026-11-20T06:45:57.999Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:33 \"¡Tarántula salvaje usó Ácido!\" anim dmg0:5",
-      "where": "r_palmitas_mercedes (52,16)"
-    },
-    {
-      "t": "2026-11-20T06:46:01.602Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Carpinchón usó Pistola Agua!\" anim dmg1:13 faint \"¡Tarántula salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (52,16)"
-    },
-    {
-      "t": "2026-11-20T06:46:04.717Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (52,16)"
-    },
-    {
-      "t": "2026-11-20T06:46:06.138Z",
-      "level": "info",
-      "msg": "Batalla salvaje: crisalida nv14",
-      "where": "r_palmitas_mercedes (51,15)"
-    },
-    {
-      "t": "2026-11-20T06:46:10.210Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Carpinchón usó Hidropulso!\" anim dmg1:41 faint \"¡Crisálida salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (51,15)"
-    },
-    {
-      "t": "2026-11-20T06:46:13.118Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (51,15)"
-    },
-    {
-      "t": "2026-11-20T06:46:14.550Z",
-      "level": "info",
-      "msg": "Batalla vs Daniela: luciernito nv14, cerro nv16",
-      "where": "r_palmitas_mercedes (50,14)"
-    },
-    {
-      "t": "2026-11-20T06:46:19.012Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:36 faint \"¡Luciérnaga rival se debilitó!\" exp foeNext",
-      "where": "r_palmitas_mercedes (50,14)"
-    },
-    {
-      "t": "2026-11-20T06:46:24.863Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Carpinchón usó Hidropulso!\" anim dmg1:59 \"¡Es súper eficaz!\" faint \"¡Yacaré rival se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (50,14)"
-    },
-    {
-      "t": "2026-11-20T06:46:28.285Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (50,14)"
-    },
-    {
-      "t": "2026-11-20T06:46:31.933Z",
-      "level": "info",
-      "msg": "Batalla salvaje: crisalida nv13",
-      "where": "r_palmitas_mercedes (46,13)"
-    },
-    {
-      "t": "2026-11-20T06:46:37.126Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchón usó Golpe Cuerpo!\" anim dmg1:39 faint \"¡Crisálida salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (46,13)"
-    },
-    {
-      "t": "2026-11-20T06:46:39.699Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (46,13)"
-    },
-    {
-      "t": "2026-11-20T06:46:43.285Z",
-      "level": "info",
-      "msg": "Batalla vs Emiliano: fosil nv15, cerro nv15",
-      "where": "r_palmitas_mercedes (41,16)"
-    },
-    {
-      "t": "2026-11-20T06:46:47.752Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:47 \"¡Es súper eficaz!\" faint \"¡Fósil rival se debilitó!\" exp foeNext",
-      "where": "r_palmitas_mercedes (41,16)"
-    },
-    {
-      "t": "2026-11-20T06:46:52.858Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Carpinchón usó Golpe Cuerpo!\" anim dmg1:12 \"No es muy eficaz…\" \"¡Yacaré rival usó Hoja Afilada!\" anim dmg0:17 \"¡Golpe crítico!\" \"¡Es súper eficaz!\"",
-      "where": "r_palmitas_mercedes (41,16)"
-    },
-    {
-      "t": "2026-11-20T06:46:56.900Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Carpinchón usó Hidropulso!\" anim dmg1:44 \"¡Es súper eficaz!\" faint \"¡Yacaré rival se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (41,16)"
-    },
-    {
-      "t": "2026-11-20T06:47:01.299Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (41,16)"
-    },
-    {
-      "t": "2026-11-20T06:47:06.635Z",
-      "level": "info",
-      "msg": "Batalla salvaje: crisalida nv13",
-      "where": "r_palmitas_mercedes (42,17)"
-    },
-    {
-      "t": "2026-11-20T06:47:11.610Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "r_palmitas_mercedes (42,17)"
-    },
-    {
-      "t": "2026-11-20T06:47:12.359Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "r_palmitas_mercedes (42,17)"
-    },
-    {
-      "t": "2026-11-20T06:47:17.947Z",
-      "level": "info",
-      "msg": "Batalla vs Agustín: mulitin nv14, cerro nv16",
-      "where": "r_palmitas_mercedes (34,10)"
-    },
-    {
-      "t": "2026-11-20T06:47:23.380Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Carpinchal usó Hidropulso!\" anim dmg1:39 \"¡Es súper eficaz!\" faint \"¡Mulita rival se debilitó!\" exp foeNext",
-      "where": "r_palmitas_mercedes (34,10)"
-    },
-    {
-      "t": "2026-11-20T06:47:28.544Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:14 \"No es muy eficaz…\" \"¡Yacaré rival usó Hoja Afilada!\" anim dmg0:13 \"¡Golpe crítico!\" \"¡Es súper eficaz!\"",
-      "where": "r_palmitas_mercedes (34,10)"
-    },
-    {
-      "t": "2026-11-20T06:47:31.886Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Carpinchal usó Hidropulso!\" anim dmg1:45 \"¡Es súper eficaz!\" faint \"¡Yacaré rival se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (34,10)"
-    },
-    {
-      "t": "2026-11-20T06:47:35.048Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (34,10)"
-    },
-    {
-      "t": "2026-11-20T06:47:42.171Z",
-      "level": "info",
-      "msg": "Batalla vs Abril: luciernito nv15, cerro nv15",
-      "where": "r_palmitas_mercedes (24,18)"
-    },
-    {
-      "t": "2026-11-20T06:47:46.203Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Carpinchal usó Hidropulso!\" anim dmg1:37 faint \"¡Luciérnaga rival se debilitó!\" exp foeNext",
-      "where": "r_palmitas_mercedes (24,18)"
-    },
-    {
-      "t": "2026-11-20T06:47:50.960Z",
-      "level": "info",
-      "msg": "Turno 2: move #3 | \"¡Carpinchal usó Burbuja!\" \"¡Yacaré rival esquivó el ataque!\" \"¡Yacaré rival usó Hoja Afilada!\" anim dmg0:13 \"¡Golpe crítico!\" \"¡Es súper eficaz!\"",
-      "where": "r_palmitas_mercedes (24,18)"
-    },
-    {
-      "t": "2026-11-20T06:47:54.278Z",
-      "level": "info",
-      "msg": "Turno 3: move #3 | \"¡Carpinchal usó Burbuja!\" anim dmg1:55 \"¡Es súper eficaz!\" faint \"¡Yacaré rival se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (24,18)"
-    },
-    {
-      "t": "2026-11-20T06:47:57.268Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (24,18)"
-    },
-    {
-      "t": "2026-11-20T06:48:00.038Z",
-      "level": "info",
-      "msg": "Batalla salvaje: crisalida nv13",
-      "where": "r_palmitas_mercedes (23,14)"
-    },
-    {
-      "t": "2026-11-20T06:48:04.679Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:40 faint \"¡Crisálida salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (23,14)"
-    },
-    {
-      "t": "2026-11-20T06:48:08.349Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (23,14)"
-    },
-    {
-      "t": "2026-11-20T06:48:11.560Z",
-      "level": "info",
-      "msg": "Batalla vs Mathías: guijarro nv14, cerro nv16",
-      "where": "r_palmitas_mercedes (19,11)"
-    },
-    {
-      "t": "2026-11-20T06:48:15.661Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:42 \"¡Es súper eficaz!\" faint \"¡Mulita rival se debilitó!\" exp foeNext",
-      "where": "r_palmitas_mercedes (19,11)"
-    },
-    {
-      "t": "2026-11-20T06:48:20.545Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:56 \"¡Es súper eficaz!\" \"¡Yacaré rival usó Látigo Cepa!\" anim dmg0:9 \"¡Es súper eficaz!\"",
-      "where": "r_palmitas_mercedes (19,11)"
-    },
-    {
-      "t": "2026-11-20T06:48:24.511Z",
-      "level": "info",
-      "msg": "Turno 3: move #3 | \"¡Carpinchal usó Burbuja!\" anim dmg1:4 \"¡Es súper eficaz!\" faint \"¡Yacaré rival se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (19,11)"
-    },
-    {
-      "t": "2026-11-20T06:48:27.552Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (19,11)"
-    },
-    {
-      "t": "2026-11-20T06:48:31.636Z",
-      "level": "info",
-      "msg": "Batalla salvaje: crisalida nv13",
-      "where": "r_palmitas_mercedes (13,14)"
-    },
-    {
-      "t": "2026-11-20T06:48:36.539Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:38 faint \"¡Crisálida salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (13,14)"
-    },
-    {
-      "t": "2026-11-20T06:48:38.923Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (13,14)"
-    },
-    {
-      "t": "2026-11-20T06:48:41.142Z",
-      "level": "info",
-      "msg": "Batalla salvaje: tarantula nv14",
-      "where": "r_palmitas_mercedes (10,18)"
-    },
-    {
-      "t": "2026-11-20T06:48:44.821Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Carpinchal usó Burbuja!\" anim dmg1:46 \"¡Golpe crítico!\" faint \"¡Tarántula salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (10,18)"
-    },
-    {
-      "t": "2026-11-20T06:48:48.086Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (10,18)"
-    },
-    {
-      "t": "2026-11-20T06:49:00.635Z",
-      "level": "info",
-      "msg": "Entró a mercedes",
-      "where": "r_palmitas_mercedes (0,14)"
-    },
-    {
-      "t": "2026-11-20T06:49:10.965Z",
-      "level": "info",
-      "msg": "Entró a poli_mercedes",
-      "where": "mercedes (16,20)"
-    },
-    {
-      "t": "2026-11-20T06:49:30.665Z",
-      "level": "info",
-      "msg": "Entró a mercedes",
-      "where": "poli_mercedes (5,7)"
-    },
-    {
-      "t": "2026-11-20T06:49:47.995Z",
-      "level": "info",
-      "msg": "Entró a r_palmitas_mercedes",
-      "where": "mercedes (43,8)"
-    },
-    {
-      "t": "2026-11-20T06:49:49.283Z",
-      "level": "info",
-      "msg": "Batalla salvaje: tarantula nv14",
-      "where": "r_palmitas_mercedes (2,14)"
-    },
-    {
-      "t": "2026-11-20T06:49:52.942Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:45 faint \"¡Tarántula salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (2,14)"
-    },
-    {
-      "t": "2026-11-20T06:49:55.522Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_palmitas_mercedes (2,14)"
-    },
-    {
-      "t": "2026-11-20T06:49:58.108Z",
-      "level": "info",
-      "msg": "Batalla salvaje: cangrejo nv13",
-      "where": "r_palmitas_mercedes (11,17)"
-    },
-    {
-      "t": "2026-11-20T06:50:02.400Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:37 \"¡Es súper eficaz!\" faint \"¡Cangrejo salvaje se debilitó!\" exp end",
-      "where": "r_palmitas_mercedes (11,17)"
-    },
     {
       "t": "2026-11-20T06:50:05.382Z",
       "level": "info",
@@ -2418,6 +1758,667 @@
       "level": "warn",
       "msg": "Autoguardado falló: Servidor de partidas: 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"too many saves\"}",
       "where": "r_villasoriano_fraybentos (33,22)"
+    },
+    {
+      "t": "2026-11-28T04:35:00.881Z",
+      "level": "info",
+      "msg": "Batalla vs Micaela: teruterazo nv19, caudillo nv19",
+      "where": "r_villasoriano_fraybentos (20,25)"
+    },
+    {
+      "t": "2026-11-28T04:35:06.293Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:50 \"¡Terogarra rival usó Ataque Ala!\" anim dmg0:10",
+      "where": "r_villasoriano_fraybentos (20,25)"
+    },
+    {
+      "t": "2026-11-28T04:35:09.141Z",
+      "level": "info",
+      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:6 faint \"¡Terogarra rival se debilitó!\" exp foeNext",
+      "where": "r_villasoriano_fraybentos (20,25)"
+    },
+    {
+      "t": "2026-11-28T04:36:06.567Z",
+      "level": "info",
+      "msg": "Turno 3: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:62 faint \"¡Lobo de Crin rival se debilitó!\" exp end",
+      "where": "r_villasoriano_fraybentos (20,25)"
+    },
+    {
+      "t": "2026-11-28T04:36:09.017Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_villasoriano_fraybentos (20,25)"
+    },
+    {
+      "t": "2026-11-28T04:36:12.953Z",
+      "level": "info",
+      "msg": "Batalla vs Lorenzo: luciernito nv18, cortadora nv20",
+      "where": "r_villasoriano_fraybentos (17,31)"
+    },
+    {
+      "t": "2026-11-28T04:36:17.733Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:45 \"¡Es súper eficaz!\" faint \"¡Luciérnaga rival se debilitó!\" exp foeNext",
+      "where": "r_villasoriano_fraybentos (17,31)"
+    },
+    {
+      "t": "2026-11-28T04:36:24.051Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:19 \"No es muy eficaz…\" \"¡Cortadora rival usó Malicioso!\" anim stat \"¡Bajó la Defensa de Tejufogón!\"",
+      "where": "r_villasoriano_fraybentos (17,31)"
+    },
+    {
+      "t": "2026-11-28T04:36:27.380Z",
+      "level": "info",
+      "msg": "Turno 3: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:45 faint \"¡Cortadora rival se debilitó!\" exp end",
+      "where": "r_villasoriano_fraybentos (17,31)"
+    },
+    {
+      "t": "2026-11-28T04:36:30.092Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_villasoriano_fraybentos (17,31)"
+    },
+    {
+      "t": "2026-11-28T04:36:37.874Z",
+      "level": "info",
+      "msg": "Batalla vs Stella: mulitin nv19, talar nv19",
+      "where": "r_villasoriano_fraybentos (13,28)"
+    },
+    {
+      "t": "2026-11-28T04:36:43.274Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:49 faint \"¡Mulita rival se debilitó!\" exp foeNext",
+      "where": "r_villasoriano_fraybentos (13,28)"
+    },
+    {
+      "t": "2026-11-28T04:36:48.119Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:64 \"¡Es súper eficaz!\" faint \"¡Talar rival se debilitó!\" exp end",
+      "where": "r_villasoriano_fraybentos (13,28)"
+    },
+    {
+      "t": "2026-11-28T04:36:52.955Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_villasoriano_fraybentos (13,28)"
+    },
+    {
+      "t": "2026-11-28T04:37:07.308Z",
+      "level": "info",
+      "msg": "Batalla vs Cristian: teruterazo nv18, carnero nv20",
+      "where": "r_villasoriano_fraybentos (5,21)"
+    },
+    {
+      "t": "2026-11-28T04:37:12.613Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:53 faint \"¡Terogarra rival se debilitó!\" exp foeNext",
+      "where": "r_villasoriano_fraybentos (5,21)"
+    },
+    {
+      "t": "2026-11-28T04:37:18.653Z",
+      "level": "info",
+      "msg": "Turno 2: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:60 \"¡Es súper eficaz!\" \"¡Carnero rival usó Gruñido!\" anim stat \"¡Bajó el Ataque de Tejufogón!\"",
+      "where": "r_villasoriano_fraybentos (5,21)"
+    },
+    {
+      "t": "2026-11-28T04:37:21.609Z",
+      "level": "info",
+      "msg": "Turno 3: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:13 faint \"¡Carnero rival se debilitó!\" exp end",
+      "where": "r_villasoriano_fraybentos (5,21)"
+    },
+    {
+      "t": "2026-11-28T04:37:24.246Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_villasoriano_fraybentos (5,21)"
+    },
+    {
+      "t": "2026-11-28T04:37:31.574Z",
+      "level": "info",
+      "msg": "Entró a fraybentos",
+      "where": "r_villasoriano_fraybentos (0,22)"
+    },
+    {
+      "t": "2026-11-28T04:37:45.295Z",
+      "level": "info",
+      "msg": "Entró a gym_frb",
+      "where": "fraybentos (26,14)"
+    },
+    {
+      "t": "2026-11-28T04:37:46.611Z",
+      "level": "info",
+      "msg": "Entró a fraybentos",
+      "where": "gym_frb (13,19)"
+    },
+    {
+      "t": "2026-11-28T04:37:50.129Z",
+      "level": "info",
+      "msg": "Entró a poli_frb",
+      "where": "fraybentos (17,20)"
+    },
+    {
+      "t": "2026-11-28T04:37:54.200Z",
+      "level": "info",
+      "msg": "Entró a fraybentos",
+      "where": "poli_frb (5,7)"
+    },
+    {
+      "t": "2026-11-28T04:38:00.610Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: NetworkError when attempting to fetch resource.",
+      "where": "fraybentos (17,20)",
+      "count": 2
+    },
+    {
+      "t": "2026-11-29T02:24:15.471Z",
+      "level": "info",
+      "msg": "Entró a anglo_1",
+      "where": "title"
+    },
+    {
+      "t": "2026-11-29T02:24:20.675Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: murcielago nv20, cururu nv21",
+      "where": "anglo_1 (8,10)"
+    },
+    {
+      "t": "2026-11-29T02:24:25.800Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:51 faint \"¡Murciélago rival se debilitó!\" exp foeNext",
+      "where": "anglo_1 (8,10)"
+    },
+    {
+      "t": "2026-11-29T02:24:30.497Z",
+      "level": "info",
+      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:55 \"¡Cururú rival usó Gas Venenoso!\" anim statusAnim hud \"¡Tejufogón está envenenado!\" statusAnim dmg0:14 \"Tejufogón sufre por el veneno.\"",
+      "where": "anglo_1 (8,10)"
+    },
+    {
+      "t": "2026-11-29T02:24:36.034Z",
+      "level": "info",
+      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:16 \"No es muy eficaz…\" faint \"¡Cururú rival se debilitó!\" exp end",
+      "where": "anglo_1 (8,10)"
+    },
+    {
+      "t": "2026-11-29T02:24:39.022Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_1 (8,10)"
+    },
+    {
+      "t": "2026-11-29T02:24:54.342Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: yararita nv20, cururu nv21",
+      "where": "anglo_1 (10,6)"
+    },
+    {
+      "t": "2026-11-29T02:24:59.110Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:48 faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "anglo_1 (10,6)"
+    },
+    {
+      "t": "2026-11-29T02:25:04.047Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:70 faint \"¡Cururú rival se debilitó!\" exp end",
+      "where": "anglo_1 (10,6)"
+    },
+    {
+      "t": "2026-11-29T02:25:08.120Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_1 (10,6)"
+    },
+    {
+      "t": "2026-11-29T02:25:18.192Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: yararita nv21, carabo nv21",
+      "where": "anglo_1 (11,1)"
+    },
+    {
+      "t": "2026-11-29T02:25:23.482Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:50 faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "anglo_1 (11,1)"
+    },
+    {
+      "t": "2026-11-29T02:25:28.961Z",
+      "level": "info",
+      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:61 faint \"¡Cárabo rival se debilitó!\" exp end",
+      "where": "anglo_1 (11,1)"
+    },
+    {
+      "t": "2026-11-29T02:25:31.621Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_1 (11,1)"
+    },
+    {
+      "t": "2026-11-29T02:25:35.376Z",
+      "level": "info",
+      "msg": "Entró a anglo_2",
+      "where": "anglo_1 (11,1)"
+    },
+    {
+      "t": "2026-11-29T02:25:38.516Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: yararita nv20, carabo nv21",
+      "where": "anglo_2 (10,14)"
+    },
+    {
+      "t": "2026-11-29T02:25:42.826Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:47 faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "anglo_2 (10,14)"
+    },
+    {
+      "t": "2026-11-29T02:25:48.797Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:62 faint \"¡Cárabo rival se debilitó!\" exp end",
+      "where": "anglo_2 (10,14)"
+    },
+    {
+      "t": "2026-11-29T02:25:51.215Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_2 (10,14)"
+    },
+    {
+      "t": "2026-11-29T02:26:09.014Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: yararita nv20, cururu nv21",
+      "where": "anglo_2 (11,1)"
+    },
+    {
+      "t": "2026-11-29T02:26:14.213Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:47 faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "anglo_2 (11,1)"
+    },
+    {
+      "t": "2026-11-29T02:26:19.025Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:70 faint \"¡Cururú rival se debilitó!\" exp end",
+      "where": "anglo_2 (11,1)"
+    },
+    {
+      "t": "2026-11-29T02:26:21.866Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_2 (11,1)"
+    },
+    {
+      "t": "2026-11-29T02:26:24.133Z",
+      "level": "info",
+      "msg": "Entró a anglo_3",
+      "where": "anglo_2 (9,1)"
+    },
+    {
+      "t": "2026-11-29T02:26:34.834Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: yararita nv20, carabo nv21",
+      "where": "anglo_3 (5,5)"
+    },
+    {
+      "t": "2026-11-29T02:26:39.256Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:47 faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "anglo_3 (5,5)"
+    },
+    {
+      "t": "2026-11-29T02:26:45.771Z",
+      "level": "info",
+      "msg": "Turno 2: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:48 \"¡Cárabo rival usó Maquinación!\" anim stat \"¡Subió mucho el At. Esp. de Cárabo rival!\"",
+      "where": "anglo_3 (5,5)"
+    },
+    {
+      "t": "2026-11-29T02:26:49.296Z",
+      "level": "info",
+      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:13 faint \"¡Cárabo rival se debilitó!\" exp end",
+      "where": "anglo_3 (5,5)"
+    },
+    {
+      "t": "2026-11-29T02:26:51.858Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_3 (5,5)"
+    },
+    {
+      "t": "2026-11-29T02:26:56.035Z",
+      "level": "info",
+      "msg": "Batalla vs Contador Ferrán: yararita nv20, cururu nv21",
+      "where": "anglo_3 (15,9)"
+    },
+    {
+      "t": "2026-11-29T02:27:00.196Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:46 faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "anglo_3 (15,9)"
+    },
+    {
+      "t": "2026-11-29T02:27:05.087Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:71 faint \"¡Cururú rival se debilitó!\" exp end",
+      "where": "anglo_3 (15,9)"
+    },
+    {
+      "t": "2026-11-29T02:27:07.716Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_3 (15,9)"
+    },
+    {
+      "t": "2026-11-29T02:27:13.637Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: yararita nv21, carabo nv21",
+      "where": "anglo_3 (20,3)"
+    },
+    {
+      "t": "2026-11-29T02:27:17.713Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:47 \"No es muy eficaz…\" \"¡Yarará rival usó Tóxico!\" \"¡Pero falló!\"",
+      "where": "anglo_3 (20,3)"
+    },
+    {
+      "t": "2026-11-29T02:27:20.910Z",
+      "level": "info",
+      "msg": "Turno 2: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:1 \"No es muy eficaz…\" faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "anglo_3 (20,3)"
+    },
+    {
+      "t": "2026-11-29T02:27:25.886Z",
+      "level": "info",
+      "msg": "Turno 3: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:62 \"¡Cárabo rival usó Maquinación!\" anim stat \"¡Subió mucho el At. Esp. de Cárabo rival!\"",
+      "where": "anglo_3 (20,3)"
+    },
+    {
+      "t": "2026-11-29T02:27:28.811Z",
+      "level": "info",
+      "msg": "Turno 4: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:1 faint \"¡Cárabo rival se debilitó!\" exp end",
+      "where": "anglo_3 (20,3)"
+    },
+    {
+      "t": "2026-11-29T02:27:31.461Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_3 (20,3)"
+    },
+    {
+      "t": "2026-11-29T02:27:34.378Z",
+      "level": "info",
+      "msg": "Entró a anglo_4",
+      "where": "anglo_3 (21,1)"
+    },
+    {
+      "t": "2026-11-29T02:27:36.944Z",
+      "level": "info",
+      "msg": "Entró a anglo_3",
+      "where": "anglo_4 (20,11)"
+    },
+    {
+      "t": "2026-11-29T02:27:41.481Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: murcielago nv20, cururu nv21",
+      "where": "anglo_3 (15,5)"
+    },
+    {
+      "t": "2026-11-29T02:27:45.869Z",
+      "level": "info",
+      "msg": "Turno 1: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:18 \"No es muy eficaz…\" \"¡Murciélago rival usó Gas Venenoso!\" anim statusAnim hud \"¡Tejufogón está envenenado!\" statusAnim dmg0:14 \"Tejufogón sufre por el veneno.\"",
+      "where": "anglo_3 (15,5)"
+    },
+    {
+      "t": "2026-11-29T02:27:50.210Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:32 faint \"¡Murciélago rival se debilitó!\" exp foeNext statusAnim dmg0:14 \"Tejufogón sufre por el veneno.\"",
+      "where": "anglo_3 (15,5)"
+    },
+    {
+      "t": "2026-11-29T02:27:58.054Z",
+      "level": "info",
+      "msg": "Turno 3: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:64 \"¡Cururú rival usó Hidropulso!\" anim dmg0:11 \"¡Es súper eficaz!\" statusAnim dmg0:14 \"Tejufogón sufre por el veneno.\"",
+      "where": "anglo_3 (15,5)"
+    },
+    {
+      "t": "2026-11-29T02:28:02.294Z",
+      "level": "info",
+      "msg": "Turno 4: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:5 \"No es muy eficaz…\" faint \"¡Cururú rival se debilitó!\" exp end",
+      "where": "anglo_3 (15,5)"
+    },
+    {
+      "t": "2026-11-29T02:28:13.949Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_3 (15,5)"
+    },
+    {
+      "t": "2026-11-29T02:28:54.779Z",
+      "level": "info",
+      "msg": "Entró a anglo_4",
+      "where": "anglo_3 (21,1)"
+    },
+    {
+      "t": "2026-11-29T02:28:59.963Z",
+      "level": "info",
+      "msg": "Batalla vs Técnico Olmos: fosil nv20, cururu nv21",
+      "where": "anglo_4 (14,5)"
+    },
+    {
+      "t": "2026-11-29T02:29:05.840Z",
+      "level": "info",
+      "msg": "Turno 1: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:58 \"¡Es súper eficaz!\" faint \"¡Fósil rival se debilitó!\" exp foeNext",
+      "where": "anglo_4 (14,5)"
+    },
+    {
+      "t": "2026-11-29T02:29:10.942Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:69 faint \"¡Cururú rival se debilitó!\" exp end",
+      "where": "anglo_4 (14,5)"
+    },
+    {
+      "t": "2026-11-29T02:29:13.552Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_4 (14,5)"
+    },
+    {
+      "t": "2026-11-29T02:29:22.358Z",
+      "level": "info",
+      "msg": "Batalla vs Bruma: yararita nv17, zorrigris nv19, carabo nv20",
+      "where": "anglo_4 (8,5)"
+    },
+    {
+      "t": "2026-11-29T02:29:27.222Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:41 faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "anglo_4 (8,5)"
+    },
+    {
+      "t": "2026-11-29T02:29:32.202Z",
+      "level": "info",
+      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:44 faint \"¡Zorrigrís rival se debilitó!\" exp foeNext",
+      "where": "anglo_4 (8,5)"
+    },
+    {
+      "t": "2026-11-29T02:29:36.767Z",
+      "level": "info",
+      "msg": "Turno 3: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:60 faint \"¡Cárabo rival se debilitó!\" exp end",
+      "where": "anglo_4 (8,5)"
+    },
+    {
+      "t": "2026-11-29T02:29:39.186Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_4 (8,5)"
+    },
+    {
+      "t": "2026-11-29T02:30:23.112Z",
+      "level": "info",
+      "msg": "Entró a anglo_3",
+      "where": "anglo_4 (20,11)"
+    },
+    {
+      "t": "2026-11-29T02:30:30.915Z",
+      "level": "info",
+      "msg": "Entró a anglo_2",
+      "where": "anglo_3 (2,11)"
+    },
+    {
+      "t": "2026-11-29T02:30:36.537Z",
+      "level": "info",
+      "msg": "Entró a anglo_1",
+      "where": "anglo_2 (10,15)"
+    },
+    {
+      "t": "2026-11-29T02:30:49.239Z",
+      "level": "info",
+      "msg": "Entró a fraybentos",
+      "where": "anglo_1 (12,15)"
+    },
+    {
+      "t": "2026-11-29T02:30:57.908Z",
+      "level": "info",
+      "msg": "Entró a poli_frb",
+      "where": "fraybentos (17,20)"
+    },
+    {
+      "t": "2026-11-29T02:31:01.317Z",
+      "level": "info",
+      "msg": "Entró a fraybentos",
+      "where": "poli_frb (5,7)"
+    },
+    {
+      "t": "2026-11-29T02:31:17.814Z",
+      "level": "info",
+      "msg": "Entró a terminal_frb",
+      "where": "fraybentos (6,20)"
+    },
+    {
+      "t": "2026-11-29T02:31:22.171Z",
+      "level": "info",
+      "msg": "Entró a fraybentos",
+      "where": "terminal_frb (4,7)"
+    },
+    {
+      "t": "2026-11-29T02:31:38.634Z",
+      "level": "info",
+      "msg": "Entró a anglo_1",
+      "where": "fraybentos (36,14)"
+    },
+    {
+      "t": "2026-11-29T02:31:42.285Z",
+      "level": "info",
+      "msg": "Entró a fraybentos",
+      "where": "anglo_1 (11,15)"
+    },
+    {
+      "t": "2026-11-29T02:31:46.543Z",
+      "level": "info",
+      "msg": "Entró a gym_frb",
+      "where": "fraybentos (26,14)"
+    },
+    {
+      "t": "2026-11-29T02:32:05.242Z",
+      "level": "info",
+      "msg": "Batalla vs Gonzalo: yararita nv18, cururu nv18",
+      "where": "gym_frb (5,5)"
+    },
+    {
+      "t": "2026-11-29T02:32:10.263Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:42 faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "gym_frb (5,5)"
+    },
+    {
+      "t": "2026-11-29T02:32:15.356Z",
+      "level": "info",
+      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:62 faint \"¡Cururú rival se debilitó!\" exp end",
+      "where": "gym_frb (5,5)"
+    },
+    {
+      "t": "2026-11-29T02:32:17.845Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "gym_frb (5,5)"
+    },
+    {
+      "t": "2026-11-29T02:32:24.164Z",
+      "level": "info",
+      "msg": "Batalla vs Leticia: viuda nv18, ciempies nv21",
+      "where": "gym_frb (22,12)"
+    },
+    {
+      "t": "2026-11-29T02:32:29.344Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:50 faint \"¡Viuda rival se debilitó!\" exp foeNext",
+      "where": "gym_frb (22,12)"
+    },
+    {
+      "t": "2026-11-29T02:32:35.003Z",
+      "level": "info",
+      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:56 faint \"¡Ciempiés rival se debilitó!\" exp end",
+      "where": "gym_frb (22,12)"
+    },
+    {
+      "t": "2026-11-29T02:32:38.975Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "gym_frb (22,12)"
+    },
+    {
+      "t": "2026-11-29T02:32:51.185Z",
+      "level": "info",
+      "msg": "Batalla vs Zoraida: ciempies nv19, viuda nv21, cururu nv22",
+      "where": "gym_frb (13,3)"
+    },
+    {
+      "t": "2026-11-29T02:32:55.681Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:51 faint \"¡Ciempiés rival se debilitó!\" exp foeNext",
+      "where": "gym_frb (13,3)"
+    },
+    {
+      "t": "2026-11-29T02:33:00.348Z",
+      "level": "info",
+      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:57 faint \"¡Viuda rival se debilitó!\" exp foeNext",
+      "where": "gym_frb (13,3)"
+    },
+    {
+      "t": "2026-11-29T02:33:08.152Z",
+      "level": "info",
+      "msg": "Turno 3: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:73 faint \"¡Cururú rival se debilitó!\" exp end",
+      "where": "gym_frb (13,3)"
+    },
+    {
+      "t": "2026-11-29T02:33:10.947Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "gym_frb (13,3)"
+    },
+    {
+      "t": "2026-11-29T02:33:46.700Z",
+      "level": "info",
+      "msg": "Entró a fraybentos",
+      "where": "gym_frb (13,19)"
+    },
+    {
+      "t": "2026-11-29T02:33:51.082Z",
+      "level": "info",
+      "msg": "Entró a poli_frb",
+      "where": "fraybentos (17,20)"
+    },
+    {
+      "t": "2026-11-29T02:33:54.910Z",
+      "level": "info",
+      "msg": "Entró a fraybentos",
+      "where": "poli_frb (5,7)"
+    },
+    {
+      "t": "2026-11-29T02:34:02.590Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: Servidor de partidas: 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"too many saves\"}",
+      "where": "fraybentos (23,21)"
     }
   ]
 }
