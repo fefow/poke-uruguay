@@ -126,7 +126,7 @@ export const CITY_SPECS = {
       scatter: [['Ω', 8, 'road'], ['ξ', 10, 'away'], ['Ь', 3, 'road']],
       animals: [],
     },
-    bld: [['psiquico', 'gym_sal', [34, 19]], ['poli', 'poli_sal', [14, 14]], ['shop', 'shop_sal', [26, 14]], ['houseV', 'casa_sal', [14, 20]], ['radio', 'radio_sal', [28, 28]], ['represa', 'represa_ext', [56, 27], 2], ['house', 'casa_sal2', [36, 28]]],
+    bld: [['psiquico', 'gym_sal', [34, 19]], ['poli', 'poli_sal', [14, 14]], ['shop', 'shop_sal', [26, 14]], ['houseV', 'casa_sal', [14, 20]], ['radio', 'radio_sal', [28, 28]], ['house', 'casa_sal2', [36, 28]]],
     fill: 16,
   },
   // Artigas: a mining town climbing a stony hill on a zigzag road, amethyst country.

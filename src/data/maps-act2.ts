@@ -66,7 +66,7 @@ const R31 = route({ seed: 'ruta31', w: 44, h: 16, axis: 'h', from: 8, to: 6, gra
 const SAL = city({
   seed: 'salto', sa: 6, sb: 15,
   a: [['houseV', 3, 'casa_sal'], ['psiquico', 9, 'gym_sal'], ['poli', 18, 'poli_sal'], ['shop', 23, 'shop_sal']],
-  b: [['radio', 3, 'radio_sal'], ['represa', 8, 'represa_ext'], ['house', 18, 'casa_sal2']],
+  b: [['radio', 3, 'radio_sal'], ['house', 18, 'casa_sal2']],
   vroads: [15], sroads: [15], decor: { p: 8, f: 12, '#': 6 },
   water: [[1, 16, 8, 3], [20, 17, 6, 2]],
   signs: [[7, 7], [14, 18]],
@@ -293,10 +293,11 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
     doors: [...SAL.doors],
     signs: [
       'SALTO\nTermas, naranjas y el río Uruguay. La represa de Salto Grande abastece de luz a medio país.',
-      'REPRESA DE SALTO GRANDE ↓\nEntrada prohibida al público.',
+      'REPRESA DE SALTO GRANDE ←\nZona restringida. Solo personal autorizado.',
     ],
     exits: {
       e: { to: 'ruta31' },
+      w: { to: 'represa_ext' }, // la Represa de Salto Grande es una zona al oeste de la ciudad, no un edificio
       s: { to: 'ruta3', req: (f) => f.badge7 && f.represa_clear, deny: ['Un camino sigue hacia el sur, a Paysandú.', 'Pero la Represa sigue en manos de la gente de gris, y el camino se abre recién cuando tengas la Medalla Salto y haya luz.'] },
     },
     enc: { rate: 0.1, list: wildList(['volador', 'psiquico', 'electrico', 'agua'], 44, 46, 8, 'sal') },
@@ -308,7 +309,7 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
       npc(22, 9, 'girl', ['El gimnasio es un observatorio con techo de vidrio.', 'Horacio Quiroga escribía cuentos oscuros en Salto. Dicen que adivina tus movimientos.'], { dir: 'left' }),
       tr({ x: 11, y: 9, dir: 'down' }, 'oldman', 'sal_a', 'Don Rufino', 'Astrónomo aficionado', ['psiquico', 'volador'], [44, 44], ['Anoche vi algo raro en el cielo.', 'Qué cielo más despejado.', 'Los de gris prenden luces fuertes en la Represa.']),
       grunt({ x: 18, y: 9, dir: 'left' }, 'sal_g1', [44, 45], 'Esta ciudad se queda a oscuras.', 'No tiene sentido.', 'Garúa está dentro de la Represa.', { cond: (f) => !f.represa_clear }),
-      npc(15, 11, 'cop', ['La Represa está tomada. Si querés ayudar, la entrada está debajo del puente.'], { dir: 'down', cond: (f) => !f.represa_clear }),
+      npc(15, 11, 'cop', ['La Represa está tomada. Si querés ayudar, el camino a la zona de la represa sale por el oeste de la ciudad.'], { dir: 'down', cond: (f) => !f.represa_clear }),
     ],
     items: [{ x: 5, y: 11, item: 'alfajor_triple', id: 'sal_item1' }],
   },

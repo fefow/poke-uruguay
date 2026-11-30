@@ -959,11 +959,14 @@ test('Represa de Salto Grande: mapa propio, enlazada con Salto, y la grúa puent
   const { CRANE_DOCK, R1_STAIRS } = await import('../src/data/represa.ts');
   const ext = MAPS.represa_ext, sal = MAPS.salto;
   assert.ok(!ext.indoor && ext.name.includes('Represa'), 'la represa es un mapa de afuera');
-  const toExt = (sal.warps ?? []).find((w) => w.to === 'represa_ext');
-  assert.ok(toExt && sal.tiles[toExt.y][toExt.x] === 'ց', 'Salto entra a la represa por la boca de la galería');
+  // es una zona: se pasa por el borde oeste de Salto y se vuelve por el borde este, sin puertas ni warps de edificio
+  assert.equal(sal.exits?.w?.to, 'represa_ext', 'Salto sale al oeste hacia la represa');
+  assert.equal(ext.exits?.e?.to, 'salto', 'la represa vuelve a Salto por el este');
+  assert.ok(!(sal.warps ?? []).some((w) => w.to === 'represa_ext') && !(ext.warps ?? []).some((w) => w.to === 'salto'), 'sin warps de edificio entre Salto y la represa');
   assert.ok(!(sal.doors ?? []).some((d) => (typeof d === 'string' ? d : d.to).startsWith('represa')), 'ya no es una puerta de edificio');
-  const back = ext.warps.find((w) => w.to === 'salto');
-  assert.deepEqual([back.tx, back.ty], [toExt.x, toExt.y + 1], 'el portón vuelve frente a la galería de Salto');
+  const open = (m, x) => m.tiles.map((r, y) => [y, r[x]]).filter(([, c]) => !TILE_INFO[c]?.solid).map(([y]) => y);
+  const yw = open(sal, 0), ye = open(ext, ext.tiles[0].length - 1);
+  assert.ok(yw.length && ye.length && yw.some((y) => ye.includes(y)), 'el camino de Salto y el de la represa quedan en la misma fila del borde');
   assert.ok(ext.warps.some((w) => w.to === 'represa_1') && MAPS.represa_1.exitTo.map === 'represa_ext');
   for (const id of ['represa_1', 'represa_2']) assert.ok(!/[TiPB]/.test(MAPS[id].tiles.join('')), `${id}: sin mesas, alfombras ni macetas de oficina`);
   // la sala de turbinas: búsqueda sobre (casilla, lado de cada plataforma)

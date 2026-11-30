@@ -285,8 +285,8 @@ export const NIGHT_TALK: Record<string, string[]> = {
   "El gimnasio es un observatorio con techo de vidrio.":
     ["De noche el techo de vidrio del gimnasio se llena de estrellas. Es un observatorio.",
      "Horacio Quiroga escribía cuentos oscuros en Salto. Dicen que el líder adivina tus movimientos."],
-  "La Represa está tomada. Si querés ayudar, la entrada está debajo del puente.":
-    ["De noche la Represa está llena de luces. Está tomada. Si querés ayudar, la entrada está debajo del puente."],
+  "La Represa está tomada. Si querés ayudar, el camino a la zona de la represa sale por el oeste de la ciudad.":
+    ["De noche la Represa está llena de luces. Está tomada. Si querés ayudar, el camino a la zona de la represa sale por el oeste de la ciudad."],
   "Desde la represa dicen que el agua anda rara. Ya van tres noches de luces.":
     ["Mirá para la represa. Ya van tres noches de luces y el agua anda rara."],
   "El que manda en el gimnasio de acá decide, de hecho, a quién se le abre el camino al norte.":
