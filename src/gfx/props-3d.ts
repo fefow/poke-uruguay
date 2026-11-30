@@ -4,11 +4,17 @@
 // un leve temblor de color (paint), apoyadas en el suelo del casillero (at suma la altura del terreno).
 // Cada generador devuelve false si en ese lugar no le toca (entonces world-3d.ts deja el cartel pixel art).
 import * as THREE from 'three';
-import { paint, at, box, rnd } from './world-3d.ts';
+import { paint, paintWind, at, box, rnd } from './world-3d.ts';
 import { TILE_INFO, SHIP_W, SHIP_H, SHIP_BASE } from './tiles.ts';
 
 export interface PropCtx {
   parts: THREE.BufferGeometry[];
+  /** vegetación/banderas que se mecen con la brisa */
+  wind: THREE.BufferGeometry[];
+  /** piezas metálicas (molinos, anclas, farolas) */
+  metal: THREE.BufferGeometry[];
+  /** vidrio translúcido reflectivo */
+  glass: THREE.BufferGeometry[];
   /** piezas que brillan solas (llamas, lámparas, magma) */
   glow: THREE.BufferGeometry[];
   /** láminas de agua que ondulan (bajo el Buquebus) */
@@ -21,6 +27,10 @@ export interface PropCtx {
   facadeH: number;
   /** una luz cálida (farol, fogón) */
   lamp: (x: number, y: number, z: number, color: number, always: boolean) => void;
+  /** objeto 3D que gira (rueda de molino) */
+  spinner: (x: number, y: number, z: number, obj: THREE.Object3D, speed?: number) => void;
+  /** llama animada (fogón) */
+  flame: (x: number, y: number, z: number, obj: THREE.Object3D) => void;
 }
 type Gen = (c: PropCtx) => boolean | void;
 
@@ -28,6 +38,8 @@ const C = (h: number) => new THREE.Color(h);
 /** Pieza pintada de un color, puesta en (x, y, z) del mundo. */
 const put = (list: THREE.BufferGeometry[], g: THREE.BufferGeometry, x: number, y: number, z: number, col: number, jitter = 0.06, seed = 0, ry = 0) =>
   list.push(paint(at(g, x, y, z, ry), C(col), jitter, seed));
+const putWind = (list: THREE.BufferGeometry[], g: THREE.BufferGeometry, x: number, y: number, z: number, col: number, jitter = 0.06, seed = 0, ry = 0) =>
+  list.push(paintWind(at(g, x, y, z, ry), C(col), jitter, seed));
 const cyl = (rt: number, rb: number, h: number, seg = 6) => new THREE.CylinderGeometry(rt, rb, h, seg);
 const cone = (r: number, h: number, seg = 6) => new THREE.ConeGeometry(r, h, seg);
 const ico = (r: number) => new THREE.IcosahedronGeometry(r, 0);
@@ -62,24 +74,24 @@ function hill(p: THREE.BufferGeometry[], x: number, y: number, h: number) {
 }
 def('μ', ({ parts, x, y }) => hill(parts, x, y, 1.1 + rnd(x, y, 1) * 0.7));
 
-// Sauce: copa redonda con ramas que cuelgan.
-def('ñ', ({ parts, x, y }) => {
+// Sauce: copa redonda con ramas que cuelgan y se mecen con el viento.
+def('ñ', ({ parts, wind, x, y }) => {
   const cx = x + 0.5, cz = y + 0.5, s = 0.9 + rnd(x, y, 1) * 0.2;
   put(parts, cyl(0.08, 0.12, 0.75 * s, 5), cx, 0.37 * s, cz, 0x6a4a2a, 0.05, x);
-  put(parts, ico(0.5 * s).scale(1, 0.75, 1), cx, 1.05 * s, cz, 0x7ab04a, 0.14, y, rnd(x, y, 6) * 6);
-  put(parts, ico(0.28 * s), cx - 0.12, 1.3 * s, cz - 0.05, 0xa4d060, 0.12, x + y);
+  putWind(wind, ico(0.5 * s).scale(1, 0.75, 1), cx, 1.05 * s, cz, 0x7ab04a, 0.14, y, rnd(x, y, 6) * 6);
+  putWind(wind, ico(0.28 * s), cx - 0.12, 1.3 * s, cz - 0.05, 0xa4d060, 0.12, x + y);
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2 + rnd(x, y, 7), h = (0.55 + rnd(x, y, i + 10) * 0.25) * s;
-    put(parts, cone(0.1, h, 3).rotateX(Math.PI), cx + Math.cos(a) * 0.42 * s, 0.95 * s - h / 2 + 0.1, cz + Math.sin(a) * 0.42 * s, 0x5a9a3a, 0.12, i);
+    putWind(wind, cone(0.1, h, 3).rotateX(Math.PI), cx + Math.cos(a) * 0.42 * s, 0.95 * s - h / 2 + 0.1, cz + Math.sin(a) * 0.42 * s, 0x5a9a3a, 0.12, i);
   }
 });
 // Ombú: tronco grueso y copa ancha y chata.
-def('ö', ({ parts, x, y }) => {
+def('ö', ({ parts, wind, x, y }) => {
   const cx = x + 0.5, cz = y + 0.5;
   put(parts, cyl(0.2, 0.34, 0.65, 6), cx, 0.32, cz, 0x6a4a2a, 0.06, x);
   for (let i = 0; i < 3; i++) { const a = i * 2.1 + rnd(x, y, 3); put(parts, box(0.14, 0.1, 0.3), cx + Math.cos(a) * 0.3, 0.05, cz + Math.sin(a) * 0.3, 0x5a3a1e, 0.05, i, -a); }
-  put(parts, ico(0.62).scale(1.35, 0.6, 1.35), cx, 1.0, cz, 0x2a7a30, 0.14, y, rnd(x, y, 6) * 6);
-  put(parts, ico(0.42).scale(1.2, 0.6, 1.2), cx - 0.12, 1.24, cz - 0.08, 0x3a9a40, 0.14, x + y);
+  putWind(wind, ico(0.62).scale(1.35, 0.6, 1.35), cx, 1.0, cz, 0x2a7a30, 0.14, y, rnd(x, y, 6) * 6);
+  putWind(wind, ico(0.42).scale(1.2, 0.6, 1.2), cx - 0.12, 1.24, cz - 0.08, 0x3a9a40, 0.14, x + y);
 });
 // Zarzal: matorral oscuro y espinoso.
 def('%', ({ parts, x, y }) => {
@@ -136,22 +148,34 @@ cave('estalagmita', ({ parts, x, y }) => {
   put(parts, cone(0.24, 0.95, 6), cx, 0.47, cz, 0x6a6576, 0.12, x, rnd(x, y) * 6);
   put(parts, cone(0.13, 0.5, 5), cx + 0.22, 0.25, cz + 0.1, 0x5a5566, 0.12, y);
 });
-cave('cristales', ({ glow, x, y }) => {
+cave('cristales', ({ glow, x, y, lamp }) => {
   const cx = x + 0.5, cz = y + 0.5;
   for (const [dx, h, rz, col] of [[-0.2, 0.45, 0.35, 0x5ab8d8], [0, 0.75, 0, 0x7ad8f0], [0.2, 0.5, -0.35, 0x5ab8d8]] as const)
     put(glow, oct(0.1).scale(1, h / 0.2, 1).rotateZ(rz), cx + dx, h / 2, cz, col, 0.1, dx * 10);
+  if ((x + y) % 2 === 0) lamp(cx, 0.65, cz, 0x78d8ff, true);
 });
 
 // ---------------------------------------------------------------- campo y pueblo
-// Molino de viento: torre de fierro con la rueda de aspas.
-def('Λ', ({ parts, x, y }) => {
+const bladeMat = new THREE.MeshStandardMaterial({ color: 0xdce0e8, flatShading: true, roughness: 0.35, metalness: 0.65 });
+const flameOutMat = new THREE.MeshBasicMaterial({ color: 0xf07a1e, toneMapped: false });
+const flameInMat = new THREE.MeshBasicMaterial({ color: 0xffd84a, toneMapped: false });
+// Molino de viento: torre de fierro con la rueda de aspas girando al viento.
+def('Λ', ({ parts, metal, spinner, x, y }) => {
   const cx = x + 0.5, cz = y + 0.5;
-  put(parts, cyl(0.06, 0.28, 1.6, 4), cx, 0.8, cz, 0x7a7a82, 0.06, x, Math.PI / 4);
-  put(parts, box(0.36, 0.04, 0.36), cx, 0.65, cz, 0x5a5a62, 0.04, y, Math.PI / 4);
+  put(metal, cyl(0.06, 0.28, 1.6, 4), cx, 0.8, cz, 0x7a7e88, 0.06, x, Math.PI / 4);
+  put(metal, box(0.36, 0.04, 0.36), cx, 0.65, cz, 0x5a5e68, 0.04, y, Math.PI / 4);
   const hy = 1.62, hz = cz + 0.12;
   put(parts, box(0.1, 0.1, 0.1), cx, hy, hz, 0xc84a2a, 0.04);
-  for (let i = 0; i < 6; i++) put(parts, box(0.07, 0.48, 0.02).translate(0, 0.28, 0).rotateZ((i / 6) * Math.PI * 2 + rnd(x, y)), cx, hy, hz + 0.02, 0xd8d8e0, 0.05, i);
-  put(parts, box(0.02, 0.16, 0.42), cx, hy, cz - 0.15, 0xd8d8e0, 0.05);
+  put(metal, box(0.02, 0.16, 0.42), cx, hy, cz - 0.15, 0xd8d8e0, 0.05);
+  const wheel = new THREE.Group();
+  const baseAng = rnd(x, y) * 6;
+  for (let i = 0; i < 6; i++) {
+    const b = new THREE.Mesh(box(0.075, 0.48, 0.02).translate(0, 0.28, 0), bladeMat);
+    b.rotation.z = (i / 6) * Math.PI * 2 + baseAng;
+    b.castShadow = true;
+    wheel.add(b);
+  }
+  spinner(cx, hy, hz + 0.04, wheel, 1.4 + rnd(x, y, 2) * 0.6);
 });
 // Espantapájaros.
 def('ג', ({ parts, x, y }) => {
@@ -221,13 +245,16 @@ def('ב', ({ parts, x, y }) => {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) put(parts, cyl(0.2, 0.2, 0.05, 10).rotateX(Math.PI / 2), cx + sx * 0.22, 0.2, cz + sz * 0.28, 0x3a2a1a, 0.05);
   put(parts, box(0.5, 0.04, 0.04), cx - 0.66, 0.3, cz, 0x7a5230, 0.05);
 });
-// Fogón: leña cruzada, piedras alrededor y la llama.
-def('П', ({ parts, glow, x, y }) => {
+// Fogón: leña cruzada, piedras alrededor y llama viva.
+def('П', ({ parts, flame, x, y }) => {
   const cx = x + 0.5, cz = y + 0.5;
   for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; put(parts, dod(0.07), cx + Math.cos(a) * 0.3, 0.05, cz + Math.sin(a) * 0.3, 0x8a8a92, 0.1, i); }
   for (const r of [0.6, -0.6]) put(parts, cyl(0.05, 0.05, 0.5, 5).rotateZ(Math.PI / 2).rotateY(r), cx, 0.07, cz, 0x6a4426, 0.06);
-  put(glow, cone(0.2, 0.5, 6), cx, 0.32, cz, 0xf08020, 0);
-  put(glow, cone(0.11, 0.34, 6), cx, 0.26, cz + 0.12, 0xffd040, 0);
+  const fg = new THREE.Group();
+  const outer = new THREE.Mesh(cone(0.2, 0.5, 6).translate(0, 0.25, 0), flameOutMat);
+  const inner = new THREE.Mesh(cone(0.11, 0.34, 6).translate(0, 0.17, 0.08), flameInMat);
+  fg.add(outer, inner);
+  flame(cx, 0.08, cz, fg);
 });
 // Bicicleta apoyada.
 def('Й', ({ parts, x, y }) => {
@@ -255,14 +282,14 @@ def('β', ({ parts, x, y }) => {
   put(parts, cyl(0.02, 0.02, 0.75, 5), cx, 0.5, cz, 0x6a4020, 0.04);
   put(parts, tri2([0, 0.85, 0], [0, 0.2, 0], [0.36, 0.2, 0]), cx + 0.02, 0, cz, 0xf2e6c8, 0.03);
 });
-// Ancla.
-def('Б', ({ parts, x, y }) => {
-  const cx = x + 0.5, cz = y + 0.5, col = 0x3a3a46;
-  put(parts, box(0.08, 0.78, 0.08), cx, 0.47, cz, col, 0.05);
-  put(parts, box(0.42, 0.06, 0.07), cx, 0.78, cz, col, 0.05);
-  put(parts, new THREE.TorusGeometry(0.07, 0.02, 4, 8), cx, 0.93, cz, 0x5a5a68, 0.04);
-  put(parts, new THREE.TorusGeometry(0.27, 0.045, 4, 9, Math.PI).rotateZ(Math.PI), cx, 0.35, cz, col, 0.05);
-  for (const s of [-1, 1]) put(parts, cone(0.07, 0.16, 4).rotateZ(-s * 0.4), cx + s * 0.27, 0.4, cz, col, 0.05);
+// Ancla (metálica).
+def('Б', ({ metal, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5, col = 0x424652;
+  put(metal, box(0.08, 0.78, 0.08), cx, 0.47, cz, col, 0.05);
+  put(metal, box(0.42, 0.06, 0.07), cx, 0.78, cz, col, 0.05);
+  put(metal, new THREE.TorusGeometry(0.07, 0.02, 4, 8), cx, 0.93, cz, 0x666a78, 0.04);
+  put(metal, new THREE.TorusGeometry(0.27, 0.045, 4, 9, Math.PI).rotateZ(Math.PI), cx, 0.35, cz, col, 0.05);
+  for (const s of [-1, 1]) put(metal, cone(0.07, 0.16, 4).rotateZ(-s * 0.4), cx + s * 0.27, 0.4, cz, col, 0.05);
 });
 // Salvavidas: aro rojo y blanco colgado.
 def('ϭ', ({ parts, x, y }) => {
@@ -297,22 +324,22 @@ def('Ь', ({ parts, x, y }) => {
 });
 
 // ---------------------------------------------------------------- faroles y luces
-// Farola de plaza: columna negra y farol de vidrio.
-def('Σ', ({ parts, glow, x, y }) => {
+// Farola de plaza: columna negra metálica y farol de vidrio.
+def('Σ', ({ metal, glow, x, y }) => {
   const cx = x + 0.5, cz = y + 0.6;
-  put(parts, cyl(0.12, 0.14, 0.1, 6), cx, 0.05, cz, 0x33333c, 0.04);
-  put(parts, cyl(0.04, 0.06, 1.25, 6), cx, 0.67, cz, 0x33333c, 0.04);
-  put(parts, box(0.28, 0.04, 0.28), cx, 1.27, cz, 0x33333c, 0.03);
+  put(metal, cyl(0.12, 0.14, 0.1, 6), cx, 0.05, cz, 0x333540, 0.04);
+  put(metal, cyl(0.04, 0.06, 1.25, 6), cx, 0.67, cz, 0x333540, 0.04);
+  put(metal, box(0.28, 0.04, 0.28), cx, 1.27, cz, 0x333540, 0.03);
   put(glow, box(0.22, 0.22, 0.22), cx, 1.4, cz, 0xfff2a0, 0);
-  put(parts, cone(0.22, 0.14, 4), cx, 1.58, cz, 0x33333c, 0.03, 0, Math.PI / 4);
+  put(metal, cone(0.22, 0.14, 4), cx, 1.58, cz, 0x333540, 0.03, 0, Math.PI / 4);
 });
-// Farola de calle: poste alto con el brazo hacia la vereda.
-def('|', ({ parts, glow, x, y }) => {
+// Farola de calle: poste alto metálico con el brazo hacia la vereda.
+def('|', ({ metal, glow, x, y }) => {
   const cx = x + 0.5, cz = y + 0.6;
-  put(parts, cyl(0.1, 0.12, 0.08, 6), cx, 0.04, cz, 0x2e3240, 0.04);
-  put(parts, cyl(0.035, 0.055, 1.55, 6), cx, 0.78, cz, 0x2e3240, 0.04);
-  put(parts, box(0.05, 0.05, 0.36), cx, 1.55, cz + 0.16, 0x2e3240, 0.03);
-  put(parts, box(0.2, 0.06, 0.26), cx, 1.52, cz + 0.36, 0x2e3240, 0.03);
+  put(metal, cyl(0.1, 0.12, 0.08, 6), cx, 0.04, cz, 0x2e3240, 0.04);
+  put(metal, cyl(0.035, 0.055, 1.55, 6), cx, 0.78, cz, 0x2e3240, 0.04);
+  put(metal, box(0.05, 0.05, 0.36), cx, 1.55, cz + 0.16, 0x2e3240, 0.03);
+  put(metal, box(0.2, 0.06, 0.26), cx, 1.52, cz + 0.36, 0x2e3240, 0.03);
   put(glow, box(0.16, 0.03, 0.2), cx, 1.48, cz + 0.36, 0xfff2a0, 0);
 });
 // Lámpara de pie (interiores).
@@ -559,11 +586,11 @@ def('ӧ', ({ ch, x, y }) => ch(x, y + 1) === 'Ӧ');
 
 // ---------------------------------------------------------------- Fiesta de la Patria Gaucha
 const pole = (p: THREE.BufferGeometry[], cx: number, cz: number, h: number) => put(p, cyl(0.03, 0.04, h, 5), cx, h / 2, cz, 0x8a5a2e, 0.05);
-def('ϑ', ({ parts, x, y }) => {
+def('ϑ', ({ parts, wind, x, y }) => {
   const cx = x + 0.5, cz = y + 0.5;
   pole(parts, cx, cz, 1.35);
-  for (let i = 0; i < 4; i++) put(parts, box(0.3, 0.05, 0.01), cx + 0.17, 1.3 - i * 0.05, cz, i % 2 ? 0x5aa8e8 : 0xf4f4f4, 0);
-  put(parts, box(0.06, 0.06, 0.012), cx + 0.06, 1.28, cz, 0xf2c02a, 0);
+  for (let i = 0; i < 4; i++) putWind(wind, box(0.3, 0.05, 0.01), cx + 0.17, 1.3 - i * 0.05, cz, i % 2 ? 0x5aa8e8 : 0xf4f4f4, 0);
+  putWind(wind, box(0.06, 0.06, 0.012), cx + 0.06, 1.28, cz, 0xf2c02a, 0);
 });
 const sortija = (side: number): Gen => ({ parts, x, y }) => {
   const cx = x + 0.5, cz = y + 0.5;
@@ -577,26 +604,26 @@ def('Ϸ', sortija(-1));
 
 // ---------------------------------------------------------------- plantas sobre el suelo (no son sólidas)
 // Como las flores: el dibujo 2D queda en el suelo y encima se paran unas piezas.
-def('Я', ({ parts, x, y }) => { // girasoles
+def('Я', ({ wind, x, y }) => { // girasoles con brisa
   for (const [px, py] of [[4, 5], [9, 3], [12, 7]]) {
     const sx = x + px / 16, sz = y + 0.3 + py / 32, h = 0.5 + (12 - py) * 0.02;
-    put(parts, cyl(0.018, 0.022, h, 4), sx, h / 2, sz, 0x3a8a30, 0.05);
-    put(parts, cyl(0.1, 0.1, 0.03, 8).rotateX(1.2), sx, h + 0.04, sz + 0.02, 0xf4c020, 0.04);
-    put(parts, cyl(0.05, 0.05, 0.035, 6).rotateX(1.2), sx, h + 0.045, sz + 0.03, 0x6a4018, 0.04);
+    putWind(wind, cyl(0.018, 0.022, h, 4), sx, h / 2, sz, 0x3a8a30, 0.05);
+    putWind(wind, cyl(0.1, 0.1, 0.03, 8).rotateX(1.2), sx, h + 0.04, sz + 0.02, 0xf4c020, 0.04);
+    putWind(wind, cyl(0.05, 0.05, 0.035, 6).rotateX(1.2), sx, h + 0.045, sz + 0.03, 0x6a4018, 0.04);
   }
 });
-def('Ю', ({ parts, x, y }) => { // totoras
+def('Ю', ({ wind, x, y }) => { // totoras con brisa
   [[3, 9], [6, 12], [9, 10], [12, 11]].forEach(([px, ph], i) => {
     const sx = x + px / 16, sz = y + 0.4 + rnd(x, y, i) * 0.3, h = ph * 0.055;
-    put(parts, cyl(0.014, 0.02, h, 4), sx, h / 2, sz, 0x5a8a3a, 0.05, i);
-    put(parts, cyl(0.035, 0.035, 0.15, 5), sx, h + 0.02, sz, 0x6a3a1e, 0.05, i);
+    putWind(wind, cyl(0.014, 0.02, h, 4), sx, h / 2, sz, 0x5a8a3a, 0.05, i);
+    putWind(wind, cyl(0.035, 0.035, 0.15, 5), sx, h + 0.02, sz, 0x6a3a1e, 0.05, i);
   });
 });
-def('Ч', ({ parts, x, y }) => { // paja brava
+def('Ч', ({ wind, x, y }) => { // paja brava con brisa
   [[3, 11, 0x9ab04a], [6, 13, 0xb8c860], [9, 12, 0x9ab04a], [12, 10, 0xb8c860]].forEach(([px, ph, col], i) => {
     const sx = x + px / 16, sz = y + 0.4 + rnd(x, y, i) * 0.3, h = ph * 0.055;
-    put(parts, cone(0.07, h, 3), sx, h / 2, sz, col, 0.08, i, rnd(x, y, i + 5) * 3);
-    put(parts, cone(0.05, 0.16, 4).rotateX(Math.PI), sx, h + 0.02, sz, 0xe8e0a8, 0.04, i);
+    putWind(wind, cone(0.07, h, 3), sx, h / 2, sz, col, 0.08, i, rnd(x, y, i + 5) * 3);
+    putWind(wind, cone(0.05, 0.16, 4).rotateX(Math.PI), sx, h + 0.02, sz, 0xe8e0a8, 0.04, i);
   });
 });
 def('Ц', ({ parts, x, y }) => { // piedritas
@@ -638,3 +665,139 @@ for (let iy = 0; iy < SHIP_H; iy++) for (let ix = 0; ix < SHIP_W; ix++) {
     put(parts, cyl(0.02, 0.02, 0.6, 4), ox + 5.75, base + 0.3, zc, 0x9aa8bc, 0);
   };
 }
+
+// ---------------------------------------------------------------- Identidad uruguaya (nuevos monumentos y paisajes)
+// Geoda de amatista (Artigas): bloque de basalto con cristales violetas luminosos.
+def('ƀ', ({ parts, glow, lamp, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, dod(0.42).scale(1.15, 0.65, 1.05), cx, 0.24, cz, 0x4e4c5a, 0.12, x + y, rnd(x, y) * 6);
+  for (const [dx, dz, h, rz, col] of [[-0.14, 0.05, 0.52, 0.28, 0x8e4ce0], [0.02, -0.04, 0.72, -0.08, 0xb474ff], [0.18, 0.08, 0.48, -0.32, 0x7c3ec8]] as const)
+    put(glow, oct(0.11).scale(0.9, h / 0.22, 0.9).rotateZ(rz), cx + dx, 0.22 + h / 2, cz + dz, col, 0.08, dx * 10);
+  if ((x + y) % 2 === 0) lamp(cx, 0.68, cz, 0xb474ff, true);
+});
+// Naranjo (Salto / Belén): copa frondosa con naranjas brillantes mecidas por el viento.
+def('Ɓ', ({ parts, wind, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5, s = 0.92 + rnd(x, y, 1) * 0.16;
+  put(parts, cyl(0.08, 0.12, 0.62 * s, 5), cx, 0.31 * s, cz, 0x724824, 0.06, x);
+  putWind(wind, ico(0.48 * s), cx, 0.95 * s, cz, 0x2c7e34, 0.12, y, rnd(x, y, 2) * 6);
+  putWind(wind, ico(0.32 * s), cx - 0.1, 1.2 * s, cz - 0.06, 0x429e40, 0.1, x + y);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + rnd(x, y, 3);
+    putWind(wind, sph(0.068, 5, 4), cx + Math.cos(a) * 0.42 * s, 0.85 * s + (i % 2) * 0.22, cz + Math.sin(a) * 0.42 * s, 0xf28418, 0.04, i);
+  }
+});
+// Pileta termal (Termas de Guaviyú / Salto): brocal de piedra, agua turquesa y vapor suave.
+def('Ƃ', ({ parts, water, glow, lamp, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.98, 0.16, 0.98), cx, 0.08, cz, 0xbcb4a4, 0.06, x + y);
+  const wq = new THREE.PlaneGeometry(0.76, 0.76, 2, 2).rotateX(-Math.PI / 2);
+  wq.translate(cx, 0.14, cz);
+  water.push(wq);
+  put(glow, sph(0.14, 6, 4).scale(1.2, 0.55, 1.2), cx - 0.12, 0.45, cz, 0xd8f8ff, 0.02);
+  put(glow, sph(0.11, 6, 4).scale(1.1, 0.55, 1.1), cx + 0.15, 0.64, cz - 0.06, 0xe8fbff, 0.02);
+  if ((x + y) % 2 === 0) lamp(cx, 0.4, cz, 0x7ae4f8, false);
+});
+// Parral con uvas Tannat (Canelones / Carmelo / Las Piedras).
+def('ƃ', ({ parts, wind, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  for (const s of [-0.4, 0.4]) put(parts, cyl(0.04, 0.045, 0.95, 5), cx + s, 0.47, cz, 0x6a4424, 0.05);
+  put(parts, box(0.92, 0.04, 0.04), cx, 0.86, cz, 0x8a5a30, 0.04);
+  putWind(wind, box(0.92, 0.42, 0.34), cx, 0.68, cz, 0x2f7c36, 0.12, x + y);
+  for (const [dx, dz] of [[-0.24, 0.18], [0, 0.2], [0.24, 0.18], [-0.12, -0.18], [0.18, -0.18]]) {
+    putWind(wind, cone(0.06, 0.16, 5).rotateX(Math.PI), cx + dx, 0.46, cz + dz, 0x64248c, 0.06, dx * 10);
+  }
+});
+// Silo de granos metálico (Palmitas / Young).
+def('Ƅ', ({ metal, parts, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, cyl(0.46, 0.48, 0.12, 10), cx, 0.06, cz, 0x8a867e, 0.04);
+  put(metal, cyl(0.42, 0.42, 1.7, 10), cx, 0.96, cz, 0xc8d0dc, 0.04, x);
+  for (const h of [0.55, 1.0, 1.45]) put(metal, new THREE.TorusGeometry(0.425, 0.015, 4, 12).rotateX(Math.PI / 2), cx, h, cz, 0x8c94a4, 0.02);
+  put(metal, cone(0.45, 0.42, 10), cx, 2.02, cz, 0xdce2ec, 0.04);
+});
+// Piedra Alta (Florida): afloramiento granítico con placa y bandera.
+def('ƅ', ({ parts, metal, wind, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, dod(0.52).scale(1.25, 0.48, 1.1), cx, 0.2, cz, 0x8e9298, 0.1, x);
+  put(parts, dod(0.32).scale(1.2, 0.42, 1.0), cx - 0.1, 0.42, cz - 0.05, 0xb0b4ba, 0.08, y);
+  put(metal, box(0.28, 0.18, 0.04).rotateX(-0.45), cx, 0.54, cz + 0.14, 0xc89a38, 0.04);
+  put(metal, cyl(0.02, 0.025, 1.15, 5), cx + 0.34, 0.58, cz - 0.22, 0x8c94a0, 0.02);
+  putWind(wind, box(0.28, 0.16, 0.015), cx + 0.48, 1.05, cz - 0.22, 0x5aa8e8, 0.02);
+});
+// Obelisco de granito (Montevideo, Rivera, Treinta y Tres, Tupambaé, Sarandí, Las Piedras).
+def('Ɔ', ({ parts, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.76, 0.14, 0.76), cx, 0.07, cz, 0x8e8a82, 0.04);
+  put(parts, box(0.56, 0.22, 0.56), cx, 0.25, cz, 0xa8a49a, 0.04);
+  put(parts, cyl(0.11, 0.22, 2.1, 4), cx, 1.4, cz, 0xebe6da, 0.03, x, Math.PI / 4);
+  put(parts, cone(0.155, 0.24, 4), cx, 2.57, cz, 0xf8f4ea, 0.02, 0, Math.PI / 4);
+});
+// Monumento ecuestre / Cerro Artigas (Minas).
+def('Ƈ', ({ parts, metal, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.84, 0.18, 0.84), cx, 0.09, cz, 0x7e7a72, 0.05);
+  put(parts, box(0.62, 0.65, 0.54), cx, 0.5, cz, 0xa8a296, 0.05);
+  // Caballo y jinete en bronce
+  put(metal, box(0.46, 0.24, 0.2), cx, 1.16, cz, 0x5c4c36, 0.06);
+  for (const [dx, dz] of [[-0.16, -0.06], [0.16, -0.06], [-0.16, 0.06], [0.16, 0.06]])
+    put(metal, cyl(0.03, 0.03, 0.28, 4), cx + dx, 0.96, cz + dz, 0x4c3e2c, 0.04);
+  put(metal, box(0.14, 0.24, 0.14).rotateZ(0.3), cx + 0.22, 1.34, cz, 0x5c4c36, 0.05);
+  put(metal, cyl(0.07, 0.09, 0.34, 6), cx - 0.02, 1.44, cz, 0x6a5840, 0.05);
+  put(metal, sph(0.08, 6, 4), cx - 0.02, 1.66, cz, 0x6a5840, 0.04);
+});
+// Puesto regional con toldo rayado (sandías, quesos, dulce de butiá, alfajores).
+def('ƈ', ({ parts, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.88, 0.46, 0.56), cx, 0.23, cz, 0x8e5c30, 0.06);
+  for (const [sx, sz] of [[-0.4, -0.24], [0.4, -0.24], [-0.4, 0.24], [0.4, 0.24]])
+    put(parts, cyl(0.03, 0.03, 1.05, 5), cx + sx, 0.52, cz + sz, 0x6a4422, 0.04);
+  for (let i = 0; i < 4; i++)
+    put(parts, box(0.24, 0.07, 0.74).rotateX(0.18), cx - 0.36 + i * 0.24, 1.06, cz, i % 2 ? 0xe03438 : 0xf6f4ee, 0.02);
+  for (const [dx, col] of [[-0.26, 0x368c3a], [-0.08, 0xf2c630], [0.1, 0x368c3a], [0.27, 0xe87a24]] as const)
+    put(parts, sph(0.09, 6, 4), cx + dx, 0.54, cz + 0.05, col, 0.06);
+});
+// Letras de Montevideo (Rambla de Pocitos).
+def('Ɖ', ({ parts, glow, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(1.15, 0.14, 0.44), cx, 0.07, cz, 0x9c9890, 0.04);
+  for (let i = 0; i < 4; i++) {
+    const col = i === 1 ? 0x5ab0e8 : i === 2 ? 0xf4c830 : 0xffffff;
+    put(parts, box(0.22, 0.62, 0.16), cx - 0.36 + i * 0.24, 0.45, cz, col, 0.02);
+  }
+  put(glow, box(0.95, 0.05, 0.18), cx, 0.15, cz + 0.1, 0xfff6d0, 0);
+});
+// Chimenea histórica de ladrillo del Frigorífico Anglo (Fray Bentos).
+def('Ɗ', ({ parts, glow, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.74, 0.5, 0.74), cx, 0.25, cz, 0x8e3a2a, 0.06);
+  put(parts, cyl(0.2, 0.34, 2.5, 8), cx, 1.65, cz, 0xa84432, 0.07, x);
+  put(parts, cyl(0.24, 0.22, 0.18, 8), cx, 2.95, cz, 0x3a343a, 0.04);
+  put(glow, sph(0.16, 6, 4), cx, 3.25, cz, 0xd8dce4, 0.04);
+});
+// Avioneta de la Escuela de Aviación (Florida / Boiso Lanza).
+def('Ƌ', ({ parts, metal, spinner, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.26, 0.24, 0.92), cx, 0.34, cz, 0x2a6ab0, 0.04);
+  put(parts, box(1.25, 0.06, 0.32), cx, 0.44, cz - 0.06, 0xf2f4f6, 0.03);
+  put(parts, box(0.5, 0.05, 0.16), cx, 0.42, cz + 0.42, 0xd83a3a, 0.03);
+  put(parts, box(0.05, 0.24, 0.18), cx, 0.54, cz + 0.42, 0xd83a3a, 0.03);
+  for (const s of [-0.22, 0.22]) put(parts, cyl(0.09, 0.09, 0.05, 8).rotateZ(Math.PI / 2), cx + s, 0.1, cz - 0.12, 0x22242c, 0.02);
+  put(metal, cyl(0.04, 0.06, 0.1, 6).rotateX(Math.PI / 2), cx, 0.34, cz - 0.5, 0xf2c02a, 0.02);
+  const prop = new THREE.Mesh(box(0.48, 0.04, 0.02), new THREE.MeshStandardMaterial({ color: 0x3a3e48, flatShading: true, roughness: 0.4, metalness: 0.6 }));
+  spinner(cx, 0.34, cz - 0.56, prop, 4.5);
+});
+// Barrica de roble de bodega (Canelones / Carmelo).
+def('ƌ', ({ parts, metal, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, cyl(0.26, 0.24, 0.58, 8), cx, 0.29, cz, 0x9c602e, 0.07, x);
+  for (const h of [0.16, 0.42]) put(metal, new THREE.TorusGeometry(0.262, 0.018, 4, 10).rotateX(Math.PI / 2), cx, h, cz, 0x3c404a, 0.03);
+});
+// Escenario / tablado folklórico (Olimar, Patria Gaucha, Durazno, Mercedes).
+def('ƍ', ({ parts, glow, lamp, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.96, 0.26, 0.86), cx, 0.13, cz, 0x8e5c30, 0.06);
+  for (const s of [-0.42, 0.42]) put(parts, cyl(0.035, 0.04, 1.1, 5), cx + s, 0.72, cz - 0.32, 0x4c3624, 0.04);
+  put(parts, box(0.92, 0.18, 0.06), cx, 1.24, cz - 0.32, 0x2a6ab0, 0.03);
+  for (let i = 0; i < 4; i++) put(glow, sph(0.045, 5, 4), cx - 0.3 + i * 0.2, 1.12, cz - 0.28, [0xf2d030, 0xff6a4a, 0x5ae08a, 0xf2d030][i], 0);
+  lamp(cx, 1.15, cz, 0xffe490, false);
+});

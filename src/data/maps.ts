@@ -72,14 +72,14 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
       '#..........R.............#',
       '##########################',
     ],
-    signs: ['RUTA 1\n← Carmelo   Colonia del Sacramento →'],
+    signs: ['RUTA 21\n← Carmelo   Colonia del Sacramento →'],
     exits: { w: { to: 'carmelo' }, e: { to: 'colonia' } },
     enc: { rate: 0.12, list: [['teruterito', 2, 3, 28], ['hornerito', 2, 3, 22], ['nandulin', 3, 4, 14], ['hormiga', 2, 4, 14], ['ternero', 2, 4, 14], ['oruga', 2, 4, 14], ['tuco', 3, 4, 14], ['venadito', 4, 4, 4]] },
     fish: [['pejerrey', 3, 5, 70], ['camalote', 3, 5, 30]],
     npcs: [
       { x: 9, y: 5, look: 'boy', dir: 'down', sight: 4, trainer: TR('r1_a', 'Mateo', 'Aprendiz', [['oruga', 3], ['tuco', 3]], 80, 'Tenés una criatura. Veamos qué tal te va.', 'Me ganaste.', 'Voy a entrenar más en el pastizal.') },
-      { x: 18, y: 9, look: 'girl', dir: 'left', sight: 4, trainer: TR('r1_b', 'Agustina', 'Estudiante', [['nandulin', 4]], 100, 'Mi Ñandú corre más rápido que el ómnibus.', 'Fuerte. Muy fuerte.', 'Montevideo está cerca. Allí hay un gimnasio de tipo Agua.', 'girl') },
-      { x: 22, y: 13, look: 'gaucho', dir: 'up', text: ['Buen día.', 'Si tus criaturas están debilitadas, en Montevideo está la Policlínica. Las atienden gratis.'] },
+      { x: 18, y: 9, look: 'girl', dir: 'left', sight: 4, trainer: TR('r1_b', 'Agustina', 'Estudiante', [['nandulin', 4]], 100, 'Mi Ñandú corre más rápido que el ómnibus.', 'Fuerte. Muy fuerte.', 'Colonia del Sacramento está cerca. Ahí conseguís todo para empezar el viaje.', 'girl') },
+      { x: 22, y: 13, look: 'gaucho', dir: 'up', text: ['Buen día.', 'Si tus criaturas están debilitadas, en Colonia está la Policlínica. Las atienden gratis.'] },
       { x: 13, y: 15, look: 'oldman', script: 'gift_te_marcela' },
     ],
   },
@@ -106,7 +106,7 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
       '=====================------------------------------------------"',
       'Ö.Ö.Δ.........Δ......000000000000000000000000000000000000000000"',
       'Ö.................Ö.._______________0:0_______0:0_______0:0____"',
-      'ÖÖ.Ö.Ö.Ω.Γ.Ω.Ö..Ö....__ЙЙ_______Ԋ__Π0:0_______0:0_______0:0____"',
+      'ÖÖ.Ö.Ö.Ω.Ɔ.Ω.Ö..Ö....__ЙЙ_______Ԋ__Π0:0_______0:0_______0:0____"',
       'Ö..................Ö.__________ԉԉԉ__0:0{{{{{{_0:0_{{{{{_0{{{{{_"',
       '~~~~~~}ccccccccccccccԀ________ԌԋԋԋԌ_0:0]]]]]]С0:0_]]]]]_0]]]]]_"',
       '~~~~~~}cԂԂԂԃԂԂԂcoooooԀԆԆԆԇԆԆԆ_ԌԋԋԋԌ_0:0]]]]]]_0:0_CCCCC_0]]]]]_"',
@@ -131,7 +131,7 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
       '~~~~~~000000000000000000000000000000000000000000000000000000000"',
       '~~β~~~???|??????|??????|??????|??????|??????|??????|??????|????"',
       '~~~~~~??????????????S??????????????????????????????????????????"',
-      '~~~~~~[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[sssssЖssssss}}ssssssЖss"',
+      '~~~~~~[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[Ɖ[sssssЖssssss}}ssssssЖss"',
       '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssЖsssssЖsss}}sssЖsssss~',
       '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssss}}sssssssss~',
       '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~}}~~~~~~~~~~',
@@ -175,6 +175,7 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
       { x: 14, y: 18, look: 'turista', dir: 'up', name: 'Turista', text: ['Pedí un chivito y me trajeron comida para tres.'] },
       { x: 16, y: 25, look: 'nino', wander: true, name: 'Botija', text: ['La fuente de la Plaza Matriz tiene más monedas que agua.'] },
       { x: 8, y: 19, look: 'obrero', dir: 'left', name: 'Estibador', text: ['Los contenedores bajan de los barcos y suben a los camiones. En el puerto no se para nunca.'] },
+      { x: 34, y: 33, look: 'champion', dir: 'down', name: 'Obdulio', cond: (f) => !f.champion, script: 'obdulio_rambla' },
     ],
   },
 
@@ -475,7 +476,6 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
       { x: 4, y: 6, look: 'gaucho', wander: true, text: ['Acá se cría ganado de todos los tipos. Cada criatura tiene su lugar en el campo.'] },
     ],
     items: [{ x: 22, y: 1, item: 'mate', id: 'ros_item1' }],
-    legend: { x: 22, y: 12, species: 'ombu', level: 60, flag: 'caught_ombu', cond: (f) => f.champion && f.caught_yaguarete, text: 'Un ombú solitario se alza en el campo. Su sombra parece moverse sin viento.' },
   },
 
   piriapolis: {
@@ -575,7 +575,7 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
       '#..f.....=..........q....#',
       '######.......#############',
     ],
-    doors: ['shop_min', 'casa_min', { to: 'pp_1', req: (f) => f.quebrada_clear && f[badgeOf('punta')], deny: 'La puerta de la fábrica está sellada con candados. Hay mucha niebla en las sierras, y alguien adentro. Primero hay que despejar la niebla del este.' }],
+    doors: ['poli_min', 'shop_min', 'casa_min', { to: 'pp_1', req: (f) => f.quebrada_clear && f[badgeOf('punta')], deny: 'La puerta de la fábrica está sellada con candados. Hay mucha niebla en las sierras, y alguien adentro. Primero hay que despejar la niebla del este.' }],
     signs: ['MINAS\nCapital del departamento de Lavalleja. Entre sierras, cerros y el agua más pura del país.'],
     exits: { s: { to: 'ruta8' }, n: { to: 'quebrada' }, w: { to: 'durazno', req: 'badge3', deny: 'Un camino de ceniza baja hacia el oeste. El aire quema: todavía no estás listo para ese calor.' } },
     enc: { rate: 0.1, list: [['tatadios', 24, 26, 14], ['pararrayo', 25, 27, 10], ['cuchilla', 25, 27, 10], ['cerro', 25, 27, 10], ['pombero', 25, 27, 8], ['lobomarino', 26, 27, 6], ['gatomontes', 24, 26, 14], ['cotorrayo', 24, 26, 14], ['criollo', 25, 27, 6], ['candil', 25, 27, 6], ['tapir', 25, 27, 6], ['fosil', 25, 27, 6], ['guijarro', 24, 26, 8], ['geoda', 25, 27, 8], ['arenisca', 25, 27, 8]] },
@@ -735,6 +735,7 @@ const BASE_INTERIOR: Record<string, MapDef> = {
     npcs: [{ x: 6, y: 3, look: 'gaucho', dir: 'left', script: 'gift_min' }, { x: 3, y: 5, look: 'oldman', dir: 'right', script: 'gift_cana2' }],
   }),
   poli_mvd: poli('Policlínica de Montevideo'),
+  poli_min: poli('Policlínica de Minas'),
   poli_pde: poli('Policlínica de Maldonado'),
   casino_pde: room(['xXxXxxXxXx', 'BBiiiiiiBB', 'iiiiiiiiii', 'nnniTTinnn', 'iiiiiiiiii', 'iPiPiiPiPi', 'iiiiiiiiii', 'iiiimmiiii'], {
     name: 'Casino Peninsula',
@@ -813,7 +814,7 @@ const BASE_INTERIOR: Record<string, MapDef> = {
 
 import { ACT2_OUTDOOR, ACT2_INTERIOR } from './maps-act2.ts';
 import { RADIO } from './radio.ts';
-import { SPECIES } from './species.ts';
+import { SPECIES, STARTERS } from './species.ts';
 import { MAP_BIOME, BIOMES } from './atlas.ts';
 import { ROUTE_OUTDOOR, ROUTE_INTERIOR, rewire } from './maps-route.ts';
 import { CHAIN, STOPS, GYM_STOPS, mapBand, STOP_INDEX, stopBand, gymAce, badgeOf, openFlag } from './route.ts';
@@ -879,6 +880,19 @@ const CAP = 6;
     const nlo = Math.max(lo, Math.min(hi - span, Math.round(mid(target.enc.list) - span / 2)));
     kept.get(target).push([e[0], nlo, nlo + span, Math.min(e[3], 10)]);
     covered.add(e[0]);
+  }
+  // Ensure every non-legendary, non-starter base species appears in a biome-appropriate outdoor map.
+  const evolved = new Set(Object.values(SPECIES).map((s) => s.evo?.to).filter(Boolean));
+  const starters = new Set(STARTERS);
+  for (const [key, sp] of Object.entries(SPECIES)) {
+    if (sp.legendary || evolved.has(key) || starters.has(key) || covered.has(key)) continue;
+    if (sp.types.includes('agua')) continue;
+    const score = (m) => kept.get(m).length * 4 + (sp.types.some((t) => biomeTypes(m).has(t)) ? 0 : 12) + (kept.get(m).length >= CAP ? 100 : 0);
+    const target = maps.reduce((best, m) => (score(m) < score(best) ? m : best), maps[0]);
+    const [lo, hi] = range(target);
+    const nlo = Math.max(lo, Math.round(mid(target.enc.list) - 1));
+    kept.get(target).push([key, nlo, Math.min(hi, nlo + 2), 10]);
+    covered.add(key);
   }
   for (const m of maps) m.enc.list = kept.get(m);
 })();
@@ -1598,6 +1612,61 @@ export const MAP_ORIGINALS = Object.fromEntries(Object.entries(MAPS).map(([id, m
   }];
 }));
 applyMapEdits(MAPS, MAP_OVERRIDES);
+// Limpieza de tiles heredados en overrides e identidad uruguaya en ciudades con edición manual.
+(function polishOverriddenMaps() {
+  const replaceChar = (id: string, from: string, to: string, limit = Infinity) => {
+    const m = OUTDOOR[id];
+    if (!m) return;
+    let n = 0;
+    m.tiles = m.tiles.map((row) => [...row].map((c) => (c === from && n < limit ? (n++, to) : c)).join(''));
+  };
+  // Tiles sueltos de Puente Carmelo que quedaron fuera de Carmelo
+  replaceChar('rivera', '\ue201', 'c');
+  replaceChar('r_rosario_sanjose', '\ue201', '=');
+  replaceChar('r_rosario_sanjose', '\ue200', '=');
+  // Fray Bentos: las torres genéricas junto al Anglo pasan a ser las chimeneas históricas de ladrillo
+  replaceChar('fraybentos', 'z', 'Ɗ', 2);
+  // Rivera: Obelisco de la Plaza Internacional en la frontera seca
+  replaceChar('rivera', 'Γ', 'Ɔ', 1);
+  // Helper seguro: coloca un adorno solo en una casilla de pasto libre (sin NPC, ítem ni bloqueo de paso)
+  const placeSafe = (id: string, ch: string, candidates: [number, number][]) => {
+    const m = OUTDOOR[id];
+    if (!m) return;
+    const busy = new Set([...(m.npcs ?? []).map((n) => `${n.x},${n.y}`), ...(m.items ?? []).map((i) => `${i.x},${i.y}`)]);
+    for (const [x, y] of candidates) {
+      if (y <= 1 || y >= m.tiles.length - 2 || x <= 1 || x >= m.tiles[0].length - 2) continue;
+      if (busy.has(`${x},${y}`)) continue;
+      const cur = m.tiles[y][x];
+      if (cur !== '.' && cur !== 'f') continue;
+      // Asegura que sus 8 vecinos no queden encerrados: al menos 6 vecinos caminables o borde
+      let open = 0;
+      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+        const nc = m.tiles[y + dy]?.[x + dx];
+        if (nc && !TILE_INFO[nc]?.solid) open++;
+      }
+      if (open < 3) continue;
+      m.tiles[y] = m.tiles[y].slice(0, x) + ch + m.tiles[y].slice(x + 1);
+      return;
+    }
+  };
+  // Carmelo: parral con uvas y barricas de bodega en la orilla + bote en el arroyo de las Vacas
+  placeSafe('carmelo', 'ƃ', [[19, 14], [20, 14], [18, 15], [21, 14]]);
+  placeSafe('carmelo', 'ƌ', [[21, 15], [20, 15], [17, 15], [22, 15]]);
+  const car = OUTDOOR.carmelo;
+  if (car && car.tiles[14]?.[2] === '~') car.tiles[14] = car.tiles[14].slice(0, 2) + 'β' + car.tiles[14].slice(3);
+  // San José de Mayo: tablado de la Fiesta del Mate / Teatro Macció y puesto regional
+  placeSafe('sanjose', 'ƍ', [[21, 11], [23, 11], [20, 16], [24, 16]]);
+  placeSafe('sanjose', 'ƈ', [[18, 11], [26, 11], [19, 16], [25, 16]]);
+  // Colonia del Sacramento: puesto artesanal del Barrio Histórico
+  placeSafe('colonia', 'ƈ', [[14, 15], [15, 15], [22, 15], [12, 18]]);
+  // Mercedes: aparición temprana del Campeón Obdulio mirando el río Negro en la costanera
+  const mer = OUTDOOR.mercedes;
+  if (mer) {
+    const ob: any = { x: 18, y: 9, look: 'champion', dir: 'up', name: 'Hombre de la rambla', cond: (f) => !f.badge6, script: 'obdulio_mercedes' };
+    fitToMap(mer.tiles, [ob]);
+    mer.npcs.push(ob);
+  }
+})();
 // The egg: after the first medal, Tabárez's assistant comes walking up to the player as they leave the Trinidad gym
 // (placed after the editor's patches so the gym door is where the player sees it).
 (function placeEggAssistant() {

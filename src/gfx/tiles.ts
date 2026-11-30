@@ -3808,3 +3808,128 @@ const SET_TILES = new Set(['c', '=', '_']);
   // las piezas de adentro también se ven fuera de su tema (editor de mapas)
   for (const ch of 'կհձղճմյնոշչպռվտ') if (!DRAW[ch]) DRAW[ch] = R[ch];
 }
+
+// ---- Identidad uruguaya: monumentos y paisajes típicos de cada departamento y localidad ----
+{
+  Object.assign(TILE_INFO, {
+    'ƀ': { name: 'geoda de amatista', solid: true, over: true },
+    'Ɓ': { name: 'naranjo', solid: true, over: true },
+    'Ƃ': { name: 'pileta termal', solid: true, anim: true },
+    'ƃ': { name: 'parral con uvas', solid: true, over: true },
+    'Ƅ': { name: 'silo de granos', solid: true, over: true },
+    'ƅ': { name: 'Piedra Alta', solid: true, over: true },
+    'Ɔ': { name: 'obelisco', solid: true, over: true },
+    'Ƈ': { name: 'monumento ecuestre', solid: true, over: true },
+    'ƈ': { name: 'puesto regional', solid: true, over: true },
+    'Ɖ': { name: 'letras de Montevideo', solid: true, over: true },
+    'Ɗ': { name: 'chimenea del Anglo', solid: true, over: true },
+    'Ƌ': { name: 'avioneta', solid: true, over: true },
+    'ƌ': { name: 'barrica de bodega', solid: true, over: true },
+    'ƍ': { name: 'escenario folklórico', solid: true, over: true },
+  });
+  Object.assign(DRAW, {
+    // Geoda de amatista (Artigas): basalto oscuro con cristales violeta brillantes
+    'ƀ': (g) => {
+      blob(g, 8, 12, 6, 3.2, 'rgba(0,0,0,0.25)');
+      blob(g, 8, 10, 6, 4.5, OUTLINE); blob(g, 8, 10, 5, 3.8, '#54525e');
+      px(g, 5, 6, '#7a3ec8', 6, 5); px(g, 6, 4, '#a664f0', 4, 5);
+      px(g, 4, 8, '#8d4ce0', 3, 3); px(g, 9, 7, '#b87cff', 3, 4);
+      px(g, 7, 5, '#e6c8ff', 2, 2); px(g, 10, 8, '#f0dcff', 1, 1);
+    },
+    // Naranjo (Salto / Belén): copa verde intensa cargada de naranjas
+    'Ɓ': (g) => {
+      blob(g, 8, 14, 5, 2, 'rgba(0,0,0,0.22)');
+      px(g, 6, 10, OUTLINE, 4, 5); px(g, 7, 10, '#7a4e2a', 2, 4);
+      blob(g, 8, 6.5, 6.4, 5.4, OUTLINE); blob(g, 8, 6.5, 5.4, 4.5, '#2b7a34');
+      blob(g, 7, 5, 3.8, 2.8, '#46a044');
+      for (const [x, y] of [[4, 5], [9, 4], [11, 7], [6, 8], [9, 9]]) { px(g, x, y, '#f08218', 2, 2); px(g, x, y, '#ffb44a', 1, 1); }
+    },
+    // Pileta termal (Termas de Guaviyú / Salto): borde de piedra y agua turquesa con vapor
+    'Ƃ': (g, _r, f) => {
+      px(g, 0, 0, '#9c9484', T, T); px(g, 1, 1, '#c8c0b0', 14, 14);
+      px(g, 2, 2, '#2a9ab8', 12, 12); px(g, 3, 3, '#48c8de', 10, 10);
+      const s = (f ?? 0) % 2;
+      px(g, 4 + s, 5, '#c8f8ff', 3, 1); px(g, 9 - s, 9, '#c8f8ff', 3, 1);
+      px(g, 5, 3 - s, 'rgba(255,255,255,0.7)', 2, 2); px(g, 10, 6 - s, 'rgba(255,255,255,0.65)', 2, 2);
+    },
+    // Parral con uvas (Canelones / Carmelo / Las Piedras)
+    'ƃ': (g) => {
+      px(g, 1, 2, '#6a4424', 2, 13); px(g, 13, 2, '#6a4424', 2, 13);
+      px(g, 1, 3, '#8a5a30', 14, 2); px(g, 1, 9, '#8a5a30', 14, 1);
+      blob(g, 8, 6, 6.5, 3.6, '#2a6e32'); blob(g, 8, 5, 5.2, 2.5, '#469a42');
+      for (const [x, y] of [[4, 7], [8, 8], [11, 7]]) { px(g, x, y, '#582078', 2, 3); px(g, x, y, '#8642b0', 1, 2); }
+    },
+    // Silo de granos metálico (Palmitas / Young)
+    'Ƅ': (g) => {
+      blob(g, 8, 14.5, 6, 2, 'rgba(0,0,0,0.24)');
+      px(g, 2, 5, OUTLINE, 12, 10); px(g, 3, 5, '#b8bec8', 10, 9);
+      px(g, 4, 5, '#dce2ec', 3, 9); px(g, 10, 5, '#8c94a2', 3, 9);
+      for (const y of [7, 10, 12]) px(g, 3, y, '#7e8694', 10, 1);
+      px(g, 3, 3, OUTLINE, 10, 2); px(g, 5, 1, OUTLINE, 6, 2);
+      px(g, 4, 3, '#c8d0dc', 8, 2); px(g, 6, 2, '#eef2f8', 4, 1);
+    },
+    // Piedra Alta (Florida): laja granítica plana con placa de bronce
+    'ƅ': (g) => {
+      blob(g, 8, 13, 7, 3, 'rgba(0,0,0,0.24)');
+      blob(g, 8, 10, 7, 4.6, OUTLINE); blob(g, 8, 10, 6.2, 3.8, '#8a8e94');
+      blob(g, 7.5, 8.6, 5.2, 2.4, '#b8bcc2');
+      px(g, 6, 7, '#c89a38', 4, 3); px(g, 7, 8, '#f0d070', 2, 1);
+    },
+    // Obelisco de granito (Montevideo / Rivera / Florida / Las Piedras / Treinta y Tres)
+    'Ɔ': (g) => {
+      blob(g, 8, 14.5, 5, 1.8, 'rgba(0,0,0,0.25)');
+      px(g, 4, 12, OUTLINE, 8, 3); px(g, 5, 12, '#8a867e', 6, 2);
+      px(g, 6, 2, OUTLINE, 4, 10); px(g, 7, 2, '#ece8dc', 2, 10); px(g, 7, 1, '#fffaf0', 2, 2);
+      px(g, 8, 3, '#c8c2b4', 1, 9);
+    },
+    // Monumento ecuestre / Cerro Artigas (Minas)
+    'Ƈ': (g) => {
+      blob(g, 8, 14.5, 6, 2, 'rgba(0,0,0,0.25)');
+      px(g, 3, 10, OUTLINE, 10, 5); px(g, 4, 11, '#9c968a', 8, 3); px(g, 5, 11, '#c4beb2', 6, 1);
+      px(g, 4, 5, '#4c4234', 8, 5); px(g, 5, 6, '#76664e', 6, 3);
+      px(g, 7, 2, '#5e503c', 3, 4); px(g, 6, 2, '#8a765a', 4, 1);
+    },
+    // Puesto regional con toldo rayado (sandías, quesos, alfajores, butiá)
+    'ƈ': (g) => {
+      px(g, 1, 2, OUTLINE, 14, 13); px(g, 2, 8, '#8a5a30', 12, 6); px(g, 3, 9, '#b07a48', 10, 4);
+      for (let x = 2; x < 14; x += 2) px(g, x, 3, x % 4 === 0 ? '#e0363a' : '#f4f4f0', 2, 4);
+      for (const [x, c] of [[3, '#388e3c'], [6, '#f2c830'], [9, '#388e3c'], [11, '#e87a24']] as [number, string][]) px(g, x, 7, c, 2, 2);
+    },
+    // Letras de Montevideo (Rambla de Pocitos)
+    'Ɖ': (g) => {
+      px(g, 0, 12, '#8e8a82', T, 4); px(g, 0, 12, '#b8b4aa', T, 1);
+      px(g, 1, 5, OUTLINE, 14, 8); px(g, 2, 6, '#ffffff', 3, 6); px(g, 6, 6, '#5ab0e8', 4, 6); px(g, 11, 6, '#ffffff', 3, 6);
+      px(g, 3, 8, '#4a88c8', 1, 4); px(g, 7, 8, '#ffffff', 2, 2); px(g, 12, 7, '#4a88c8', 1, 4);
+    },
+    // Chimenea de ladrillo del Frigorífico Anglo (Fray Bentos)
+    'Ɗ': (g) => {
+      blob(g, 8, 14.5, 5.5, 2, 'rgba(0,0,0,0.28)');
+      px(g, 4, 1, OUTLINE, 8, 14); px(g, 5, 2, '#a84432', 6, 12);
+      px(g, 6, 2, '#c85c44', 2, 12);
+      for (const y of [4, 7, 10]) px(g, 5, y, '#7e2e20', 6, 1);
+      px(g, 4, 1, '#3a3438', 8, 2);
+    },
+    // Avioneta de la Escuela de Aviación (Florida / Boiso Lanza)
+    'Ƌ': (g) => {
+      blob(g, 8, 13, 6.5, 2.5, 'rgba(0,0,0,0.22)');
+      px(g, 1, 6, OUTLINE, 14, 4); px(g, 2, 7, '#e8ecee', 12, 2);
+      px(g, 6, 3, OUTLINE, 4, 10); px(g, 7, 4, '#2a6ab0', 2, 8);
+      px(g, 5, 11, '#d83a3a', 6, 2); px(g, 7, 2, '#f2c02a', 2, 2);
+    },
+    // Barrica de roble de bodega (Canelones / Carmelo)
+    'ƌ': (g) => {
+      blob(g, 8, 14, 5.5, 2, 'rgba(0,0,0,0.24)');
+      blob(g, 8, 8.5, 5.5, 5.8, OUTLINE); blob(g, 8, 8.5, 4.6, 4.8, '#9a602e');
+      px(g, 5, 5, '#bc7e42', 2, 7);
+      px(g, 3, 6, '#3a3a44', 10, 1); px(g, 3, 10, '#3a3a44', 10, 1);
+    },
+    // Escenario / guitarra folklórica (Olimar, Tacuarembó, Durazno, Mercedes)
+    'ƍ': (g) => {
+      px(g, 1, 10, OUTLINE, 14, 5); px(g, 2, 11, '#8a5a30', 12, 3); px(g, 2, 11, '#b07a48', 12, 1);
+      px(g, 2, 2, '#4a3628', 1, 9); px(g, 13, 2, '#4a3628', 1, 9);
+      px(g, 2, 2, '#2a6ab0', 12, 2);
+      for (const [x, c] of [[4, '#f2d030'], [7, '#ff6a4a'], [10, '#5ae08a'], [12, '#f2d030']] as [number, string][]) px(g, x, 4, c, 1, 1);
+      blob(g, 8, 8.5, 2.2, 2.4, '#c88038'); px(g, 7, 5, '#6a4018', 2, 3);
+    },
+  });
+}

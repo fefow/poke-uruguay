@@ -179,7 +179,7 @@ export const CHAMPION = (rematch) => ({
   prize: rematch ? 24000 : 12000,
   intro: rematch
     ? ['Volviste, {player}. El Centenario siempre está abierto para una revancha.', 'Esta vez no me reservo nada.']
-    : ['Así que vos sos {player}.', 'Soy Obdulio, Campeón de la Liga Oriental.', 'En este estadio se ganó el primer Mundial. Acá se juega con garra.', 'Que empiece el partido.'],
+    : ['Llegaste, {player}. Ya nos cruzamos en el camino, mirando el agua.', 'Soy Obdulio, Campeón de la Liga Oriental.', 'Limpiaste el cielo del país y juntaste las doce medallas sin bajar los brazos.', 'En este estadio se ganó el primer Mundial. Acá se juega de frente y con garra.', 'Que empiece el partido.'],
   lose: rematch ? 'Un gran partido.' : 'Ganaste. Limpio y con garra.',
   after: ['Sos un verdadero campeón.'],
 });
@@ -287,11 +287,16 @@ export const EVENTS = {
   },
 };
 
-/** A town that lives off the fog asks the player to leave the machine on. The answer only colours the ending. */
+/** A town that lives off the fog asks the player to leave a local relay on. The answer genuinely colours the ending. */
 async function fogChoice(api, flag, who, lines) {
   await api.say(lines, { name: who });
-  api.setFlag(flag);
-  await api.say(['La máquina se apagó. Cuesta aceptarlo, pero no hay vuelta atrás.', 'Con el tiempo nos vamos a acostumbrar. Gracias por frenarlos, {player}.'], { name: who });
+  const off = await api.ask('¿Apagás la máquina de niebla por completo?');
+  if (off) {
+    api.setFlag(flag);
+    await api.say(['La máquina se apagó del todo. Cuesta aceptarlo, pero el cielo no puede depender de nadie.', 'Con el tiempo nos vamos a arreglar. Gracias por frenar al Equipo PP, {player}.'], { name: who });
+  } else {
+    await api.say(['Dejaste el relevo local bajo control del pueblo, lejos del Equipo PP.', 'No es una salida limpia, pero nadie va a perder la cosecha este año. Gracias, {player}.'], { name: who });
+  }
 }
 
 export const SCRIPTS = {
@@ -394,7 +399,7 @@ export const SCRIPTS = {
     await api.wait(600);
     api.npcFacePlayer('rival_lab');
     await api.wait(300);
-    await api.say(['Tiene desventaja contra el tuyo, pero no pienso ponértelo fácil.', '{player}, probemos a nuestras criaturas.', 'Combatamos.'], { name: '{rival}' });
+    await api.say(['Tiene ventaja contra el tuyo. No pienso regalarte nada.', '{player}, probemos a nuestras criaturas.', 'Combatamos.'], { name: '{rival}' });
     const res = await api.battle(rival(api, 0, 100, null, 'Elegí mal.', null), { canLose: true });
     api.setFlag('rival1');
     if (res === 'lose') await api.say(['Gané. Sigo siendo mejor.', 'Igual, tu criatura tiene potencial.'], { name: '{rival}' });
@@ -512,7 +517,8 @@ export const SCRIPTS = {
     await api.say('Está bien. Me rindo. Por ahora.', { name: 'Garúa' });
     api.setFlag('pp_clear');
     api.setFlag('open_minas'); // Minas has no gym: beating Garúa is what opens the road west
-    await api.say(['Las máquinas de la fábrica se detienen una por una.', 'El humo gris se va con el viento.']); // seen in the world itself: only winning the Liga gets a full-screen scene
+    await api.cinematic('fabrica_off');
+    await api.say(['Las máquinas de la fábrica se detienen una por una.', 'El humo gris se va con el viento.']);
     await api.say(['Pero no soy quien manda. PP quiere decir Proyecto Pampero, y el proyecto es del Dr. Díaz.', 'Dr. Díaz dejó el Anglo hace tiempo. Hoy espera en Montevideo, en el puerto, a quien llegue con las doce medallas.', 'Llevate esto.'], { name: 'Garúa' });
     await api.give('mt_vendaval', 1);
     await api.say('En la oficina de Garúa encontrás una vianda con Restos de Asado, guardada para la guardia nocturna.');
@@ -852,7 +858,12 @@ export const SCRIPTS = {
     await api.npcLeave(`boss_${npc.event}`);
     await api.ownerArrives(npc.event);
     await api.say(E.thanks, { name: E.owner ?? 'Dueño' });
-    if (npc.event === 'radio' && api.hasItem('llave_radio')) { api.takeItem('llave_radio'); await api.say('Le devolviste al director la Llave de la dirección.'); }
+    if (npc.event === 'radio') {
+      if (api.hasItem('llave_radio')) { api.takeItem('llave_radio'); await api.say('Le devolviste al director la Llave de la dirección.'); }
+      await api.say(['Antes de que se corte la consola, entra una voz serena por los parlantes del estudio:']);
+      await api.say(['"Buenas tardes, Salto. Les habla el Dr. Díaz.', 'Quien acaba de entrar a esa cabina cree que pelea contra unos ladrones. Se equivoca.', 'Cada verano la sequía y el granizo arruinan el trabajo de todo el país. Un cielo sin dueño es un lujo que el campo no puede pagar.', 'Seguí caminando, entrenador. Nos vamos a ver cuando entiendas lo que cuesta el viento."'], { name: 'Dr. Díaz (al aire)' });
+      await api.say('La señal se corta con un chasquido seco. El director mira la consola en silencio.');
+    }
     await api.give(E.mt, 1);
     if (E.held) { await api.say('Además, entre las cosas del capataz había un objeto que sirve para equipar a una criatura.'); await api.give(E.held, 1); }
   },
@@ -926,6 +937,7 @@ export const SCRIPTS = {
     api.setFlag('ferry_done');
     await api.say(['Ahora, a trabajar: el barco zarpa en minutos rumbo a Buenos Aires.', 'Todos los pasajeros tienen que bajar. ¡Gracias por todo!'], { name: 'Capitán' });
     await api.warp('fraybentos', 3, 24, 'down');
+    await api.cinematic('ship_leaves');
     await api.say('El Buquebus "China Zorrilla" ya no se ve en el río. No va a volver a este puerto.');
   },
 
@@ -974,7 +986,8 @@ export const SCRIPTS = {
     await api.flash();
     await api.npcFlyOff('cardenal_qb');
     api.setFlag('quebrada_clear');
-    await api.say(['Un viento helado baja de las sierras.', 'El Cardenal Azul se aleja hacia el sur, y la niebla de la Quebrada se disipa.']); // seen in the world itself: only winning the Liga gets a full-screen scene
+    await api.cinematic('quebrada_free');
+    await api.say(['Un viento helado baja de las sierras.', 'El Cardenal Azul se aleja hacia el sur, y la niebla de la Quebrada se disipa.']);
     await api.say('Donde estaba el pájaro quedó una pluma azul que chispea.');
     // Tabárez comes up the trail, walking: he has been on the road since Martín called him.
     await api.npcApproach('tabarez_qb', 14);
@@ -1087,21 +1100,45 @@ export const SCRIPTS = {
     await api.daycare();
   },
 
+  async obdulio_mercedes(api) {
+    if (api.flag('ev_obdulio_mer')) {
+      await api.say(['El río Negro nunca se apura, y llega igual al mar. Entrená con esa misma calma, {player}.'], { name: 'Obdulio' });
+      return;
+    }
+    api.setFlag('ev_obdulio_mer');
+    await api.say(['Buen día. Estaba mirando entrenar a los remeros en el río.', 'Se nota cuando un entrenador cuida a sus criaturas: caminan firmes a su lado.', 'Soy Obdulio. Recorro el país de vez en cuando para ver qué madera tienen los nuevos.', 'No hace falta gritar ni apurarse: cuando la cancha se inclina en contra, gana el que no baja los brazos.', 'Llevate esto para el camino. Si seguís así, nos vamos a ver al final del viaje.'], { name: 'Obdulio' });
+    await api.give('mate_dulce', 1);
+  },
+
+  async obdulio_rambla(api) {
+    if (api.flag('ev_obdulio_mvd')) {
+      await api.say(['Cuando despejes el cielo del puerto, te espero en el césped del Centenario, {player}.'], { name: 'Obdulio' });
+      return;
+    }
+    api.setFlag('ev_obdulio_mvd');
+    await api.say(['Qué cielo pesado sobre el puerto, ¿no? Ni la brisa de la Rambla alcanza a moverlo.', 'Me acuerdo de vos, {player}. Escuché lo que hiciste en la Represa y en la Quebrada.', 'Yo espero adentro del Estadio Centenario a quienes juntan las doce medallas. Pero hoy la pelea importante está allá, en la torre del puerto.', 'Tomá: un chivito para reponer fuerzas antes de subir. Cuando el aire vuelva a estar limpio, nos medimos como corresponde.'], { name: 'Obdulio' });
+    await api.give('chivito', 1);
+  },
+
   async almada(api) {
     if (api.flag('obs_clear')) return;
-    await api.say(['No esperaba visitas. Soy Almada, fui alumno del Maestro Tabárez en este mismo observatorio.', 'Estudiábamos cómo el Pampero ordena el clima del Río de la Plata. Dr. Díaz y Tabárez dirigían el proyecto.', 'Cuando Tabárez se negó a vender los datos, Dr. Díaz se quedó con los instrumentos y yo me fui con él.', 'Pensé que íbamos a proteger el clima. Resulta que quería controlarlo.'], { name: 'Almada' });
-    await api.say('Acá guardo el registro original. Si querés leerlo, ganame primero.', { name: 'Almada' });
+    await api.say(['Llegaste tarde, entrenador. Ya tengo las tablas de calibración que vine a buscar.'], { name: 'Dr. Díaz' });
+    await api.say(['Soy el Dr. Díaz. En esta misma cúpula trabajé veinte años junto a Tabárez.', 'Él miraba volar al Cardenal Azul y hablaba de respeto. Yo veía granizo, sequías y puertos parados por tormentas.', 'Un país entero dependiendo del capricho del viento. Con la Máquina Pampero eso se termina.', 'Y tu compañero lleva el eco exacto que necesito. Nos vemos en la torre del puerto, en Montevideo.'], { name: 'Dr. Díaz' });
+    await api.say('Almada, ocupate de nuestro invitado. Yo bajo a la camioneta.', { name: 'Dr. Díaz' });
+    await api.npcWalkOff('calima_obs');
+    await api.say(['Lo siento, {player}. Fui alumno del Maestro Tabárez en este mismo observatorio.', 'Cuando Tabárez se negó a vender los datos, Dr. Díaz se quedó con los instrumentos y yo me fui con él.', 'Pensé que íbamos a proteger el clima. Hoy vi claro que solo quiere encerrarlo.', 'Pero todavía debo responder por lo que hice. Si querés el registro original, ganame primero.'], { name: 'Almada' });
     const res = await api.battle({ id: 'almada', name: 'Almada', cls: 'Investigador PP', look: 'biologo', ai: 'smart', team: bossAt('piriapolis', [['luzmala', 37], ['fatuo', 37], ['pombero', 38], ['vespertino', 38], ['caudillo', 39]]), prize: 3200, lose: 'Tenías razón en venir hasta acá.', items: ['mate_dulce'] });
     if (res !== 'win') return;
     api.setFlag('obs_clear');
     api.setFlag('obs_log');
     await api.flash();
-    await api.say(['Desde el observatorio, el cielo se ve limpio.']); // seen in the world itself: only winning the Liga gets a full-screen scene
+    await api.say(['Desde el observatorio, el cielo de Piriápolis se ve limpio.']);
     await api.say(['Tomá el registro. Está firmado por los dos: Tabárez y Dr. Díaz.', 'La última página la escribió Dr. Díaz: "El Cardenal Azul tiene un ciclo. Si lo interrumpo, la niebla es mía para siempre".', 'Por eso quiere capturarlo. No lo odia: lo necesita.'], { name: 'Almada' });
     await api.say(['Dejo el Equipo PP. Voy a llevarle esto a Tabárez en persona.', 'Y esta MT era del observatorio: se usaba para medir los temblores del cerro.'], { name: 'Almada' });
     await api.give('mt_terremoto', 1);
     await api.npcLeave('almada');
-    await api.say(['Tu celular vibra. Es Facu:', '"Mi tío me contó que Almada fue su mejor alumno. Si lo convenciste de volver, ya hiciste más que yo.', 'No pienso quedarme atrás. Nos vemos en el camino."']);
+    await api.say(['Tu celular vibra. Primero un mensaje de Facu:', '"Mi tío me contó que Almada fue su mejor alumno. Si lo convenciste de volver, ya hiciste más que yo.', 'No pienso quedarme atrás. Nos vemos en el camino."']);
+    await api.say(['Enseguida entra otro mensaje, del Maestro Tabárez:', '"Almada me llamó desde la ruta. Sé que Díaz estuvo ahí, {player}. No enfrentes solo la torre del puerto: juntá las medallas y el apoyo de cada ciudad. El país entero está mirando."']);
   },
 
   async bruma2(api) {
@@ -1124,11 +1161,13 @@ export const SCRIPTS = {
     api.setFlag('represa_clear');
     await api.flash();
     api.sfx('levelup');
-    await api.say(['Las compuertas de la represa se abren.', 'En la ciudad, las luces se prenden una por una.']); // seen in the world itself: only winning the Liga gets a full-screen scene
+    await api.cinematic('represa_on');
+    await api.say(['Las compuertas de la represa se abren.', 'En la ciudad, las luces se prenden una por una.']);
     await api.say(['Perdí. Pero esto es solo una pieza: Dr. Díaz tiene otra torre en Rivera, y mucho más que eso.', 'Yo vuelvo a mi fábrica de Minas. Si querés alcanzarme, tendrás que llegar hasta allá.'], { name: 'Garúa' });
     await api.give('pan_casero', 1);
     await fogChoice(api, 'fog2', 'Ingeniero', ['Un ingeniero de la Represa se acerca.', 'Estas turbinas también alimentan la red de niebla de media región. Si la cortamos, hay pueblos que pierden la protección contra el granizo.']);
     await api.npcLeave('garua2');
+    await api.say(['Tu celular vibra. Es un mensaje del Maestro Tabárez:', '"Me avisaron que volvió la luz en Salto, {player}. Gracias por cuidar la represa. Seguí hacia el norte: en Rivera hay una torre que no deja respirar la frontera."']);
   },
 
   async bruma_anglo(api) {
@@ -1189,9 +1228,15 @@ export const SCRIPTS = {
     const res = await api.battle({ id: 'garua3', name: 'Garúa', cls: 'Comandante PP', look: 'garua', ai: 'smart', team: bossAt('montevideo', [['yarara', 48], ['lobomarino', 49], ['vespertino', 49], ['pombero', 50], ['caudillo', 50], ['temblador', 51]], -1), prize: 7000, lose: 'A oscuras otra vez…', items: ['dulce_de_leche', 'dulce_de_leche'] });
     if (res !== 'win') return;
     api.setFlag('ev_sede_2');
-    await api.say(['La Máquina Pampero no es lo que parece. Dr. Díaz no quiere vender niebla: quiere apagar el viento para siempre.', 'Lo supe tarde. Subí y detenelo.'], { name: 'Garúa' });
-    await api.give('mt_vendaval', 1);
+    await api.say(['Sofía nos cortó la red de UTE y Candelaria el combustible. La Máquina Pampero solo tiene energía para una última descarga.', 'Dr. Díaz no quiere vender niebla: quiere apagar el viento para siempre. Lo supe tarde. Subí y detenelo.'], { name: 'Garúa' });
+    await api.give('pan_casero', 2);
     await api.npcWalkOff('sede_garua');
+    // Facu llega a la sala de máquinas para cubrir la retaguardia y curar al equipo antes de la cúpula
+    await api.npcApproach('rival_sede2', 6);
+    await api.say(['¡{player}! Alcancé a frenar a los refuerzos en la escalera de abajo.', 'Los líderes de cada ciudad hicieron su parte: sin camiones, sin combustible y sin red de UTE, Díaz está acorralado arriba.', 'Dejame atender a tus criaturas antes de subir a la cúpula.'], { name: '{rival}' });
+    await api.healParty();
+    await api.say(['Listo. Yo cierro esta puerta para que nadie suba detrás de nosotros. Subí, que ya voy detrás tuyo.'], { name: '{rival}' });
+    await api.npcWalkOff('rival_sede2');
   },
 
   /** Cúpula de la torre del puerto: Dr. Díaz, la Máquina Pampero, Facu, Tabárez y el Cardenal Azul. */

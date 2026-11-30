@@ -20,8 +20,9 @@ export const LINES = [
     ['cardo', 'Cardo', null, 'bloom', '#6a8a4a', '#4a6a3a', '#a04ac8', 'thorns', 0.9, 'Crece en los campos sin que nadie lo siembre. Su flor violeta esconde espinas finas.'],
     ['cardal', 'Cardal', 'siniestro', 'bloom', '#587a3c', '#3a5a2c', '#c040a0', 'thorns', 1.15, 'Un cardal entero se mueve como una sola criatura. El ganado lo evita.'],
   ] },
-  { t: 'planta', role: 'b', bst: [410], evo: [], mons: [
-    ['camalote', 'Camalote', 'agua', 'bloom', '#4aa850', '#6a8a3a', '#b070e0', '', 1.0, 'Una isla flotante de los ríos del litoral. Lleva a otras criaturas aguas abajo.'],
+  { t: 'planta', role: 'b', bst: PAIR, evo: [26], mons: [
+    ['camalote', 'Camalote', 'agua', 'bloom', '#4aa850', '#6a8a3a', '#b070e0', '', 0.95, 'Una isla flotante de los ríos del litoral. Lleva a otras criaturas aguas abajo.'],
+    ['irupe', 'Irupé', 'agua', 'bloom', '#328c42', '#52702c', '#f2a0d0', 'flower', 1.28, 'Nenúfar gigante de los remansos del río Uruguay. Sus hojas redondas sostienen el peso de un niño.'],
   ] },
 
   // ---------------------------------------------------------------- FUEGO
@@ -55,8 +56,9 @@ export const LINES = [
     ['oveja', 'Oveja', null, 'quad', '#f2efe6', '#d8d4c8', '#3a3a3a', 'wool ears_round snout tail_short', 0.95, 'Su lana abriga a toda una familia. Se desplaza en grupo y evita quedarse sola.'],
     ['carnero', 'Carnero', 'lucha', 'quad', '#e8e0d0', '#cfc8b4', '#3a3a3a', 'wool horns ears_round snout tail_short', 1.15, 'Los machos chocan cabezas para decidir quién guía al rebaño.'],
   ] },
-  { t: 'normal', role: 'f', bst: [440], evo: [], mons: [
-    ['criollo', 'Criollo', null, 'quad', '#8a5a3a', '#2a1a10', '#f2f0e6', 'ears_pointy snout_long legs_long mane tail_bushy', 1.15, 'El caballo criollo, sobrio y resistente. Acompaña a los gauchos en jornadas de días enteros.'],
+  { t: 'normal', role: 'f', bst: [340, 495], evo: [28], mons: [
+    ['criollo', 'Criollo', null, 'quad', '#8a5a3a', '#2a1a10', '#f2f0e6', 'ears_pointy snout_long legs_long mane tail_bushy', 1.05, 'El caballo criollo, sobrio y resistente. Acompaña a los gauchos en jornadas de días enteros.'],
+    ['bagual', 'Bagual', null, 'quad', '#6a3e22', '#1e120a', '#f2e8d8', 'ears_pointy snout_long legs_long mane tail_bushy', 1.32, 'Caballo cimarrón que nunca aceptó rienda. Galopa en tropillas libres por las cuchillas del norte.'],
   ] },
 
   // ---------------------------------------------------------------- VOLADOR
@@ -73,8 +75,9 @@ export const LINES = [
     ['garza', 'Garza', null, 'bird', '#e8eaf0', '#8a98a8', '#f2d02a', 'long_neck long_beak', 1.0, 'Espera inmóvil en la orilla hasta que pasa un pez. Es paciente y precisa.'],
     ['garzon', 'Garzón', 'agua', 'bird', '#f2f2f2', '#2a2a30', '#e0263a', 'long_neck long_beak red_head', 1.3, 'El mayor de los zancudos de los bañados. Su silueta se ve a kilómetros.'],
   ] },
-  { t: 'volador', role: 's', bst: [440], evo: [], mons: [
-    ['flamenco', 'Flamenco', 'psiquico', 'bird', '#f4a0b8', '#e06a90', '#2a2a2a', 'long_neck long_beak', 1.1, 'Descansa en un solo pie en las lagunas costeras. Se dice que medita mientras lo hace.'],
+  { t: 'volador', role: 's', bst: [340, 490], evo: [28], mons: [
+    ['flamenco', 'Flamenco', 'psiquico', 'bird', '#f4a0b8', '#e06a90', '#2a2a2a', 'long_neck long_beak', 1.0, 'Descansa en un solo pie en las lagunas costeras. Se dice que medita mientras lo hace.'],
+    ['flamencoreal', 'Flamenco Austral', 'psiquico', 'bird', '#f2789a', '#c83e6a', '#1e1e24', 'long_neck long_beak big_wings crest', 1.28, 'Migra desde el sur hacia la Laguna de Rocha. Su plumaje rosado tiñe la orilla al atardecer.'],
   ] },
 
   // ---------------------------------------------------------------- ELÉCTRICO
@@ -91,11 +94,13 @@ export const LINES = [
     ['murcielago', 'Murciélago', 'volador', 'moth', '#5a4a6a', '#8a7a9a', '#ffe44a', 'bat', 0.95, 'Se orienta con chasquidos agudos y su mordida es venenosa. Pasa el día colgado en galpones abandonados.'],
     ['vespertino', 'Vespertino', 'volador', 'moth', '#3a2a4a', '#6a5a7a', '#ffe44a', 'bat', 1.2, 'Sale al anochecer en grandes bandadas. Su mordida deja un veneno que adormece.'],
   ] },
-  { t: 'electrico', role: 's', bst: [450], evo: [], mons: [
-    ['fanal', 'Luciérnaga', 'psiquico', 'bug', '#3a3a2a', '#c8a02a', '#fffbd0', 'antennae glow', 1.0, 'Su luz titila en los pastizales de noche. Se comunican entre ellas con destellos.'],
+  { t: 'electrico', role: 's', bst: PAIR, evo: [25], mons: [
+    ['cocuyo', 'Cocuyo', 'psiquico', 'bug', '#4a4a34', '#d8b43a', '#fff9b8', 'antennae glow', 0.85, 'Escarabajo nocturno con dos puntos de luz junto a los ojos. Guía a los viajeros por el monte cerrado.'],
+    ['fanal', 'Fanal', 'psiquico', 'bug', '#3a3a2a', '#c8a02a', '#fffbd0', 'antennae glow wings4', 1.12, 'Su luz titila con intensidad en los pastizales de noche. Se comunican entre ellas con destellos rítmicos.'],
   ] },
-  { t: 'electrico', role: 't', bst: [455], evo: [], mons: [
-    ['pararrayo', 'Martín Pescador', 'roca', 'bird', '#3a6a9a', '#c8783a', '#ffe44a', 'long_beak crest', 1.0, 'Se lanza sobre el agua como un rayo azul. Anida en barrancas de roca que excava con el pico.'],
+  { t: 'electrico', role: 't', bst: PAIR, evo: [24], mons: [
+    ['martinchico', 'Martín Chico', 'roca', 'bird', '#4a7eb0', '#d88848', '#ffe866', 'long_beak small', 0.85, 'Vigila desde las ramas bajas sobre los arroyos. Aprende a zambullirse siguiendo a los adultos.'],
+    ['pararrayo', 'Martín Pescador', 'roca', 'bird', '#3a6a9a', '#c8783a', '#ffe44a', 'long_beak crest', 1.1, 'Se lanza sobre el agua como un rayo azul. Anida en barrancas de roca que excava con el pico.'],
   ] },
 
   // ---------------------------------------------------------------- TIERRA
@@ -150,8 +155,9 @@ export const LINES = [
     ['hormiga', 'Hormiga', null, 'spider', '#3a2018', '#5a3a28', '#c83a2a', 'claws', 0.85, 'Hormiga colorada de picadura ardiente. Marcha en hileras sin fin y quema lo que muerde.'],
     ['cortadora', 'Cortadora', 'bicho', 'spider', '#6a2a18', '#8a4a30', '#4aa83c', 'claws', 1.2, 'Sus mandíbulas cortan hojas como tijeras y su picadura arde. Una colonia puede dejar un campo pelado.'],
   ] },
-  { t: 'bicho', role: 'a', bst: [440], evo: [], mons: [
-    ['tarantula', 'Tarántula', 'veneno', 'spider', '#4a3a2a', '#2a2018', '#c8a860', 'claws', 1.15, 'Cazadora nocturna de gran tamaño. Espera inmóvil en su cueva a que pase una presa.'],
+  { t: 'bicho', role: 'a', bst: PAIR, evo: [24], mons: [
+    ['pollitera', 'Araña Pollitera', 'veneno', 'spider', '#5c4a38', '#382c20', '#d8b878', '', 0.88, 'Excava cuevas redondas en barrancas y campos pedregosos. Sale tras las lluvias de verano.'],
+    ['tarantula', 'Tarántula', 'veneno', 'spider', '#4a3a2a', '#2a2018', '#c8a860', 'claws', 1.18, 'Cazadora nocturna de gran tamaño. Espera inmóvil en su cueva a que pase una presa.'],
   ] },
 
   // ---------------------------------------------------------------- VENENO
@@ -191,11 +197,13 @@ export const LINES = [
     ['tapir', 'Tapir', null, 'quad', '#6a6a72', '#3a3a42', '#d8d8e0', 'snout_long ears_round tail_short', 0.95, 'Duerme con el hocico apoyado en el suelo. Se dice que se alimenta de sueños.'],
     ['anta', 'Anta', 'tierra', 'quad', '#5a5a62', '#2a2a32', '#d0d0d8', 'snout_long ears_round tail_short', 1.25, 'Atraviesa la espesura sin que nadie lo vea. Su mirada distrae la mente.'],
   ] },
-  { t: 'psiquico', role: 's', bst: [455], evo: [], mons: [
-    ['curupi', 'Ñacurutú', 'volador', 'owl', '#8a6a4a', '#3a2a1a', '#f0c040', 'crest', 1.05, 'Un búho grande de penachos, dueño del monte. Su mirada fija desorienta a quien lo cruza de noche.'],
+  { t: 'psiquico', role: 's', bst: PAIR, evo: [26], mons: [
+    ['cabure', 'Caburé', 'volador', 'owl', '#a07c58', '#4a3420', '#f4cc52', '', 0.82, 'Ave nocturna pequeña pero temida por otros pájaros. Su canto atrae a los curiosos del monte.'],
+    ['curupi', 'Ñacurutú', 'volador', 'owl', '#8a6a4a', '#3a2a1a', '#f0c040', 'crest', 1.15, 'Un búho grande de penachos, dueño del monte. Su mirada fija desorienta a quien lo cruza de noche.'],
   ] },
-  { t: 'psiquico', role: 'f', bst: [460], evo: [], mons: [
-    ['pombero', 'Urutaú', 'siniestro', 'bird', '#6a5a4a', '#3a3028', '#b8a888', 'small', 1.05, 'Ave nocturna que de día se queda inmóvil y se confunde con una rama seca. Su canto triste se oye al anochecer.'],
+  { t: 'psiquico', role: 'f', bst: PAIR, evo: [26], mons: [
+    ['dormilon', 'Dormilón', 'siniestro', 'bird', '#7e6e5c', '#4a3e34', '#c8b89a', 'small', 0.85, 'Se posa en los caminos rurales al caer la noche. Sus ojos reflejan la luz antes de levantar vuelo en silencio.'],
+    ['pombero', 'Urutaú', 'siniestro', 'bird', '#6a5a4a', '#3a3028', '#b8a888', 'big_wings', 1.12, 'Ave nocturna que de día se queda inmóvil y se confunde con una rama seca. Su canto triste se oye al anochecer.'],
   ] },
 
   // ---------------------------------------------------------------- LUCHA
@@ -208,26 +216,30 @@ export const LINES = [
     ['peon', 'Chancho Cimarrón', null, 'quad', '#6a5a4a', '#2a2218', '#d8d0c0', 'snout tail_short', 0.95, 'Un chancho asilvestrado que hoza el monte. Embiste con colmillos duros.'],
     ['capataz', 'Jabalí', 'normal', 'quad', '#4a3a2e', '#1e1610', '#d8d0c0', 'snout tail_short horns', 1.2, 'Un jabalí corpulento de cerdas duras. Nadie se anima a cruzarlo en el monte.'],
   ] },
-  { t: 'lucha', role: 'a', bst: [450], evo: [], mons: [
-    ['carpintero', 'Carpintero', 'volador', 'bird', '#2a2a2a', '#d8a040', '#e0263a', 'crest long_beak red_head', 1.1, 'Golpea los troncos con cadencia constante. Su pico no se desgasta y perfora la madera más dura.'],
+  { t: 'lucha', role: 'a', bst: [340, 490], evo: [28], mons: [
+    ['carpintero', 'Carpintero', 'volador', 'bird', '#2a2a2a', '#d8a040', '#e0263a', 'crest long_beak red_head', 0.98, 'Golpea los troncos con cadencia constante. Su pico no se desgasta y perfora la madera más dura.'],
+    ['carpinteroreal', 'Carpintero Real', 'volador', 'bird', '#222624', '#e8b838', '#e62230', 'crest long_beak red_head big_wings', 1.25, 'Domina los montes de eucaliptos y talas. Su repiqueteo anuncia su territorio a cuadras de distancia.'],
   ] },
   { t: 'lucha', role: 'b', bst: PAIR, evo: [25], mons: [
     ['coati', 'Coatí', null, 'cat', '#9a6a3a', '#4a3018', '#f2e8d0', '', 0.9, 'Explora en grupo y no se asusta con facilidad. Su cola anillada es inconfundible.'],
     ['coatimundi', 'Coatí Mayor', 'normal', 'cat', '#8a5a2a', '#3a2410', '#f2e8d0', '', 1.2, 'El macho solitario es más fuerte y hábil de lo que aparenta.'],
   ] },
-  { t: 'lucha', role: 'b', bst: [440], evo: [], mons: [
-    ['tamborilero', 'Chajá', 'normal', 'bird', '#8a8e94', '#4a4e54', '#e8e4d8', 'crest', 1.0, 'Ave de bañados que grita avisando del peligro. Las espuelas de sus alas golpean fuerte.'],
+  { t: 'lucha', role: 'b', bst: [335, 485], evo: [28], mons: [
+    ['tamborilero', 'Chajá', 'normal', 'bird', '#8a8e94', '#4a4e54', '#e8e4d8', 'crest', 0.98, 'Ave de bañados que grita avisando del peligro. Las espuelas de sus alas golpean fuerte.'],
+    ['chajareal', 'Chajá Centinela', 'normal', 'bird', '#6e747c', '#32363c', '#f2ede0', 'crest big_wings spurs', 1.25, 'Guardián incansable de los esteros. Alza vuelo en círculos altos cuando alguien irrumpe en su laguna.'],
   ] },
-  { t: 'lucha', role: 'a', bst: [445], evo: [], mons: [
-    ['boleador', 'Peludo', 'tierra', 'armadillo', '#8a7a62', '#5a4a3a', '#d8c8a8', '', 1.05, 'Un armadillo robusto de caparazón peludo. Cava profundo y resiste los golpes.'],
+  { t: 'lucha', role: 'a', bst: PAIR, evo: [24], mons: [
+    ['pichi', 'Pichi', 'tierra', 'armadillo', '#a09076', '#6e5e4a', '#e4d8bc', '', 0.85, 'Armadillo ágil de placas firmes. Se entierra rápido cuando siente pasos en el campo.'],
+    ['boleador', 'Peludo', 'tierra', 'armadillo', '#8a7a62', '#5a4a3a', '#d8c8a8', 'spikes', 1.15, 'Un armadillo robusto de caparazón peludo. Cava profundo y resiste los golpes.'],
   ] },
-  { t: 'lucha', role: 'a', bst: [480], evo: [], mons: [
-    ['caudillo', 'Lobo de Crin', 'siniestro', 'quad', '#c8782a', '#2a1e14', '#f2e0c0', 'snout_long ears_round', 1.2, 'Zancudo de pelaje rojizo y crin negra, el mayor cánido de la región. Recorre solo los pastizales.'],
+  { t: 'lucha', role: 'a', bst: [320, 490], evo: [28], mons: [
+    ['guara', 'Guará', 'siniestro', 'quad', '#d88c3e', '#3c2a1c', '#f4e6cc', 'snout_long ears_pointy legs_long', 0.9, 'Cachorro de patas largas que aprende a cazar entre pastizales altos. Recorre kilómetros cada noche.'],
+    ['caudillo', 'Lobo de Crin', 'siniestro', 'quad', '#c8782a', '#2a1e14', '#f2e0c0', 'snout_long ears_round legs_long mane', 1.25, 'Zancudo de pelaje rojizo y crin negra, el mayor cánido de la región. Recorre solo los pastizales.'],
   ] },
 
   // ---------------------------------------------------------------- ROCA
   { t: 'roca', role: 't', bst: TRIO, evo: [17, 35], mons: [
-    ['guijarro', 'Mulita', null, 'armadillo', '#a8a090', '#7a7266', '#e8e8e0', '', 0.85, 'Se enrosca para protegerse y rueda por las laderas. Cava madrigueras entre las piedras del arroyo.'],
+    ['guijarro', 'Mulita de Piedra', null, 'armadillo', '#a8a090', '#7a7266', '#e8e8e0', '', 0.85, 'Se enrosca para protegerse y rueda por las laderas. Cava madrigueras entre las piedras del arroyo.'],
     ['pedrusco', 'Tatú de Rabo Molle', null, 'armadillo', '#8c8478', '#6a6258', '#d8d8d0', 'spikes', 1.05, 'Tiene la coraza floja y las uñas enormes. Cuando se planta contra una roca es difícil moverlo.'],
     ['penasco', 'Tatú Gigante', 'tierra', 'armadillo', '#6a6258', '#4a443c', '#c8c8c0', 'spikes', 1.3, 'Su peso hace temblar el suelo. Abre cuevas enteras con sus garras para alimentarse de termitas.'],
   ] },
@@ -243,11 +255,13 @@ export const LINES = [
     ['arenisca', 'Lagarto Overo', null, 'quad', '#c8a070', '#7a5a3a', '#e8c890', 'snout tail_bushy', 0.95, 'Toma sol en los médanos y se entierra en la arena. Si lo molestan, huye a gran velocidad.'],
     ['cuarcita', 'Teyú', null, 'quad', '#6a5a4a', '#d8d0c0', '#ffffff', 'snout_long tail_bushy', 1.2, 'Robusto y de escamas duras, brilla al sol como un espejo. Muerde con fuerza a quien lo acorrala.'],
   ] },
-  { t: 'roca', role: 'a', bst: [450], evo: [], mons: [
-    ['cuchilla', 'Ñandú', 'lucha', 'bird', '#8a8478', '#5a5448', '#c8d8c0', 'long_neck', 1.1, 'Corre por la cuchilla a gran velocidad y patea con precisión. Los machos cuidan los nidos y las crías.'],
+  { t: 'roca', role: 'a', bst: [320, 475], evo: [25], mons: [
+    ['charabon', 'Charabón', 'lucha', 'runner', '#9e988c', '#6a6458', '#d8e0cc', '', 0.85, 'Cría corredora de las cuchillas pedregosas. Sigue al bando entre las rocas sin perder el paso.'],
+    ['cuchilla', 'Ñandú de Acero', 'lucha', 'bird', '#8a8478', '#5a5448', '#c8d8c0', 'long_neck', 1.18, 'Corre por la cuchilla a gran velocidad y patea con precisión. Sus plumas tienen brillo metálico.'],
   ] },
-  { t: 'roca', role: 't', bst: [460], evo: [], mons: [
-    ['cerro', 'Yacaré', 'planta', 'quad', '#4a6a4a', '#2a4a2a', '#8ad060', 'snout_long tail_bushy', 1.2, 'Inmóvil en el bañado parece un tronco cubierto de plantas. Sobre su lomo descansan aves y crecen juncos.'],
+  { t: 'roca', role: 't', bst: [320, 475], evo: [25], mons: [
+    ['lagartosierra', 'Lagarto de Sierra', 'planta', 'croc', '#5e7e56', '#3a5834', '#9ce072', '', 0.88, 'Se confunde con las piedras cubiertas de musgo junto a las cañadas serranas.'],
+    ['cerro', 'Yacaré de Sierra', 'planta', 'quad', '#4a6a4a', '#2a4a2a', '#8ad060', 'snout_long tail_bushy', 1.22, 'Inmóvil en el bañado parece un tronco cubierto de plantas. Sobre su lomo descansan aves y crecen juncos.'],
   ] },
 ];
 

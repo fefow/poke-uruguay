@@ -5,7 +5,7 @@ import type { MapDef } from '../types.ts';
 import { TR, room, HOUSE, GYM, poli, shop, casaNpc } from './map-kit.ts';
 import { route, wildList, teamOf, fitToMap, rng } from './map-gen.ts';
 import { retown } from './town-build.ts';
-import { CITY_SPECS, LOC_ARCHETYPES, LOC_PLAN } from './town-specs.ts';
+import { CITY_SPECS, LOC_ARCHETYPES, LOC_PLAN, customizeLocality } from './town-specs.ts';
 import { STOPS, STOP_INDEX, CHAIN, mapBand, openFlag } from './route.ts';
 import { BIOMES, DEPARTMENTS, PLACES } from './atlas.ts';
 import { TILE_INFO } from '../gfx/tiles.ts';
@@ -255,11 +255,11 @@ function addFolk(m, id, n) {
   if (!m.items?.length) m.items = [{ x: 0, y: 0, item: ITEMS_BY_BAND[Math.min(5, Math.floor(i / 7))], id: `${id}_item1` }];
 }
 
-/** Plan of a locality: the archetype's landscape plus a shop and houses for its doors. */
+/** Plan of a locality: the archetype's landscape plus authentic Uruguayan touches and doors. */
 function localityPlan(id, doors, size) {
   const [arch, theme] = LOC_PLAN[id] ?? ['campo', null];
   const [w, h] = LOC_SIZES[size % LOC_SIZES.length];
-  const spec = LOC_ARCHETYPES[arch](id, w, h, rng(`loc${id}`));
+  const spec = customizeLocality(id, LOC_ARCHETYPES[arch](id, w, h, rng(`loc${id}`)));
   return { spec, theme, bld: doors.map((d, i) => [kindOfDoor(doorTo(d), i), doorTo(d)]), fill: 2 + (size % 3) };
 }
 const doorTo = (d) => (typeof d === 'string' ? d : d.to);

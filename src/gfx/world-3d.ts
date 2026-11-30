@@ -46,15 +46,145 @@ let sun: THREE.DirectionalLight, hemi: THREE.HemisphereLight, playerLamp: THREE.
 let staticGroup: THREE.Group | null = null;
 let waterMat: THREE.MeshStandardMaterial | null = null;
 let waterTime = { value: 0 };
+let windTime = { value: 0 };
 let builtKey = '';
 let drewAt = -1;
 let lampSpots: { x: number; z: number; y: number; color: number; always: boolean }[] = [];
+let lampHalos: { sprite: THREE.Sprite; always: boolean; base: number; phase: number }[] = [];
+let spinners: { obj: THREE.Object3D; speed: number }[] = [];
+let flames: { obj: THREE.Object3D; baseY: number; phase: number }[] = [];
+let rainMesh: THREE.LineSegments | null = null;
+let moteMesh: THREE.Points | null = null;
+let moteMat: THREE.PointsMaterial | null = null;
 const lampPool: THREE.PointLight[] = [];
 const camPos = new THREE.Vector3();
 const camLook = new THREE.Vector3();
 const prevWant = new THREE.Vector3();
 const prevLook = new THREE.Vector3();
 let camReady = false;
+// Reusable temporaries to avoid per-frame GC churn
+const _sky = new THREE.Color();
+const _skyDay = new THREE.Color(0x8ecdf4);
+const _skyDusk = new THREE.Color(0xf29a62);
+const _skyNight = new THREE.Color(0x0f1738);
+const _skyRain = new THREE.Color(0x6e7e94);
+const _fogDay = new THREE.Color(0xc4ccd8);
+const _fogNight = new THREE.Color(0x303a52);
+const _fogCol = new THREE.Color();
+const _sunDay = new THREE.Color(0xfff2d8);
+const _sunDusk = new THREE.Color(0xff9248);
+const _sunNight = new THREE.Color(0x88a2ff);
+const _sunRain = new THREE.Color(0xc8d4e4);
+const _hemiDay = new THREE.Color(0xd2ebff);
+const _hemiDusk = new THREE.Color(0xffbfa0);
+const _hemiNight = new THREE.Color(0x4e64b8);
+const _spriteTint = new THREE.Color();
+const _white = new THREE.Color(0xffffff);
+const _warmTint = new THREE.Color(0xffdfc2);
+const _coolTint = new THREE.Color(0xb8c8f2);
+const _want = new THREE.Vector3();
+const _look = new THREE.Vector3();
+const _delta = new THREE.Vector3();
+const _bgDark = new THREE.Color(0x0b0c16);
+
+const smoothstep = (e0: number, e1: number, x: number) => {
+  const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
+};
+
+let _haloTex: THREE.CanvasTexture | null = null;
+function haloTexture() {
+  if (_haloTex) return _haloTex;
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  const gr = g.createRadialGradient(32, 32, 2, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,250,220,0.85)');
+  gr.addColorStop(0.35, 'rgba(255,220,140,0.35)');
+  gr.addColorStop(1, 'rgba(255,190,100,0)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 64, 64);
+  _haloTex = new THREE.CanvasTexture(c);
+  _haloTex.colorSpace = THREE.SRGBColorSpace;
+  return _haloTex;
+}
+
+let _softBlobTex: THREE.CanvasTexture | null = null;
+function softBlobTexture() {
+  if (_softBlobTex) return _softBlobTex;
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  const gr = g.createRadialGradient(32, 32, 4, 32, 32, 30);
+  gr.addColorStop(0, 'rgba(8,10,18,0.44)');
+  gr.addColorStop(0.55, 'rgba(8,10,18,0.22)');
+  gr.addColorStop(1, 'rgba(8,10,18,0)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 64, 64);
+  _softBlobTex = new THREE.CanvasTexture(c);
+  return _softBlobTex;
+}
+
+let _moteTex: THREE.CanvasTexture | null = null;
+function moteTexture() {
+  if (_moteTex) return _moteTex;
+  const c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const g = c.getContext('2d')!;
+  const gr = g.createRadialGradient(16, 16, 1, 16, 16, 15);
+  gr.addColorStop(0, 'rgba(255,255,255,1)');
+  gr.addColorStop(0.45, 'rgba(255,255,230,0.55)');
+  gr.addColorStop(1, 'rgba(255,255,200,0)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 32, 32);
+  _moteTex = new THREE.CanvasTexture(c);
+  return _moteTex;
+}
+
+/** Paint vertex colors + per-vertex wind sway factor (0 at ground/base, up to 1.2 at tips). */
+export function paintWind(geo: THREE.BufferGeometry, col: THREE.Color, jitter = 0.06, seed = 0, baseY = LIFT) {
+  const g = paint(geo, col, jitter, seed);
+  const pos = g.attributes.position;
+  const w = new Float32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) w[i] = Math.max(0, Math.min(1.4, (pos.getY(i) - baseY) * 0.72));
+  g.setAttribute('aWind', new THREE.BufferAttribute(w, 1));
+  return g;
+}
+
+function initAtmosphere() {
+  // 3D world-space rain streaks around the player
+  const RN = 180;
+  const rPos = new Float32Array(RN * 6);
+  for (let i = 0; i < RN; i++) {
+    const x = (rnd(i, 1, 7) - 0.5) * 26;
+    const y = rnd(i, 2, 7) * 14;
+    const z = (rnd(i, 3, 7) - 0.5) * 20;
+    rPos[i * 6] = x; rPos[i * 6 + 1] = y; rPos[i * 6 + 2] = z;
+    rPos[i * 6 + 3] = x - 0.14; rPos[i * 6 + 4] = y - 0.65; rPos[i * 6 + 5] = z + 0.06;
+  }
+  const rGeo = new THREE.BufferGeometry();
+  rGeo.setAttribute('position', new THREE.BufferAttribute(rPos, 3));
+  rainMesh = new THREE.LineSegments(rGeo, new THREE.LineBasicMaterial({ color: 0xc8e0ff, transparent: true, opacity: 0.45, depthWrite: false }));
+  rainMesh.frustumCulled = false;
+  rainMesh.visible = false;
+  scene.add(rainMesh);
+
+  // Ambient floating fireflies (night) / sunlit pollen motes (day)
+  const MN = 72;
+  const mPos = new Float32Array(MN * 3);
+  for (let i = 0; i < MN; i++) {
+    mPos[i * 3] = (rnd(i, 4, 9) - 0.5) * 22;
+    mPos[i * 3 + 1] = 0.35 + rnd(i, 5, 9) * 2.4;
+    mPos[i * 3 + 2] = (rnd(i, 6, 9) - 0.5) * 18;
+  }
+  const mGeo = new THREE.BufferGeometry();
+  mGeo.setAttribute('position', new THREE.BufferAttribute(mPos, 3));
+  moteMat = new THREE.PointsMaterial({ map: moteTexture(), color: 0xffe880, size: 0.24, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending });
+  moteMesh = new THREE.Points(mGeo, moteMat);
+  moteMesh.frustumCulled = false;
+  moteMesh.visible = false;
+  scene.add(moteMesh);
+}
 
 const STORE = 'pu-vista-3d';
 let enabled = (() => { try { return localStorage.getItem(STORE) !== '0'; } catch { return true; } })();
@@ -107,6 +237,7 @@ export function mount3D(host: HTMLElement) {
       lampPool.push(l);
       scene.add(l);
     }
+    initAtmosphere();
     addEventListener('keydown', (e) => {
       if (e.code !== 'KeyV' || e.repeat || (e.target as HTMLElement)?.tagName === 'INPUT') return;
       switchView();
@@ -269,7 +400,7 @@ export function hostTree(parts: THREE.BufferGeometry[], x: number, z: number, le
     parts.push(paint(at(new THREE.ConeGeometry(0.4, 0.7, 6), x + ox, h + 1.35 * s, z + oz, rnd(x, z, 7) * 6, s), leaf.clone().multiplyScalar(1.12), 0.14, x + z));
   }
 }
-export function palm(parts: THREE.BufferGeometry[], x: number, z: number, leaf: THREE.Color, trunk: THREE.Color, h: number) {
+export function palm(parts: THREE.BufferGeometry[], x: number, z: number, leaf: THREE.Color, trunk: THREE.Color, h: number, wind?: THREE.BufferGeometry[]) {
   const lean = (rnd(x, z, 2) - 0.5) * 0.3;
   const tr = new THREE.CylinderGeometry(0.06, 0.1, 1.3, 5);
   tr.rotateZ(lean);
@@ -280,7 +411,8 @@ export function palm(parts: THREE.BufferGeometry[], x: number, z: number, leaf: 
     f.rotateZ(Math.PI / 2 + 0.35);
     f.translate(0.4, 0, 0);
     f.rotateY((i / 6) * Math.PI * 2 + rnd(x, z, 3));
-    parts.push(paint(at(f, top.x, top.y, top.z), leaf, 0.12, i));
+    if (wind) wind.push(paintWind(at(f, top.x, top.y, top.z), leaf, 0.12, i, LIFT + h + 0.9));
+    else parts.push(paint(at(f, top.x, top.y, top.z), leaf, 0.12, i));
   }
 }
 
@@ -427,6 +559,7 @@ function foldBox(tg: TexGeo, r: Rect, tx: number, ty: number, bb: [number, numbe
   const frontPx = f.thin ? rows : Math.max(1, Math.round(rows * f.fr));
   const fold = py1 - frontPx; // fila donde termina la tapa y empieza el frente
   const h = f.h ?? Math.min(1.6, (frontPx / 16) * 1.15);
+  const y0 = LIFT, y1 = LIFT + h;
   const d = f.d ?? Math.min(0.9, Math.max(0.2, ((fold - py0) / 16) * 1.1));
   const X0 = tx + px0 / 16, X1 = tx + px1 / 16;
   const Zf = f.thin ? ty + 0.5 + d / 2 : Math.min(ty + 0.97, ty + py1 / 16), Zb = Zf - d;
@@ -438,16 +571,16 @@ function foldBox(tg: TexGeo, r: Rect, tx: number, ty: number, bb: [number, numbe
     tg.tri([b, c, e], [ub, uc, ue], k);
   };
   // frente
-  quad([X0, h, Zf], [X1, h, Zf], [X0, 0, Zf], [X1, 0, Zf], [U(px0), V(fold)], [U(px1), V(fold)], [U(px0), V(py1)], [U(px1), V(py1)], 1);
+  quad([X0, y1, Zf], [X1, y1, Zf], [X0, y0, Zf], [X1, y0, Zf], [U(px0), V(fold)], [U(px1), V(fold)], [U(px0), V(py1)], [U(px1), V(py1)], 1);
   // tapa: en una placa fina, la fila de arriba del dibujo; si no, la parte de arriba del sprite
   const t0 = py0, t1 = f.thin ? py0 + 1 : Math.max(fold, py0 + 1);
-  quad([X0, h, Zb], [X1, h, Zb], [X0, h, Zf], [X1, h, Zf], [U(px0), V(t0)], [U(px1), V(t0)], [U(px0), V(t1)], [U(px1), V(t1)], 1.06);
+  quad([X0, y1, Zb], [X1, y1, Zb], [X0, y1, Zf], [X1, y1, Zf], [U(px0), V(t0)], [U(px1), V(t0)], [U(px0), V(t1)], [U(px1), V(t1)], 1.06);
   // costados: repiten la columna del borde del frente
   const sl = [U(px0), U(Math.min(px1, px0 + 1))], sr = [U(Math.max(px0, px1 - 1)), U(px1)];
-  quad([X0, h, Zb], [X0, h, Zf], [X0, 0, Zb], [X0, 0, Zf], [sl[0], V(fold)], [sl[1], V(fold)], [sl[0], V(py1)], [sl[1], V(py1)], 0.78);
-  quad([X1, h, Zf], [X1, h, Zb], [X1, 0, Zf], [X1, 0, Zb], [sr[0], V(fold)], [sr[1], V(fold)], [sr[0], V(py1)], [sr[1], V(py1)], 0.78);
+  quad([X0, y1, Zb], [X0, y1, Zf], [X0, y0, Zb], [X0, y0, Zf], [sl[0], V(fold)], [sl[1], V(fold)], [sl[0], V(py1)], [sl[1], V(py1)], 0.78);
+  quad([X1, y1, Zf], [X1, y1, Zb], [X1, y0, Zf], [X1, y0, Zb], [sr[0], V(fold)], [sr[1], V(fold)], [sr[0], V(py1)], [sr[1], V(py1)], 0.78);
   // fondo (afuera la cámara puede verlo de lejos)
-  quad([X1, h, Zb], [X0, h, Zb], [X1, 0, Zb], [X0, 0, Zb], [U(px0), V(fold)], [U(px1), V(fold)], [U(px0), V(py1)], [U(px1), V(py1)], 0.7);
+  quad([X1, y1, Zb], [X0, y1, Zb], [X1, y0, Zb], [X0, y0, Zb], [U(px0), V(fold)], [U(px1), V(fold)], [U(px0), V(py1)], [U(px1), V(py1)], 0.7);
 }
 
 /**
@@ -467,6 +600,7 @@ function railRun(tg: TexGeo, r: Rect, cv: HTMLCanvasElement, tx: number, ty: num
     tg.tri([b, c, e], [ub, uc, ue], k);
   };
   const cx = tx + 0.5, cz = ty + 0.5;
+  const y0 = LIFT, y1 = LIFT + h;
   // media placa entre a y b (en casilleros) a lo largo de x o de z, con las columnas c0..c1 del dibujo
   const half = (alongX: boolean, c0: number, c1: number) => {
     c0 = Math.max(c0, px0); c1 = Math.min(c1, px1);
@@ -475,19 +609,19 @@ function railRun(tg: TexGeo, r: Rect, cv: HTMLCanvasElement, tx: number, ty: num
     const T = V(py0), B = V(py1), tA = U(c0), tB = U(c1), top0 = V(py0), top1 = V(py0 + 1);
     if (alongX) {
       const X0 = tx + a, X1 = tx + b, Zf = cz + d / 2, Zb = cz - d / 2;
-      quad([X0, h, Zf], [X1, h, Zf], [X0, 0, Zf], [X1, 0, Zf], [tA, T], [tB, T], [tA, B], [tB, B], 1);
-      quad([X1, h, Zb], [X0, h, Zb], [X1, 0, Zb], [X0, 0, Zb], [tB, T], [tA, T], [tB, B], [tA, B], 0.7);
-      quad([X0, h, Zb], [X1, h, Zb], [X0, h, Zf], [X1, h, Zf], [tA, top0], [tB, top0], [tA, top1], [tB, top1], 1.06);
+      quad([X0, y1, Zf], [X1, y1, Zf], [X0, y0, Zf], [X1, y0, Zf], [tA, T], [tB, T], [tA, B], [tB, B], 1);
+      quad([X1, y1, Zb], [X0, y1, Zb], [X1, y0, Zb], [X0, y0, Zb], [tB, T], [tA, T], [tB, B], [tA, B], 0.7);
+      quad([X0, y1, Zb], [X1, y1, Zb], [X0, y1, Zf], [X1, y1, Zf], [tA, top0], [tB, top0], [tA, top1], [tB, top1], 1.06);
     } else {
       // de costado va una sola placa en el medio (el material es de dos caras): con dos, los travesaños de una
       // cara se cruzaban con los de la otra y el tramo parecía un enrejado
       const Z0 = ty + a, Z1 = ty + b;
-      quad([cx, h, Z1], [cx, h, Z0], [cx, 0, Z1], [cx, 0, Z0], [tB, T], [tA, T], [tB, B], [tA, B], 0.86);
+      quad([cx, y1, Z1], [cx, y1, Z0], [cx, y0, Z1], [cx, y0, Z0], [tB, T], [tA, T], [tB, B], [tA, B], 0.86);
       // los postes del dibujo, con cuerpo, para que se lean como postes y no como rayas
       for (const pc of posts) if (pc >= c0 && pc + 2 <= c1) post(cx, ty + (pc + 1) / 16, pc, h);
       // y los travesaños con un poco de grosor, que de costado una placa sola casi no se ve
       for (const [r0, r1] of rails) {
-        const yT = h * (py1 - r0) / (py1 - py0), yB = h * (py1 - r1) / (py1 - py0), w = 0.05;
+        const yT = y0 + h * (py1 - r0) / (py1 - py0), yB = y0 + h * (py1 - r1) / (py1 - py0), w = 0.05;
         const su = U(Math.max(c0, Math.min(c1 - 1, 6))), sv0 = V(r0), sv1 = V(r1);
         quad([cx + w, yT, Z1], [cx + w, yT, Z0], [cx + w, yB, Z1], [cx + w, yB, Z0], [su, sv0], [su, sv0], [su, sv1], [su, sv1], 0.86);
         quad([cx - w, yT, Z0], [cx - w, yT, Z1], [cx - w, yB, Z0], [cx - w, yB, Z1], [su, sv0], [su, sv0], [su, sv1], [su, sv1], 0.86);
@@ -498,13 +632,13 @@ function railRun(tg: TexGeo, r: Rect, cv: HTMLCanvasElement, tx: number, ty: num
   const posts = postColumns(cv, bb);
   const rails = posts.length ? railRows(cv) : [];
   const post = (x: number, z: number, pc: number, ph: number) => {
-    const w = 0.13, X0 = x - w / 2, X1 = x + w / 2, Z0 = z - w / 2, Z1 = z + w / 2;
+    const w = 0.13, X0 = x - w / 2, X1 = x + w / 2, Z0 = z - w / 2, Z1 = z + w / 2, pyTop = y0 + ph;
     const sA = U(pc), sB = U(pc + 2), T = V(py0), B = V(py1);
-    quad([X0, ph, Z1], [X1, ph, Z1], [X0, 0, Z1], [X1, 0, Z1], [sA, T], [sB, T], [sA, B], [sB, B], 1);
-    quad([X1, ph, Z0], [X0, ph, Z0], [X1, 0, Z0], [X0, 0, Z0], [sA, T], [sB, T], [sA, B], [sB, B], 0.7);
-    quad([X1, ph, Z1], [X1, ph, Z0], [X1, 0, Z1], [X1, 0, Z0], [sA, T], [sB, T], [sA, B], [sB, B], 0.86);
-    quad([X0, ph, Z0], [X0, ph, Z1], [X0, 0, Z0], [X0, 0, Z1], [sA, T], [sB, T], [sA, B], [sB, B], 0.86);
-    quad([X0, ph, Z0], [X1, ph, Z0], [X0, ph, Z1], [X1, ph, Z1], [sA, T], [sB, T], [sA, T], [sB, T], 1.06);
+    quad([X0, pyTop, Z1], [X1, pyTop, Z1], [X0, y0, Z1], [X1, y0, Z1], [sA, T], [sB, T], [sA, B], [sB, B], 1);
+    quad([X1, pyTop, Z0], [X0, pyTop, Z0], [X1, y0, Z0], [X0, y0, Z0], [sA, T], [sB, T], [sA, B], [sB, B], 0.7);
+    quad([X1, pyTop, Z1], [X1, pyTop, Z0], [X1, y0, Z1], [X1, y0, Z0], [sA, T], [sB, T], [sA, B], [sB, B], 0.86);
+    quad([X0, pyTop, Z0], [X0, pyTop, Z1], [X0, y0, Z0], [X0, y0, Z1], [sA, T], [sB, T], [sA, B], [sB, B], 0.86);
+    quad([X0, pyTop, Z0], [X1, pyTop, Z0], [X0, pyTop, Z1], [X1, pyTop, Z1], [sA, T], [sB, T], [sA, T], [sB, T], 1.06);
   };
   if (nb.w) half(true, 0, 8);
   if (nb.e) half(true, 8, 16);
@@ -567,6 +701,8 @@ interface WorldView {
   fishing: Fishing3D | null;
   /** niebla: 'machine' (máquina del PP encendida, densa), 'story' (Cabo Polonio / Quebrada sin despejar), 'weather' (clima) */
   fog: 'machine' | 'story' | 'weather' | null;
+  /** clima exterior actual para oscurecimiento, lluvia 3D y partículas */
+  weather?: 'clear' | 'rain' | 'storm' | 'fog';
   entityPos: (e: any) => { x: number; y: number };
   tileAt: (x: number, y: number) => string | null;
 }
@@ -672,12 +808,22 @@ function build(v: WorldView) {
   const W = m.w, H = m.h;
   const theme = m.theme ?? null;
   const parts: THREE.BufferGeometry[] = [];
+  const windParts: THREE.BufferGeometry[] = [];
+  const metalParts: THREE.BufferGeometry[] = [];
+  const glassParts: THREE.BufferGeometry[] = [];
   const glow: THREE.BufferGeometry[] = [];
+  const waterfallGeo: THREE.BufferGeometry[] = [];
+  const foamGeo: THREE.BufferGeometry[] = [];
   const atlas = new Atlas();
   const tg = new TexGeo();
   const fg = new TexGeo(); // muebles: su dibujo recortado (con transparencia)
   const sprites: { c: string; x: number; y: number; lift: number }[] = [];
   lampSpots = [];
+  lampHalos = [];
+  spinners = [];
+  flames = [];
+  const pendingSpinners: { x: number; y: number; z: number; obj: THREE.Object3D; speed: number }[] = [];
+  const pendingFlames: { x: number; y: number; z: number; obj: THREE.Object3D; phase: number }[] = [];
   const ch = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? null : tiles[y][x]);
   const isWater = (x, y) => { const c = ch(x, y); return c != null && kindOf(c) === 'water'; };
   // Suelo: una grilla de vértices con relieve leve; las orillas bajan hacia el agua.
@@ -786,13 +932,15 @@ function build(v: WorldView) {
   const waterGeo: THREE.BufferGeometry[] = [];
   // Edificios afuera: cada columna de techo + fachada se arma como una casa 3D con su propio pixel art
   // (fachada vertical con puerta, ventanas, cruz de la policlínica o emblema del gimnasio; techo a dos aguas).
-  const bld = m.indoor ? new Set<number>() : buildBuildings(m, tiles, theme, parts, groundColor);
+  const bld = m.indoor ? new Set<number>() : buildBuildings(m, tiles, theme, parts, groundColor, lev);
   // Objetos low-poly (props-3d.ts) en lugar del cartel pixel art. Si el tema del mapa redibuja ese tile como otra
   // cosa (la N de los gimnasios no es una maceta), queda el cartel.
   const propCtx: Omit<PropCtx, 'x' | 'y'> = {
-    parts, glow, water: waterGeo, ch, facadeH: FACADE_H,
+    parts, wind: windParts, metal: metalParts, glass: glassParts, glow, water: waterGeo, ch, facadeH: FACADE_H,
     bldBelow: (x, y) => { let n = 0; while (isBld(tiles, W, H, x, y + 1 + n)) n++; return n; },
-    lamp: (x, y, z, color, always) => { lampSpots.push({ x, y, z, color, always }); },
+    lamp: (x, y, z, color, always) => { lampSpots.push({ x, y: y + LIFT, z, color, always }); },
+    spinner: (x, y, z, obj, speed = 1.6) => { pendingSpinners.push({ x, y: y + LIFT, z, obj, speed }); },
+    flame: (x, y, z, obj) => { pendingFlames.push({ x, y: y + LIFT, z, obj, phase: x * 2.3 + z * 1.7 }); },
   };
   const lowPoly = (c: string, x: number, y: number) => {
     const gen = PROPS_3D[c];
@@ -827,16 +975,38 @@ function build(v: WorldView) {
         q.rotateX(-Math.PI / 2);
         q.translate(cx, -0.12, cz);
         waterGeo.push(q);
+        // Animated shoreline foam strips where water touches dry land
+        if (!m.indoor && c !== 'Ϡ') {
+          const addFoam = (fx: number, fz: number, fw: number, fd: number) => {
+            const fg2 = new THREE.PlaneGeometry(fw, fd);
+            fg2.rotateX(-Math.PI / 2);
+            fg2.translate(fx, -0.095, fz);
+            foamGeo.push(fg2);
+          };
+          if (y > 0 && !isWater(x, y - 1)) addFoam(cx, y + 0.1, 0.96, 0.18);
+          if (y + 1 < H && !isWater(x, y + 1)) addFoam(cx, y + 0.9, 0.96, 0.18);
+          if (x > 0 && !isWater(x - 1, y)) addFoam(x + 0.1, cz, 0.18, 0.96);
+          if (x + 1 < W && !isWater(x + 1, y)) addFoam(x + 0.9, cz, 0.18, 0.96);
+        }
         if (c === 'զ') for (let i = 0; i < 4; i++) { // espuma al pie del vertedero
-          const fg = new THREE.IcosahedronGeometry(0.12 + rnd(x, y, i) * 0.1, 0); fg.scale(1, 0.35, 1);
-          parts.push(paint(at(fg, x + 0.15 + rnd(x, y, i + 4) * 0.7, -0.06, y + 0.15 + rnd(x, y, i + 8) * 0.7, rnd(x, y, i) * 6), new THREE.Color(0xf4fbff), 0.04, i));
+          const fg2 = new THREE.IcosahedronGeometry(0.12 + rnd(x, y, i) * 0.1, 0); fg2.scale(1, 0.35, 1);
+          parts.push(paint(at(fg2, x + 0.15 + rnd(x, y, i + 4) * 0.7, -0.06, y + 0.15 + rnd(x, y, i + 8) * 0.7, rnd(x, y, i) * 6), new THREE.Color(0xf4fbff), 0.04, i));
         }
         if (c === 'Ӥ') parts.push(paint(at(new THREE.DodecahedronGeometry(0.32, 0), cx, -0.05, cz, x), new THREE.Color(0x7a7a84), 0.1, x));
         if (c === 'Ӣ') {
           parts.push(paint(at(new THREE.CylinderGeometry(0.14, 0.18, 0.5, 6), cx, 0.1, cz), new THREE.Color(0xe0263a), 0.05, x));
           glow.push(paint(at(new THREE.SphereGeometry(0.07, 6, 4), cx, 0.42, cz), new THREE.Color(0xfff0a0), 0));
+          lampSpots.push({ x: cx, y: 0.5, z: cz, color: 0xffe880, always: false });
         }
-        if (c === 'Ϡ') parts.push(paint(at(box(1, 1.4, 0.3), cx, 0.5, y + 0.15), new THREE.Color(0xbfe4ff), 0.15, x));
+        if (c === 'Ϡ') {
+          const wf = box(1, 1.4, 0.32);
+          wf.translate(cx, LIFT + 0.5, y + 0.16);
+          waterfallGeo.push(wf);
+          for (let i = 0; i < 3; i++) {
+            const sp = new THREE.IcosahedronGeometry(0.14 + rnd(x, y, i) * 0.08, 0); sp.scale(1.2, 0.45, 1);
+            parts.push(paint(at(sp, x + 0.2 + i * 0.3, -0.04, y + 0.44, i), new THREE.Color(0xeaf6ff), 0.04, i));
+          }
+        }
         break;
       }
       case 'tree': {
@@ -851,7 +1021,7 @@ function build(v: WorldView) {
         for (const q of g.slice(1)) { q.computeBoundingBox(); const bb = q.boundingBox!; tg.add(q, r, 'front', { x0: bb.min.x, y0: bb.min.y, z0: bb.min.z, w: bb.max.x - bb.min.x, h: bb.max.y - bb.min.y, d: bb.max.z - bb.min.z }, [0.35, 1], x + y); }
         break;
       }
-      case 'palm': palm(parts, cx, cz, new THREE.Color(0x4aa83a), new THREE.Color(0x9a6a3a), h0); break;
+      case 'palm': palm(parts, cx, cz, new THREE.Color(0x4aa83a), new THREE.Color(0x9a6a3a), h0, windParts); break;
       case 'bush': {
         const [a] = colors();
         const r = atlas.rect(objKey, () => tileWithoutGround(c, 0, theme), a);
@@ -927,14 +1097,14 @@ function build(v: WorldView) {
         const bb = cv && opaqueBox(`${theme}|${c}`, cv);
         if (f && bb) { placeFurn(fg, atlas.rect(`o|${theme}|${c}`, () => cv), cv, x, y, bb, f, c, ch); break; }
         if (!lowPoly(c, x, y)) sprites.push({ c, x, y, lift: LIFT });
-        if (k === 'lamp') lampSpots.push({ x: cx, y: 0.85, z: y + 0.9, color: 0xffd890, always: false });
+        if (k === 'lamp') lampSpots.push({ x: cx, y: LIFT + 1.38, z: y + 0.65, color: 0xffd890, always: false });
         break;
       }
       case 'grass': {
         const base = groundColor(x, y);
         for (let i = 0; i < 5; i++) {
           const g = new THREE.ConeGeometry(0.1, 0.38 + rnd(x, y, i) * 0.15, 3);
-          parts.push(paint(at(g, x + 0.15 + rnd(x, y, i + 10) * 0.7, 0.18, y + 0.15 + rnd(x, y, i + 20) * 0.7, rnd(x, y, i) * 3), base.clone().multiplyScalar(0.8 + rnd(x, y, i + 30) * 0.3), 0.08, i));
+          windParts.push(paintWind(at(g, x + 0.15 + rnd(x, y, i + 10) * 0.7, 0.18, y + 0.15 + rnd(x, y, i + 20) * 0.7, rnd(x, y, i) * 3), base.clone().multiplyScalar(0.8 + rnd(x, y, i + 30) * 0.3), 0.08, i, LIFT));
         }
         break;
       }
@@ -944,10 +1114,10 @@ function build(v: WorldView) {
         for (let i = 0; i < 5; i++) {
           const fx = x + 0.14 + rnd(x, y, i) * 0.72, fz = y + 0.14 + rnd(x, y, i + 9) * 0.72;
           const h = 0.18 + rnd(x, y, i + 4) * 0.14;
-          parts.push(paint(at(new THREE.CylinderGeometry(0.012, 0.016, h, 4), fx, h / 2, fz), new THREE.Color(0x3a8a30), 0.05, i));
-          parts.push(paint(at(new THREE.ConeGeometry(0.035, 0.09, 3).rotateZ(1.1), fx + 0.03, h * 0.4, fz, rnd(x, y, i + 7) * 6), new THREE.Color(0x4aa03a), 0.05, i));
-          parts.push(paint(at(new THREE.CylinderGeometry(0.085, 0.06, 0.035, 5).rotateX(0.5), fx, h + 0.015, fz, rnd(x, y, i + 3) * 6), new THREE.Color(pal[(x * 3 + y + i) % 5]), 0.06, i));
-          parts.push(paint(at(new THREE.OctahedronGeometry(0.03, 0), fx, h + 0.045, fz + 0.01), new THREE.Color(0xf8c830), 0, i));
+          windParts.push(paintWind(at(new THREE.CylinderGeometry(0.012, 0.016, h, 4), fx, h / 2, fz), new THREE.Color(0x3a8a30), 0.05, i, LIFT));
+          windParts.push(paintWind(at(new THREE.ConeGeometry(0.035, 0.09, 3).rotateZ(1.1), fx + 0.03, h * 0.4, fz, rnd(x, y, i + 7) * 6), new THREE.Color(0x4aa03a), 0.05, i, LIFT));
+          windParts.push(paintWind(at(new THREE.CylinderGeometry(0.085, 0.06, 0.035, 5).rotateX(0.5), fx, h + 0.015, fz, rnd(x, y, i + 3) * 6), new THREE.Color(pal[(x * 3 + y + i) % 5]), 0.06, i, LIFT));
+          windParts.push(paintWind(at(new THREE.OctahedronGeometry(0.03, 0), fx, h + 0.045, fz + 0.01), new THREE.Color(0xf8c830), 0, i, LIFT));
         }
         break;
       }
@@ -965,7 +1135,7 @@ function build(v: WorldView) {
         const bb = cv && opaqueBox(`${theme}|${c}`, cv);
         if (f && bb) { placeFurn(fg, atlas.rect(`o|${theme}|${c}`, () => cv), cv, x, y, bb, f, c, ch); break; }
         if (!lowPoly(c, x, y)) sprites.push({ c, x, y, lift: LIFT });
-        if (c === 'П') lampSpots.push({ x: cx, y: 0.6, z: y + 0.8, color: 0xff9a40, always: true });
+        if (c === 'П') lampSpots.push({ x: cx, y: LIFT + 0.55, z: y + 0.6, color: 0xff9a40, always: true });
         break;
       }
       case 'ground': if (!furn3D(c, x, y)) lowPoly(c, x, y); break; // girasoles, totoras, paja brava, piedritas (sin su dibujo 2D en el suelo: has3D)
@@ -1085,6 +1255,71 @@ function build(v: WorldView) {
     mesh.receiveShadow = true;
     staticGroup.add(mesh);
   }
+  if (windParts.length) {
+    const wGeo = mergeGeometries(windParts.map((p) => {
+      const q = p.index ? p.toNonIndexed() : p;
+      for (const k of Object.keys(q.attributes)) if (k !== 'position' && k !== 'color' && k !== 'aWind') q.deleteAttribute(k);
+      if (!q.attributes.aWind) q.setAttribute('aWind', new THREE.BufferAttribute(new Float32Array(q.attributes.position.count).fill(0.4), 1));
+      return q;
+    }), false);
+    wGeo.computeVertexNormals();
+    const wMat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.88, metalness: 0 });
+    wMat.onBeforeCompile = (sh) => {
+      sh.uniforms.uWindTime = windTime;
+      sh.vertexShader = 'uniform float uWindTime;\nattribute float aWind;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        vec4 wwp = modelMatrix * vec4(transformed, 1.0);
+        float sw = sin(wwp.x * 1.15 + wwp.z * 0.85 + uWindTime * 2.1) * 0.055 + cos(wwp.z * 1.7 + uWindTime * 1.4) * 0.02;
+        transformed.x += sw * aWind;
+        transformed.z += sw * 0.45 * aWind;`);
+    };
+    const wMesh = new THREE.Mesh(wGeo, wMat);
+    wMesh.castShadow = true;
+    wMesh.receiveShadow = true;
+    staticGroup.add(wMesh);
+    staticTex.push(wMesh);
+  }
+  if (metalParts.length) {
+    const mGeo = mergeGeometries(metalParts.map((p) => (p.index ? p.toNonIndexed() : p)).map(onlyPosColor), false);
+    mGeo.computeVertexNormals();
+    const mMat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.34, metalness: 0.62 });
+    const mMesh = new THREE.Mesh(mGeo, mMat);
+    mMesh.castShadow = true;
+    mMesh.receiveShadow = true;
+    staticGroup.add(mMesh);
+    staticTex.push(mMesh);
+  }
+  if (glassParts.length) {
+    const gGeo = mergeGeometries(glassParts.map((p) => (p.index ? p.toNonIndexed() : p)).map(onlyPosColor), false);
+    gGeo.computeVertexNormals();
+    const gMat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.14, metalness: 0.18, transparent: true, opacity: 0.72 });
+    const gMesh = new THREE.Mesh(gGeo, gMat);
+    gMesh.receiveShadow = true;
+    staticGroup.add(gMesh);
+    staticTex.push(gMesh);
+  }
+  for (const sp of pendingSpinners) {
+    sp.obj.position.set(sp.x, sp.y, sp.z);
+    staticGroup.add(sp.obj);
+    spinners.push({ obj: sp.obj, speed: sp.speed });
+  }
+  for (const fl of pendingFlames) {
+    fl.obj.position.set(fl.x, fl.y, fl.z);
+    staticGroup.add(fl.obj);
+    flames.push({ obj: fl.obj, baseY: fl.y, phase: fl.phase });
+  }
+  // Soft additive light halos for streetlamps, campfires, lighthouses, crystals and magma
+  const hTex = haloTexture();
+  for (const l of lampSpots) {
+    const sm = new THREE.SpriteMaterial({ map: hTex, color: l.color, transparent: true, opacity: l.always ? 0.62 : 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const sp = new THREE.Sprite(sm);
+    const sz = l.always ? 1.55 : 2.1;
+    sp.position.set(l.x, l.y, l.z);
+    sp.scale.set(sz, sz, 1);
+    sp.renderOrder = 3;
+    staticGroup.add(sp);
+    staticTex.push(sp as any);
+    lampHalos.push({ sprite: sp, always: l.always, base: sz, phase: l.x * 3.1 + l.z * 2.3 });
+  }
   const texMesh = tg.mesh(atlas);
   staticGroup.add(texMesh);
   staticTex.push(texMesh);
@@ -1094,21 +1329,64 @@ function build(v: WorldView) {
     staticTex.push(fm);
   }
   if (glow.length) {
-    const gm = new THREE.Mesh(mergeGeometries(glow.map((p) => (p.index ? p.toNonIndexed() : p)).map(onlyPosColor), false), new THREE.MeshBasicMaterial({ vertexColors: true }));
+    const gm = new THREE.Mesh(mergeGeometries(glow.map((p) => (p.index ? p.toNonIndexed() : p)).map(onlyPosColor), false), new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }));
     staticGroup.add(gm);
+    staticTex.push(gm);
   }
   if (waterGeo.length) {
     const wg = mergeGeometries(waterGeo.map((p) => { const q = p.toNonIndexed(); q.deleteAttribute('uv'); q.deleteAttribute('normal'); return q; }), false);
-    waterMat = new THREE.MeshStandardMaterial({ color: 0x4aa8e8, transparent: true, opacity: 0.78, roughness: 0.25, metalness: 0.1, flatShading: true });
+    const waterCol = theme === 'arena' ? 0x2d8fd6 : theme === 'colorada' || theme === 'seca' ? 0x4b93b8 : 0x42a2e2;
+    waterMat = new THREE.MeshStandardMaterial({ color: waterCol, transparent: true, opacity: 0.8, roughness: 0.18, metalness: 0.16, flatShading: true });
     waterMat.onBeforeCompile = (sh) => {
       sh.uniforms.uTime = waterTime;
-      sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      sh.vertexShader = 'uniform float uTime;\nvarying vec3 vWaterW;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
         vec4 wp = modelMatrix * vec4(transformed, 1.0);
-        transformed.y += sin(wp.x * 2.3 + uTime * 1.7) * 0.035 + cos(wp.z * 2.9 + uTime * 1.3) * 0.035;`);
+        float wv = sin(wp.x * 2.3 + uTime * 1.7) * 0.036 + cos(wp.z * 2.9 + uTime * 1.3) * 0.036;
+        transformed.y += wv;
+        vWaterW = vec3(wp.x, wv, wp.z);`);
+      sh.fragmentShader = 'uniform float uTime;\nvarying vec3 vWaterW;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `
+        float crest = smoothstep(0.042, 0.072, vWaterW.y);
+        float glint = smoothstep(0.86, 0.99, sin(vWaterW.x * 5.2 + uTime * 2.4) * cos(vWaterW.z * 4.7 - uTime * 1.9));
+        gl_FragColor.rgb += vec3(0.22, 0.28, 0.32) * crest + vec3(0.35, 0.38, 0.42) * glint;
+        #include <dithering_fragment>`);
     };
     const wm = new THREE.Mesh(wg, waterMat);
     wm.receiveShadow = true;
     staticGroup.add(wm);
+    staticTex.push(wm);
+  }
+  if (foamGeo.length) {
+    const fgm = mergeGeometries(foamGeo.map((p) => p.toNonIndexed()), false);
+    const fMat = new THREE.MeshBasicMaterial({ color: 0xeef8ff, transparent: true, opacity: 0.48, depthWrite: false });
+    fMat.onBeforeCompile = (sh) => {
+      sh.uniforms.uTime = waterTime;
+      sh.vertexShader = 'uniform float uTime;\nvarying vec2 vFoamW;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        vec4 fwp = modelMatrix * vec4(transformed, 1.0);
+        transformed.y += sin(fwp.x * 2.1 + fwp.z * 1.9 + uTime * 1.8) * 0.025;
+        vFoamW = fwp.xz;`);
+      sh.fragmentShader = 'uniform float uTime;\nvarying vec2 vFoamW;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );', `
+        float lap = 0.55 + 0.45 * sin(uTime * 2.2 + vFoamW.x * 1.7 + vFoamW.y * 1.3);
+        vec4 diffuseColor = vec4( diffuse, opacity * lap );`);
+    };
+    const fm2 = new THREE.Mesh(fgm, fMat);
+    fm2.renderOrder = 1;
+    staticGroup.add(fm2);
+    staticTex.push(fm2);
+  }
+  if (waterfallGeo.length) {
+    const wfg = mergeGeometries(waterfallGeo.map((p) => p.toNonIndexed()), false);
+    const wfMat = new THREE.MeshStandardMaterial({ color: 0x9cd8ff, transparent: true, opacity: 0.88, roughness: 0.25, flatShading: true });
+    wfMat.onBeforeCompile = (sh) => {
+      sh.uniforms.uTime = waterTime;
+      sh.vertexShader = 'varying vec3 vWfPos;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWfPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = 'uniform float uTime;\nvarying vec3 vWfPos;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `
+        float band = smoothstep(0.35, 0.85, sin(vWfPos.y * 9.0 + uTime * 7.5 + sin(vWfPos.x * 6.0) * 1.5));
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.92, 0.98, 1.0), band * 0.55);
+        #include <dithering_fragment>`);
+    };
+    const wfm = new THREE.Mesh(wfg, wfMat);
+    staticGroup.add(wfm);
+    staticTex.push(wfm);
   }
   // Más allá del borde del mapa: el fondo del barranco, oscuro, que se pierde en la bruma.
   if (!m.indoor) {
@@ -1254,7 +1532,7 @@ function radioMast(parts: THREE.BufferGeometry[], x: number, y0: number, z: numb
   parts.push(paint(at(new THREE.CylinderGeometry(0.008, 0.008, 0.6, 3), x, y0 + H + 0.3, z), new THREE.Color(0xc8c8c8), 0, 3));
   parts.push(paint(at(new THREE.SphereGeometry(0.05, 6, 4), x, y0 + H + 0.62, z), new THREE.Color(0xff3a2a), 0, 4));
 }
-function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeometry[], groundColor: (x: number, y: number) => THREE.Color) {
+function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeometry[], groundColor: (x: number, y: number) => THREE.Color, lev: (x: number, y: number) => number) {
   const W = m.w, H = m.h;
   const used = new Set<number>();
   // atlas con los tiles de edificio que usa este mapa
@@ -1311,6 +1589,8 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
   const EAVE = 0.16; // alero: el techo sobresale de la fachada
   for (let x = 0; x < W; x++) for (const sg of colSegs[x]) {
       const { y0, y1, F } = sg;
+      const bLift = m.elev ? lev(x, y1) * LEVEL_H : 0;
+      LIFT = bLift;
       const R = y1 - y0 + 1 - F;
       for (let yy = y0; yy <= y1; yy++) used.add(yy * W + x);
       const front = y1 + 1, back = y0;
@@ -1322,7 +1602,7 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
       // fachada: una cara por fila, de abajo hacia arriba
       for (let i = 0; i < F; i++) {
         const c = tiles[y1 - i][x];
-        quad([x0, (i + 1) * FACADE_H, front], [x1, (i + 1) * FACADE_H, front], [x1, i * FACADE_H, front], [x0, i * FACADE_H, front], cellOf(c));
+        quad([x0, bLift + (i + 1) * FACADE_H, front], [x1, bLift + (i + 1) * FACADE_H, front], [x1, bLift + i * FACADE_H, front], [x0, bLift + i * FACADE_H, front], cellOf(c));
       }
       // techo a dos aguas: las filas de techo del 2D van del caballete al alero por la cara de adelante, y repetidas atrás.
       // Un bloque sin filas de techo (fábrica, torre) lleva un techo liso del color de su pared.
@@ -1334,7 +1614,7 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
       for (let i = 0; i < n; i++) {
         const k0 = i / n, k1 = i === n - 1 ? kE : (i + 1) / n;
         const za = zm + half * k0, zb = zm + half * k1;
-        const ha = ridge + (top - ridge) * k0, hb = ridge + (top - ridge) * k1;
+        const ha = bLift + ridge + (top - ridge) * k0, hb = bLift + ridge + (top - ridge) * k1;
         quad([ex0, ha, za], [ex1, ha, za], [ex1, hb, zb], [ex0, hb, zb], cellOf(roofRows[i]));
         const zc = zm - half * k0, zd = zm - half * k1;
         quad([ex1, ha, zc], [ex0, ha, zc], [ex0, hb, zd], [ex1, hb, zd], cellOf(roofRows[i]));
@@ -1343,7 +1623,7 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
       const wallCol = avgColor(`f|${theme}|${tiles[y1][x]}`, tileCanvas(tiles[y1][x], 0, theme, false)).clone().multiplyScalar(0.92);
       const gable = (xs: number) => {
         const g = new THREE.BufferGeometry();
-        const P = [[xs, 0, front], [xs, top, front], [xs, ridge, zm], [xs, top, back], [xs, 0, back]];
+        const P = [[xs, bLift, front], [xs, bLift + top, front], [xs, bLift + ridge, zm], [xs, bLift + top, back], [xs, bLift, back]];
         const tri = [[0, 1, 2], [0, 2, 3], [0, 3, 4]];
         const arr: number[] = [];
         for (const t of tri) for (const o of [t, [t[0], t[2], t[1]]]) for (const j of o) arr.push(...P[j]); // las dos caras
@@ -1353,11 +1633,17 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
       if (!left) gable(x0);
       if (!right) gable(x1);
       if (roofRows.includes('Ҡ')) radioMast(parts, x + 0.5, ridge, zm); // la radio: torre de la antena sobre el caballete
+      if (roofRows.includes('Ӡ')) { // Casapueblo: cúpulas blancas mediterráneas
+        const domeCol = new THREE.Color(0xf6f4ee);
+        parts.push(paint(at(new THREE.SphereGeometry(0.46, 8, 6), x + 0.5, ridge + 0.18, zm), domeCol, 0.03, x + y0));
+        if (x % 2 === 0) parts.push(paint(at(new THREE.ConeGeometry(0.18, 0.32, 6), x + 0.5, ridge + 0.68, zm), domeCol, 0.02, x));
+      }
       const bw = box(1, top, 0.02);
       parts.push(paint(at(bw, x + 0.5, top / 2, back + 0.01), wallCol, 0.03, x));
       // escalón de la vereda frente a la fachada
       if (!isBld(tiles, W, H, x, front)) parts.push(paint(at(box(1, 0.06, 0.18), x + 0.5, 0.03, front + 0.09), groundColor(x, Math.min(H - 1, front)).clone().multiplyScalar(0.85), 0.02, x));
   }
+  LIFT = 0;
   if (cells.size) {
     const atlas = document.createElement('canvas');
     atlas.width = atlas.height = 512;
@@ -1425,10 +1711,11 @@ function boardMat(c: HTMLCanvasElement) {
   boardMats.add(m);
   return m;
 }
-/** Luz de los sprites: casi todo es su propio color (fiel al pixel art) y el resto lo pone la luz de la escena. */
-function lightBoards(day: number, dark: boolean) {
+/** Luz de los sprites: casi todo es su propio color (fiel al pixel art) y el resto lo pone la luz y tinte de la escena. */
+function lightBoards(day: number, dark: boolean, tint: THREE.Color) {
   for (const m of boardMats) {
-    m.color.setScalar(dark ? 1.2 : 0.3);
+    m.color.setScalar(dark ? 1.2 : 0.34);
+    m.emissive.copy(tint);
     m.emissiveIntensity = dark ? 0 : day;
   }
 }
@@ -1466,10 +1753,13 @@ function part(geo: THREE.BufferGeometry, color: string | number, x: number, y: n
 }
 
 interface Board { root: THREE.Object3D; mesh: THREE.Mesh | null; mat: THREE.MeshLambertMaterial | null; key: string; w: number; h: number }
-// Sombra redonda bajo los pies (como en el mapa 2D). Un cartel plano que proyecta la sombra del sol cambia de forma con
-// cada paso y se estira de costado; los personajes y criaturas llevan esta en su lugar.
-const blobGeo = new THREE.CircleGeometry(1, 18).rotateX(-Math.PI / 2);
-const blobMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.26, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+// Sombra radial suave bajo los pies (integra el sprite 2D con el suelo 3D sin borde duro).
+const blobGeo = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
+let blobMat: THREE.MeshBasicMaterial | null = null;
+function getBlobMat() {
+  if (!blobMat) blobMat = new THREE.MeshBasicMaterial({ map: softBlobTexture(), transparent: true, opacity: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  return blobMat;
+}
 function board(c: HTMLCanvasElement, wTiles: number, tilt = TILT_CHAR, blob = 0): Board {
   const w = wTiles, h = (c.height / c.width) * wTiles;
   const mat = boardMat(c);
@@ -1478,14 +1768,45 @@ function board(c: HTMLCanvasElement, wTiles: number, tilt = TILT_CHAR, blob = 0)
   const root = new THREE.Group();
   root.add(mesh);
   if (blob) {
-    const sh = new THREE.Mesh(blobGeo, blobMat);
-    sh.scale.set(blob, 1, blob * 0.42);
-    sh.position.set(0, 0.07, -0.08);
+    const sh = new THREE.Mesh(blobGeo, getBlobMat());
+    sh.scale.set(blob * 1.15, 1, blob * 0.55);
+    sh.position.set(0, 0.04, -0.06);
     sh.renderOrder = 1;
     root.add(sh);
     root.userData.blob = sh;
+    root.userData.blobR = blob;
   }
   return { root, mesh, mat, key: '', w, h };
+}
+let bikeGroup: THREE.Group | null = null;
+let bikeWheels: THREE.Object3D[] = [];
+function getBikeGroup() {
+  if (bikeGroup) return bikeGroup;
+  bikeGroup = new THREE.Group();
+  const tireMat = new THREE.MeshStandardMaterial({ color: 0x22242e, flatShading: true, roughness: 0.85 });
+  const rimMat = new THREE.MeshStandardMaterial({ color: 0xc8ccd6, flatShading: true, roughness: 0.35, metalness: 0.65 });
+  const frameMat = new THREE.MeshStandardMaterial({ color: 0xd82e36, flatShading: true, roughness: 0.4, metalness: 0.3 });
+  bikeWheels = [];
+  for (const sx of [-0.24, 0.24]) {
+    const w = new THREE.Group();
+    w.position.set(sx, 0.16, 0);
+    const tire = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.028, 5, 10), tireMat);
+    const spoke = new THREE.Mesh(box(0.24, 0.02, 0.02), rimMat);
+    const spoke2 = new THREE.Mesh(box(0.02, 0.24, 0.02), rimMat);
+    w.add(tire, spoke, spoke2);
+    bikeGroup.add(w);
+    bikeWheels.push(w);
+  }
+  const topBar = new THREE.Mesh(box(0.42, 0.038, 0.038), frameMat); topBar.position.set(0, 0.36, 0);
+  const downBar = new THREE.Mesh(box(0.32, 0.036, 0.036), frameMat); downBar.position.set(0.06, 0.25, 0); downBar.rotation.z = 0.6;
+  const seatPost = new THREE.Mesh(box(0.035, 0.26, 0.035), frameMat); seatPost.position.set(-0.14, 0.32, 0);
+  const fork = new THREE.Mesh(box(0.035, 0.28, 0.035), frameMat); fork.position.set(0.2, 0.3, 0); fork.rotation.z = -0.22;
+  const handle = new THREE.Mesh(box(0.035, 0.035, 0.28), rimMat); handle.position.set(0.23, 0.44, 0);
+  const seat = new THREE.Mesh(box(0.13, 0.035, 0.07), tireMat); seat.position.set(-0.15, 0.45, 0);
+  bikeGroup.add(topBar, downBar, seatPost, fork, handle, seat);
+  bikeGroup.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.castShadow = true; });
+  scene.add(bikeGroup);
+  return bikeGroup;
 }
 function setBoardCanvas(b: Board, c: HTMLCanvasElement) {
   if (b.mat && b.mat.map?.image !== c) { const t = texOf(c); b.mat.map = t; b.mat.emissiveMap = t; b.mat.needsUpdate = true; }
@@ -1520,7 +1841,11 @@ function ballCanvas() {
 const boards = new Map<any, Board>();
 let canoeBoard: Board | null = null;
 let emoteSprite: THREE.Sprite | null = null;
-const dropBoard = (b: Board) => { scene.remove(b.root); if (b.mat) { boardMats.delete(b.mat); b.mat.dispose(); } };
+const dropBoard = (b: Board) => {
+  scene.remove(b.root);
+  if (b.mesh && b.mesh.geometry !== objGeo) b.mesh.geometry.dispose();
+  if (b.mat) { boardMats.delete(b.mat); b.mat.dispose(); }
+};
 function boardFor(keyObj: any, key: string, make: () => Board) {
   let b = boards.get(keyObj);
   if (!b || b.key !== key) {
@@ -1563,6 +1888,15 @@ export function drawWorld3D(v: WorldView, t: number) {
     camReady = false;
   }
   waterTime.value = t / 1000;
+  windTime.value = t / 1000;
+  const wx = v.weather ?? 'clear';
+  const windBoost = wx === 'storm' ? 2.4 : wx === 'rain' ? 1.5 : 1;
+  for (const sp of spinners) sp.obj.rotation.z = -(t / 1000) * sp.speed * windBoost;
+  for (const fl of flames) {
+    const f = 0.88 + 0.16 * Math.sin(t / 95 + fl.phase) + 0.07 * Math.cos(t / 55 + fl.phase * 1.7);
+    fl.obj.scale.set(0.95 + (1 - f) * 0.25, f, 0.95 + (1 - f) * 0.25);
+    fl.obj.position.y = fl.baseY;
+  }
   for (const f of furrows) f.mesh.visible = v.tileAt(f.x, f.y) === FURROW;
   for (const f of cranePlats) { const c = v.tileAt(f.x, f.y); f.mesh.visible = c === CRANE_DOCK || c === CRANE_MOVING; }
   if (tollRoof) {
@@ -1612,6 +1946,16 @@ export function drawWorld3D(v: WorldView, t: number) {
     canoeBoard.root.position.set(pb.root.position.x, -0.12 + bob, pb.root.position.z + 0.05);
     pb.root.position.y = 0.05 + bob;
   } else if (canoeBoard) canoeBoard.root.visible = false;
+  // Bicicleta 3D bajo el jugador cuando anda en bici
+  if (v.bike && !inCanoe) {
+    const bg = getBikeGroup();
+    bg.visible = true;
+    const bob = p.moving ? Math.abs(Math.sin(t / 70)) * 0.03 : 0;
+    bg.position.set(pb.root.position.x, pb.root.position.y + bob, pb.root.position.z + 0.02);
+    bg.rotation.y = p.dir === 'right' ? 0 : p.dir === 'left' ? Math.PI : p.dir === 'up' ? Math.PI / 2 : -Math.PI / 2;
+    if (p.moving) for (const w of bikeWheels) w.rotation.z -= 0.28;
+    pb.root.position.y += 0.24 + bob;
+  } else if (bikeGroup) bikeGroup.visible = false;
   for (const n of v.npcs) {
     if (!n.visible) continue;
     const look = n.def.look;
@@ -1699,35 +2043,122 @@ export function drawWorld3D(v: WorldView, t: number) {
     emoteSprite.position.set(ep.x / T + 0.5, 1.55, ep.y / T + 0.5);
   } else if (emoteSprite) emoteSprite.visible = false;
 
-  // ---- luz del día
+  // ---- luz del día, arco solar y atmósfera
   const cave = !m.indoor && (m.theme === 'cueva' || !!m.dark); // las cuevas siempre están oscuras, sea la hora que sea
   const hr = cave ? 0 : skyHour();
-  const night = hr >= 20 || hr < 5.5 ? 1 : hr >= 18 ? (hr - 18) / 2 * 0.6 : hr < 7.5 ? 0.35 * (7.5 - hr) / 2 : 0;
-  const dusk = hr >= 17 && hr < 20 ? 1 - Math.abs(hr - 18.5) / 1.5 : hr >= 5.5 && hr < 8 ? 1 - Math.abs(hr - 6.5) / 1.5 : 0;
+  // Curvas suaves de amanecer, atardecer y noche (sin saltos bruscos)
+  const night = cave ? 1 : (1 - smoothstep(5.0, 7.6, hr)) + smoothstep(18.6, 21.0, hr);
+  const dusk = cave ? 0 : Math.max(
+    smoothstep(5.2, 6.7, hr) * (1 - smoothstep(6.7, 8.6, hr)),
+    smoothstep(16.8, 18.6, hr) * (1 - smoothstep(18.6, 20.5, hr)),
+  );
+  const rainDim = !m.indoor && !cave && (wx === 'rain' || wx === 'storm') ? (wx === 'storm' ? 0.55 : 0.35) : 0;
   const dark = !!m.dark && !v.lit;
-  const sky = new THREE.Color(0x8ecdf4).lerp(new THREE.Color(0xf2a070), Math.max(0, dusk) * 0.7).lerp(new THREE.Color(0x10183a), night);
+  _sky.copy(_skyDay).lerp(_skyDusk, dusk * 0.8).lerp(_skyRain, rainDim * 0.75).lerp(_skyNight, night);
   const indoor = !!m.indoor;
-  scene.background = indoor || cave ? new THREE.Color(0x0c0c16) : sky;
-  lightBoards(dark ? 0 : indoor ? 0.85 : 0.85 * (1 - night * 0.65) * (1 - Math.max(0, dusk) * 0.1), dark);
-  hemi.intensity = dark ? 0.06 : indoor ? 1.55 : 1.15 - night * 0.8;
-  hemi.color.set(0xcfe8ff).lerp(new THREE.Color(0x6a7ad8), night);
-  sun.intensity = dark ? 0 : indoor ? 1.2 : 2.6 * (1 - night * 0.85);
-  sun.color.set(0xfff2d8).lerp(new THREE.Color(0xff9a50), Math.max(0, dusk) * 0.8).lerp(new THREE.Color(0x8aa0ff), night);
+  scene.background = indoor || cave ? _bgDark : _sky;
+  // Tinte ambiental suave en sprites 2D y fachadas para armonizar con el 3D
+  _spriteTint.copy(_white).lerp(_warmTint, indoor ? 0.06 : dusk * 0.42).lerp(_coolTint, indoor || dark ? 0 : night * 0.45);
+  const spriteDay = dark ? 0 : indoor ? 0.86 : 0.85 * (1 - night * 0.62) * (1 - dusk * 0.08) * (1 - rainDim * 0.14);
+  lightBoards(spriteDay, dark, _spriteTint);
+  // Rebote hemisférico adaptado al bioma del mapa
+  const gCol = indoor ? 0x90806e : cave ? 0x26283a : m.theme === 'arena' ? 0xb49e72 : m.theme === 'ciudad' ? 0x7a808c : m.theme === 'colorada' ? 0x8a5838 : m.theme === 'sierra' ? 0x626a5a : 0x5a7a3a;
+  hemi.groundColor.setHex(gCol);
+  hemi.intensity = dark ? 0.06 : indoor ? 1.55 : (1.18 - night * 0.76) * (1 - rainDim * 0.2);
+  hemi.color.copy(_hemiDay).lerp(_hemiDusk, dusk * 0.65).lerp(_skyRain, rainDim * 0.5).lerp(_hemiNight, night);
+  sun.intensity = dark ? 0 : indoor ? 1.2 : 2.65 * (1 - night * 0.82) * (1 - rainDim * 0.5);
+  sun.color.copy(_sunDay).lerp(_sunDusk, dusk * 0.85).lerp(_sunRain, rainDim * 0.45).lerp(_sunNight, night);
   const px = ppos.x / T + 0.5, pz = ppos.y / T + 0.5;
-  sun.position.set(px - 8, 18, pz + 6);
+  // Arco solar dinámico según hora del día (mañana desde el este, mediodía alto, tarde desde el oeste)
+  const dayT = Math.max(0, Math.min(1, (hr - 6) / 13));
+  const sunAng = (dayT - 0.5) * 1.45;
+  const sunX = indoor ? -6 : night > 0.7 ? -9 : Math.sin(sunAng) * 16;
+  const sunY = indoor ? 18 : night > 0.7 ? 15 : 10 + Math.cos(sunAng) * 11;
+  const sunZ = indoor ? 6 : 6.5 + Math.abs(Math.sin(sunAng)) * 2.5;
+  sun.position.set(px + sunX, sunY, pz + sunZ);
   sun.target.position.set(px, 0, pz);
+  // Estiramiento sutil de sombras radiales de personajes opuesto al sol
+  const shOffX = indoor ? 0 : Math.max(-0.14, Math.min(0.14, -sunX * 0.008));
+  for (const [, b] of boards) {
+    const sh = b.root.userData.blob as THREE.Mesh | undefined;
+    if (sh) sh.position.x = shOffX;
+  }
   playerLamp.position.set(px, 1.4, pz + 0.3);
-  playerLamp.intensity = dark ? 6 : indoor ? 0 : night * 1.5;
-  playerLamp.distance = dark ? 6 : 5;
-  // faroles y fogones más cercanos
-  const lit = lampSpots.filter((l) => l.always || night > 0.3).sort((a, b) => (a.x - px) ** 2 + (a.z - pz) ** 2 - ((b.x - px) ** 2 + (b.z - pz) ** 2));
+  playerLamp.intensity = dark ? 6.5 : indoor ? 0 : night * 1.6;
+  playerLamp.distance = dark ? 6.5 : 5.5;
+  // faroles y fogones más cercanos (sin crear arreglos grandes innecesarios)
+  const activeLamps = lampSpots.filter((l) => l.always || night > 0.25);
+  activeLamps.sort((a, b) => (a.x - px) ** 2 + (a.z - pz) ** 2 - ((b.x - px) ** 2 + (b.z - pz) ** 2));
   lampPool.forEach((l, i) => {
-    const s = lit[i];
+    const s = activeLamps[i];
     if (!s) { l.intensity = 0; return; }
     l.position.set(s.x, s.y, s.z);
-    l.color.set(s.color);
-    l.intensity = (s.always ? 3 : 4 * night) * (0.9 + 0.1 * Math.sin(t / 130 + s.x * 3));
+    l.color.setHex(s.color);
+    l.intensity = (s.always ? 3.2 : 4.2 * night) * (0.9 + 0.1 * Math.sin(t / 130 + s.x * 3));
   });
+  // Halos suaves sobre faroles, fogones, faros y cristales
+  for (const h of lampHalos) {
+    const pulse = 0.92 + 0.08 * Math.sin(t / 160 + h.phase);
+    const op = h.always ? 0.58 * pulse : Math.max(0, (night - 0.18) / 0.82) * 0.52 * pulse;
+    h.sprite.visible = op > 0.02;
+    if (h.sprite.visible) {
+      (h.sprite.material as THREE.SpriteMaterial).opacity = op;
+      const sc = h.base * (0.95 + 0.06 * pulse);
+      h.sprite.scale.set(sc, sc, 1);
+    }
+  }
+  // Lluvia 3D en espacio de mundo y motas de ambiente (luciérnagas de noche, polen de día)
+  if (rainMesh) {
+    const raining = !indoor && !cave && (wx === 'rain' || wx === 'storm');
+    rainMesh.visible = raining;
+    if (raining) {
+      const pos = rainMesh.geometry.attributes.position as THREE.BufferAttribute;
+      const arr = pos.array as Float32Array;
+      const speed = wx === 'storm' ? 0.44 : 0.28;
+      const slant = wx === 'storm' ? -0.22 : -0.12;
+      for (let i = 0; i < arr.length; i += 6) {
+        arr[i + 1] -= speed;
+        arr[i] += slant * speed;
+        if (arr[i + 1] < 0) {
+          arr[i] = (rnd(i, Math.floor(t / 120), 1) - 0.5) * 26;
+          arr[i + 1] = 11 + rnd(i, 2, 7) * 4;
+          arr[i + 2] = (rnd(i, Math.floor(t / 120), 3) - 0.5) * 20;
+        }
+        arr[i + 3] = arr[i] + slant * 0.7;
+        arr[i + 4] = arr[i + 1] - 0.65;
+        arr[i + 5] = arr[i + 2] + 0.06;
+      }
+      pos.needsUpdate = true;
+      rainMesh.position.set(px, 0, pz);
+      (rainMesh.material as THREE.LineBasicMaterial).opacity = wx === 'storm' ? 0.58 : 0.42;
+    }
+  }
+  if (moteMesh && moteMat) {
+    const showMotes = !indoor && !dark && wx !== 'rain' && wx !== 'storm';
+    moteMesh.visible = showMotes;
+    if (showMotes) {
+      const pos = moteMesh.geometry.attributes.position as THREE.BufferAttribute;
+      const arr = pos.array as Float32Array;
+      const tt = t / 1000;
+      for (let i = 0; i < arr.length; i += 3) {
+        const idx = i / 3;
+        arr[i] = ((rnd(idx, 4, 9) - 0.5) * 22) + Math.sin(tt * 0.7 + idx * 1.9) * 0.75;
+        arr[i + 1] = 0.45 + rnd(idx, 5, 9) * 2.1 + Math.sin(tt * 1.2 + idx * 2.7) * 0.25;
+        arr[i + 2] = ((rnd(idx, 6, 9) - 0.5) * 18) + Math.cos(tt * 0.6 + idx * 1.3) * 0.75;
+      }
+      pos.needsUpdate = true;
+      moteMesh.position.set(px, liftAt(px, pz), pz);
+      if (night > 0.35 || cave) {
+        moteMat.color.setHex(cave ? 0x9ce0ff : 0xdcff6a);
+        moteMat.size = 0.28 + 0.08 * Math.sin(t / 240);
+        moteMat.opacity = cave ? 0.52 : 0.45 + night * 0.42;
+      } else {
+        moteMat.color.setHex(dusk > 0.2 ? 0xffd280 : 0xfff8d8);
+        moteMat.size = 0.18;
+        moteMat.opacity = 0.26 + dusk * 0.22;
+      }
+    }
+  }
   // niebla: clima, máquinas de niebla del PP y cuevas
 
   // ---- cámara: sigue al jugador desde arriba y atrás, como mirar el mapa en diagonal
@@ -1738,15 +2169,14 @@ export function drawWorld3D(v: WorldView, t: number) {
   // mismos radios que el degradé 2D: la máquina encendida deja ver poco más de un casillero alrededor.
   const FOG_RING = { machine: [1.1, 4.2], story: [2.5, 8], weather: [4, 12] } as const;
   const ring = !dark && !cave && !indoor && v.fog ? FOG_RING[v.fog] : null;
-  const fogCol = new THREE.Color(0xc4ccd8).lerp(new THREE.Color(0x3a4258), night * 0.8);
+  _fogCol.copy(_fogDay).lerp(_fogNight, night * 0.82);
   if (dark) scene.fog = new THREE.Fog(0x05050c, camD - 1, camD + 5);
   else if (cave) scene.fog = new THREE.Fog(0x05050c, camD - 1, camD + 10);
-  else if (ring) scene.fog = new THREE.Fog(fogCol, -ring[0], ring[1]);
-  else if (!indoor) scene.fog = new THREE.Fog(sky.getHex(), camD + 10, camD + 34);
+  else if (ring) scene.fog = new THREE.Fog(_fogCol.getHex(), -ring[0], ring[1]);
+  else if (!indoor) scene.fog = new THREE.Fog(_sky.getHex(), camD + 10, camD + 34);
   else scene.fog = null;
-  if (ring) scene.background = fogCol;
+  if (ring) scene.background = _fogCol;
   let tx = px, tz = pz;
-  let want: THREE.Vector3, look: THREE.Vector3;
   if (indoor) {
     // Interiores: cámara más alta y empinada, alejada lo justo para que entre la sala entera (como en 2D). En salas
     // más grandes que la pantalla (gimnasios, el depósito) sigue al jugador sin mostrar el vacío de afuera.
@@ -1762,18 +2192,18 @@ export function drawWorld3D(v: WorldView, t: number) {
     const fit = (p: number, size: number, view: number, lo: number) => (view >= size + lo ? size / 2 : Math.min(Math.max(p, view / 2 - lo / 2), size - view / 2 + lo / 2));
     tx = fit(px, m.w, viewW, 0.4);
     tz = fit(pz - 0.3, m.h, viewH, 0.8) + 0.25; // el muro del fondo se ve de frente: un poco más de lugar abajo
-    look = new THREE.Vector3(tx, 0, tz);
-    want = new THREE.Vector3(tx, D * Math.sin(pitch), tz + D * Math.cos(pitch));
+    _look.set(tx, 0, tz);
+    _want.set(tx, D * Math.sin(pitch), tz + D * Math.cos(pitch));
   } else {
-    want = new THREE.Vector3(tx, dist * 0.95, tz + dist * 0.78);
-    look = new THREE.Vector3(tx, 0.4, tz + 0.2);
+    _want.set(tx, dist * 0.95, tz + dist * 0.78);
+    _look.set(tx, 0.4, tz + 0.2);
   }
   // Como en 2D, la cámara va pegada al jugador: si se arrastra detrás, el personaje se desliza por la pantalla al
   // caminar y vuelve al centro al frenar. Solo los saltos grandes (zoom, salas que se encuadran) se suavizan.
-  if (!camReady) { camPos.copy(want); camLook.copy(look); prevWant.copy(want); prevLook.copy(look); camReady = true; }
-  camPos.add(prevWant.sub(want).negate()); camLook.add(prevLook.sub(look).negate()); // sigue el paso del jugador tal cual
-  camPos.lerp(want, 0.2); camLook.lerp(look, 0.2); // y suaviza solo lo que quedaba de un salto
-  prevWant.copy(want); prevLook.copy(look);
+  if (!camReady) { camPos.copy(_want); camLook.copy(_look); prevWant.copy(_want); prevLook.copy(_look); camReady = true; }
+  camPos.add(_delta.subVectors(_want, prevWant)); camLook.add(_delta.subVectors(_look, prevLook)); // sigue el paso del jugador tal cual
+  camPos.lerp(_want, 0.2); camLook.lerp(_look, 0.2); // y suaviza solo lo que quedaba de un salto
+  prevWant.copy(_want); prevLook.copy(_look);
   camera.position.copy(camPos);
   camera.lookAt(camLook);
   renderer.render(scene, camera);

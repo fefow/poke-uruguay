@@ -61,14 +61,14 @@ export const CITY_SPECS = {
     bld: [['gym', 'gym_trinidad', [22, 22]], ['poli', 'poli_trinidad'], ['shop', 'shop_trinidad'], ['house', 'casa_trinidad'], ['houseG', 'casa_trinidad2']],
     fill: 9,
   },
-  // Mercedes: a costanera along the río Negro, docks reaching into the water and willows on the bank.
+  // Mercedes: a costanera along the río Negro, docks reaching into the water, Club de Remeros and Jazz a la Calle.
   mercedes: {
     spec: {
-      w: W, h: H, border: '#', road: 'c', lamps: 7,
+      w: W, h: H, border: '#', road: 'c', lamps: 8,
       fills: [{ rect: [1, 1, 42, 3], ch: 's' }],
       water: [{ rect: [1, 1, 42, 5] }, { rect: [1, 1, 42, 4] }],
       paths: [[[1, 8], [12, 8], [12, 10], [30, 10], [30, 8], [42, 8]], [[20, 10], [20, 28]], [[6, 8], [6, 26]], [[36, 8], [36, 26]], [[3, 20], [40, 20]], [[9, 8], [9, 1]], [[26, 10], [26, 1]], [[33, 8], [33, 1]]],
-      props: [...row('ñ', 2, 7, 8, 5), ['β', 15, 4], ['β', 28, 3], ['β', 38, 5], ['Δ', 14, 9], ['Δ', 24, 9]],
+      props: [...row('ñ', 2, 7, 8, 5), ['β', 15, 4], ['β', 28, 3], ['β', 38, 5], ['β', 22, 4], ['Δ', 14, 9], ['Δ', 24, 9], ['ƍ', 16, 11], ['ƈ', 28, 11]],
       groves: [{ rect: [2, 22, 10, 6], tree: 'ñ', density: 0.6, lanes: 4 }],
       scatter: [['Ω', 6, 'road'], ['ñ', 8, 'away']],
       animals: [],
@@ -113,36 +113,35 @@ export const CITY_SPECS = {
     fill: 5,
   },
   // Salto: a reservoir and dam wall in the north, thermal pools and orchards.
-  // Salto (64x42): the Uruguay river along the whole north side with a railed embankment, the dam works to the east,
-  // thermal-baths neighbourhood and a grid of barrios with citrus groves in the south.
+  // Salto (64x42): the Uruguay river along the north side with embankment, steaming thermal pools (Termas del Daymán)
+  // and citrus/orange groves (naranjales de Salto) in the south and east.
   salto: {
     spec: {
       w: 64, h: 42, border: '#', road: 'c', lamps: 14,
       water: [{ rect: [4, 2, 54, 5] }, { blob: [50, 27, 5, 4] }, { blob: [49, 19, 6, 4] }, { blob: [54, 33, 4, 2] }],
-      props: [...row('ρ', 3, 7, 56), ...row('ρ', 3, 1, 56)],
+      props: [...row('ρ', 3, 7, 56), ...row('ρ', 3, 1, 56), ['Ƃ', 48, 22], ['Ƃ', 49, 22], ['Ƃ', 50, 22], ['Ƃ', 48, 30], ['Ƃ', 49, 30], ['Ƃ', 50, 30], ['ƈ', 42, 25]],
       paths: [[[1, 11], [62, 11]], [[22, 8], [22, 40]], [[44, 8], [44, 40]], [[4, 24], [60, 24]], [[10, 11], [10, 36]], [[32, 24], [32, 40]], [[4, 36], [44, 36]]],
       plazas: [{ x: 33, y: 12, w: 10, h: 5, piece: 'fuente', benches: true }],
-      groves: [{ rect: [2, 26, 16, 8], tree: 'ö', density: 0.55, rows: true, lanes: 4 }, { rect: [46, 13, 14, 8], tree: 'ξ', rows: true, density: 0.9 }, { rect: [46, 26, 12, 6], tree: 'ö', density: 0.5, rows: true, lanes: 4 }],
-      scatter: [['Ω', 8, 'road'], ['ξ', 10, 'away'], ['Ь', 3, 'road']],
+      groves: [{ rect: [2, 26, 16, 8], tree: 'Ɓ', density: 0.65, rows: true, lanes: 4 }, { rect: [46, 13, 14, 8], tree: 'Ɓ', rows: true, density: 0.85 }, { rect: [46, 26, 12, 6], tree: 'Ɓ', density: 0.55, rows: true, lanes: 4 }],
+      scatter: [['Ω', 8, 'road'], ['Ɓ', 8, 'away'], ['Ь', 3, 'road']],
       animals: [],
     },
     bld: [['psiquico', 'gym_sal', [34, 19]], ['poli', 'poli_sal', [14, 14]], ['shop', 'shop_sal', [26, 14]], ['houseV', 'casa_sal', [14, 20]], ['radio', 'radio_sal', [28, 28]], ['house', 'casa_sal2', [36, 28]]],
     fill: 16,
   },
-  // Artigas: a mining town climbing a stony hill on a zigzag road, amethyst country.
-  // Artigas (64x42): a winding mountain road climbing through the hills, amethyst quarry scree (ν) in the south-east,
-  // a terraced square half-way up and barrios on the benches of the hill.
+  // Artigas (64x42): mining road climbing through the hills, glowing purple amethyst geodes (ƀ) in the SE quarry,
+  // Río Cuareim strip, Carnival of Artigas banner stage and barrios.
   artigas: {
     theme: 'sierra',
     spec: {
       w: 64, h: 42, border: '#', road: '=', lamps: 14,
       hills: [{ rect: [1, 1, 30, 8], ch: 'μ', density: 0.55 }, { rect: [38, 1, 25, 11], ch: 'μ', density: 0.6 }, { rect: [1, 34, 26, 7], ch: 'μ', density: 0.45 }],
       paths: [[[1, 39], [20, 39], [20, 31], [44, 31], [44, 22], [12, 22], [12, 15], [38, 15], [38, 1]], [[54, 31], [54, 40]], [[44, 22], [62, 22]], [[62, 31], [44, 31]], [[28, 31], [28, 22]], [[12, 22], [4, 22]]],
-      plazas: [{ x: 22, y: 23, w: 10, h: 5, piece: 'fuente', benches: true }],
+      plazas: [{ x: 22, y: 23, w: 10, h: 5, piece: 'Ɔ', benches: true }],
       fills: [{ rect: [46, 32, 16, 9], ch: 'ν' }],
       groves: [{ rect: [2, 24, 8, 8], tree: '#', density: 0.5, lanes: 3 }, { rect: [40, 3, 8, 6], tree: '#', density: 0.5, lanes: 3 }],
-      scatter: [['ν', 14, 'away'], ['Ñ', 10, 'away'], ['R', 12, 'away'], ['Ь', 3, 'road']],
-      props: [['τ', 50, 34], ['τ', 51, 34], ['τ', 55, 36], ['γ', 58, 35], ['γ', 59, 35]],
+      scatter: [['ƀ', 14, 'away'], ['ν', 10, 'away'], ['Ñ', 8, 'away'], ['R', 10, 'away'], ['Ь', 3, 'road']],
+      props: [['ƀ', 48, 34], ['ƀ', 50, 35], ['ƀ', 52, 37], ['ƀ', 57, 34], ['ƀ', 59, 37], ['γ', 58, 35], ['γ', 59, 35], ['ƍ', 34, 23], ['ƈ', 20, 29]],
       animals: [{ sp: 'mulitin', n: 3, rect: [46, 32, 16, 9] }],
     },
     bld: [['poli', 'poli_artigas', [16, 18]], ['shop', 'shop_artigas', [30, 18]], ['house', 'casa_artigas', [24, 34]], ['houseG', 'casa_artigas2', [6, 26]]],
@@ -164,26 +163,26 @@ export const CITY_SPECS = {
     fill: 14,
   },
   // Tacuarembó: gaucho country: red earth, pine plantations to the west, eucalyptus to the east, parrilla.
-  // Tacuarembó (64x42): red-earth city with eucalyptus forest to the north-west, the cattle fair field (fenced,
-  // criollo horses and sheep) in the north-east, a long avenue, the bike district and a cobbled square.
+  // Tacuarembó (64x42): red-earth city, pine & eucalyptus forest, Laguna de las Lavanderas beside the Patria Gaucha fairground,
+  // folklore stage, cattle fair and cobbled square.
   tacuarembo: {
     theme: 'colorada',
     spec: {
       w: 64, h: 42, border: 'Ñ', tree: 'Ñ', road: '=', lamps: 16,
+      water: [{ blob: [54, 7, 6, 3] }],
       groves: [{ rect: [2, 2, 24, 16], tree: 'Ñ', density: 0.9, lanes: 5 }, { rect: [44, 28, 18, 12], tree: 'Ö', density: 0.9, lanes: 4 }, { rect: [2, 28, 12, 12], tree: 'Ñ', lanes: 4 }],
       paths: [[[1, 24], [62, 24]], [[30, 1], [30, 40]], [[30, 12], [58, 12]], [[44, 12], [44, 24]], [[12, 24], [12, 30]], [[50, 24], [50, 30]], [[14, 34], [44, 34]], [[30, 34], [30, 40]]],
       plazas: [{ x: 31, y: 25, w: 9, h: 6, piece: 'Γ', benches: true }, { x: 18, y: 25, w: 8, h: 5, piece: 'fuente', benches: true }],
       fills: [{ rect: [32, 13, 28, 8], ch: 'ζ' }],
-      props: [...fence([33, 13, 26, 8], { side: 's', at: 6 }), ['Θ', 27, 18], ['Ξ', 50, 15], ['Ξ', 54, 17], ['Λ', 29, 23], ['Λ', 41, 23]],
+      props: [...fence([33, 13, 26, 8], { side: 's', at: 6 }), ['Θ', 27, 18], ['Ξ', 50, 15], ['Ξ', 54, 17], ['Λ', 29, 23], ['Λ', 41, 23], ['ƍ', 38, 25], ['β', 53, 8]],
       scatter: [['ö', 8, 'away'], ['Ω', 6, 'road'], ['Ь', 3, 'road']],
       animals: [{ sp: 'criollo', n: 4, rect: [34, 14, 24, 5] }, { sp: 'oveja', n: 3, rect: [34, 14, 24, 5] }],
     },
     bld: [['planta', 'gym_tac', [36, 16]], ['poli', 'poli_tac', [20, 20]], ['shop', 'shop_tac', [46, 28]], ['houseG', 'casa_tac', [8, 20]], ['houseO', 'casa_tac2', [54, 28]], ['houseB', 'bici_tac', [22, 28]], ['parrilla', 'parrilla_tac', [16, 30]]],
     fill: 14,
   },
-  // Melo: laguna Merín and low hills; a diagonal staircase main street, ombú in the plaza.
-  // Melo (64x42): a stepped avenue crossing the cuchilla from the south-west to the north-east, a plaza with ñandubay
-  // trees, the old tower on the east side, a pond with herons to the north-east and stony hills to the north-west.
+  // Melo (64x42): stepped avenue across the cuchilla, ombú plazas, Carnaval de Melo stage, Posta del Chuy stone feel,
+  // pond with herons and old Cabildo tower.
   melo: {
     theme: 'seca',
     spec: {
@@ -192,16 +191,16 @@ export const CITY_SPECS = {
       fills: [{ rect: [40, 1, 22, 15], ch: 's', only: '.' }],
       hills: [{ rect: [2, 2, 24, 10], ch: 'μ', density: 0.35 }],
       paths: [[[1, 38], [14, 38], [14, 30], [30, 30], [30, 22], [46, 22], [46, 14], [62, 14]], [[30, 1], [30, 36]], [[14, 38], [14, 14], [5, 14]], [[46, 22], [46, 40]], [[58, 14], [58, 26]], [[30, 36], [60, 36]]],
-      plazas: [{ x: 31, y: 24, w: 10, h: 6, piece: 'ö', benches: true }, { x: 16, y: 31, w: 8, h: 5, piece: 'ö', benches: true }],
+      plazas: [{ x: 31, y: 24, w: 10, h: 6, piece: 'ö', benches: true }, { x: 16, y: 31, w: 8, h: 5, piece: 'Ɔ', benches: true }],
       groves: [{ rect: [2, 18, 10, 9], tree: 'ö', density: 0.35 }, { rect: [48, 28, 12, 6], tree: 'ö', density: 0.3 }],
       scatter: [['ö', 8, 'away'], ['Ω', 6, 'road'], ['R', 8, 'away']],
-      props: [['β', 50, 11], ['Λ', 30, 23], ['Λ', 45, 21], ['Λ', 15, 37]],
+      props: [['β', 50, 11], ['Λ', 30, 23], ['Λ', 45, 21], ['Λ', 15, 37], ['ƍ', 38, 25], ['ƈ', 28, 31]],
       animals: [{ sp: 'garza', n: 3, rect: [41, 4, 9, 6] }],
     },
     bld: [['poli', 'poli_melo', [24, 24]], ['shop', 'shop_melo', [38, 26]], ['house', 'casa_melo', [8, 33]], ['houseG', 'casa_melo2', [50, 18]], ['torre', 'anima_1', [52, 22]]],
     fill: 16,
   },
-  // Treinta y Tres: a stone canyon across the town with a narrow bridge, cuervos nest in the cliffs.
+  // Treinta y Tres: stone canyon with Río Olimar, Obelisco a los 33 Orientales, Festival del Olimar stage and cuervos.
   quebrada: {
     theme: 'sierra',
     spec: {
@@ -210,16 +209,15 @@ export const CITY_SPECS = {
       hills: [{ rect: [1, 14, 62, 2], ch: 'K', density: 0.9 }, { rect: [1, 25, 62, 2], ch: 'K', density: 0.9 }, { rect: [2, 2, 18, 5], ch: 'K', density: 0.4 }],
       paths: [[[1, 9], [62, 9]], [[32, 1], [32, 40]], [[1, 31], [62, 31]], [[12, 9], [12, 31]], [[50, 9], [50, 31]], [[20, 31], [20, 38]]],
       groves: [{ rect: [2, 28, 8, 11], tree: 'Ñ', lanes: 4 }, { rect: [38, 2, 14, 5], tree: 'Ñ', lanes: 4 }, { rect: [52, 33, 10, 7], tree: 'Ñ', lanes: 4 }],
-      plazas: [{ x: 33, y: 10, w: 8, h: 4, piece: 'fuente', benches: true }],
+      plazas: [{ x: 33, y: 10, w: 8, h: 4, piece: 'Ɔ', benches: true }],
+      props: [['ƍ', 28, 10], ['ƈ', 42, 10], ['ñ', 16, 19], ['ñ', 46, 20]],
       scatter: [['ν', 12, 'away'], ['R', 12, 'away'], ['Ω', 5, 'road']],
       animals: [{ sp: 'cuervon', n: 4, rect: [10, 2, 24, 5] }],
     },
     bld: [['poli', 'poli_tyt', [16, 5]], ['shop', 'shop_tyt', [44, 5]], ['house', 'casa_tyt', [6, 5]], ['roca', 'gym_tyt', [36, 34]]],
     fill: 14,
   },
-  // Rocha: butiá palm groves, a lagoon and dunes.
-  // Rocha (64x42): palm groves in the north, the main avenue with a long square, a lagoon, and dunes opening to the
-  // south where the town turns into beach. A promenade runs along the dunes.
+  // Rocha (64x42): palmares de butiá, Laguna de Rocha with boats & flamingos, coastal dunes and dulce de butiá stalls.
   rocha: {
     theme: 'arena',
     spec: {
@@ -229,9 +227,9 @@ export const CITY_SPECS = {
       groves: [{ rect: [2, 2, 22, 10], tree: 'p', density: 0.5, lanes: 4 }, { rect: [38, 12, 22, 7], tree: 'p', density: 0.45, lanes: 4 }, { rect: [28, 2, 12, 6], tree: 'p', density: 0.5, lanes: 4 }],
       paths: [[[1, 20], [62, 20]], [[32, 1], [32, 27]], [[32, 20], [32, 25], [58, 25]], [[14, 20], [14, 8]], [[48, 20], [48, 5]], [[6, 25], [32, 25]], [[8, 12], [24, 12]]],
       plazas: [{ x: 22, y: 21, w: 10, h: 3, piece: 'fuente', ring: null }, { x: 38, y: 21, w: 8, h: 3, piece: 'fuente', ring: null }],
-      props: [['Λ', 30, 19], ['Λ', 40, 19], ['Λ', 10, 24], ['Λ', 56, 24]],
+      props: [['Λ', 30, 19], ['Λ', 40, 19], ['Λ', 10, 24], ['Λ', 56, 24], ['β', 12, 34], ['β', 46, 36], ['ƈ', 20, 19], ['ƈ', 46, 21]],
       scatter: [['p', 20, 'away'], ['ξ', 10, 'away'], ['Ω', 6, 'road']],
-      animals: [{ sp: 'tuco', n: 3, rect: [10, 30, 40, 6] }],
+      animals: [{ sp: 'tuco', n: 2, rect: [26, 30, 16, 6] }, { sp: 'flamenco', n: 3, rect: [4, 29, 18, 3] }],
     },
     bld: [['poli', 'poli_rocha', [20, 16]], ['shop', 'shop_rocha', [44, 16]], ['house', 'casa_rocha', [8, 16]], ['houseG', 'casa_rocha2', [54, 16]]],
     fill: 14,
@@ -254,7 +252,7 @@ export const CITY_SPECS = {
     bld: [['agua', 'gym_pde', [30, 12]], ['poli', 'poli_pde', [12, 12]], ['shop', 'shop_pde', [44, 22]], ['casino', 'casino_pde', [48, 22]]],
     fill: 12,
   },
-  // Minas: a valley between sierras: dense hills to the north, eucalyptus, a stream and the old factory.
+  // Minas: valley between sierras, Cerro Artigas equestrian monument (Ƈ), Parque Salus spring (Ƃ), alfajores stall, Policlínica.
   minas: {
     theme: 'sierra',
     spec: {
@@ -265,33 +263,31 @@ export const CITY_SPECS = {
       paths: [[[1, 22], [62, 22]], [[32, 7], [32, 40]], [[10, 22], [10, 30], [22, 30]], [[32, 12], [58, 12]], [[56, 12], [56, 22]], [[18, 12], [18, 22]]],
       plazas: [{ x: 33, y: 23, w: 8, h: 4, piece: 'fuente', benches: true }],
       scatter: [['ν', 12, 'away'], ['Ω', 5, 'road']],
-      props: [['Γ', 31, 8], ['Λ', 8, 18], ['Λ', 30, 21]],
+      props: [['Ƈ', 31, 8], ['Ƃ', 41, 15], ['Ƃ', 41, 16], ['ƈ', 28, 23], ['Λ', 8, 18], ['Λ', 30, 21]],
       animals: [{ sp: 'gatomontes', n: 2, rect: [4, 10, 12, 5] }],
     },
-    bld: [['shop', 'shop_min', [22, 17]], ['house', 'casa_min', [8, 26]], ['guarida', 'pp_1', [46, 7], 2]], thicket: 'pp_1',
-    fill: 14,
+    bld: [['poli', 'poli_min', [14, 17]], ['shop', 'shop_min', [24, 17]], ['house', 'casa_min', [8, 26]], ['guarida', 'pp_1', [46, 7], 2]], thicket: 'pp_1',
+    fill: 13,
   },
-  // Florida: the Piedra Alta monument plaza, windmills on the plain, a creek with willows.
-  // Florida (64x42): the river Santa Lucía Chico to the west with two bridges, a civic square with a ring of trees,
-  // a long avenue, the aero club field (dry grass) to the east with a ranch and sheep, and a grid of barrios.
+  // Florida (64x42): Río Santa Lucía Chico to the west, Piedra Alta granite outcrop (ƅ) in the civic square,
+  // Boiso Lanza aviation club with vintage aircraft (Ƌ) in the east pasture.
   florida: {
     theme: 'seca',
     spec: {
       w: 64, h: 42, border: '#', road: 'c', lamps: 14,
       water: [{ pts: [[5, 1], [5, 14], [11, 20], [11, 40]], w: 3 }],
       paths: [[[1, 22], [62, 22]], [[32, 1], [32, 40]], [[16, 9], [58, 9]], [[16, 35], [58, 35]], [[16, 9], [16, 35]], [[48, 9], [48, 35]], [[16, 28], [48, 28]]],
-      plazas: [{ x: 26, y: 15, w: 11, h: 9, piece: 'Γ', benches: true, ring: 'Ω' }],
+      plazas: [{ x: 26, y: 15, w: 11, h: 9, piece: 'ƅ', benches: true, ring: 'Ω' }],
       fills: [{ rect: [50, 11, 12, 22], ch: 'ζ' }],
       groves: [{ rect: [18, 3, 12, 4], tree: 'ñ', density: 0.6 }, { rect: [36, 3, 12, 4], tree: 'ñ', density: 0.6 }, { rect: [18, 37, 12, 3], tree: 'ñ', density: 0.6 }],
-      props: [['Λ', 30, 21], ['Λ', 34, 23], ['Λ', 50, 13], ['Λ', 60, 18], ['Λ', 50, 28], ['ñ', 8, 5], ['ñ', 9, 17], ['ñ', 14, 30], ['ñ', 3, 36], ...fence([50, 11, 13, 22], { side: 'w', at: 11 })],
+      props: [['Ƌ', 55, 25], ['Ƌ', 58, 16], ['ƅ', 14, 21], ['Λ', 30, 21], ['Λ', 34, 23], ['Λ', 50, 13], ['Λ', 60, 18], ['Λ', 50, 28], ['ñ', 8, 5], ['ñ', 9, 17], ['ñ', 14, 30], ['ñ', 3, 36], ...fence([50, 11, 13, 22], { side: 'w', at: 11 })],
       scatter: [['Ω', 10, 'road'], ['ö', 8, 'away'], ['Ь', 3, 'road']],
       animals: [{ sp: 'oveja', n: 4, rect: [52, 13, 8, 16] }],
     },
     bld: [['volador', 'gym_florida', [32, 31]], ['poli', 'poli_florida', [22, 12]], ['shop', 'shop_florida', [42, 12]], ['house', 'casa_florida', [20, 26]], ['houseG', 'casa_florida2', [42, 26]]],
     fill: 16,
   },
-  // Durazno (64x42): ash country over an old volcano: lava fields at the corners, the Yí river across the south with an
-  // iron bridge, a grid of barrios on the ash terrace and the refinery by the water.
+  // Durazno (64x42): volcanic ash & embers for Fire wilds, Río Yí with Playa El Sauzal willows, Parque de la Hispanidad folklore stage and refinery.
   durazno: {
     spec: {
       w: 64, h: 42, border: 'K', tree: 'R', road: '=', lamps: 0,
@@ -301,6 +297,7 @@ export const CITY_SPECS = {
       props: [
         ['^', 3, 3], ['^', 4, 3], ['^', 4, 4], ['^', 5, 4], ['^', 3, 4], ['^', 58, 3], ['^', 59, 3], ['^', 59, 4], ['^', 60, 4], ['^', 58, 4],
         ['^', 3, 38], ['^', 4, 38], ['^', 59, 38], ['^', 60, 38], ['^', 60, 37], ['^', 4, 37],
+        ...row('ñ', 6, 33, 6, 4), ['ƍ', 22, 35], ['Ԑ', 25, 35], ['Ԑ', 26, 35],
       ],
       scatter: [[';', 50, 'away'], ['R', 24, 'away'], ['Ω', 5, 'road']],
       animals: [],
@@ -308,20 +305,18 @@ export const CITY_SPECS = {
     bld: [['fuego', 'gym_dur', [34, 12]], ['poli', 'poli_dur', [22, 12]], ['shop', 'shop_dur', [44, 12]], ['house', 'casa_dur', [18, 21]], ['refineria', 'refineria_dur', [44, 33]]],
     fill: 14,
   },
-  // Canelones: vineyards in long rows around a plaza, windmills and the bodega.
-  // Canelones: a bigger city (64x42) in barrios: the civic centre with the fountain and the bug gym, a creek with
-  // bridges to the north, orchards (ξ) on both sides, and a park to the south-east.
+  // Canelones (64x42): Tannat vineyards (ƃ) in long rows, oak wine barrels (ƌ), windmills, Arroyo Canelón Chico and civic center.
   canelones: {
     spec: {
       w: 64, h: 42, border: '#', road: 'c', lamps: 18,
       water: [{ pts: [[1, 8], [20, 9], [44, 8], [62, 9]], w: 3 }],
       paths: [[[1, 18], [62, 18]], [[32, 1], [32, 40]], [[1, 32], [62, 32]], [[12, 12], [12, 40]], [[52, 12], [52, 40]], [[12, 25], [52, 25]]],
-      plazas: [{ x: 27, y: 19, w: 11, h: 6, piece: 'fuente', benches: true }, { x: 42, y: 33, w: 9, h: 6, piece: 'fuente', benches: true }],
+      plazas: [{ x: 27, y: 19, w: 11, h: 6, piece: 'fuente', benches: true }, { x: 42, y: 33, w: 9, h: 6, piece: 'Ɔ', benches: true }],
       groves: [
-        { rect: [2, 2, 18, 5], tree: 'ξ', rows: true, density: 1 }, { rect: [24, 2, 16, 5], tree: 'ξ', rows: true, density: 1 }, { rect: [44, 2, 18, 5], tree: 'ξ', rows: true, density: 1 },
-        { rect: [2, 34, 8, 6], tree: 'ξ', rows: true, density: 1 }, { rect: [14, 34, 16, 6], tree: 'ξ', rows: true, density: 1 }, { rect: [54, 34, 8, 6], tree: 'ξ', rows: true, density: 1 },
+        { rect: [2, 2, 18, 5], tree: 'ƃ', rows: true, density: 1 }, { rect: [24, 2, 16, 5], tree: 'ƃ', rows: true, density: 1 }, { rect: [44, 2, 18, 5], tree: 'ƃ', rows: true, density: 1 },
+        { rect: [2, 34, 8, 6], tree: 'ƃ', rows: true, density: 1 }, { rect: [14, 34, 16, 6], tree: 'ƃ', rows: true, density: 1 }, { rect: [54, 34, 8, 6], tree: 'ƃ', rows: true, density: 1 },
       ],
-      props: [['Λ', 30, 17], ['Λ', 34, 26], ['Λ', 10, 31], ['Λ', 54, 31], ['Ξ', 2, 17], ['Ξ', 61, 17], ['Ξ', 2, 31], ['Ξ', 61, 31]],
+      props: [['Λ', 30, 17], ['Λ', 34, 26], ['Λ', 10, 31], ['Λ', 54, 31], ['ƌ', 26, 17], ['ƌ', 27, 17], ['ƌ', 37, 17], ['ƌ', 38, 17], ['ƈ', 25, 25], ['Ξ', 2, 17], ['Ξ', 61, 17]],
       scatter: [['Ω', 10, 'road'], ['#', 8, 'away'], ['Ь', 4, 'road']],
       animals: [],
     },
@@ -353,7 +348,76 @@ export const LOC_ARCHETYPES = {
 /** Which archetype (and ground theme) each locality uses. */
 export const LOC_PLAN = {
   rosario: ['rio', null], ecilda: ['campo', 'seca'], palmitas: ['monte', 'seca'], villasoriano: ['puerto', null], young: ['eucaliptal', null],
-  guichon: ['monte', null], belen: ['rio', null], baltasar: ['sierra', 'sierra'], tranqueras: ['colorada', 'colorada'], tupambae: ['llanura', 'seca'],
+  guichon: ['monte', null], belen: ['rio', null], baltasar: ['sierra', 'sierra'], tranqueras: ['rio', 'colorada'], tupambae: ['llanura', 'seca'],
   cerrochato: ['campo', 'seca'], lascano: ['laguna', 'arena'], casupa: ['monte', null], sarandi: ['pinar', null], sanramon: ['campo', null],
   laspiedras: ['eucaliptal', 'colorada'], paloma: ['arenal', 'arena'], piriapolis: ['playa', 'arena'],
 };
+
+/** Authentic Uruguayan touches added on top of each locality's archetype spec. */
+export function customizeLocality(id, spec) {
+  const { w, h } = spec;
+  spec.props = [...(spec.props ?? [])];
+  spec.scatter = [...(spec.scatter ?? [])];
+  switch (id) {
+    case 'rosario': // Ciudad de los Murales y queserías junto al arroyo Colla
+      spec.props.push(['ƈ', 5, 4], ['ƌ', 6, 4]);
+      break;
+    case 'ecilda': // Cuenca lechera y parador de quesos de Ruta 1
+      spec.props.push(['ƈ', w - 6, 3], ['Н', 4, 3]);
+      break;
+    case 'palmitas': // Silos de granos visibles desde la ruta
+      spec.props.push(['Ƅ', 4, 3], ['Ƅ', 6, 3], ['Ƅ', 8, 3]);
+      break;
+    case 'villasoriano': // Pueblo más antiguo del país (1624): obelisco y muelle sobre el río Negro
+      spec.props.push(['Ɔ', w >> 1, 3], ['Б', 4, h - 7]);
+      spec.paths = [...spec.paths, [[w >> 1, h - 7], [w >> 1, h - 3]]];
+      break;
+    case 'young': // Capital agrícola: silos de granos y chivitería regional
+      spec.props.push(['Ƅ', w - 6, 3], ['Ƅ', w - 4, 3], ['ƈ', 5, 4]);
+      break;
+    case 'guichon': // Termas de Guaviyú: piletas termales humeantes y palmeras yatay
+      spec.props.push(['Ƃ', 5, h - 5], ['Ƃ', 6, h - 5], ['Ƃ', 7, h - 5], ['Ƃ', 5, h - 4], ['Ƃ', 6, h - 4], ['Δ', 8, h - 5]);
+      spec.scatter.push(['p', 6, 'away']);
+      break;
+    case 'belen': // Naranjales de Belén junto al embalse de Salto Grande
+      spec.scatter.push(['Ɓ', 8, 'away']);
+      spec.props.push(['Ɓ', 4, 4], ['Ɓ', 6, 4], ['ƈ', w - 5, 4]);
+      break;
+    case 'baltasar': // Tranqueras: tierra de sandías y pinos forestales
+      spec.props.push(['ƈ', 6, h - 5], ['ƈ', w - 7, h - 5]);
+      spec.scatter.push(['Ñ', 8, 'away']);
+      break;
+    case 'tranqueras': // Paso del Río Tacuarembó: cruce con puente, sauces y tierra colorada
+      spec.props.push(['Р', 4, 4], ['ƍ', w - 5, 4]);
+      break;
+    case 'tupambae': // Batalla de Tupambaé: obelisco histórico en la cuchilla
+      spec.props.push(['Ɔ', 5, 4]);
+      break;
+    case 'cerrochato': // Arbolito: paisaje ganadero con molino y nido de hornero
+      spec.props.push(['Р', 6, 4], ['Н', w - 5, 4]);
+      break;
+    case 'lascano': // Capital del arroz y bañados de Rocha: botes y totoras
+      spec.props.push(['β', w >> 1, h - 5], ['ƈ', 6, 4]);
+      spec.scatter.push(['Ю', 5, 'away']);
+      break;
+    case 'casupa': // Monte nativo y arroyo Casupá
+      spec.scatter.push(['ƈ', 1, 'road'], ['Р', 1, 'away']);
+      break;
+    case 'sarandi': // Batalla de Sarandí (1825): obelisco entre pinares
+      spec.props.push(['Ɔ', 6, 4], ['ה', w - 6, 4]);
+      break;
+    case 'sanramon': // Viñedos canarios y bodegas
+      spec.props.push(['ƃ', 4, 3], ['ƃ', 5, 3], ['ƃ', 6, 3], ['ƌ', 7, 3]);
+      break;
+    case 'laspiedras': // Batalla de Las Piedras (1811) y vitivinicultura canaria
+      spec.props.push(['Ɔ', 5, 4], ['ƃ', w - 7, 3], ['ƃ', w - 6, 3], ['ƃ', w - 5, 3], ['ƌ', w - 4, 3]);
+      break;
+    case 'paloma': // Cabo Santa María: faro icónico en la costa de La Paloma
+      spec.props.push(['L', w - 5, h - 8], ['l', w - 5, h - 7], ['Ж', 7, h - 7], ['Ж', 12, h - 7]);
+      break;
+    case 'piriapolis': // Rambla de los Argentinos: sombrillas y bancos frente al mar
+      spec.props.push(['Ж', 5, h - 6], ['Ж', 10, h - 6], ['Ж', w - 7, h - 6]);
+      break;
+  }
+  return spec;
+}

@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-11-30 (v276)
+> Última actualización: 2026-11-30 (v279)
 >
 > Entrenadores: cada entrenador usa en batalla un retrato grande dibujado a partir de su sprite del mapa, y su nombre, título y sprite corresponden a la misma persona (mujer con nombre y título de mujer, hombre con nombre y título de hombre; Don/Doña solo para gente mayor o de campo).
 
@@ -34,7 +34,7 @@ Notas de lectura: los campos `order` y `badge` dentro de `LEADERS` son heredados
 - Tabárez y el **Dr. Díaz** estudiaron años ese ciclo en el Observatorio del Cerro (Piriápolis): el **Proyecto Pampero**. Díaz quiso vender el clima (si el Cardenal no vuela, la niebla se queda y se cobra), Tabárez se negó y Díaz se fue. De ahí nace el **Equipo PP**.
 - El PP vende niebla artificial, controla máquinas de niebla y plantas (frigorífico, represa, torres, fábricas) y se apoderó de edificios clave.
 - El compañero inicial del jugador nació en el laboratorio durante el proyecto: guarda un eco del ciclo del viento, por eso el PP lo persigue (Tabárez lo confiesa en Fray Bentos).
-- La historia es lineal, con pequeñas decisiones de niebla (`fog1` a `fog3`) que solo cambian una línea del final. Facu nunca se une al PP.
+- La historia es lineal, con decisiones reales de niebla (`fog1` a `fog3` en Anglo, Represa y Minas: el jugador elige si apaga por completo la máquina o deja un relevo local bajo control del pueblo) que definen una línea del epílogo. Facu nunca se une al PP.
 - Reglas de redacción: español rioplatense neutro, tono serio, sin diminutivos; los líderes son jefes de organismos del Estado o figuras históricas de la ciudad; nunca el nombre real de una persona viva en su cargo actual (solo el cargo con nombre de pila).
 
 ## Intro (cinemática de apertura)
@@ -57,7 +57,7 @@ Después de elegir Nueva partida sigue la presentación de Tabárez en el labora
 | **Garúa** | Comandante | Represa (Salto), Fábrica de Minas | Dos combates |
 | **Brumario** | Jefe del este | Quebrada de los Cuervos (Treinta y Tres) | Tiene al Cardenal Azul entre dos máquinas de niebla |
 | **Almada** | Investigador, ex alumno de Tabárez | Observatorio del Cerro (Piriápolis) | Deja el PP al perder y lleva el registro a Tabárez |
-| **Dr. Díaz** | Fundador | Montevideo (puerto) | Jefe final del PP; requiere las 12 medallas |
+| **Dr. Díaz** | Fundador | Radio de Salto (transmisión al aire), Observatorio del Cerro (confrontación cara a cara), Montevideo (Torre del puerto) | Jefe final del PP; requiere las 12 medallas |
 | Capataces (Ferreira, Rondeau, Bianchi, Cáceres, Vidal) | Jefes de edificio | Refinería, Parrilla, Aduana, Radio, Muelle | Ver misiones |
 | **Recluta Olivera** | Recluta | San José (alambre), Artigas (geodas), Rocha (laguna) | El mismo recluta en las tres ciudades: reconoce al jugador, duda cada vez más y deja el PP en Rocha |
 
@@ -74,7 +74,7 @@ Cada pareja de ciudades tiene una localidad en medio. Las ciudades sin gimnasio 
 5. **Ecilda Paullier** (localidad).
 6. **Trinidad. Gimnasio 1.** Elena, Instituto de Colonización, **Tierra**. Tras la medalla, el ayudante **Gonzalo** entrega el **Huevo**, que eclosiona a los 1000 pasos en Gato Pajero Nv8.
 7. **Palmitas** (localidad). Cueva donde Marta, del Correo, está retenida por dos reclutas.
-8. **Mercedes. Gimnasio 2.** Marta, Correo Uruguayo, **Normal**. Cerrado hasta liberarla.
+8. **Mercedes. Gimnasio 2.** Marta, Correo Uruguayo, **Normal**. Cerrado hasta liberarla. En la costanera aparece **Obdulio** mirando el río Negro (`ev_obdulio_mer`, antes de la 6.ª medalla), sin revelar todavía que es el Campeón.
 9. **Villa Soriano** (localidad). **Ruta 2** (a Fray Bentos): ya no la cierran animales y nadadores; una balsa trabada con tres amarras, con tres cabrestantes en cada orilla que se sueltan en el orden justo (lo sabe un balsero de la orilla; si se erra, se reinician). En la orilla espera gente distinta (pescador, camionero, campesina, estudiante, etc.), cada una con su comentario; cuando se suelta la última amarra se van caminando.
 10. **Fray Bentos. Gimnasio 3.** Zoraida, Centro de Información Toxicológica, **Veneno** (líder y entrenadores son todos de Veneno; las cajas de reactivos son el recorrido; la fachada y la sala conservan el arte original; el id interno sigue siendo `anglo`). Antes, el **Frigorífico Anglo** tiene cuatro pisos: **depósito** (estantes en serpentina, tres reclutas), **cámara de frío** (piso de hielo: el jugador patina en la dirección en que camina hasta que un cajón, una pared o una persona lo frena; hay que averiguar la secuencia de paradas hasta la escalera, la Credencial del operario está al otro lado), **oficinas** (despachos, el operario encerrado, un contador PP y la escalera) y la **oficina de Bruma junto a la sala de máquinas de niebla** (se llega por la sala de máquinas y se cruza hasta la oficina). Bruma defiende las máquinas; Tabárez llega, confiesa el origen del compañero y entrega el **Medidor de Niebla** (flag `anglo_pp`). Un obrero neutral del Anglo da el Ticket del Buquebus.
 11. **Young** (localidad) y **Paysandú.** Misión del **Muelle** (Vidal, MT Bomba Lodo; al liberarlo, el Intendente de Paysandú agradece y entrega la MT: el muelle es de la comunidad, no tiene dueño). Caña Vieja en el muelle, Súper Caña en una casa.
@@ -89,8 +89,8 @@ Cada pareja de ciudades tiene una localidad en medio. Las ciudades sin gimnasio 
 20. **Maldonado. Gimnasio 8.** Lucía, OSE, **Agua**. Casino Peninsula (las fichas nunca vuelven a dinero; las tragamonedas son un minijuego sin texto dentro de la máquina, con 1, 3 o 5 líneas: filas y diagonales; música de salón suave).
     - Identidad de la ciudad: Casapueblo (terrazas blancas con arcos, cartel) en la esquina noroeste, faro rojo y blanco en la punta este, sombrillas en la playa y vecinos que comentan Casapueblo, el faro, la Mano y los lobos marinos.
     - **Canal de Gorriti (opcional, solo con la Canoa).** El mar de Maldonado está cerrado con rocas y agua profunda: la única ruta navegable es un hueco en el muro sur de la ciudad (entre boyas rojas), que abre un canal marcado de más de 240 casillas, con mar profundo y arrecifes a los lados, tres bancos de arena con objetos y nueve nadadores que suben de nivel hacia la isla. Un cartel en la playa y dos vecinos lo anuncian. Termina en **Isla Gorriti**: ruinas del Fortín de San Fernando, lobos marinos, dos entrenadores (Arqueólogo y Guardaparque), un guardaparque que cuenta del canto en el agua y tres objetos. La legendaria Ballenaplata sigue en Maldonado (post-campeón); la cueva de la isla queda para más adelante.
-21. **Piriápolis** (localidad). **Observatorio del Cerro**: Almada (`obs_clear`, MT Terremoto).
-22. **Minas.** **Fábrica**: Garúa (`pp_clear`, MT Vendaval). Decisión de niebla `fog3`.
+21. **Piriápolis** (localidad). **Observatorio del Cerro**: el **Dr. Díaz** en persona retira las tablas de calibración y confronta al jugador antes de retirarse; luego combate **Almada** (`obs_clear`, MT Terremoto). Facu y Tabárez escriben por celular.
+22. **Minas.** Policlínica propia (`poli_min`) y **Fábrica**: Garúa (`pp_clear`, MT Vendaval, cinemática `fabrica_off`). Decisión de niebla `fog3`.
 23. **Casupá** (localidad) y **Florida. Gimnasio 9.** Juan M. Boiso Lanza, **Volador**. Tras la medalla Boiso regala el **Silbato del Hornero** (MO Vuelo, flag `got_vuelo`).
 24. **Sarandí Grande** (localidad) y **Durazno. Gimnasio 10.** Candelaria, ANCAP, **Fuego**: el gimnasio, los entrenadores y los salvajes de la zona volcánica son todos de Fuego. Cerrado hasta liberar el **Depósito de la refinería** (Ferreira, MT Descarga). Los edificios tomados por el PP tienen fachada propia.
 25. **San Ramón** (localidad) y **Canelones. Gimnasio 11.** Tomás, INAVI, **Bicho**. Concurso de Bichos; mini historia La vendimia (Tomás está en San Ramón, espantando tres enjambres, hasta que se despejan las parras). El gimnasio es un viñedo laberinto y hábitat de insectos (setos con uvas, flores y telarañas, colmenas, hongos gigantes, árboles); sus entrenadores usan solo criaturas de tipo Bicho.
@@ -98,13 +98,14 @@ Cada pareja de ciudades tiene una localidad en medio. Las ciudades sin gimnasio 
 
 ### Buquebus China Zorrilla
 
-El Ticket del Buquebus llega de la mano del obrero del Anglo. En el barco (Terminal de Montevideo) se pelea con Facu en cubierta; el capitán, mareado, pide un **Mate** y a cambio entrega el **Machete** y solo explica para qué sirve (abrir camino entre chircas y zarzales; no dice adónde ir ni qué medalla hace falta: eso lo cuenta el zarzal al intentar cortarlo). Después el barco zarpa para no volver (`ferry_done`).
+El Ticket del Buquebus llega de la mano del obrero del Anglo. En el barco (amarrado en el muelle de Fray Bentos) se pelea con Facu en cubierta; el capitán, mareado, pide un **Mate** y a cambio entrega el **Machete** y solo explica para qué sirve (abrir camino entre chircas y zarzales; no dice adónde ir ni qué medalla hace falta: eso lo cuenta el zarzal al intentar cortarlo). Después el barco zarpa para no volver (`ferry_done`, cinemática `ship_leaves`).
 
 ### Final
 
-1. Con las 12 medallas y la Fábrica de Minas liberada (`pp_clear`), en Montevideo se abre la **Torre del puerto** (sede del PP, 3 pisos: `sede_1`, `sede_2`, `sede_3` en `maps-act2.ts`). Piso 1: **Bruma** (flag `ev_sede_1`). Piso 2: **Brumario** y **Garúa** en dos tandas (`ev_sede_2a`, `ev_sede_2`). Cúpula: **Dr. Díaz**; aparecen caminando Facu, Tabárez y el Cardenal Azul, y se apaga la niebla (flag `anglo_clear`, el Medidor baja a 0 %). Hasta entonces el Estadio Centenario está cerrado y la gente de Montevideo lo explica.
-2. **Liga en el Estadio Centenario:** Estela (aire), Teófilo (roca y tierra), Dolores (veneno y bicho), Federico (lucha y normal), duelo final con Facu y el Campeón **Obdulio** (con revancha).
-3. Epílogo: semanas después, en Carmelo, se habla de legendarias (viento helado en la Quebrada, un canto en Maldonado) y Tabárez deja dicho que el jugador pase por el laboratorio. Ahí empieza **Las cinco leyendas**.
+1. En la Rambla de Montevideo aparece **Obdulio** (`ev_obdulio_mvd`, antes de ser Campeón), entrega un Chivito y señala el cielo pesado sobre el puerto.
+2. Con las 12 medallas y la Fábrica de Minas liberada (`pp_clear`), en Montevideo se abre la **Torre del puerto** (sede del PP, 3 pisos diseñados a medida de 16×10: `sede_1`, `sede_2`, `sede_3` en `maps-act2.ts`). Piso 1: **Bruma** (flag `ev_sede_1`); los reclutas confirman los cortes de UTE, frontera y combustible hechos por los Líderes. Piso 2: **Brumario** y **Garúa** en dos tandas (`ev_sede_2a`, `ev_sede_2`, premio Pan casero ×2); al vencerla llega **Facu**, frena a los refuerzos y cura al equipo antes de subir. Cúpula: **Dr. Díaz**; aparecen caminando Facu, Tabárez y el Cardenal Azul, y se apaga la niebla (flag `anglo_clear`, el Medidor baja a 0 %). Hasta entonces el Estadio Centenario está cerrado y la gente de Montevideo lo explica.
+3. **Liga en el Estadio Centenario:** Estela (aire), Teófilo (roca y tierra), Dolores (veneno y bicho), Federico (lucha y normal), duelo final con Facu y el Campeón **Obdulio** (reconoce al jugador de los encuentros previos, con revancha).
+4. Epílogo: semanas después, en Carmelo, se habla de legendarias (viento helado en la Quebrada, un canto en Maldonado) y Tabárez deja dicho que el jugador pase por el laboratorio. Ahí empieza **Las cinco leyendas**.
 
 ## Mecanismos de los gimnasios (`gym-puzzles.ts`, `gym-layouts.ts`)
 
@@ -167,7 +168,7 @@ Anglo 6, Muelle 4, Represa 10, Radio 3, Torre 8, Aduana 3, Parrilla 3, Ánimas 5
 - **MT:** solo como recompensa de misiones, eventos y líderes (nunca sueltas ni regalos de NPC).
 - **Equipables:** solo de jefes del PP, torres y grandes eventos; no se venden.
 - **Tipos y naturalezas:** 14 tipos (incluye Acero) y 25 naturalezas (`types.ts`, `natures.ts`).
-- **Rival Facu:** siete combates y una revancha libre. Laboratorio (elige después del jugador), Bosque Grande, Buquebus (cuenta que pasó datos del laboratorio a «un estudio del clima»), Ruta 3 (sigue midiendo para el estudio; su tío no le contó nada), ruta a Rivera (no cree que el estudio sea del PP y va a ver la Torre, `rival7`), Lascano (vio la Quebrada vacía: lo usaron), Sarandí Grande (habló con su tío, ya no trabaja para nadie) y Centenario. Sube a la cúpula de la Torre del puerto en el final. Después de la Liga trabaja con Tabárez en el laboratorio y acepta revancha cuando el jugador quiera (`rival_lab_post`, equipo 12 niveles más alto). Nunca se une al PP.
+- **Rival Facu:** ocho combates de historia y una revancha libre. Laboratorio (elige después del jugador), Bosque Grande, Buquebus (cuenta que pasó datos del laboratorio a «un estudio del clima»), Ruta 3 (sigue midiendo para el estudio; su tío no le contó nada), ruta a Rivera (no cree que el estudio sea del PP y va a ver la Torre, `rival7`), Lascano (vio la Quebrada vacía: lo usaron), Sarandí Grande (habló con su tío, ya no trabaja para nadie) y Centenario. En la Torre del puerto frena a los refuerzos en el piso 2, cura al equipo y sube a la cúpula. Después de la Liga trabaja con Tabárez en el laboratorio y acepta revancha cuando el jugador quiera (`rival_lab_post`, equipo 12 niveles más alto). Nunca se une al PP.
 - **Mochila, pestaña Misión:** los objetos de encargo (los que una persona te da para llevarle a otra: carta de Tabárez, lámpara del faro, credencial y ticket del Anglo, llaves del Buquebus, soga mojada, cabos, cuaderno, brea, remos, correa, cabestro, yerba, mate grande, traje y surdo) van a la pestaña **Misión** apenas los recibís y desaparecen al entregarlos. Herramientas y recuerdos (Mapa, PokeDex, Bicicleta, Canoa, Machete, Soga, Pluma Azul, Medidor) siguen en **Clave**. En `items.ts`, `pocket: 'quest'`; `isKeyItem()` cubre ambos. La primera vez, un aviso lo explica (`ev_quest_tab`).
 - **Pistas:** quienes bloquean un camino solo describen la situación, nunca dicen qué hacer; las pistas son parciales y repartidas.
 - **Favores entre pueblos:** 13 cadenas (faro, queso, radio, carta, cosecha, frontera, cuchilla, cerro, laguna, cerro_mina, sierra, costa, ciudad). No tocan la historia del PP.

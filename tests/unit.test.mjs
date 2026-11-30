@@ -188,17 +188,23 @@ test('pure-JS SHA-256/HMAC match known vectors', () => {
   assert.equal(hex(hmacSha256(new TextEncoder().encode('key'), new TextEncoder().encode('The quick brown fox jumps over the lazy dog'))), 'f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8');
 });
 
-test('Dex: 151 criaturas, 81 base, 70 evoluciones, 5 legendarias, tipos parejos', async () => {
+test('Dex: 173 criaturas, 81 base, 92 evoluciones, 5 legendarias, sin normales aisladas y tipos parejos', async () => {
   const { DEX_ORDER: ALL, CUSTOM_KEYS } = await import('../src/data/species.ts');
   const { TYPES } = await import('../src/data/types.ts');
   const DEX_ORDER = ALL.filter((k) => !CUSTOM_KEYS.includes(k)); // creatures made in the editor are extra
-  assert.equal(DEX_ORDER.length, 151);
+  assert.equal(DEX_ORDER.length, 173);
   const evolved = new Set(DEX_ORDER.map((k) => SPECIES[k].evo?.to).filter(Boolean));
   assert.equal(DEX_ORDER.length - evolved.size, 81);
   assert.equal(DEX_ORDER.filter((k) => SPECIES[k].legendary).length, 5);
+  // Every non-legendary creature must either evolve or evolve from something.
+  const isolated = DEX_ORDER.filter((k) => !SPECIES[k].legendary && !SPECIES[k].evo && !evolved.has(k));
+  assert.deepEqual(isolated, [], `criaturas normales sin evolución ni preevolución: ${isolated.join(', ')}`);
+  // Legendaries stay standalone.
+  const evolvedLegends = DEX_ORDER.filter((k) => SPECIES[k].legendary && (SPECIES[k].evo || evolved.has(k)));
+  assert.deepEqual(evolvedLegends, []);
   const byType = {};
   for (const k of DEX_ORDER) byType[SPECIES[k].types[0]] = (byType[SPECIES[k].types[0]] ?? 0) + 1;
-  for (const t of Object.keys(TYPES)) assert.ok(t === 'acero' ? byType[t] >= 4 : byType[t] >= 9 && byType[t] <= 12, `${t}: ${byType[t]}`);
+  for (const t of Object.keys(TYPES)) assert.ok(t === 'acero' ? byType[t] >= 4 : byType[t] >= 9 && byType[t] <= 15, `${t}: ${byType[t]}`);
   ALL.forEach((k, i) => {
     const s = SPECIES[k];
     assert.equal(s.id, i + 1);
