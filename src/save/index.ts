@@ -10,6 +10,7 @@ import { legalMoves, calcStats } from '../game/creature.ts';
 import { MOVES } from '../data/moves.ts';
 import { ITEMS } from '../data/items.ts';
 import { MAPS } from '../data/maps.ts';
+import { safeStorage } from '../core/util.ts';
 
 let provider = null;
 let cloud = false;
@@ -47,8 +48,64 @@ function summaryOf(s) {
   };
 }
 
+// Online saves keep a signed copy on this device too. When the server cannot
+// take a save (offline, a rule it rejects, a build it does not know yet) the
+// progress still survives here, and loading picks whichever copy is newer.
+const backupStore = safeStorage();
+const backupKey = (slot) => `urumon:backup:${currentUser() ?? '-'}:${slot}`;
+
+function readBackup(slot) {
+  if (!cloud) return null;
+  try {
+    const raw = backupStore.getItem(backupKey(slot));
+    if (!raw || raw.length > 2_000_000) return null;
+    const env = JSON.parse(raw);
+    return env?.format === 'urumon-save' && env.v === 1 ? env : null;
+  } catch { return null; }
+}
+
+function writeBackup(slot, envelope) {
+  if (!cloud) return false;
+  try { backupStore.setItem(backupKey(slot), JSON.stringify(envelope)); return true; } catch { return false; }
+}
+
+/** Server reasons in the player's words. */
+function explainSaveError(err) {
+  const msg = String(err?.message ?? err);
+  const reasons: string[] = err?.reasons ?? [];
+  if (reasons.includes('unknown or retired game build')) return 'el servidor todavía no reconoce esta versión del juego';
+  if (/too many saves/.test(msg)) return 'se guardó hace un instante';
+  if (err?.status === 401 || /JWT|auth required/i.test(msg)) return 'la sesión venció; volvé a iniciar sesión';
+  if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) return 'no hay conexión con el servidor';
+  if (reasons.length) return `el servidor rechazó la partida (${reasons.join(', ')})`;
+  return msg;
+}
+
+export class SaveError extends Error {
+  /** true when the progress is safe on this device even though the server did not take it */
+  backedUp: boolean;
+  /** true for a harmless clash (two saves within two seconds): retry quietly */
+  transient: boolean;
+  constructor(message, { backedUp = false, transient = false, cause = undefined } = {}) {
+    super(message, { cause });
+    this.backedUp = backedUp;
+    this.transient = transient;
+  }
+}
+
 export async function listSaves() {
-  return provider.list();
+  const list = await provider.list();
+  if (!cloud) return list;
+  // a slot whose device copy is newer shows that progress
+  const out = [...list];
+  for (let slot = 1; slot <= SAVE_CONFIG.slots; slot++) {
+    const b = readBackup(slot);
+    if (!b) continue;
+    const i = out.findIndex((s) => s.slot === slot);
+    if (i < 0) out.push({ slot, summary: b.summary, savedAt: b.savedAt });
+    else if ((b.savedAt ?? 0) > (out[i].savedAt ?? 0)) out[i] = { slot, summary: b.summary, savedAt: b.savedAt };
+  }
+  return out.sort((a, b) => a.slot - b.slot);
 }
 
 /** Creatures that an old build handed out above their stage (e.g. the Mercedes tournament gift) step back to the stage that fits their level. */
@@ -82,31 +139,47 @@ export async function saveGame(slot, state) {
     data,
   };
   (envelope as any).sig = await sign({ build: envelope.build, data });
-  await provider.save(slot, envelope);
+  const backedUp = writeBackup(slot, envelope);
+  try {
+    await provider.save(slot, envelope);
+  } catch (err) {
+    const why = explainSaveError(err);
+    throw new SaveError(why, { backedUp, transient: /too many saves/.test(String(err?.message)), cause: err });
+  }
   return envelope;
 }
 
 /** Returns { ok, state?, reason?, errors? } */
 export async function loadGame(slot) {
   let env;
+  let readErr = null;
   try {
     env = await provider.load(slot);
   } catch (err) {
-    return { ok: false, reason: 'No se pudo leer la partida.', errors: [String(err.message)] };
+    readErr = err;
   }
+  // This device's copy wins when it is newer (the server missed some saves)
+  // or when the server cannot be reached. It must carry this device's signature.
+  let fromBackup = false;
+  const backup = readBackup(slot);
+  if (backup && (!env || (backup.savedAt ?? 0) > (env.savedAt ?? 0)) && await verify({ build: backup.build, data: backup.data }, backup.sig)) {
+    env = backup;
+    fromBackup = true;
+  }
+  if (!env && readErr) return { ok: false, reason: 'No se pudo leer la partida.', errors: [String(readErr.message)] };
   if (!env) return { ok: false, reason: 'No hay partida en esa ranura.' };
   if (env.format !== 'urumon-save' || env.v !== 1) return { ok: false, reason: 'Formato de partida desconocido.' };
   // The signing key is per device, so it can only vouch for saves made on this
   // device. Cloud saves are vouched for by the server (submit_save re-checks every
   // write); they still go through validateSave() below.
-  const sigOk = provider instanceof SupabaseProvider || await verify({ build: env.build, data: env.data }, env.sig);
+  const sigOk = (provider instanceof SupabaseProvider && !fromBackup) || await verify({ build: env.build, data: env.data }, env.sig);
   if (!sigOk) {
     return { ok: false, reason: 'Esta partida fue modificada fuera del juego (firma inválida) y no se puede cargar.' };
   }
   repairCreatures(env.data);
   const check = validateSave(env.data);
   if (!check.ok) return { ok: false, reason: 'La partida tiene datos imposibles y fue rechazada.', errors: check.errors };
-  return { ok: true, state: check.data, outdated: env.build !== buildHash };
+  return { ok: true, state: check.data, outdated: env.build !== buildHash, fromBackup };
 }
 
 /**
@@ -144,5 +217,6 @@ export async function migrateLocalToCloud() {
 }
 
 export async function deleteSave(slot) {
+  try { backupStore.removeItem(backupKey(slot)); } catch { /* nothing stored */ }
   return provider.remove(slot);
 }

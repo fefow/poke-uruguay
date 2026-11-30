@@ -89,8 +89,17 @@ begin
   end if;
 
   begin
-    if not exists (select 1 from game_builds b where b.build = p_envelope ->> 'build' and b.active) then
+    -- Builds are the fingerprint of the data tables (save/index.ts); every deploy
+    -- that touches species, moves or items makes a new one. A new build is
+    -- registered on its first save (it used to be rejected until someone inserted
+    -- it by hand, which silently broke every online save after such a deploy).
+    -- Mark a build active = false to retire it.
+    if coalesce(p_envelope ->> 'build', '') !~ '^[0-9a-f]{16}$' then
+      reasons := array_append(reasons, 'bad game build');
+    elsif exists (select 1 from game_builds b where b.build = p_envelope ->> 'build' and not b.active) then
       reasons := array_append(reasons, 'unknown or retired game build');
+    else
+      insert into game_builds (build) values (p_envelope ->> 'build') on conflict (build) do nothing;
     end if;
 
     -- Money ledger (mirrors validate.ts)

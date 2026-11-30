@@ -958,9 +958,15 @@ export async function openSave() {
     sfx('save');
     await say(`{player} guardó la partida en la ranura ${slot}.`);
   } catch (err) {
-    S.saveCount--;
     sfx('bump');
-    await say(['No se pudo guardar.', String(err.message)]);
+    if (err.backedUp) {
+      // the server missed it, but this device holds the progress
+      S.slot = slot;
+      await say([`No se pudo guardar online: ${err.message}.`, 'Tu progreso quedó guardado en este dispositivo y se vuelve a subir solo.']);
+    } else {
+      S.saveCount--;
+      await say(['No se pudo guardar.', String(err.message)]);
+    }
   }
 }
 
