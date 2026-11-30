@@ -3,7 +3,8 @@
 //  - represa_ext: la represa vista desde abajo, sobre el río Uruguay. El muro de hormigón cruza el mapa de punta a punta
 //    con el coronamiento (la ruta por arriba), el vertedero en el medio (pilas y compuertas con el agua cayendo a la
 //    pileta de espuma), y la boca de la galería en la orilla oeste. En la orilla este, la estación transformadora y las
-//    torres de alta tensión. Se llega desde Salto por la boca de la galería del acceso y se vuelve por el portón.
+//    torres de alta tensión. Es una ZONA, no un edificio: se llega desde Salto por su borde oeste (el camino de la
+//    avenida sigue hasta la orilla este de la represa) y se vuelve por ese mismo borde, como entre cualquier ciudad y ruta.
 //  - represa_1: la sala de turbinas. Generadores, tuberías forzadas, el canal de fuga y los fosos de las turbinas abiertas
 //    por mantenimiento. Se cruza con las plataformas de la grúa puente: la botonera llama a la plataforma y, al subirse,
 //    la grúa te lleva al otro lado (ver `cranes` y world.ts).
@@ -26,8 +27,8 @@ export const CRANE_DOCK = 'ն', CRANE_EMPTY = 'շ', CRANE_MOVING = 'ո', CRANE_P
 
 // ---------------------------------------------------------------- exterior
 export const EXT_W = 40, EXT_H = 28;
-/** Boca de la galería (entrada a la sala de turbinas) y el portón de vuelta a Salto. */
-export const EXT_PORTAL = { x: 8, y: 6 }, EXT_GATE = { x: 8, y: 27 };
+/** Boca de la galería (entrada a la sala de turbinas) y la fila del camino que sale al borde este (vuelta a Salto). */
+export const EXT_PORTAL = { x: 8, y: 6 }, EXT_ROAD_Y = 11;
 const SPILL_X = 15, SPILL = 'դգգդգգդգգդգգդ'; // pilas (դ) y vanos del vertedero (գ), 13 de ancho
 
 function extTiles() {
@@ -49,7 +50,7 @@ function extTiles() {
   for (const [x, y] of [[14, 11], [14, 21], [28, 9], [28, 24], [13, 23]]) g[y][x] = 'R';
   // orilla oeste: la explanada de hormigón frente a la galería y el camino desde el portón
   fill(g, 3, 7, 13, 8, 'է');
-  fill(g, EXT_PORTAL.x, 9, EXT_PORTAL.x, EXT_H - 2, '=');
+  fill(g, EXT_PORTAL.x, 9, EXT_PORTAL.x, 16, '=');
   fill(g, EXT_PORTAL.x, 16, 13, 16, '=');
   fill(g, 2, 10, 4, 12, '#'); fill(g, 2, 13, 3, 15, '#'); fill(g, 11, 10, 12, 12, '#');
   fill(g, 2, 19, 6, 24, ','); fill(g, 10, 18, 12, 21, ',');
@@ -57,16 +58,15 @@ function extTiles() {
   for (const [x, y] of [[5, 9], [10, 13], [6, 17], [3, 17], [12, 23]]) g[y][x] = 'f';
   // el puente peatonal aguas abajo
   fill(g, SPILL_X - 1, 16, SPILL_X + 13, 16, 'b');
-  // orilla este: explanada, estación transformadora cercada, torres de alta tensión y pastizal
+  // orilla este: explanada, camino que sale a Salto por el borde, estación transformadora cercada, torres y pastizal
   fill(g, 29, 7, 37, 8, 'է');
-  fill(g, 30, 10, 36, 14, 'F'); fill(g, 31, 11, 35, 13, 'է');
-  for (const x of [31, 33, 35]) g[12][x] = 'ժ';
-  fill(g, 29, 16, 31, 16, '=');
-  for (const [x, y] of [[29, 11], [33, 18], [36, 21], [31, 24]]) g[y][x] = 'թ';
-  fill(g, 33, 22, 35, 25, ','); fill(g, 34, 15, 37, 16, '#'); fill(g, 36, 9, 37, 13, '#');
-  // carteles (en orden de lectura: el de la galería, el del portón)
-  g[9][10] = 'S'; g[25][9] = 'S';
-  g[EXT_GATE.y][EXT_GATE.x] = 'ի';
+  fill(g, 29, EXT_ROAD_Y, EXT_W - 1, EXT_ROAD_Y, '='); fill(g, 29, EXT_ROAD_Y, 29, 16, '=');
+  fill(g, 30, 13, 36, 17, 'F'); fill(g, 31, 14, 35, 16, 'է');
+  for (const x of [31, 33, 35]) g[15][x] = 'ժ';
+  for (const [x, y] of [[31, 10], [33, 20], [36, 22], [31, 24]]) g[y][x] = 'թ';
+  fill(g, 33, 22, 35, 25, ','); fill(g, 34, 19, 37, 20, '#'); fill(g, 36, 9, 37, 10, '#'); fill(g, 36, 12, 37, 12, '#');
+  // carteles (en orden de lectura: el de la galería, el del camino a Salto)
+  g[9][10] = 'S'; g[10][37] = 'S';
   return rows(g);
 }
 
@@ -78,15 +78,16 @@ export const REPRESA_OUTDOOR: Record<string, any> = {
     tiles: extTiles(),
     signs: [
       'GALERÍA DE LA CASA DE MÁQUINAS\nSala de turbinas · Sala de control\nSolo personal autorizado.',
-      'REPRESA DE SALTO GRANDE\nRío Uruguay · Salto ↓',
+      'REPRESA DE SALTO GRANDE\nRío Uruguay · Salto →',
     ],
-    // vuelta a Salto por el portón (el destino lo completa maps.ts con la boca de la galería de Salto)
-    warps: [] as any[],
-    entry: { x: EXT_GATE.x, y: EXT_GATE.y - 1 },
+    // la salida a Salto es el borde este (exits); la boca de la galería es el único warp
+    exits: { e: { to: 'salto' } },
+    warps: [{ x: EXT_PORTAL.x, y: EXT_PORTAL.y, to: 'represa_1', tx: 13, ty: 15, sfx: 'door' }] as any[],
+    entry: { x: EXT_W - 3, y: EXT_ROAD_Y },
     enc: { rate: 0.1, list: wildList(['electrico', 'agua', 'volador'], 44, 46, 8, 'rpx') },
     fish: fishList(44, 47, 'rpx'),
     npcs: [
-      grunt({ x: EXT_PORTAL.x + 1, y: 21, dir: 'down' }, 'rp_e1', EXT_LV, 'Vuelta para atrás. La represa es nuestra.', 'Me empapé.', 'La galería está al pie del muro. Adentro hay más de los nuestros.', { sight: 4, gate: true }),
+      grunt({ x: 32, y: EXT_ROAD_Y, dir: 'right' }, 'rp_e1', EXT_LV, 'Vuelta para atrás. La represa es nuestra.', 'Me empapé.', 'La galería está al pie del muro, del otro lado del puente. Adentro hay más de los nuestros.', { sight: 4, gate: true }),
       grunt({ x: EXT_PORTAL.x - 1, y: 12, dir: 'down' }, 'rp_e2', EXT_LV, 'Nadie entra a la galería sin permiso de Garúa.', 'Perdí.', 'Garúa está en la sala de control, al fondo de todo.', { sight: 4, gate: true }),
       npc(11, 8, 'obrero', ['Trabajo en la represa hace veinte años. Nunca vi el vertedero así de abierto.', 'Los de gris echaron a todo el turno y se encerraron adentro, en la sala de control.'], { dir: 'left', name: 'Operario', cond: (f) => !f.represa_clear }),
       npc(11, 8, 'obrero', ['Volvimos al turno de siempre. Las turbinas giran para la ciudad y no para la niebla.', 'Si querés verlas de cerca, la galería queda abierta.'], { dir: 'left', name: 'Operario', cond: (f) => f.represa_clear }),
@@ -172,19 +173,3 @@ export const REPRESA_INTERIOR: Record<string, any> = {
     items: [{ x: 1, y: 6, item: 'alfajor_triple', id: 'rp_item3' }],
   }),
 };
-
-/** Salto: la boca de la galería del acceso (el bloque «represa» del plano de la ciudad) lleva a represa_ext y el portón
- *  de represa_ext vuelve a ese mismo lugar. Se llama después de los arreglos del editor, con la ciudad ya armada. */
-export function linkRepresa(salto: any, ext: any) {
-  let k = 0, door: { x: number; y: number } | null = null;
-  const at = (salto.doors ?? []).findIndex((d: any) => (typeof d === 'string' ? d : d.to) === 'represa_ext');
-  if (at < 0) return;
-  salto.tiles.forEach((row: string, y: number) => [...row].forEach((c, x) => { if (c === 'D' && k++ === at) door = { x, y }; }));
-  if (!door) return;
-  const { x, y } = door;
-  salto.tiles[y] = salto.tiles[y].slice(0, x) + 'ց' + salto.tiles[y].slice(x + 1);
-  salto.doors.splice(at, 1);
-  (salto.warps ??= []).push({ x, y, to: 'represa_ext', tx: ext.entry.x, ty: ext.entry.y, sfx: 'door' });
-  ext.warps.push({ x: EXT_GATE.x, y: EXT_GATE.y, to: 'salto', tx: x, ty: y + 1, dir: 'down', sfx: 'door' });
-  (ext.warps as any[]).push({ x: EXT_PORTAL.x, y: EXT_PORTAL.y, to: 'represa_1', tx: 13, ty: R1_H - 2, sfx: 'door' });
-}

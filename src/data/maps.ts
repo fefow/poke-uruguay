@@ -842,7 +842,7 @@ import { WALL_CAPS, TILE_INFO } from '../gfx/tiles.ts';
 import { MAP_OVERRIDES } from './map-overrides.js';
 import { applyMapEdits, npcKeys } from './map-edits.ts';
 import { scatterDecor } from './decor.ts';
-import { REPRESA_OUTDOOR, REPRESA_INTERIOR, linkRepresa } from './represa.ts';
+import { REPRESA_OUTDOOR, REPRESA_INTERIOR } from './represa.ts';
 
 export const OUTDOOR: Record<string, MapDef> = { ...BASE_OUTDOOR, ...ACT2_OUTDOOR, ...ROUTE_OUTDOOR, ...REPRESA_OUTDOOR };
 export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTERIOR, ...RADIO, ...ROUTE_INTERIOR, ...REPRESA_INTERIOR };
@@ -1598,8 +1598,6 @@ export const MAP_ORIGINALS = Object.fromEntries(Object.entries(MAPS).map(([id, m
   }];
 }));
 applyMapEdits(MAPS, MAP_OVERRIDES);
-// Salto: la boca de la galería del acceso a la represa lleva al mapa propio de la represa (después de los arreglos del editor).
-linkRepresa(OUTDOOR.salto, OUTDOOR.represa_ext);
 // The egg: after the first medal, Tabárez's assistant comes walking up to the player as they leave the Trinidad gym
 // (placed after the editor's patches so the gym door is where the player sees it).
 (function placeEggAssistant() {

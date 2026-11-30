@@ -126,7 +126,7 @@ export const LEADERS = {
     team: [['tonina', 44], ['venadalto', 45], ['mantis', 46], ['anta', 46], ['luzmala', 47], ['amatista', 48]], prize: 5800, badge: 'badge2', badgeName: 'Medalla Salto', reward: 'pan_casero', rewardQty: 3, tm: 'mt_premonicion',
     intro: ['Te esperaba, {player}. Escribí tu llegada antes de que llegaras.', 'Soy Horacio Quiroga. Nací en Salto y le debo a esta ciudad mis cuentos más oscuros.', 'Veamos si tu camino coincide con lo que escribí.'],
     lose: 'El final no era ese. Qué honor.',
-    after: ['La Medalla Salto es tuya.', 'La Represa sigue bajo control de los de gris, bajo el puente.', 'Seguí hacia Artigas y Rivera. El camino se pone más duro.'],
+    after: ['La Medalla Salto es tuya.', 'La Represa sigue bajo control de los de gris, al oeste de la ciudad.', 'Seguí hacia Artigas y Rivera. El camino se pone más duro.'],
   },
   anglo: {
     order: 1, id: 'leader_anglo', name: 'Zoraida', cls: 'Directora del Centro Toxicológico', look: 'leader_dark', ai: 'smart', items: ['dulce_de_leche', 'dulce_de_leche'],
@@ -161,7 +161,7 @@ const CONTRIB = {
   inc: 'Mirá este mapa de tierras: donde hay niebla espesa, las chacras se están secando. Ahí van a estar sus torres.',
   correo: 'Tengo cartas de todo el litoral que hablan de una niebla comprada. Que el Correo avise: la próxima torre está cerca del frigorífico.',
   anglo: 'Analicé una muestra de esa niebla: no es vapor, es un compuesto. Las máquinas que lo producen están en el último piso del Anglo: subí.',
-  quiroga: 'Escribí un cuento sobre una niebla que se vende. El final marca una represa. Mirá debajo del puente.',
+  quiroga: 'Escribí un cuento sobre una niebla que se vende. El final marca una represa. Mirá al oeste de la ciudad.',
   defensa: 'Cerré la frontera para sus camiones. Hasta que apagues la Torre, no pasan más.',
   mgap: 'La niebla ya le mata terneros al ganado de la zona. Esto es una cuestión de campo, no de ciencia.',
   lavalleja: 'Treinta y tres hombres cruzaron un río sin saber si volvían. A vos no te va a frenar una niebla.',

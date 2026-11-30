@@ -194,7 +194,7 @@ function gymTeam(type, levels, seed) {
   if (!lines.length) return teamOf([type], levels, seed);
   return levels.map((lv, i) => [fitSpecies(lines[i % lines.length], lv), lv]);
 }
-const KEEP_TARGETS = new Set(['ciclovia', 'cabo', 'quebrada_cuervos']); // dead-end branches that keep their own exits
+const KEEP_TARGETS = new Set(['ciclovia', 'cabo', 'quebrada_cuervos', 'represa_ext']); // dead-end branches that keep their own exits
 export const ROUTE_OUTDOOR: Record<string, MapDef> = {};
 export const ROUTE_INTERIOR: Record<string, MapDef> = {};
 
