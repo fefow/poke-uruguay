@@ -122,13 +122,12 @@ export const poli = (name) => {
   const [look, text] = PATIENTS[hashOf(name) % PATIENTS.length];
   return room(POLI, { name, theme: 'poli', heal: true, npcs: [nurse, pc, { x: 2, y: 5, look, wander: true, text }] });
 };
-// Every shop has its own keeper and a customer chatting; the keeper's job decides how they greet you.
-const KEEPERS = [
-  ['clerk', 'Almacenero', 'Buenas. ¿Qué se lleva?'],
-  ['almacenero', 'Don Atilio', 'Pase, pase. Hay de todo, y lo que no hay lo consigo.'],
-  ['cocinero', 'Cocinero', 'Estoy con el horno prendido. ¿Le sirvo algo o se lleva algo?'],
-  ['abuela', 'Doña Rosa', 'Mirá qué lindo día. ¿Qué te hace falta, mi vida?'],
-  ['campesina', 'Dueña', 'Todo fresco, de la chacra. ¿Qué va a llevar?'],
+// Every shop is run by the same vendedor (one uniform in every city); only the greeting changes, and a customer chats.
+const GREETINGS = [
+  'Buenas. ¿Qué se lleva?',
+  'Pase, pase. Hay de todo, y lo que no hay lo consigo.',
+  'Todo fresco, recién llegado. ¿Qué va a llevar?',
+  'Buen día. ¿Qué le hace falta?',
 ];
 const CUSTOMERS = [
   ['turista', ['Vine de paso y me quedé a comprar mate para toda la familia.', 'Acá todo cuesta menos que en la ciudad.']],
@@ -138,8 +137,8 @@ const CUSTOMERS = [
   ['murguero', ['Compro la yerba para el ensayo. Sin mate no hay murga.']],
 ];
 export const shop = (name, stock) => {
-  const [look, clerkName, greeting] = KEEPERS[hashOf(name) % KEEPERS.length];
+  const greeting = GREETINGS[hashOf(name) % GREETINGS.length];
   const [cl, ct] = CUSTOMERS[hashOf(name + 'c') % CUSTOMERS.length];
-  return room(SHOP, { name, theme: 'almacen', npcs: [{ x: 1, y: 2, look, dir: 'down', script: 'shop', stock, greeting, clerkName }, { x: 6, y: 4, look: cl, dir: 'left', wander: true, text: ct }] });
+  return room(SHOP, { name, theme: 'almacen', npcs: [{ x: 1, y: 2, look: 'vendedor', dir: 'down', script: 'shop', stock, greeting, clerkName: 'Vendedor' }, { x: 6, y: 4, look: cl, dir: 'left', wander: true, text: ct }] });
 };
 

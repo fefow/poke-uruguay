@@ -857,7 +857,7 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
     warps: [{ x: 5, y: 0, to: 'liga_2', tx: 5, ty: 7 }],
     npcs: [
       { x: 5, y: 3, look: 'nurse', dir: 'down', script: 'nurse' },
-      { x: 9, y: 6, look: 'clerk', dir: 'left', script: 'shop', stock: ['ultraesfera', 'mate_dulce', 'dulce_de_leche', 'chivito', 'alfajor_triple', 'pan_casero', 'torta_frita'] },
+      { x: 9, y: 6, look: 'vendedor', dir: 'left', script: 'shop', stock: ['ultraesfera', 'mate_dulce', 'dulce_de_leche', 'chivito', 'alfajor_triple', 'pan_casero', 'torta_frita'] },
       { x: 5, y: 1, look: 'elite1', dir: 'down', cond: (f) => !f.elite1, script: 'elite', elite: 1 },
       { x: 3, y: 5, look: 'cop', dir: 'right', text: ['La Liga de Uruguay: cuatro miembros del Alto Mando y el Campeón.', 'No podés volver atrás una vez que empezás.'] },
     ],

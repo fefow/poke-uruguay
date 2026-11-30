@@ -979,9 +979,9 @@ export async function openShop(stock) {
     if (r === 0) await buyFlow(stock);
     else if (r === 1) await sellFlow();
     else break;
-    await say('¿Algo más?', { name: 'Almacenero', keep: true });
+    await say('¿Algo más?', { name: 'Vendedor', keep: true });
   }
-  await say('¡Gracias! ¡Volvé pronto!', { name: 'Almacenero' });
+  await say('¡Gracias! ¡Volvé pronto!', { name: 'Vendedor' });
 }
 
 function qtyPicker(title, unit, max) {
