@@ -1,6 +1,6 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-11-30T14:35:56.156Z",
+  "exported": "2026-11-30T14:37:07.765Z",
   "build": "c8fae7403809d597",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
@@ -2418,11 +2418,11 @@
       "where": "represa_ext (19,16)"
     },
     {
-      "t": "2026-11-30T14:35:52.332Z",
+      "t": "2026-11-30T14:37:04.354Z",
       "level": "warn",
       "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
       "where": "represa_ext (20,16)",
-      "count": 4
+      "count": 7
     }
   ]
 }
