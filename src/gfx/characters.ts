@@ -126,6 +126,8 @@ export const LOOKS = {
   prof: { h: '#e8e8e8', H: '#e8e8e8', s: '#f2c8a0', S: '#d8a880', c: '#6cb4ee', C: '#3f86c8', p: '#5a4a3a', b: '#2a1a10' },
   mom: { h: '#5a2a1a', H: '#5a2a1a', s: '#f2c8a0', S: '#d8a880', c: '#e86a8a', C: '#b84a6a', p: '#5a5a8a', b: '#2a2a2a', long: true },
   nurse: { h: '#f2a0b8', H: '#ffffff', s: '#f2c8a0', S: '#d8a880', c: '#ffffff', C: '#f2a0b8', p: '#f2a0b8', b: '#ffffff', long: true },
+  // Shopkeeper in every shop: white shirt and a green apron (PixelLab sprite in sprite-originals.js; this is the fallback).
+  vendedor: { h: '#4a3020', H: '#4a3020', s: '#e8b890', S: '#c89870', c: '#f2f2ec', C: '#3a7a4a', p: '#3a3a42', b: '#1a1a1a' },
   clerk: { h: '#3a2a1a', H: '#4a9a4a', s: '#e8b890', S: '#c89870', c: '#4a9a4a', C: '#2a6a2a', p: '#3a3a3a', b: '#1a1a1a' },
   gaucho: { h: '#1a1a1a', H: '#1a1a1a', s: '#c8946a', S: '#a8744a', c: '#a83a2a', C: '#6a2a1a', p: '#e8e0d0', b: '#3a2a1a' },
   grunt: { h: '#6a6a7a', H: '#4a4a5a', s: '#d8c8b8', S: '#a8988a', c: '#7a7a8a', C: '#4a4a5a', p: '#3a3a4a', b: '#1a1a1a' },
