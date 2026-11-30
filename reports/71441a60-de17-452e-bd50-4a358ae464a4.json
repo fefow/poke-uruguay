@@ -1,63 +1,21 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-11-30T14:37:07.765Z",
+  "exported": "2026-11-30T14:38:32.109Z",
   "build": "c8fae7403809d597",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "represa_ext (20,16)",
+    "where": "salto (8,11)",
     "party": [
-      "tejufogon nv49 73PS",
+      "tejufogon nv49 24PS",
       "butiazal nv33 96PS",
       "volante nv33 91PS",
       "lobomarino nv33 104PS"
     ],
     "badges": 4,
-    "playtime": 14098
+    "playtime": 14135
   },
   "entries": [
-    {
-      "t": "2026-11-28T04:30:56.372Z",
-      "level": "info",
-      "msg": "Batalla vs Gonzalo: teruterito nv17, criollo nv19",
-      "where": "villasoriano (26,8)"
-    },
-    {
-      "t": "2026-11-28T04:31:00.500Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Ascuas!\" anim dmg1:41 faint \"¡Tero rival se debilitó!\" exp foeNext",
-      "where": "villasoriano (26,8)"
-    },
-    {
-      "t": "2026-11-28T04:31:18.347Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:53 faint \"¡Criollo rival se debilitó!\" exp end",
-      "where": "villasoriano (26,8)"
-    },
-    {
-      "t": "2026-11-28T04:31:21.178Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "villasoriano (26,8)"
-    },
-    {
-      "t": "2026-11-28T04:31:26.818Z",
-      "level": "info",
-      "msg": "Batalla vs Dylan: hornerito nv16, cuchilla nv18",
-      "where": "villasoriano (21,8)"
-    },
-    {
-      "t": "2026-11-28T04:31:32.293Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:38 faint \"¡Hornero rival se debilitó!\" exp foeNext",
-      "where": "villasoriano (21,8)"
-    },
-    {
-      "t": "2026-11-28T04:31:37.484Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:43 \"¡Ñandú rival usó Lanzarrocas!\" anim dmg0:13 \"¡Es súper eficaz!\"",
-      "where": "villasoriano (21,8)"
-    },
     {
       "t": "2026-11-28T04:31:40.671Z",
       "level": "info",
@@ -2418,11 +2376,53 @@
       "where": "represa_ext (19,16)"
     },
     {
-      "t": "2026-11-30T14:37:04.354Z",
+      "t": "2026-11-30T14:37:58.351Z",
       "level": "warn",
       "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
       "where": "represa_ext (20,16)",
-      "count": 7
+      "count": 10
+    },
+    {
+      "t": "2026-11-30T14:38:00.592Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: viudanegra nv25, cururu nv26",
+      "where": "represa_ext (29,12)"
+    },
+    {
+      "t": "2026-11-30T14:38:04.365Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:30 \"No es muy eficaz…\" \"¡Viuda Negra rival usó Gas Venenoso!\" anim statusAnim hud \"¡Tejufogón está envenenado!\" statusAnim dmg0:17 \"Tejufogón sufre por el veneno.\"",
+      "where": "represa_ext (29,12)"
+    },
+    {
+      "t": "2026-11-30T14:38:08.342Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:47 faint \"¡Viuda Negra rival se debilitó!\" exp foeNext statusAnim dmg0:17 \"Tejufogón sufre por el veneno.\"",
+      "where": "represa_ext (29,12)"
+    },
+    {
+      "t": "2026-11-30T14:38:15.037Z",
+      "level": "info",
+      "msg": "Turno 3: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:86 faint \"¡Cururú rival se debilitó!\" exp end",
+      "where": "represa_ext (29,12)"
+    },
+    {
+      "t": "2026-11-30T14:38:18.769Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "represa_ext (29,12)"
+    },
+    {
+      "t": "2026-11-30T14:38:28.354Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "represa_ext (34,12)"
+    },
+    {
+      "t": "2026-11-30T14:38:30.436Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "represa_ext (39,11)"
     }
   ]
 }
