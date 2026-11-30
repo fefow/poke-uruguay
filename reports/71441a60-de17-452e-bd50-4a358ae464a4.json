@@ -1,405 +1,21 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-11-30T14:44:08.489Z",
+  "exported": "2026-11-30T14:56:58.423Z",
   "build": "c8fae7403809d597",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "salto (16,23)",
+    "where": "r_belen_artigas (32,19)",
     "party": [
-      "tejufogon nv50 141PS",
-      "butiazal nv34 98PS",
-      "capitan nv34 106PS",
-      "lobomarino nv34 106PS"
+      "butiazal nv35 0PS",
+      "tejufogon nv51 143PS",
+      "capitan nv36 59PS",
+      "lobomarino nv37 115PS"
     ],
     "badges": 4,
-    "playtime": 14460
+    "playtime": 14921
   },
   "entries": [
-    {
-      "t": "2026-11-29T02:25:04.047Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:70 faint \"¡Cururú rival se debilitó!\" exp end",
-      "where": "anglo_1 (10,6)"
-    },
-    {
-      "t": "2026-11-29T02:25:08.120Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "anglo_1 (10,6)"
-    },
-    {
-      "t": "2026-11-29T02:25:18.192Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: yararita nv21, carabo nv21",
-      "where": "anglo_1 (11,1)"
-    },
-    {
-      "t": "2026-11-29T02:25:23.482Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:50 faint \"¡Yarará rival se debilitó!\" exp foeNext",
-      "where": "anglo_1 (11,1)"
-    },
-    {
-      "t": "2026-11-29T02:25:28.961Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:61 faint \"¡Cárabo rival se debilitó!\" exp end",
-      "where": "anglo_1 (11,1)"
-    },
-    {
-      "t": "2026-11-29T02:25:31.621Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "anglo_1 (11,1)"
-    },
-    {
-      "t": "2026-11-29T02:25:35.376Z",
-      "level": "info",
-      "msg": "Entró a anglo_2",
-      "where": "anglo_1 (11,1)"
-    },
-    {
-      "t": "2026-11-29T02:25:38.516Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: yararita nv20, carabo nv21",
-      "where": "anglo_2 (10,14)"
-    },
-    {
-      "t": "2026-11-29T02:25:42.826Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:47 faint \"¡Yarará rival se debilitó!\" exp foeNext",
-      "where": "anglo_2 (10,14)"
-    },
-    {
-      "t": "2026-11-29T02:25:48.797Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:62 faint \"¡Cárabo rival se debilitó!\" exp end",
-      "where": "anglo_2 (10,14)"
-    },
-    {
-      "t": "2026-11-29T02:25:51.215Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "anglo_2 (10,14)"
-    },
-    {
-      "t": "2026-11-29T02:26:09.014Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: yararita nv20, cururu nv21",
-      "where": "anglo_2 (11,1)"
-    },
-    {
-      "t": "2026-11-29T02:26:14.213Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:47 faint \"¡Yarará rival se debilitó!\" exp foeNext",
-      "where": "anglo_2 (11,1)"
-    },
-    {
-      "t": "2026-11-29T02:26:19.025Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:70 faint \"¡Cururú rival se debilitó!\" exp end",
-      "where": "anglo_2 (11,1)"
-    },
-    {
-      "t": "2026-11-29T02:26:21.866Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "anglo_2 (11,1)"
-    },
-    {
-      "t": "2026-11-29T02:26:24.133Z",
-      "level": "info",
-      "msg": "Entró a anglo_3",
-      "where": "anglo_2 (9,1)"
-    },
-    {
-      "t": "2026-11-29T02:26:34.834Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: yararita nv20, carabo nv21",
-      "where": "anglo_3 (5,5)"
-    },
-    {
-      "t": "2026-11-29T02:26:39.256Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:47 faint \"¡Yarará rival se debilitó!\" exp foeNext",
-      "where": "anglo_3 (5,5)"
-    },
-    {
-      "t": "2026-11-29T02:26:45.771Z",
-      "level": "info",
-      "msg": "Turno 2: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:48 \"¡Cárabo rival usó Maquinación!\" anim stat \"¡Subió mucho el At. Esp. de Cárabo rival!\"",
-      "where": "anglo_3 (5,5)"
-    },
-    {
-      "t": "2026-11-29T02:26:49.296Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:13 faint \"¡Cárabo rival se debilitó!\" exp end",
-      "where": "anglo_3 (5,5)"
-    },
-    {
-      "t": "2026-11-29T02:26:51.858Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "anglo_3 (5,5)"
-    },
-    {
-      "t": "2026-11-29T02:26:56.035Z",
-      "level": "info",
-      "msg": "Batalla vs Contador Ferrán: yararita nv20, cururu nv21",
-      "where": "anglo_3 (15,9)"
-    },
-    {
-      "t": "2026-11-29T02:27:00.196Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:46 faint \"¡Yarará rival se debilitó!\" exp foeNext",
-      "where": "anglo_3 (15,9)"
-    },
-    {
-      "t": "2026-11-29T02:27:05.087Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:71 faint \"¡Cururú rival se debilitó!\" exp end",
-      "where": "anglo_3 (15,9)"
-    },
-    {
-      "t": "2026-11-29T02:27:07.716Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "anglo_3 (15,9)"
-    },
-    {
-      "t": "2026-11-29T02:27:13.637Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: yararita nv21, carabo nv21",
-      "where": "anglo_3 (20,3)"
-    },
-    {
-      "t": "2026-11-29T02:27:17.713Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:47 \"No es muy eficaz…\" \"¡Yarará rival usó Tóxico!\" \"¡Pero falló!\"",
-      "where": "anglo_3 (20,3)"
-    },
-    {
-      "t": "2026-11-29T02:27:20.910Z",
-      "level": "info",
-      "msg": "Turno 2: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:1 \"No es muy eficaz…\" faint \"¡Yarará rival se debilitó!\" exp foeNext",
-      "where": "anglo_3 (20,3)"
-    },
-    {
-      "t": "2026-11-29T02:27:25.886Z",
-      "level": "info",
-      "msg": "Turno 3: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:62 \"¡Cárabo rival usó Maquinación!\" anim stat \"¡Subió mucho el At. Esp. de Cárabo rival!\"",
-      "where": "anglo_3 (20,3)"
-    },
-    {
-      "t": "2026-11-29T02:27:28.811Z",
-      "level": "info",
-      "msg": "Turno 4: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:1 faint \"¡Cárabo rival se debilitó!\" exp end",
-      "where": "anglo_3 (20,3)"
-    },
-    {
-      "t": "2026-11-29T02:27:31.461Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "anglo_3 (20,3)"
-    },
-    {
-      "t": "2026-11-29T02:27:34.378Z",
-      "level": "info",
-      "msg": "Entró a anglo_4",
-      "where": "anglo_3 (21,1)"
-    },
-    {
-      "t": "2026-11-29T02:27:36.944Z",
-      "level": "info",
-      "msg": "Entró a anglo_3",
-      "where": "anglo_4 (20,11)"
-    },
-    {
-      "t": "2026-11-29T02:27:41.481Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: murcielago nv20, cururu nv21",
-      "where": "anglo_3 (15,5)"
-    },
-    {
-      "t": "2026-11-29T02:27:45.869Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:18 \"No es muy eficaz…\" \"¡Murciélago rival usó Gas Venenoso!\" anim statusAnim hud \"¡Tejufogón está envenenado!\" statusAnim dmg0:14 \"Tejufogón sufre por el veneno.\"",
-      "where": "anglo_3 (15,5)"
-    },
-    {
-      "t": "2026-11-29T02:27:50.210Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:32 faint \"¡Murciélago rival se debilitó!\" exp foeNext statusAnim dmg0:14 \"Tejufogón sufre por el veneno.\"",
-      "where": "anglo_3 (15,5)"
-    },
-    {
-      "t": "2026-11-29T02:27:58.054Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:64 \"¡Cururú rival usó Hidropulso!\" anim dmg0:11 \"¡Es súper eficaz!\" statusAnim dmg0:14 \"Tejufogón sufre por el veneno.\"",
-      "where": "anglo_3 (15,5)"
-    },
-    {
-      "t": "2026-11-29T02:28:02.294Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:5 \"No es muy eficaz…\" faint \"¡Cururú rival se debilitó!\" exp end",
-      "where": "anglo_3 (15,5)"
-    },
-    {
-      "t": "2026-11-29T02:28:13.949Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "anglo_3 (15,5)"
-    },
-    {
-      "t": "2026-11-29T02:28:54.779Z",
-      "level": "info",
-      "msg": "Entró a anglo_4",
-      "where": "anglo_3 (21,1)"
-    },
-    {
-      "t": "2026-11-29T02:28:59.963Z",
-      "level": "info",
-      "msg": "Batalla vs Técnico Olmos: fosil nv20, cururu nv21",
-      "where": "anglo_4 (14,5)"
-    },
-    {
-      "t": "2026-11-29T02:29:05.840Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:58 \"¡Es súper eficaz!\" faint \"¡Fósil rival se debilitó!\" exp foeNext",
-      "where": "anglo_4 (14,5)"
-    },
-    {
-      "t": "2026-11-29T02:29:10.942Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:69 faint \"¡Cururú rival se debilitó!\" exp end",
-      "where": "anglo_4 (14,5)"
-    },
-    {
-      "t": "2026-11-29T02:29:13.552Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "anglo_4 (14,5)"
-    },
-    {
-      "t": "2026-11-29T02:29:22.358Z",
-      "level": "info",
-      "msg": "Batalla vs Bruma: yararita nv17, zorrigris nv19, carabo nv20",
-      "where": "anglo_4 (8,5)"
-    },
-    {
-      "t": "2026-11-29T02:29:27.222Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:41 faint \"¡Yarará rival se debilitó!\" exp foeNext",
-      "where": "anglo_4 (8,5)"
-    },
-    {
-      "t": "2026-11-29T02:29:32.202Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:44 faint \"¡Zorrigrís rival se debilitó!\" exp foeNext",
-      "where": "anglo_4 (8,5)"
-    },
-    {
-      "t": "2026-11-29T02:29:36.767Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:60 faint \"¡Cárabo rival se debilitó!\" exp end",
-      "where": "anglo_4 (8,5)"
-    },
-    {
-      "t": "2026-11-29T02:29:39.186Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "anglo_4 (8,5)"
-    },
-    {
-      "t": "2026-11-29T02:30:23.112Z",
-      "level": "info",
-      "msg": "Entró a anglo_3",
-      "where": "anglo_4 (20,11)"
-    },
-    {
-      "t": "2026-11-29T02:30:30.915Z",
-      "level": "info",
-      "msg": "Entró a anglo_2",
-      "where": "anglo_3 (2,11)"
-    },
-    {
-      "t": "2026-11-29T02:30:36.537Z",
-      "level": "info",
-      "msg": "Entró a anglo_1",
-      "where": "anglo_2 (10,15)"
-    },
-    {
-      "t": "2026-11-29T02:30:49.239Z",
-      "level": "info",
-      "msg": "Entró a fraybentos",
-      "where": "anglo_1 (12,15)"
-    },
-    {
-      "t": "2026-11-29T02:30:57.908Z",
-      "level": "info",
-      "msg": "Entró a poli_frb",
-      "where": "fraybentos (17,20)"
-    },
-    {
-      "t": "2026-11-29T02:31:01.317Z",
-      "level": "info",
-      "msg": "Entró a fraybentos",
-      "where": "poli_frb (5,7)"
-    },
-    {
-      "t": "2026-11-29T02:31:17.814Z",
-      "level": "info",
-      "msg": "Entró a terminal_frb",
-      "where": "fraybentos (6,20)"
-    },
-    {
-      "t": "2026-11-29T02:31:22.171Z",
-      "level": "info",
-      "msg": "Entró a fraybentos",
-      "where": "terminal_frb (4,7)"
-    },
-    {
-      "t": "2026-11-29T02:31:38.634Z",
-      "level": "info",
-      "msg": "Entró a anglo_1",
-      "where": "fraybentos (36,14)"
-    },
-    {
-      "t": "2026-11-29T02:31:42.285Z",
-      "level": "info",
-      "msg": "Entró a fraybentos",
-      "where": "anglo_1 (11,15)"
-    },
-    {
-      "t": "2026-11-29T02:31:46.543Z",
-      "level": "info",
-      "msg": "Entró a gym_frb",
-      "where": "fraybentos (26,14)"
-    },
-    {
-      "t": "2026-11-29T02:32:05.242Z",
-      "level": "info",
-      "msg": "Batalla vs Gonzalo: yararita nv18, cururu nv18",
-      "where": "gym_frb (5,5)"
-    },
-    {
-      "t": "2026-11-29T02:32:10.263Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:42 faint \"¡Yarará rival se debilitó!\" exp foeNext",
-      "where": "gym_frb (5,5)"
-    },
-    {
-      "t": "2026-11-29T02:32:15.356Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:62 faint \"¡Cururú rival se debilitó!\" exp end",
-      "where": "gym_frb (5,5)"
-    },
-    {
-      "t": "2026-11-29T02:32:17.845Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_frb (5,5)"
-    },
     {
       "t": "2026-11-29T02:32:24.164Z",
       "level": "info",
@@ -2422,10 +2038,395 @@
       "where": "poli_sal (5,7)"
     },
     {
-      "t": "2026-11-30T14:44:04.965Z",
+      "t": "2026-11-30T14:44:45.664Z",
       "level": "warn",
       "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
-      "where": "salto (16,23)"
+      "where": "salto (16,23)",
+      "count": 5
+    },
+    {
+      "t": "2026-11-30T14:47:14.444Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "title"
+    },
+    {
+      "t": "2026-11-30T14:47:25.920Z",
+      "level": "info",
+      "msg": "Entró a casa_sal",
+      "where": "salto (25,24)"
+    },
+    {
+      "t": "2026-11-30T14:47:27.520Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "casa_sal (4,7)"
+    },
+    {
+      "t": "2026-11-30T14:47:38.688Z",
+      "level": "info",
+      "msg": "Entró a radio_sal",
+      "where": "salto (31,24)"
+    },
+    {
+      "t": "2026-11-30T14:47:49.185Z",
+      "level": "info",
+      "msg": "Entró a radio_sal2",
+      "where": "radio_sal (20,1)"
+    },
+    {
+      "t": "2026-11-30T14:48:00.678Z",
+      "level": "info",
+      "msg": "Entró a radio_sal3",
+      "where": "radio_sal2 (21,1)"
+    },
+    {
+      "t": "2026-11-30T14:48:08.659Z",
+      "level": "info",
+      "msg": "Entró a radio_sal4",
+      "where": "radio_sal3 (4,1)"
+    },
+    {
+      "t": "2026-11-30T14:48:15.775Z",
+      "level": "info",
+      "msg": "Entró a radio_sal3",
+      "where": "radio_sal4 (7,9)"
+    },
+    {
+      "t": "2026-11-30T14:48:21.138Z",
+      "level": "info",
+      "msg": "Entró a radio_sal2",
+      "where": "radio_sal3 (19,11)"
+    },
+    {
+      "t": "2026-11-30T14:48:27.638Z",
+      "level": "info",
+      "msg": "Entró a radio_sal",
+      "where": "radio_sal2 (2,13)"
+    },
+    {
+      "t": "2026-11-30T14:48:33.294Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "radio_sal (5,11)"
+    },
+    {
+      "t": "2026-11-30T14:48:37.266Z",
+      "level": "info",
+      "msg": "Entró a gym_sal",
+      "where": "salto (38,24)"
+    },
+    {
+      "t": "2026-11-30T14:49:34.859Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "gym_sal (13,19)"
+    },
+    {
+      "t": "2026-11-30T14:49:47.886Z",
+      "level": "info",
+      "msg": "Entró a belen",
+      "where": "salto (31,0)"
+    },
+    {
+      "t": "2026-11-30T14:49:50.497Z",
+      "level": "info",
+      "msg": "Batalla vs Zoe: teruterazo nv25, monarca nv27",
+      "where": "belen (14,20)"
+    },
+    {
+      "t": "2026-11-30T14:49:54.758Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:69 faint \"¡Terogarra rival se debilitó!\" exp foeNext",
+      "where": "belen (14,20)"
+    },
+    {
+      "t": "2026-11-30T14:50:00.880Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:82 \"¡Es súper eficaz!\" faint \"¡Monarca rival se debilitó!\" exp end",
+      "where": "belen (14,20)"
+    },
+    {
+      "t": "2026-11-30T14:50:05.162Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "belen (14,20)"
+    },
+    {
+      "t": "2026-11-30T14:50:23.133Z",
+      "level": "info",
+      "msg": "Entró a casa_belen",
+      "where": "belen (4,11)"
+    },
+    {
+      "t": "2026-11-30T14:50:26.922Z",
+      "level": "info",
+      "msg": "Entró a belen",
+      "where": "casa_belen (5,7)"
+    },
+    {
+      "t": "2026-11-30T14:50:35.710Z",
+      "level": "info",
+      "msg": "Batalla vs Lucas: luciernito nv24, escorpio nv26",
+      "where": "belen (20,12)"
+    },
+    {
+      "t": "2026-11-30T14:50:40.285Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:55 \"¡Es súper eficaz!\" faint \"¡Luciérnaga rival se debilitó!\" exp foeNext",
+      "where": "belen (20,12)"
+    },
+    {
+      "t": "2026-11-30T14:50:48.130Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:18 \"No es muy eficaz…\" \"¡Escorpio rival usó Bomba Lodo!\" anim dmg0:14",
+      "where": "belen (20,12)"
+    },
+    {
+      "t": "2026-11-30T14:50:51.658Z",
+      "level": "info",
+      "msg": "Turno 3: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:61 \"¡Es súper eficaz!\" faint \"¡Escorpio rival se debilitó!\" exp end",
+      "where": "belen (20,12)"
+    },
+    {
+      "t": "2026-11-30T14:51:00.256Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "belen (20,12)"
+    },
+    {
+      "t": "2026-11-30T14:52:54.871Z",
+      "level": "info",
+      "msg": "Entró a r_belen_artigas",
+      "where": "belen (23,11)"
+    },
+    {
+      "t": "2026-11-30T14:53:00.379Z",
+      "level": "info",
+      "msg": "Batalla vs Mabel: tucotuco nv26, cardal nv28",
+      "where": "r_belen_artigas (4,13)"
+    },
+    {
+      "t": "2026-11-30T14:53:05.290Z",
+      "level": "info",
+      "msg": "Turno 1: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:56 \"¡Tucotuco rival usó Campo Arado!\" anim dmg0:25 \"¡Es súper eficaz!\"",
+      "where": "r_belen_artigas (4,13)"
+    },
+    {
+      "t": "2026-11-30T14:53:08.226Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:20 faint \"¡Tucotuco rival se debilitó!\" exp foeNext",
+      "where": "r_belen_artigas (4,13)"
+    },
+    {
+      "t": "2026-11-30T14:53:14.093Z",
+      "level": "info",
+      "msg": "Turno 3: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:83 \"¡Es súper eficaz!\" faint \"¡Cardal rival se debilitó!\" exp end",
+      "where": "r_belen_artigas (4,13)"
+    },
+    {
+      "t": "2026-11-30T14:53:19.790Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_belen_artigas (4,13)"
+    },
+    {
+      "t": "2026-11-30T14:53:33.686Z",
+      "level": "info",
+      "msg": "Batalla vs Mathías: monarca nv27, monarca nv27",
+      "where": "r_belen_artigas (7,13)"
+    },
+    {
+      "t": "2026-11-30T14:53:38.556Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Monarca rival usó Pico Taladro!\" anim dmg0:44 \"¡Es súper eficaz!\" \"¡Butiazal usó Avalancha!\" anim dmg1:84 \"¡Es súper eficaz!\" faint \"¡Monarca rival se debilitó!\" exp foeNext",
+      "where": "r_belen_artigas (7,13)"
+    },
+    {
+      "t": "2026-11-30T14:53:46.394Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Monarca rival usó Pico Taladro!\" anim dmg0:39 \"¡Es súper eficaz!\" \"¡Butiazal usó Avalancha!\" anim dmg1:84 \"¡Es súper eficaz!\" faint \"¡Monarca rival se debilitó!\" exp end",
+      "where": "r_belen_artigas (7,13)"
+    },
+    {
+      "t": "2026-11-30T14:53:51.793Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_belen_artigas (7,13)"
+    },
+    {
+      "t": "2026-11-30T14:53:56.296Z",
+      "level": "info",
+      "msg": "Batalla vs Stefanía: teruterazo nv26, carnero nv28",
+      "where": "r_belen_artigas (10,12)"
+    },
+    {
+      "t": "2026-11-30T14:54:00.267Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Terogarra rival usó Ataque Ala!\" anim dmg0:18 \"¡Es súper eficaz!\" faint \"¡Butiazal se debilitó!\" needSwitch",
+      "where": "r_belen_artigas (10,12)"
+    },
+    {
+      "t": "2026-11-30T14:54:08.100Z",
+      "level": "info",
+      "msg": "Turno 2: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:69 \"¡Terogarra rival usó Ataque Ala!\" anim dmg0:35 \"¡Es súper eficaz!\"",
+      "where": "r_belen_artigas (10,12)"
+    },
+    {
+      "t": "2026-11-30T14:54:10.684Z",
+      "level": "info",
+      "msg": "Turno 3: move #0 | \"¡Puma usó Barrida!\" anim dmg1:3 faint \"¡Terogarra rival se debilitó!\" exp foeNext",
+      "where": "r_belen_artigas (10,12)"
+    },
+    {
+      "t": "2026-11-30T14:54:20.479Z",
+      "level": "info",
+      "msg": "Turno 4: move #3 | \"¡Puma usó Patada Baja!\" anim dmg1:78 \"¡Es súper eficaz!\" \"¡Carnero rival usó Griterío!\" anim dmg0:18",
+      "where": "r_belen_artigas (10,12)"
+    },
+    {
+      "t": "2026-11-30T14:54:22.968Z",
+      "level": "info",
+      "msg": "Turno 5: move #0 | \"¡Puma usó Barrida!\" anim dmg1:18 \"¡Es súper eficaz!\" faint \"¡Carnero rival se debilitó!\" exp end",
+      "where": "r_belen_artigas (10,12)"
+    },
+    {
+      "t": "2026-11-30T14:54:26.056Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_belen_artigas (10,12)"
+    },
+    {
+      "t": "2026-11-30T14:54:40.301Z",
+      "level": "info",
+      "msg": "Batalla salvaje: camoati nv27",
+      "where": "r_belen_artigas (10,17)"
+    },
+    {
+      "t": "2026-11-30T14:54:44.525Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:80 \"¡Es súper eficaz!\" faint \"¡Camoatí salvaje se debilitó!\" exp end",
+      "where": "r_belen_artigas (10,17)"
+    },
+    {
+      "t": "2026-11-30T14:54:48.230Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_belen_artigas (10,17)"
+    },
+    {
+      "t": "2026-11-30T14:54:51.907Z",
+      "level": "info",
+      "msg": "Batalla vs Tamara: teruterazo nv27, carnero nv27",
+      "where": "r_belen_artigas (22,17)"
+    },
+    {
+      "t": "2026-11-30T14:54:57.877Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:72 faint \"¡Terogarra rival se debilitó!\" exp foeNext",
+      "where": "r_belen_artigas (22,17)"
+    },
+    {
+      "t": "2026-11-30T14:55:03.951Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:95 \"¡Es súper eficaz!\" faint \"¡Carnero rival se debilitó!\" exp end",
+      "where": "r_belen_artigas (22,17)"
+    },
+    {
+      "t": "2026-11-30T14:55:20.135Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_belen_artigas (22,17)"
+    },
+    {
+      "t": "2026-11-30T14:55:25.891Z",
+      "level": "info",
+      "msg": "Batalla vs Luciana: fragata nv26, lobomarino nv28",
+      "where": "r_belen_artigas (21,9)"
+    },
+    {
+      "t": "2026-11-30T14:55:30.073Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:39 \"No es muy eficaz…\" \"¡Fragata rival usó Cascada!\" anim dmg0:28 \"¡Es súper eficaz!\"",
+      "where": "r_belen_artigas (21,9)"
+    },
+    {
+      "t": "2026-11-30T14:55:33.474Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:30 \"No es muy eficaz…\" faint \"¡Fragata rival se debilitó!\" exp foeNext",
+      "where": "r_belen_artigas (21,9)"
+    },
+    {
+      "t": "2026-11-30T14:55:39.531Z",
+      "level": "info",
+      "msg": "Turno 3: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:49 \"¡Lobo Marino rival usó Cascada!\" anim dmg0:62 \"¡Golpe crítico!\" \"¡Es súper eficaz!\"",
+      "where": "r_belen_artigas (21,9)"
+    },
+    {
+      "t": "2026-11-30T14:55:43.234Z",
+      "level": "info",
+      "msg": "Turno 4: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:41 \"No es muy eficaz…\" faint \"¡Lobo Marino rival se debilitó!\" exp end",
+      "where": "r_belen_artigas (21,9)"
+    },
+    {
+      "t": "2026-11-30T14:55:47.530Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_belen_artigas (21,9)"
+    },
+    {
+      "t": "2026-11-30T14:56:06.745Z",
+      "level": "info",
+      "msg": "Batalla vs Agustín: hornerazo nv27, monarca nv27",
+      "where": "r_belen_artigas (20,8)"
+    },
+    {
+      "t": "2026-11-30T14:56:11.437Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:76 faint \"¡Hornoroca rival se debilitó!\" exp foeNext",
+      "where": "r_belen_artigas (20,8)"
+    },
+    {
+      "t": "2026-11-30T14:56:17.016Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:85 \"¡Es súper eficaz!\" faint \"¡Monarca rival se debilitó!\" exp end",
+      "where": "r_belen_artigas (20,8)"
+    },
+    {
+      "t": "2026-11-30T14:56:20.965Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_belen_artigas (20,8)"
+    },
+    {
+      "t": "2026-11-30T14:56:26.403Z",
+      "level": "info",
+      "msg": "Batalla vs María del Carmen: talar nv26, butiazal nv28",
+      "where": "r_belen_artigas (27,17)"
+    },
+    {
+      "t": "2026-11-30T14:56:31.074Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:85 \"¡Es súper eficaz!\" faint \"¡Talar rival se debilitó!\" exp foeNext",
+      "where": "r_belen_artigas (27,17)"
+    },
+    {
+      "t": "2026-11-30T14:56:39.582Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:86 \"¡Es súper eficaz!\" faint \"¡Butiazal rival se debilitó!\" exp end",
+      "where": "r_belen_artigas (27,17)"
+    },
+    {
+      "t": "2026-11-30T14:56:44.168Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_belen_artigas (27,17)"
+    },
+    {
+      "t": "2026-11-30T14:56:54.744Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: se guardó hace un instante",
+      "where": "r_belen_artigas (32,19)"
     }
   ]
 }
