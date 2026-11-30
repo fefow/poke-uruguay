@@ -48,8 +48,8 @@ export const FEMALE_OLD = [
 const TAKEN = new Set(['Facundo', 'Facu', 'Tomás', 'Federico', 'Teófilo', 'Obdulio', 'Ramón', 'Sofía', 'Lucía', 'Elena',
   'Marta', 'Candelaria', 'Mariela', 'Zoraida', 'Estela', 'Dolores', 'Horacio']);
 
-/** Looks drawn as women (long hair in the character templates; the tourist is a girl in a pink swim ring). Every other look is drawn as a man. */
-export const FEMALE_LOOKS = new Set(['girl', 'maestra', 'campesina', 'artesana', 'abuela', 'turista']);
+/** Looks drawn as women (long hair in the character templates; the tourist is a girl in a pink swim ring; the explorer wears a green bush hat). Every other look is drawn as a man. */
+export const FEMALE_LOOKS = new Set(['girl', 'maestra', 'campesina', 'artesana', 'abuela', 'turista', 'exploradora']);
 const OLD_LOOKS = new Set(['oldman', 'abuela', 'almacenero']);
 const HONOR_LOOKS = new Set(['gaucho', 'campesina', 'artesana', 'pescador', 'sailor', 'camionero', 'cartero', 'cocinero']);
 const OLD_CLASS = /veterano|baqueano|caballero|señora|señor|pulper|almacener|paisan|colono|capitán|capitana|astrónomo|ganadero|productor/i;
@@ -92,6 +92,9 @@ Object.assign(TO_FEMALE, {
   Veterano: 'Veterana', 'Veterano de la Liga': 'Veterana de la Liga', Aspirante: 'Aspirante', Tropero: 'Tropera',
 });
 
+/** Field jobs (hills, caves, wild plants) whose women trainers wear the explorer look. */
+const EXPLORER_CLASS = /^(Naturalista|Montañista|Guía de sierra|Campista|Espeleólog[oa]|Botánic[oa])$/;
+
 /** Kept as written: grunts and story people called by title and surname. */
 const KEEP = /^(Recluta|Dr\.|Ing\.|Inspector|Inspectora|Capataz|Técnica|Técnico|Escribano|Maitre)\b/;
 const KEEP_CLASS = /PP|Líder|Comandante|Alto Mando|Campeón|Rival|Espíritu/;
@@ -129,7 +132,7 @@ export function nameTrainers(maps: Record<string, any>) {
     F: pool(FEMALE_OLD, 1825),
   };
   const done = new Set<any>();
-  for (const m of Object.values(maps)) {
+  for (const [mapId, m] of Object.entries(maps)) {
     for (const n of m.npcs ?? []) {
       const t = n.trainer;
       if (!t || done.has(t) || n.leader) continue;
@@ -139,6 +142,8 @@ export function nameTrainers(maps: Record<string, any>) {
       const female = look !== 'swimmer' && (t.beachGirl || writtenFemale(t.name ?? '', t.cls ?? '', look));
       if (female && !FEMALE_LOOKS.has(look)) { look = FEMALE_LOOK_FOR[look] ?? 'girl'; n.look = look; t.look = look; }
       if (!female && FEMALE_LOOKS.has(look)) { look = look === 'abuela' ? 'oldman' : 'boy'; n.look = look; t.look = look; }
+      // Women who walk the hills and caves for a living dress as explorers (bush hat, field shirt), outside the gyms.
+      if (female && EXPLORER_CLASS.test(t.cls ?? '') && !mapId.startsWith('gym_')) { look = 'exploradora'; n.look = look; t.look = look; }
       // Don/Doña only for someone drawn as a grown-up of the countryside or an older person (not a young tourist).
       const honor = /^(Don|Doña)\s/.test(t.name ?? '') && (OLD_LOOKS.has(look) || HONOR_LOOKS.has(look));
       const old = honor || OLD_LOOKS.has(look) || OLD_CLASS.test(t.cls ?? '');
