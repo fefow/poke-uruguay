@@ -145,6 +145,7 @@ function battleBg() {
 function applyGp() {
   const pz = W_.map.puzzle;
   if (!pz || !W_.gp) return;
+  if (pz.openFlag && flag(pz.openFlag)) { applyPuzzle(W_.tiles, { ...pz, gates: pz.gates.map((g) => ({ ...g, init: 'open' as const })), levers: [] }, { on: new Set(), steps: 0, beaten: () => true }); return; }
   applyPuzzle(W_.tiles, pz, { on: W_.gp.on, steps: W_.gp.steps, beaten: (id) => !!flag(`tr_${id}`), plowed: W_.gp.plowed });
 }
 
@@ -438,7 +439,7 @@ function tryMove(d) {
   // Warps on solid tiles (e.g. lighthouse door)
   const warp = m.warps?.find((w) => w.x === nx && w.y === ny);
   if (warp) {
-    if (warp.needs && !hasItem(warp.needs)) return void runScript(async () => { await say(warp.deny ?? 'Está cerrado con llave.'); });
+    if (warp.needs && !hasItem(warp.needs) && !(warp.unless && [].concat(warp.unless).some((f) => flag(f)))) return void runScript(async () => { await say(warp.deny ?? 'Está cerrado con llave.'); });
     return void runScript(async () => { if (warp.sfx) sfx(warp.sfx); await doWarp(warp.to, warp.tx, warp.ty, warp.dir ?? 'up'); });
   }
   const door = m.doorWarps?.[`${nx},${ny}`];
@@ -1212,6 +1213,7 @@ async function trainerTalk(n) {
   if (res === 'win') {
     setFlag(`tr_${t.id}`);
     if (t.after) await say(t.after, { name: t.name });
+    if (n.def.gives && !hasItem(n.def.gives)) await api.give(n.def.gives); // p. ej. el último recluta de la radio entrega la llave de la dirección
     if (n.def.gate) refreshEntities();
   }
 }
