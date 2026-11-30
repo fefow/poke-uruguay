@@ -164,6 +164,7 @@ Anglo 6, Muelle 4, Represa 10, Radio 3, Torre 8, Aduana 3, Parrilla 3, Ánimas 5
 - **Atracciones opcionales y su pista:** Mi Zoo (Safari, Rivera), Vuelo (Boiso, Florida), Concurso de Bichos (Canelones), Torre de las Ánimas (Melo), premios del Casino (Maldonado). Un vecino errante en cada ciudad lo comenta (`ATTRACTIONS` en `rumors.ts`).
 - **Mates:** Té Marcela 20 PS, Mate 50, Mate dulce 200, Dulce de leche restaura todo.
 - **Medallas:** doce, numeradas por orden de ruta (`badgeOf`). Habilitan MO: Corte/Machete, Surf/Canoa, Fuerza/Guantes, Destello/Farol, Vuelo/Silbato.
+- **Nadadores del agua:** los nadadores de los mares y ríos solo aparecen cuando se puede navegar (con la Medalla Rivera y la Canoa); los de etapas anteriores suben a nivel de Rivera para que volver más tarde no sea un combate fácil. Los del Canal de Gorriti no cambian.
 - **MT:** solo como recompensa de misiones, eventos y líderes (nunca sueltas ni regalos de NPC).
 - **Equipables:** solo de jefes del PP, torres y grandes eventos; no se venden.
 - **Tipos y naturalezas:** 14 tipos (incluye Acero) y 25 naturalezas (`types.ts`, `natures.ts`).

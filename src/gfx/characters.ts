@@ -130,6 +130,8 @@ export const LOOKS = {
   vendedor: { h: '#4a3020', H: '#4a3020', s: '#e8b890', S: '#c89870', c: '#f2f2ec', C: '#3a7a4a', p: '#3a3a42', b: '#1a1a1a' },
   clerk: { h: '#3a2a1a', H: '#4a9a4a', s: '#e8b890', S: '#c89870', c: '#4a9a4a', C: '#2a6a2a', p: '#3a3a3a', b: '#1a1a1a' },
   gaucho: { h: '#1a1a1a', H: '#1a1a1a', s: '#c8946a', S: '#a8744a', c: '#a83a2a', C: '#6a2a1a', p: '#e8e0d0', b: '#3a2a1a' },
+  // Young woman explorer: green bush hat, red-brown hair, green shirt, white shorts (drawn in the sprite editor).
+  exploradora: { h: '#a8442a', H: '#4a9a2a', s: '#f2c8a0', S: '#d8a880', c: '#4a9a2a', C: '#2f6a1a', p: '#f2f2f2', b: '#4a2a1a', long: true },
   grunt: { h: '#6a6a7a', H: '#4a4a5a', s: '#d8c8b8', S: '#a8988a', c: '#7a7a8a', C: '#4a4a5a', p: '#3a3a4a', b: '#1a1a1a' },
   boss: { h: '#d8d8e8', H: '#2a2a3a', s: '#e8c8a8', S: '#c8a888', c: '#2a2a3a', C: '#1a1a2a', p: '#2a2a3a', b: '#8a8aa0' },
   bruma: { h: '#b8a8d8', H: '#4a2a6a', s: '#e8c8a8', S: '#c8a888', c: '#7a4a9a', C: '#4a2a6a', p: '#2a1a3a', b: '#1a1020' },
