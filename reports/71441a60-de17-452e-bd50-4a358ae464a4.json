@@ -1,93 +1,21 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-11-30T03:13:17.794Z",
+  "exported": "2026-11-30T03:14:42.109Z",
   "build": "24cd2935740facd4",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "salto (27,24)",
+    "where": "represa_1 (5,8)",
     "party": [
-      "tejufogon nv49 21PS",
+      "tejufogon nv49 138PS",
       "butiazal nv32 93PS",
       "volante nv32 88PS",
       "lobomarino nv32 101PS"
     ],
     "badges": 4,
-    "playtime": 13869
+    "playtime": 13931
   },
   "entries": [
-    {
-      "t": "2026-11-28T04:26:38.621Z",
-      "level": "info",
-      "msg": "Entró a poli_mercedes",
-      "where": "mercedes (16,20)"
-    },
-    {
-      "t": "2026-11-28T04:26:42.507Z",
-      "level": "info",
-      "msg": "Entró a mercedes",
-      "where": "poli_mercedes (5,7)"
-    },
-    {
-      "t": "2026-11-28T04:26:48.975Z",
-      "level": "info",
-      "msg": "Batalla vs Gustavo: nandulin nv15, tuco nv16",
-      "where": "mercedes (19,20)"
-    },
-    {
-      "t": "2026-11-28T04:26:53.846Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Ñandú rival usó Ataque Rápido!\" anim dmg0:5 \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:42 faint \"¡Ñandú rival se debilitó!\" exp foeNext",
-      "where": "mercedes (19,20)"
-    },
-    {
-      "t": "2026-11-28T04:26:59.607Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Ascuas!\" anim dmg1:43 faint \"¡Tuco rival se debilitó!\" exp end",
-      "where": "mercedes (19,20)"
-    },
-    {
-      "t": "2026-11-28T04:27:03.455Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "mercedes (19,20)"
-    },
-    {
-      "t": "2026-11-28T04:27:05.221Z",
-      "level": "info",
-      "msg": "Batalla vs Paula: hornerito nv16, oruga nv16, hormiga nv17",
-      "where": "mercedes (19,20)"
-    },
-    {
-      "t": "2026-11-28T04:27:09.031Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Ascuas!\" anim dmg1:41 faint \"¡Hornero rival se debilitó!\" exp foeNext",
-      "where": "mercedes (19,20)"
-    },
-    {
-      "t": "2026-11-28T04:27:13.931Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:43 \"¡Es súper eficaz!\" faint \"¡Oruga rival se debilitó!\" exp foeNext",
-      "where": "mercedes (19,20)"
-    },
-    {
-      "t": "2026-11-28T04:27:24.470Z",
-      "level": "info",
-      "msg": "Turno 3: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:42 \"¡Hormiga rival usó Placaje!\" anim dmg0:4",
-      "where": "mercedes (19,20)"
-    },
-    {
-      "t": "2026-11-28T04:27:27.100Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:3 faint \"¡Hormiga rival se debilitó!\" exp end",
-      "where": "mercedes (19,20)"
-    },
-    {
-      "t": "2026-11-28T04:27:29.531Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "mercedes (19,20)"
-    },
     {
       "t": "2026-11-28T04:27:30.358Z",
       "level": "info",
@@ -2417,6 +2345,79 @@
       "level": "warn",
       "msg": "Autoguardado falló: Servidor de partidas: 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"too many saves\"}",
       "where": "salto (27,24)",
+      "count": 2
+    },
+    {
+      "t": "2026-11-30T03:13:34.735Z",
+      "level": "info",
+      "msg": "Entró a poli_sal",
+      "where": "salto (16,23)"
+    },
+    {
+      "t": "2026-11-30T03:13:38.369Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "poli_sal (5,7)"
+    },
+    {
+      "t": "2026-11-30T03:14:09.474Z",
+      "level": "info",
+      "msg": "Entró a casa_sal2",
+      "where": "salto (29,36)"
+    },
+    {
+      "t": "2026-11-30T03:14:13.989Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "casa_sal2 (5,7)"
+    },
+    {
+      "t": "2026-11-30T03:14:15.065Z",
+      "level": "info",
+      "msg": "Entró a casa_sal2",
+      "where": "salto (29,36)"
+    },
+    {
+      "t": "2026-11-30T03:14:19.852Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "casa_sal2 (5,7)"
+    },
+    {
+      "t": "2026-11-30T03:14:23.717Z",
+      "level": "info",
+      "msg": "Entró a represa_1",
+      "where": "salto (40,33)"
+    },
+    {
+      "t": "2026-11-30T03:14:27.893Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "represa_1 (5,8)"
+    },
+    {
+      "t": "2026-11-30T03:14:29.604Z",
+      "level": "info",
+      "msg": "Entró a represa_1",
+      "where": "salto (40,33)"
+    },
+    {
+      "t": "2026-11-30T03:14:30.239Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "represa_1 (5,8)"
+    },
+    {
+      "t": "2026-11-30T03:14:35.245Z",
+      "level": "info",
+      "msg": "Entró a represa_1",
+      "where": "salto (40,33)"
+    },
+    {
+      "t": "2026-11-30T03:14:41.638Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: Servidor de partidas: 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"too many saves\"}",
+      "where": "represa_1 (5,8)",
       "count": 2
     }
   ]
