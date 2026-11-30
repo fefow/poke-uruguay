@@ -1646,8 +1646,9 @@ applyMapEdits(MAPS, MAP_OVERRIDES);
   (fb.npcs ??= []).push({ x: 3, y: 25, look: 'sailor', dir: 'down', blocker: true, name: 'Marinero del muelle', text: ['El Buquebus "China Zorrilla" zarpa pronto. Sin ticket no sube nadie.', 'Los pasajes los despachan en la empresa. Preguntá por el pueblo.'], cond: (f) => !f.got_ticket });
 }
 
-import { addSwimmers } from './swimmers.ts';
+import { addSwimmers, gateSwimmers } from './swimmers.ts';
 addSwimmers(MAPS, ['paysandu', 'fraybentos', 'gorriti_mar', 'gorriti', 'punta']);
+gateSwimmers(MAPS);
 import { addTolls } from './toll.ts';
 addTolls(OUTDOOR);
 import { addCheckpoints } from './checkpoints.ts';

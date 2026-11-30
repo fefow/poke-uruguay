@@ -1,7 +1,7 @@
 // Swimmers: in every big stretch of water (where the canoe can sail) the only trainers are swimmers, floating offshore.
 // Trainers that already look like swimmers are moved into the water; maps with a lot of water get one or two more.
 import { tr } from './maps-act2.ts';
-import { mapBand } from './route.ts';
+import { mapBand, stopBand, STOP_INDEX, badgeOf } from './route.ts';
 import { rng } from './map-gen.ts';
 
 const NAMES = ['Ramiro', 'Nahuel', 'Gabriela', 'Iván', 'Camila', 'Mauro', 'Sol', 'Bruno'];
@@ -52,5 +52,26 @@ export function addSwimmers(maps: Record<string, any>, skip: string[] = []) {
       k++;
     }
     // any further swimmers that did not get a spot keep their place
+  }
+}
+
+/** Nobody floats in water the player cannot sail yet: swimmers only show once the canoe can take the current (Rivera medal),
+ *  and a swimmer from an earlier stage is raised to the level of that stage, so coming back later is not a free fight. */
+export function gateSwimmers(maps: Record<string, any>, skip: string[] = ['gorriti_mar', 'gorriti']) {
+  const floor = stopBand(STOP_INDEX.rivera)[1];
+  const open = (f: Record<string, any>) => !!f[badgeOf('rivera')];
+  for (const [id, m] of Object.entries(maps)) {
+    if (skip.includes(id)) continue;
+    for (const n of m?.npcs ?? []) {
+      if (n.look !== 'swimmer' || n.blocker || n.gate || m.tiles[n.y]?.[n.x] !== '~') continue;
+      n.cond = n.cond ? (f: Record<string, any>) => n.cond(f) && open(f) : open;
+      const t = n.trainer;
+      if (!t?.team?.length) continue;
+      const top = Math.max(...t.team.map((c: any) => c[1]));
+      const up = floor - top;
+      if (up <= 0) continue;
+      t.team = t.team.map((c: any) => [c[0], c[1] + up, ...c.slice(2)]);
+      t.prize = Math.round((top + up) * 20);
+    }
   }
 }
