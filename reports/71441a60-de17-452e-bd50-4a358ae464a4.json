@@ -1,112 +1,21 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-11-30T14:40:50.335Z",
+  "exported": "2026-11-30T14:42:56.270Z",
   "build": "c8fae7403809d597",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "represa_2 (20,6)",
+    "where": "represa_1 (25,7)",
     "party": [
-      "tejufogon nv49 112PS",
-      "butiazal nv33 96PS",
-      "volante nv33 91PS",
+      "tejufogon nv50 11PS",
+      "butiazal nv34 98PS",
+      "capitan nv34 106PS",
       "lobomarino nv34 106PS"
     ],
     "badges": 4,
-    "playtime": 14264
+    "playtime": 14390
   },
   "entries": [
-    {
-      "t": "2026-11-28T04:36:37.874Z",
-      "level": "info",
-      "msg": "Batalla vs Stella: mulitin nv19, talar nv19",
-      "where": "r_villasoriano_fraybentos (13,28)"
-    },
-    {
-      "t": "2026-11-28T04:36:43.274Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:49 faint \"¡Mulita rival se debilitó!\" exp foeNext",
-      "where": "r_villasoriano_fraybentos (13,28)"
-    },
-    {
-      "t": "2026-11-28T04:36:48.119Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:64 \"¡Es súper eficaz!\" faint \"¡Talar rival se debilitó!\" exp end",
-      "where": "r_villasoriano_fraybentos (13,28)"
-    },
-    {
-      "t": "2026-11-28T04:36:52.955Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_villasoriano_fraybentos (13,28)"
-    },
-    {
-      "t": "2026-11-28T04:37:07.308Z",
-      "level": "info",
-      "msg": "Batalla vs Cristian: teruterazo nv18, carnero nv20",
-      "where": "r_villasoriano_fraybentos (5,21)"
-    },
-    {
-      "t": "2026-11-28T04:37:12.613Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:53 faint \"¡Terogarra rival se debilitó!\" exp foeNext",
-      "where": "r_villasoriano_fraybentos (5,21)"
-    },
-    {
-      "t": "2026-11-28T04:37:18.653Z",
-      "level": "info",
-      "msg": "Turno 2: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:60 \"¡Es súper eficaz!\" \"¡Carnero rival usó Gruñido!\" anim stat \"¡Bajó el Ataque de Tejufogón!\"",
-      "where": "r_villasoriano_fraybentos (5,21)"
-    },
-    {
-      "t": "2026-11-28T04:37:21.609Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:13 faint \"¡Carnero rival se debilitó!\" exp end",
-      "where": "r_villasoriano_fraybentos (5,21)"
-    },
-    {
-      "t": "2026-11-28T04:37:24.246Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_villasoriano_fraybentos (5,21)"
-    },
-    {
-      "t": "2026-11-28T04:37:31.574Z",
-      "level": "info",
-      "msg": "Entró a fraybentos",
-      "where": "r_villasoriano_fraybentos (0,22)"
-    },
-    {
-      "t": "2026-11-28T04:37:45.295Z",
-      "level": "info",
-      "msg": "Entró a gym_frb",
-      "where": "fraybentos (26,14)"
-    },
-    {
-      "t": "2026-11-28T04:37:46.611Z",
-      "level": "info",
-      "msg": "Entró a fraybentos",
-      "where": "gym_frb (13,19)"
-    },
-    {
-      "t": "2026-11-28T04:37:50.129Z",
-      "level": "info",
-      "msg": "Entró a poli_frb",
-      "where": "fraybentos (17,20)"
-    },
-    {
-      "t": "2026-11-28T04:37:54.200Z",
-      "level": "info",
-      "msg": "Entró a fraybentos",
-      "where": "poli_frb (5,7)"
-    },
-    {
-      "t": "2026-11-28T04:38:00.610Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: NetworkError when attempting to fetch resource.",
-      "where": "fraybentos (17,20)",
-      "count": 2
-    },
     {
       "t": "2026-11-29T02:24:15.471Z",
       "level": "info",
@@ -2426,6 +2335,96 @@
       "level": "info",
       "msg": "Batalla vs Ing. Acosta: carabela nv25, fatuo nv26",
       "where": "represa_2 (20,6)"
+    },
+    {
+      "t": "2026-11-30T14:40:53.767Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:64 \"¡Carabela rival usó Hidropulso!\" anim dmg0:18 \"¡Es súper eficaz!\"",
+      "where": "represa_2 (20,6)"
+    },
+    {
+      "t": "2026-11-30T14:40:57.092Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:12 faint \"¡Carabela rival se debilitó!\" exp foeNext",
+      "where": "represa_2 (20,6)"
+    },
+    {
+      "t": "2026-11-30T14:41:03.113Z",
+      "level": "info",
+      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:52 \"¡Golpe crítico!\" \"No es muy eficaz…\" \"¡Zorro de Monte rival usó Premonición!\" anim dmg0:14",
+      "where": "represa_2 (20,6)"
+    },
+    {
+      "t": "2026-11-30T14:41:06.587Z",
+      "level": "info",
+      "msg": "Turno 4: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:22 \"No es muy eficaz…\" faint \"¡Zorro de Monte rival se debilitó!\" exp end",
+      "where": "represa_2 (20,6)"
+    },
+    {
+      "t": "2026-11-30T14:41:10.529Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "represa_2 (20,6)"
+    },
+    {
+      "t": "2026-11-30T14:41:20.954Z",
+      "level": "info",
+      "msg": "Batalla vs Garúa: yararita nv24, lobomarino nv24, murcielago nv26, pombero nv26, caudillo nv27, anguila nv27",
+      "where": "represa_2 (15,3)"
+    },
+    {
+      "t": "2026-11-30T14:41:25.980Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:53 faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "represa_2 (15,3)"
+    },
+    {
+      "t": "2026-11-30T14:41:45.979Z",
+      "level": "info",
+      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Fogón!\" anim dmg1:77 \"No es muy eficaz…\" dmg0:25 \"Tejufogón también se lastimó.\" faint \"¡Lobo Marino rival se debilitó!\" exp foeNext",
+      "where": "represa_2 (15,3)"
+    },
+    {
+      "t": "2026-11-30T14:41:53.163Z",
+      "level": "info",
+      "msg": "Turno 3: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:61 faint \"¡Murciélago rival se debilitó!\" exp foeNext",
+      "where": "represa_2 (15,3)"
+    },
+    {
+      "t": "2026-11-30T14:42:02.084Z",
+      "level": "info",
+      "msg": "Turno 4: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:70 faint \"¡Urutaú rival se debilitó!\" exp foeNext",
+      "where": "represa_2 (15,3)"
+    },
+    {
+      "t": "2026-11-30T14:42:08.324Z",
+      "level": "info",
+      "msg": "Turno 5: move #1 | \"¡Tejufogón usó Fogón!\" anim dmg1:81 \"¡Golpe crítico!\" dmg0:26 \"Tejufogón también se lastimó.\" faint \"¡Lobo de Crin rival se debilitó!\" exp foeNext",
+      "where": "represa_2 (15,3)"
+    },
+    {
+      "t": "2026-11-30T14:42:15.876Z",
+      "level": "info",
+      "msg": "Turno 6: move #1 | \"¡Tejufogón usó Fogón!\" anim dmg1:66 dmg0:21 \"Tejufogón también se lastimó.\" faint \"¡Anguila rival se debilitó!\" exp end",
+      "where": "represa_2 (15,3)"
+    },
+    {
+      "t": "2026-11-30T14:42:20.182Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "represa_2 (15,3)"
+    },
+    {
+      "t": "2026-11-30T14:42:52.736Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "represa_2 (10,9)"
+    },
+    {
+      "t": "2026-11-30T14:42:55.257Z",
+      "level": "info",
+      "msg": "Entró a represa_1",
+      "where": "represa_2 (3,11)"
     }
   ]
 }
