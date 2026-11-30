@@ -435,6 +435,18 @@ def('Ԟ', ({ parts, x, y }) => {
   put(parts, box(0.045, 0.6, 0.05), cx - 0.4, 0.47, cz + 0.8, 0xa87a44, 0.04);
 });
 
+// Sandial: tierra colorada, la guía de hojas y dos sandías rayadas acostadas.
+def('Ӂ', ({ parts, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.98, 0.06, 0.98), cx, 0.03, cz, 0x9a4a26, 0.08, x * 7 + y);
+  for (let i = 0; i < 5; i++) put(parts, ico(0.11).scale(1.2, 0.45, 1), x + 0.1 + i * 0.2, 0.09, cz + (rnd(x, y, i) - 0.5) * 0.5, 0x4ea83c, 0.1, i);
+  [[0.3, 0.35, 0.2], [0.7, 0.65, 0.17]].forEach(([ox, oz, rr], i) => {
+    const ry = rnd(x, y, i + 3) * 3;
+    put(parts, sph(rr, 8, 6).scale(1.35, 0.85, 1), x + ox, 0.06 + rr * 0.8, y + oz, 0x2e7a2a, 0.05, i, ry);
+    for (const s of [-0.4, 0, 0.4]) put(parts, sph(rr * 1.01, 8, 6).scale(1.36, 0.86, 0.18), x + ox, 0.06 + rr * 0.8, y + oz + s * rr * 0.9, 0x1a4a1a, 0.03, i * 3, ry);
+  });
+});
+
 // ---------------------------------------------------------------- ciudad y monumentos
 // Monumento: pedestal escalonado y la estatua de bronce.
 def('Γ', ({ parts, x, y }) => {

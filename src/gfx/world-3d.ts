@@ -209,7 +209,7 @@ function kindOf(ch: string): Kind {
   else if (ch === 'p' || name.includes('palmera')) k = 'palm';
   else if (ch === '#' || ch === 'q' || (code >= 0xe040 && code < 0xe080) || name.includes('árbol') || name.includes('ceibo') || name.includes('pino') || name.includes('eucalipto')) k = 'tree';
   else if (name.includes('seto') || name.includes('arbusto') || name.includes('hongos')) k = 'bush';
-  else if (ch === 'R' || ch === 'ϴ' || ch === 'Ӿ' || name === 'roca' || name.includes('piedra')) k = 'rock';
+  else if (ch === 'R' || ch === 'ϴ' || ch === 'Ӿ' || name === 'roca' || (info.solid && name.includes('piedra'))) k = 'rock'; // 'piedras sueltas' es suelo: sin esto cada casillero era una roca grande
   else if (CLIFF.has(ch) || (code >= 0xe000 && code < 0xe040) || name.includes('acantilado') || name.includes('pared de roca')) k = 'cliff';
   else if (ROOF.has(ch) || name.includes('techo') || name.includes('toldo')) k = 'roof';
   else if (WALL.has(ch) || name.includes('fachada') || name.includes('pared') || name.includes('ventana') || name.includes('edificio') || name.includes('emblema') || name.includes('muro')) k = 'wall';
