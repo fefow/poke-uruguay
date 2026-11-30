@@ -958,7 +958,7 @@ test('gimnasios: cada uno tiene su mecanismo, se resuelve de punta a punta y no 
   const { TILE_INFO } = await import('../src/gfx/tiles.ts');
   const { solveLevers, solvePushes, plowPaths } = await import('../src/data/gym-puzzles.ts');
   const solid = (c) => !!TILE_INFO[c]?.solid;
-  const gyms = Object.entries(MAPS).filter(([, m]) => m.puzzle);
+  const gyms = Object.entries(MAPS).filter(([id, m]) => m.puzzle && !id.startsWith('radio_'));
   assert.equal(gyms.length, 10, 'OSE, UTE, Quiroga, ANCAP, INAVI, Defensa, MGAP, Lavalleja, Boiso y Colonización');
   for (const [id, m] of gyms) {
     const pz = m.puzzle;
@@ -994,6 +994,43 @@ test('gimnasios: cada uno tiene su mecanismo, se resuelve de punta a punta y no 
       const dead = solveLevers({ ...sim, puzzle: { ...pz, levers: pz.levers.map((l) => ({ ...l, x: -9, y: -9 })) } });
       assert.ok(!dead.solved, `${id}: sin accionar nada el paso sigue cerrado`);
     }
+  }
+});
+
+test('Radio de Salto: cuatro plantas, las consolas liberan los estudios, el último recluta da la llave y la Locutora espera en la dirección', async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const { TILE_INFO } = await import('../src/gfx/tiles.ts');
+  const { solveLevers } = await import('../src/data/gym-puzzles.ts');
+  const { EVENTS } = await import('../src/data/story.ts');
+  const hop = (a, b) => assert.ok((MAPS[a].warps ?? []).some((w) => w.to === b) || MAPS[a].exitTo?.map === b, `${a} -> ${b}`);
+  for (const [a, b] of [['radio_sal', 'radio_sal2'], ['radio_sal2', 'radio_sal3'], ['radio_sal3', 'radio_sal4']]) { hop(a, b); hop(b, a); }
+  for (const id of ['radio_sal', 'radio_sal2', 'radio_sal3', 'radio_sal4']) assert.equal(MAPS[id].theme, 'radio');
+  // estudios: sin tocar las consolas la escalera no se alcanza; con ellas sí, sin quedar encerrado
+  const m = MAPS.radio_sal2;
+  const solid = (c) => !!TILE_INFO[c]?.solid;
+  const last = m.tiles.length - 1;
+  const sim = { tiles: m.tiles, blocked: new Set(), solid, puzzle: m.puzzle, start: [m.tiles[last].indexOf('m'), last - 1] };
+  const r = solveLevers(sim);
+  assert.ok(r.solved && !r.softLock && r.steps >= 30, `se llega a la escalera (${r.steps} pasos) y nada deja encerrado`);
+  assert.ok(!solveLevers({ ...sim, puzzle: { ...m.puzzle, levers: m.puzzle.levers.map((l) => ({ ...l, x: -9, y: -9 })) } }).solved, 'sin las consolas el estudio A sigue al aire');
+  // la llave: la da el recluta que cuida la puerta de la dirección, y la puerta la pide
+  const key = MAPS.radio_sal3.npcs.find((n) => n.gives === 'llave_radio');
+  assert.ok(key?.trainer && key.gate, 'el último recluta entrega la llave');
+  assert.equal(MAPS.radio_sal3.warps[0].needs, 'llave_radio');
+  // la Locutora está en la dirección desde el principio (no aparece al vencer a todos) y después vuelve el director
+  const office = MAPS.radio_sal4.npcs;
+  const boss = office.find((n) => n.script === 'event_boss');
+  assert.ok(boss.cond({}) && !boss.cond({ radio_clear: true }));
+  const director = office.find((n) => n.script === 'event_owner');
+  assert.ok(director.cond({ radio_clear: true }) && !director.cond({}));
+  assert.equal(director.look, 'director_radio');
+  assert.equal(EVENTS.radio.owner, director.name);
+  assert.doesNotMatch(EVENTS.radio.owner, /Due/);
+  // con la radio liberada no queda ningún recluta y vuelven los trabajadores
+  for (const id of ['radio_sal', 'radio_sal2', 'radio_sal3']) {
+    const ns = MAPS[id].npcs;
+    assert.ok(ns.filter((n) => n.trainer).every((n) => !n.cond({ radio_clear: true })), `${id}: los reclutas se van`);
+    assert.ok(ns.filter((n) => !n.trainer && n.cond?.({ radio_clear: true })).length >= 2, `${id}: vuelven los trabajadores`);
   }
 });
 

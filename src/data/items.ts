@@ -68,6 +68,7 @@ const BASE_ITEMS = {
   farol: { name: 'Farol de Gaucho', pocket: 'key', price: 0, desc: 'Destello: ilumina las cuevas oscuras. Se usa desde el menú. Hace falta la Medalla Maldonado.' },
   bici: { name: 'Bicicleta', pocket: 'key', price: 0, bike: true, desc: 'Cuatro veces más rápida que caminar, pero solo para moverse: no cambia nada en los combates. Se usa desde el menú. No se puede usar bajo techo.' },
   ticket_ferry: { name: 'Ticket del Buquebus', pocket: 'quest', price: 0, desc: 'Pasaje para subir al Buquebus China Zorrilla, atracado en la terminal de Fray Bentos.' },
+  llave_radio: { name: 'Llave de la dirección', pocket: 'quest', price: 0, desc: 'Llave con un llavero de micrófono. Abre la oficina del director de la Radio de Salto.' },
   credencial_anglo: { name: 'Credencial de operario', pocket: 'quest', price: 0, desc: 'Credencial del Frigorífico Anglo a nombre de un operario. Alguien la perdió adentro.' },
   llave_c2: { name: 'Llave del camarote 2', pocket: 'quest', price: 0, desc: 'Llave de bronce con una chapita: "Camarote 2". Del Buquebus China Zorrilla.' },
   llave_bodega: { name: 'Llave de la bodega', pocket: 'quest', price: 0, desc: 'Llave grande y oxidada. Abre la bodega del Buquebus China Zorrilla.' },
