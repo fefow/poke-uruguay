@@ -1,75 +1,21 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-11-30T14:38:32.109Z",
+  "exported": "2026-11-30T14:39:32.686Z",
   "build": "c8fae7403809d597",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "salto (8,11)",
+    "where": "represa_1 (14,4)",
     "party": [
-      "tejufogon nv49 24PS",
+      "tejufogon nv49 138PS",
       "butiazal nv33 96PS",
       "volante nv33 91PS",
       "lobomarino nv33 104PS"
     ],
     "badges": 4,
-    "playtime": 14135
+    "playtime": 14192
   },
   "entries": [
-    {
-      "t": "2026-11-28T04:31:40.671Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:13 faint \"¡Ñandú rival se debilitó!\" exp end",
-      "where": "villasoriano (21,8)"
-    },
-    {
-      "t": "2026-11-28T04:31:43.570Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "villasoriano (21,8)"
-    },
-    {
-      "t": "2026-11-28T04:31:50.589Z",
-      "level": "info",
-      "msg": "Batalla salvaje: gaviota nv19",
-      "where": "villasoriano (13,9)"
-    },
-    {
-      "t": "2026-11-28T04:31:53.564Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:47 faint \"¡Gaviota salvaje se debilitó!\" exp end",
-      "where": "villasoriano (13,9)"
-    },
-    {
-      "t": "2026-11-28T04:31:56.176Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "villasoriano (13,9)"
-    },
-    {
-      "t": "2026-11-28T04:32:10.327Z",
-      "level": "info",
-      "msg": "Batalla salvaje: tucotuco nv18",
-      "where": "villasoriano (12,9)"
-    },
-    {
-      "t": "2026-11-28T04:32:13.148Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:46 \"¡Tucotuco salvaje usó Campo Arado!\" anim dmg0:23 \"¡Es súper eficaz!\"",
-      "where": "villasoriano (12,9)"
-    },
-    {
-      "t": "2026-11-28T04:32:15.936Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:9 faint \"¡Tucotuco salvaje se debilitó!\" exp end",
-      "where": "villasoriano (12,9)"
-    },
-    {
-      "t": "2026-11-28T04:32:18.783Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "villasoriano (12,9)"
-    },
     {
       "t": "2026-11-28T04:32:30.411Z",
       "level": "info",
@@ -2423,6 +2369,63 @@
       "level": "info",
       "msg": "Entró a salto",
       "where": "represa_ext (39,11)"
+    },
+    {
+      "t": "2026-11-30T14:38:34.357Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "salto (10,20)"
+    },
+    {
+      "t": "2026-11-30T14:38:37.312Z",
+      "level": "info",
+      "msg": "Entró a poli_sal",
+      "where": "salto (16,23)"
+    },
+    {
+      "t": "2026-11-30T14:38:41.356Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "poli_sal (5,7)"
+    },
+    {
+      "t": "2026-11-30T14:38:52.365Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "salto (9,22)",
+      "count": 2
+    },
+    {
+      "t": "2026-11-30T14:38:57.747Z",
+      "level": "info",
+      "msg": "Entró a represa_ext",
+      "where": "salto (0,11)"
+    },
+    {
+      "t": "2026-11-30T14:39:16.409Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "represa_ext (38,11)",
+      "count": 3
+    },
+    {
+      "t": "2026-11-30T14:39:19.442Z",
+      "level": "info",
+      "msg": "Entró a represa_1",
+      "where": "represa_ext (8,7)"
+    },
+    {
+      "t": "2026-11-30T14:39:28.404Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "represa_1 (19,12)",
+      "count": 2
+    },
+    {
+      "t": "2026-11-30T14:39:29.996Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: yararita nv26, cururu nv26",
+      "where": "represa_1 (14,4)"
     }
   ]
 }
