@@ -1,291 +1,21 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-11-30T14:56:58.423Z",
+  "exported": "2026-11-30T15:05:04.707Z",
   "build": "c8fae7403809d597",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "r_belen_artigas (32,19)",
+    "where": "baltasar (9,9)",
     "party": [
-      "butiazal nv35 0PS",
+      "capitan nv37 3PS",
       "tejufogon nv51 143PS",
-      "capitan nv36 59PS",
+      "butiazal nv35 59PS",
       "lobomarino nv37 115PS"
     ],
     "badges": 4,
-    "playtime": 14921
+    "playtime": 15348
   },
   "entries": [
-    {
-      "t": "2026-11-29T02:32:24.164Z",
-      "level": "info",
-      "msg": "Batalla vs Leticia: viuda nv18, ciempies nv21",
-      "where": "gym_frb (22,12)"
-    },
-    {
-      "t": "2026-11-29T02:32:29.344Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:50 faint \"¡Viuda rival se debilitó!\" exp foeNext",
-      "where": "gym_frb (22,12)"
-    },
-    {
-      "t": "2026-11-29T02:32:35.003Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:56 faint \"¡Ciempiés rival se debilitó!\" exp end",
-      "where": "gym_frb (22,12)"
-    },
-    {
-      "t": "2026-11-29T02:32:38.975Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_frb (22,12)"
-    },
-    {
-      "t": "2026-11-29T02:32:51.185Z",
-      "level": "info",
-      "msg": "Batalla vs Zoraida: ciempies nv19, viuda nv21, cururu nv22",
-      "where": "gym_frb (13,3)"
-    },
-    {
-      "t": "2026-11-29T02:32:55.681Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:51 faint \"¡Ciempiés rival se debilitó!\" exp foeNext",
-      "where": "gym_frb (13,3)"
-    },
-    {
-      "t": "2026-11-29T02:33:00.348Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:57 faint \"¡Viuda rival se debilitó!\" exp foeNext",
-      "where": "gym_frb (13,3)"
-    },
-    {
-      "t": "2026-11-29T02:33:08.152Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:73 faint \"¡Cururú rival se debilitó!\" exp end",
-      "where": "gym_frb (13,3)"
-    },
-    {
-      "t": "2026-11-29T02:33:10.947Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_frb (13,3)"
-    },
-    {
-      "t": "2026-11-29T02:33:46.700Z",
-      "level": "info",
-      "msg": "Entró a fraybentos",
-      "where": "gym_frb (13,19)"
-    },
-    {
-      "t": "2026-11-29T02:33:51.082Z",
-      "level": "info",
-      "msg": "Entró a poli_frb",
-      "where": "fraybentos (17,20)"
-    },
-    {
-      "t": "2026-11-29T02:33:54.910Z",
-      "level": "info",
-      "msg": "Entró a fraybentos",
-      "where": "poli_frb (5,7)"
-    },
-    {
-      "t": "2026-11-29T02:34:02.590Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: Servidor de partidas: 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"too many saves\"}",
-      "where": "fraybentos (23,21)"
-    },
-    {
-      "t": "2026-11-29T02:34:14.705Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: NetworkError when attempting to fetch resource.",
-      "where": "fraybentos (23,21)"
-    },
-    {
-      "t": "2026-11-29T23:01:00.812Z",
-      "level": "info",
-      "msg": "Entró a paysandu",
-      "where": "title"
-    },
-    {
-      "t": "2026-11-29T23:01:05.589Z",
-      "level": "info",
-      "msg": "Batalla vs Hernán: lobito nv21, dorado nv22",
-      "where": "paysandu (38,7)"
-    },
-    {
-      "t": "2026-11-29T23:01:11.313Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:54 faint \"¡Lobo Fino rival se debilitó!\" exp foeNext",
-      "where": "paysandu (38,7)"
-    },
-    {
-      "t": "2026-11-29T23:01:18.081Z",
-      "level": "info",
-      "msg": "Turno 2: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:62 \"¡Golpe crítico!\" faint \"¡Dorado rival se debilitó!\" exp end",
-      "where": "paysandu (38,7)"
-    },
-    {
-      "t": "2026-11-29T23:01:23.774Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "paysandu (38,7)"
-    },
-    {
-      "t": "2026-11-29T23:01:29.080Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: lobito nv21, dorado nv22",
-      "where": "paysandu (30,8)"
-    },
-    {
-      "t": "2026-11-29T23:01:33.786Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:53 faint \"¡Lobo Fino rival se debilitó!\" exp foeNext",
-      "where": "paysandu (30,8)"
-    },
-    {
-      "t": "2026-11-29T23:01:39.854Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:64 faint \"¡Dorado rival se debilitó!\" exp end",
-      "where": "paysandu (30,8)"
-    },
-    {
-      "t": "2026-11-29T23:01:43.848Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "paysandu (30,8)"
-    },
-    {
-      "t": "2026-11-29T23:01:47.635Z",
-      "level": "info",
-      "msg": "Batalla vs Damián: yacarito nv22, dorado nv23",
-      "where": "paysandu (23,7)"
-    },
-    {
-      "t": "2026-11-29T23:01:52.627Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:59 \"¡Golpe crítico!\" \"No es muy eficaz…\" faint \"¡Yacaré rival se debilitó!\" exp foeNext",
-      "where": "paysandu (23,7)"
-    },
-    {
-      "t": "2026-11-29T23:01:59.867Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:66 \"¡Golpe crítico!\" \"No es muy eficaz…\" faint \"¡Dorado rival se debilitó!\" exp end",
-      "where": "paysandu (23,7)"
-    },
-    {
-      "t": "2026-11-29T23:02:06.496Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "paysandu (23,7)"
-    },
-    {
-      "t": "2026-11-29T23:02:11.087Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: yacarito nv22, dorado nv23",
-      "where": "paysandu (14,8)"
-    },
-    {
-      "t": "2026-11-29T23:02:16.312Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:57 \"¡Es súper eficaz!\" faint \"¡Yacaré rival se debilitó!\" exp foeNext",
-      "where": "paysandu (14,8)"
-    },
-    {
-      "t": "2026-11-29T23:02:23.828Z",
-      "level": "info",
-      "msg": "Turno 2: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:57 \"¡Dorado rival usó Hidropulso!\" anim dmg0:21 \"¡Es súper eficaz!\"",
-      "where": "paysandu (14,8)"
-    },
-    {
-      "t": "2026-11-29T23:02:26.837Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:7 faint \"¡Dorado rival se debilitó!\" exp end",
-      "where": "paysandu (14,8)"
-    },
-    {
-      "t": "2026-11-29T23:02:31.090Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "paysandu (14,8)"
-    },
-    {
-      "t": "2026-11-29T23:02:34.815Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: lobito nv22, dorado nv23",
-      "where": "paysandu (8,12)"
-    },
-    {
-      "t": "2026-11-29T23:02:39.576Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:55 \"¡Golpe crítico!\" faint \"¡Lobo Fino rival se debilitó!\" exp foeNext",
-      "where": "paysandu (8,12)"
-    },
-    {
-      "t": "2026-11-29T23:02:46.123Z",
-      "level": "info",
-      "msg": "Turno 2: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:58 \"¡Dorado rival usó Hidropulso!\" anim dmg0:21 \"¡Es súper eficaz!\"",
-      "where": "paysandu (8,12)"
-    },
-    {
-      "t": "2026-11-29T23:02:49.631Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:6 faint \"¡Dorado rival se debilitó!\" exp end",
-      "where": "paysandu (8,12)"
-    },
-    {
-      "t": "2026-11-29T23:03:03.121Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "paysandu (8,12)"
-    },
-    {
-      "t": "2026-11-29T23:03:05.963Z",
-      "level": "info",
-      "msg": "Batalla vs Elías: lobito nv22, dorado nv23",
-      "where": "paysandu (8,16)"
-    },
-    {
-      "t": "2026-11-29T23:03:10.831Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:56 faint \"¡Lobo Fino rival se debilitó!\" exp foeNext",
-      "where": "paysandu (8,16)"
-    },
-    {
-      "t": "2026-11-29T23:03:16.697Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:64 faint \"¡Dorado rival se debilitó!\" exp end",
-      "where": "paysandu (8,16)"
-    },
-    {
-      "t": "2026-11-29T23:03:20.376Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "paysandu (8,16)"
-    },
-    {
-      "t": "2026-11-29T23:03:25.610Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: lobito nv23, lobomarino nv24",
-      "where": "paysandu (16,22)"
-    },
-    {
-      "t": "2026-11-29T23:03:29.955Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:57 \"No es muy eficaz…\" faint \"¡Lobo Fino rival se debilitó!\" exp foeNext",
-      "where": "paysandu (16,22)"
-    },
-    {
-      "t": "2026-11-29T23:03:40.323Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:76 \"¡Golpe crítico!\" \"No es muy eficaz…\" \"¡Lobo Marino rival usó Hidropulso!\" anim dmg0:23 \"¡Es súper eficaz!\"",
-      "where": "paysandu (16,22)"
-    },
-    {
-      "t": "2026-11-29T23:03:44.466Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:1 faint \"¡Lobo Marino rival se debilitó!\" exp end",
-      "where": "paysandu (16,22)"
-    },
     {
       "t": "2026-11-29T23:03:48.237Z",
       "level": "info",
@@ -2427,6 +2157,276 @@
       "level": "warn",
       "msg": "Autoguardado falló: se guardó hace un instante",
       "where": "r_belen_artigas (32,19)"
+    },
+    {
+      "t": "2026-11-30T14:58:08.354Z",
+      "level": "info",
+      "msg": "Batalla salvaje: yacarito nv7",
+      "where": "r_belen_artigas (49,8)"
+    },
+    {
+      "t": "2026-11-30T14:58:11.584Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "r_belen_artigas (49,8)"
+    },
+    {
+      "t": "2026-11-30T14:58:11.966Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "r_belen_artigas (49,8)"
+    },
+    {
+      "t": "2026-11-30T14:58:15.249Z",
+      "level": "info",
+      "msg": "Batalla salvaje: pejerrey nv8",
+      "where": "r_belen_artigas (49,8)"
+    },
+    {
+      "t": "2026-11-30T14:58:19.506Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "r_belen_artigas (49,8)"
+    },
+    {
+      "t": "2026-11-30T14:58:20.132Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "r_belen_artigas (49,8)"
+    },
+    {
+      "t": "2026-11-30T14:58:20.937Z",
+      "level": "info",
+      "msg": "Batalla salvaje: camoati nv26",
+      "where": "r_belen_artigas (50,8)"
+    },
+    {
+      "t": "2026-11-30T14:58:24.607Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:80 \"¡Es súper eficaz!\" faint \"¡Camoatí salvaje se debilitó!\" exp end",
+      "where": "r_belen_artigas (50,8)"
+    },
+    {
+      "t": "2026-11-30T14:58:28.544Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_belen_artigas (50,8)"
+    },
+    {
+      "t": "2026-11-30T14:59:20.828Z",
+      "level": "info",
+      "msg": "Batalla salvaje: camoati nv26",
+      "where": "r_belen_artigas (87,4)"
+    },
+    {
+      "t": "2026-11-30T14:59:23.721Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:79 \"¡Es súper eficaz!\" faint \"¡Camoatí salvaje se debilitó!\" exp end",
+      "where": "r_belen_artigas (87,4)"
+    },
+    {
+      "t": "2026-11-30T14:59:27.550Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_belen_artigas (87,4)"
+    },
+    {
+      "t": "2026-11-30T14:59:41.263Z",
+      "level": "info",
+      "msg": "Entró a artigas",
+      "where": "r_belen_artigas (99,14)"
+    },
+    {
+      "t": "2026-11-30T15:00:01.453Z",
+      "level": "info",
+      "msg": "Entró a casa_artigas2",
+      "where": "artigas (7,22)"
+    },
+    {
+      "t": "2026-11-30T15:00:08.597Z",
+      "level": "info",
+      "msg": "Entró a artigas",
+      "where": "casa_artigas2 (5,7)"
+    },
+    {
+      "t": "2026-11-30T15:00:52.349Z",
+      "level": "info",
+      "msg": "Entró a poli_artigas",
+      "where": "artigas (18,22)"
+    },
+    {
+      "t": "2026-11-30T15:00:56.784Z",
+      "level": "info",
+      "msg": "Entró a artigas",
+      "where": "poli_artigas (5,7)"
+    },
+    {
+      "t": "2026-11-30T15:01:09.350Z",
+      "level": "info",
+      "msg": "Entró a casa_artigas",
+      "where": "artigas (25,31)"
+    },
+    {
+      "t": "2026-11-30T15:01:18.858Z",
+      "level": "info",
+      "msg": "Entró a artigas",
+      "where": "casa_artigas (5,7)"
+    },
+    {
+      "t": "2026-11-30T15:02:11.284Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta Olivera: carabo nv28, amatista nv29",
+      "where": "artigas (59,32)"
+    },
+    {
+      "t": "2026-11-30T15:02:16.928Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:57 statusAnim hud \"¡Cárabo rival está paralizado!\" \"¡Cárabo rival usó Mate Amargo!\" anim heal \"Cárabo rival recuperó energía.\"",
+      "where": "artigas (59,32)"
+    },
+    {
+      "t": "2026-11-30T15:02:21.070Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Puma usó Barrida!\" anim dmg1:42 stat \"¡Bajó la Velocidad de Cárabo rival!\" \"¡Cárabo rival usó Psíquico!\" anim dmg0:46 \"¡Es súper eficaz!\"",
+      "where": "artigas (59,32)"
+    },
+    {
+      "t": "2026-11-30T15:02:24.315Z",
+      "level": "info",
+      "msg": "Turno 3: move #0 | \"¡Puma usó Barrida!\" anim dmg1:16 \"¡Golpe crítico!\" faint \"¡Cárabo rival se debilitó!\" exp foeNext",
+      "where": "artigas (59,32)"
+    },
+    {
+      "t": "2026-11-30T15:02:33.720Z",
+      "level": "info",
+      "msg": "Turno 4: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:21 \"No es muy eficaz…\" \"¡Cangrejo Violinista rival usó Psíquico!\" anim dmg0:48 \"¡Es súper eficaz!\"",
+      "where": "artigas (59,32)"
+    },
+    {
+      "t": "2026-11-30T15:02:38.502Z",
+      "level": "info",
+      "msg": "Turno 5: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:64 \"¡Es súper eficaz!\" faint \"¡Cangrejo Violinista rival se debilitó!\" exp end",
+      "where": "artigas (59,32)"
+    },
+    {
+      "t": "2026-11-30T15:02:42.100Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "artigas (59,32)"
+    },
+    {
+      "t": "2026-11-30T15:03:03.791Z",
+      "level": "info",
+      "msg": "Entró a casa_artigas",
+      "where": "artigas (25,31)"
+    },
+    {
+      "t": "2026-11-30T15:03:05.737Z",
+      "level": "info",
+      "msg": "Entró a artigas",
+      "where": "casa_artigas (4,7)"
+    },
+    {
+      "t": "2026-11-30T15:03:10.091Z",
+      "level": "info",
+      "msg": "Entró a poli_artigas",
+      "where": "artigas (18,22)"
+    },
+    {
+      "t": "2026-11-30T15:03:13.628Z",
+      "level": "info",
+      "msg": "Entró a artigas",
+      "where": "poli_artigas (5,7)"
+    },
+    {
+      "t": "2026-11-30T15:03:17.335Z",
+      "level": "info",
+      "msg": "Entró a shop_artigas",
+      "where": "artigas (32,22)"
+    },
+    {
+      "t": "2026-11-30T15:03:49.141Z",
+      "level": "info",
+      "msg": "Entró a artigas",
+      "where": "shop_artigas (4,7)"
+    },
+    {
+      "t": "2026-11-30T15:03:55.187Z",
+      "level": "info",
+      "msg": "Entró a baltasar",
+      "where": "artigas (63,22)"
+    },
+    {
+      "t": "2026-11-30T15:04:05.330Z",
+      "level": "info",
+      "msg": "Batalla vs Julieta: monarca nv27, monarca nv29",
+      "where": "baltasar (9,9)"
+    },
+    {
+      "t": "2026-11-30T15:04:10.950Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:16 \"¡Golpe crítico!\" \"No es muy eficaz…\" \"¡Monarca rival usó Pico Taladro!\" anim dmg0:40 \"¡Es súper eficaz!\"",
+      "where": "baltasar (9,9)"
+    },
+    {
+      "t": "2026-11-30T15:04:14.191Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:41 \"¡Monarca rival usó Mate Amargo!\" anim heal \"Monarca rival recuperó energía.\"",
+      "where": "baltasar (9,9)"
+    },
+    {
+      "t": "2026-11-30T15:04:17.195Z",
+      "level": "info",
+      "msg": "Turno 3: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:39 statusAnim hud \"¡Monarca rival está paralizado!\" \"¡Monarca rival usó Disparo Demora!\" anim stat \"¡Bajó mucho la Velocidad de Puma!\"",
+      "where": "baltasar (9,9)"
+    },
+    {
+      "t": "2026-11-30T15:04:21.105Z",
+      "level": "info",
+      "msg": "Turno 4: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:31 faint \"¡Monarca rival se debilitó!\" exp foeNext",
+      "where": "baltasar (9,9)"
+    },
+    {
+      "t": "2026-11-30T15:04:26.850Z",
+      "level": "info",
+      "msg": "Turno 5: move #2 | \"¡Monarca rival usó Pico Taladro!\" anim dmg0:72 \"¡Golpe crítico!\" \"¡Es súper eficaz!\" \"¡Puma usó Golpe Cuerpo!\" anim dmg1:38",
+      "where": "baltasar (9,9)"
+    },
+    {
+      "t": "2026-11-30T15:04:33.465Z",
+      "level": "info",
+      "msg": "Turno 6: switch #2 | \"¡Puma, volvé!\" recall send \"¡Adelante, Butiazal!\" \"¡Monarca rival usó Mate Amargo!\" anim heal \"Monarca rival recuperó energía.\"",
+      "where": "baltasar (9,9)"
+    },
+    {
+      "t": "2026-11-30T15:04:40.499Z",
+      "level": "info",
+      "msg": "Turno 7: move #3 | \"¡Monarca rival usó Pico Taladro!\" anim dmg0:45 \"¡Es súper eficaz!\" \"¡Butiazal usó Somnífero!\" anim statusAnim hud \"¡Monarca rival está dormido!\"",
+      "where": "baltasar (9,9)"
+    },
+    {
+      "t": "2026-11-30T15:04:44.638Z",
+      "level": "info",
+      "msg": "Turno 8: move #1 | \"Monarca rival está dormido.\" statusAnim \"¡Butiazal usó Megaagotar!\" anim dmg1:7 \"No es muy eficaz…\" heal \"¡Monarca rival perdió energía!\"",
+      "where": "baltasar (9,9)"
+    },
+    {
+      "t": "2026-11-30T15:04:48.607Z",
+      "level": "info",
+      "msg": "Turno 9: move #0 | \"Monarca rival está dormido.\" statusAnim \"¡Butiazal usó Avalancha!\" anim dmg1:83 \"¡Es súper eficaz!\" faint \"¡Monarca rival se debilitó!\" exp end",
+      "where": "baltasar (9,9)"
+    },
+    {
+      "t": "2026-11-30T15:04:53.743Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "baltasar (9,9)"
+    },
+    {
+      "t": "2026-11-30T15:05:01.184Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: se guardó hace un instante",
+      "where": "baltasar (9,9)"
     }
   ]
 }
