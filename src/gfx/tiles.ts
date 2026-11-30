@@ -3577,3 +3577,234 @@ export function themeOf(m: { theme?: string | null; set?: string | null } | null
   return SET_TILES.has(ch) && (THEMES as any)[name!]?.[ch] && (ch === 'c' || CITY_SETS[m.set]?.[ch === '=' ? 'path' : 'walk']) ? name : (m.theme ?? null);
 }
 const SET_TILES = new Set(['c', '=', '_']);
+
+// ---- Represa de Salto Grande (Salto): el muro de hormigón visto desde abajo, el vertedero, las torres de alta tensión y,
+// adentro (tema 'represa'), la sala de turbinas con la grúa puente y la sala de control. Ver data/represa.ts.
+{
+  const CON = '#d8d2c2', CON_LI = '#eee8d8', CON_SH = '#b6ae9a', CON_DK = '#8e8674', CON_LINE = '#a49c88';
+  Object.assign(TILE_INFO, {
+    'ա': { name: 'coronamiento de la represa', solid: true },
+    'ե': { name: 'pórtico grúa del vertedero', solid: true },
+    'բ': { name: 'paramento de la represa', solid: true },
+    'գ': { name: 'vertedero de la represa', solid: true, anim: true },
+    'դ': { name: 'pila del vertedero', solid: true },
+    'ծ': { name: 'boca de la galería', solid: true },
+    'զ': { name: 'agua espumosa del vertedero', solid: true, anim: true },
+    'է': { name: 'piso de hormigón' },
+    'թ': { name: 'torre de alta tensión', solid: true },
+    'ժ': { name: 'transformador', solid: true },
+    'ի': { name: 'portón de la represa', solid: true },
+    // el tramo de represa de la ciudad (un bloque de edificio: sus fachadas)
+    'օ': { name: 'fachada: coronamiento de la represa', solid: true },
+    'ֆ': { name: 'fachada: paramento de la represa', solid: true },
+    'ր': { name: 'fachada: compuerta del vertedero', solid: true, anim: true },
+    'ց': { name: 'fachada: boca de la galería', solid: true },
+    // adentro
+    'կ': { name: 'generador de la represa', solid: true },
+    'հ': { name: 'generador de la represa', solid: true },
+    'ձ': { name: 'generador de la represa', solid: true },
+    'ղ': { name: 'generador de la represa', solid: true },
+    'ճ': { name: 'tubería forzada', solid: true },
+    'մ': { name: 'tablero de control', solid: true },
+    'յ': { name: 'foso de turbina', solid: true },
+    'ն': { name: 'plataforma de la grúa' },
+    'շ': { name: 'muelle de la grúa', solid: true },
+    'ո': { name: 'plataforma de la grúa en viaje', solid: true },
+    'չ': { name: 'botonera de la grúa', solid: true },
+    'պ': { name: 'agua del canal de fuga', solid: true, anim: true },
+    'ռ': { name: 'baranda del canal', solid: true },
+    'վ': { name: 'consola de mando', solid: true },
+    'տ': { name: 'muro con pantalla de la represa', solid: true },
+  });
+  // ---------------------------------------------------------------- afuera
+  /** Hormigón del paramento: más claro arriba, juntas de hormigonado y chorreaduras. */
+  const face = (g) => {
+    px(g, 0, 0, CON_LI, T, 5); px(g, 0, 5, CON, T, 5); px(g, 0, 10, CON_SH, T, 6);
+    for (const y of [5, 10]) px(g, 0, y, CON_LINE, T, 1);
+    for (const [x, y0] of [[0, 0], [8, 5], [0, 10]]) px(g, x, y0, CON_LINE, 1, 5);
+    for (const [x, y, h] of [[3, 1, 6], [11, 6, 7], [6, 11, 5]]) px(g, x, y, '#bcb4a0', 1, h);
+    px(g, 13, 2, '#c8c0ac', 1, 3);
+  };
+  /** El agua del vertedero bajando por la rampa, con vetas blancas que se mueven. */
+  const chute = (g, frame) => {
+    px(g, 0, 0, '#4aa2e4', T, T); px(g, 0, 0, '#2e7ec8', T, 2);
+    px(g, 0, 12, '#9ad6f8', T, 4);
+    for (let k = 0; k < 6; k++) {
+      const x = 1 + ((k * 5) % 13), y = (frame * 4 + k * 3) % 16;
+      px(g, x, y, '#eaf8ff', 2, 3); px(g, x, (y + 3) % 16, '#a8dcf8', 2, 2);
+    }
+    px(g, 0, 0, CON_DK, 1, T); px(g, 15, 0, CON_DK, 1, T);
+  };
+  const portal = (g) => {
+    face(g);
+    px(g, 2, 3, OUTLINE, 12, 13); px(g, 3, 4, CON_LI, 10, 12);
+    for (let x = 3; x < 13; x += 2) px(g, x, 4, (x >> 1) % 2 ? '#2a2a30' : '#f2c02a', 2, 2);
+    px(g, 5, 7, '#161820', 6, 9); px(g, 5, 7, '#3a3e4a', 6, 2); // la persiana levantada
+    for (let y = 9; y < 16; y += 2) px(g, 6, y, '#262a34', 4, 1);
+    px(g, 7, 1, '#fff6b0', 2, 2); px(g, 6, 2, '#f2c02a', 4, 1);
+  };
+  const crest = (g) => {
+    px(g, 0, 0, CON_LI, T, 3); px(g, 0, 2, CON_DK, T, 1);
+    px(g, 0, 3, '#5a5a64', T, 10);
+    for (const [x, y] of [[2, 5], [9, 9], [13, 4], [5, 11]]) px(g, x, y, '#6a6a74', 2, 1);
+    px(g, 1, 7, '#f2c02a', 5, 1); px(g, 10, 7, '#f2c02a', 5, 1);
+    px(g, 0, 13, CON_LI, T, 2); px(g, 0, 15, CON_DK, T, 1);
+    for (const x of [3, 11]) { px(g, x, 13, '#6e7480', 1, 2); px(g, x, 0, '#6e7480', 1, 2); }
+  };
+  const water = (g, frame, base, light, dark) => {
+    px(g, 0, 0, base, T, T);
+    for (let y = 2; y < T; y += 5) { const off = (frame * 3 + y) % 16; px(g, off, y, light, 5, 1); px(g, (off + 9) % 16, y + 2, dark, 3, 1); }
+  };
+  Object.assign(DRAW, {
+    'ա': crest,
+    'ե': (g) => {
+      crest(g);
+      for (const y of [3, 12]) px(g, 0, y, '#9aa0aa', T, 1);
+      px(g, 6, 1, OUTLINE, 4, 14); px(g, 7, 1, '#f2c02a', 2, 14); px(g, 6, 6, '#e8901a', 4, 4); px(g, 7, 7, '#fff0a0', 1, 1);
+    },
+    'բ': face,
+    'գ': (g, r, f) => chute(g, f ?? 0),
+    'դ': (g) => {
+      px(g, 0, 0, CON_SH, T, T); px(g, 3, 0, CON_LI, 10, T); px(g, 3, 0, '#fffaf0', 2, T);
+      px(g, 12, 0, CON, 1, T); px(g, 0, 0, CON_DK, 1, T); px(g, 15, 0, OUTLINE, 1, T);
+      px(g, 7, 0, CON_DK, 2, T); // la ranura de la compuerta
+      for (const y of [4, 11]) px(g, 3, y, CON_LINE, 10, 1);
+    },
+    'ծ': portal,
+    'զ': (g, r, f) => {
+      const fr = f ?? 0;
+      px(g, 0, 0, '#5ab0ec', T, T);
+      for (let i = 0; i < 7; i++) {
+        const x = (i * 5 + fr * 3) % 14, y = (i * 7 + fr * 2) % 14;
+        px(g, x, y, '#f4fbff', 3, 2); px(g, x + 1, y + 2, '#c4e8fa', 2, 1);
+      }
+    },
+    'է': (g, r) => {
+      speckle(g, r, '#cdc8ba', ['#c2bdae', '#d8d3c6', '#bab4a4'], 14);
+      px(g, 0, 15, '#a8a294', T, 1); px(g, 15, 0, '#a8a294', 1, T); px(g, 0, 7, '#b8b2a4', T, 1);
+    },
+    'թ': (g, r) => {
+      grass(g, r);
+      g.fillStyle = 'rgba(20,40,20,0.25)'; g.fillRect(3, 14, 11, 2);
+      for (let y = 1; y < 16; y++) { const k = Math.floor((y - 1) / 3); px(g, 7 - k, y, '#5a606c', 1, 1); px(g, 8 + k, y, '#5a606c', 1, 1); }
+      for (const y of [6, 10, 14]) { const k = Math.floor((y - 1) / 3); px(g, 7 - k, y, '#8a909c', 2 * k + 2, 1); }
+      for (let i = 0; i < 4; i++) { px(g, 6 - i + 1, 7 + i, '#7a808c', 1, 1); px(g, 8 + i, 7 + i, '#7a808c', 1, 1); }
+      px(g, 2, 3, '#5a606c', 12, 1); px(g, 4, 5, '#5a606c', 8, 1);
+      for (const x of [2, 13]) px(g, x, 4, '#d8ecf4', 1, 2);
+      for (const x of [4, 11]) px(g, x, 6, '#d8ecf4', 1, 2);
+    },
+    'ժ': (g, r) => {
+      speckle(g, r, '#b8b4a8', ['#a8a498', '#c8c4b8'], 16);
+      px(g, 1, 13, 'rgba(0,0,0,0.25)', 14, 2);
+      px(g, 2, 4, OUTLINE, 12, 10); px(g, 3, 5, '#6a7a8a', 10, 8); px(g, 3, 5, '#8a9aaa', 10, 2);
+      for (let x = 4; x < 13; x += 2) px(g, x, 8, '#4e5c6a', 1, 5);
+      px(g, 6, 9, '#f2c02a', 4, 3); px(g, 7, 10, '#2a2a30', 2, 1);
+      for (const x of [4, 7, 10]) { px(g, x, 1, '#e8e4d8', 2, 4); px(g, x, 2, '#a85a2a', 2, 1); }
+    },
+    'ի': (g, r) => {
+      DRAW['='](g, r);
+      px(g, 1, 14, 'rgba(0,0,0,0.25)', 14, 2);
+      for (const x of [0, 13]) { px(g, x, 2, OUTLINE, 3, 13); px(g, x + 1, 3, CON_LI, 1, 11); }
+      for (const y of [4, 9, 13]) px(g, 3, y, '#5a606c', 10, 1);
+      for (let x = 4; x < 13; x += 2) px(g, x, 4, '#8a909c', 1, 10);
+      px(g, 5, 6, '#d83a3a', 6, 3); px(g, 6, 7, '#f4f4f0', 4, 1);
+    },
+    'օ': (g) => {
+      px(g, 0, 0, CON_LI, T, T); px(g, 0, 5, CON, T, 11);
+      px(g, 0, 3, '#6e7480', T, 1); for (const x of [1, 6, 11]) px(g, x, 0, '#6e7480', 1, 4);
+      px(g, 0, 4, CON_DK, T, 1); px(g, 0, 10, CON_LINE, T, 1);
+      px(g, 7, 6, '#f2c02a', 2, 2);
+    },
+    'ֆ': face,
+    'ր': (g, r, f) => chute(g, f ?? 0),
+    'ց': portal,
+  });
+  // ---------------------------------------------------------------- adentro (tema 'represa')
+  const floor = (g) => {
+    px(g, 0, 0, '#7e8c84', T, T); px(g, 0, 15, '#6a7870', T, 1); px(g, 15, 0, '#6a7870', 1, T);
+    for (const [x, y] of [[3, 4], [10, 2], [6, 11], [12, 9]]) px(g, x, y, '#8c9a92', 2, 1);
+  };
+  const wall = (g) => {
+    px(g, 0, 0, '#b8b2a2', T, T); px(g, 0, 0, '#d6d0c0', T, 2); px(g, 0, 11, '#8e8878', T, 5); px(g, 0, 11, '#f2c02a', T, 1);
+    px(g, 0, 0, '#9a9482', 2, 11); px(g, 2, 0, '#cac4b4', 1, 11);
+    for (const [x, y] of [[6, 4], [12, 4], [6, 8], [12, 8]]) px(g, x, y, '#7e7868', 1, 1);
+  };
+  const genQuad = (cx, cy) => (g) => {
+    floor(g);
+    blob(g, cx, cy, 15, 15, OUTLINE);
+    blob(g, cx, cy, 14, 14, '#c87a10');
+    blob(g, cx, cy, 12.5, 12.5, '#e8a020');
+    blob(g, cx, cy, 10, 10, '#2e3440');
+    blob(g, cx, cy, 9, 9, '#f2c02a');
+    blob(g, cx, cy, 6, 6, '#5a6270');
+    blob(g, cx, cy, 3.5, 3.5, '#c8d0da');
+    blob(g, cx - 1, cy - 1, 1.5, 1.5, '#f4f8fc');
+  };
+  const platform = (g) => {
+    px(g, 1, 1, OUTLINE, 14, 14); px(g, 2, 2, '#f2c02a', 12, 12);
+    for (let i = 4; i < 13; i += 3) px(g, 2, i, '#c89a10', 12, 1);
+    for (const [x, y] of [[2, 2], [12, 2], [2, 12], [12, 12]]) px(g, x, y, '#3a3a46', 2, 2);
+    px(g, 7, 7, '#5a5a66', 2, 2);
+  };
+  const pit = (g) => {
+    px(g, 0, 0, '#12161e', T, T);
+    blob(g, 8, 8, 6, 6, '#2a3240'); blob(g, 8, 8, 2, 2, '#6a7482');
+    for (const [dx, dy] of [[0, -5], [4, -3], [4, 3], [0, 5], [-4, 3], [-4, -3]]) px(g, 8 + dx - 1, 8 + dy - 1, '#4a5464', 2, 2);
+    for (let y = 0; y < T; y += 4) { px(g, 0, y, '#f2c02a', 2, 2); px(g, 0, y + 2, '#2a2a30', 2, 2); px(g, 14, y, '#2a2a30', 2, 2); px(g, 14, y + 2, '#f2c02a', 2, 2); }
+  };
+  const R: any = (THEMES as any).represa = {
+    Y: floor,
+    x: wall,
+    X: wall,
+    m: (g) => { floor(g); px(g, 1, 3, '#3e4856', 14, 10); for (let x = 2; x < 14; x += 2) px(g, x, 4, '#5a6676', 1, 8); px(g, 1, 3, '#f2c02a', 14, 1); px(g, 1, 12, '#f2c02a', 14, 1); },
+    'Ӻ': (g) => { px(g, 0, 0, '#5a6270', T, T); for (let i = 0; i < 4; i++) { px(g, 1, 2 + i * 3, '#aab4c0', 14, 2); px(g, 1, 2 + i * 3, '#f2c02a', 14, 1); px(g, 1, 4 + i * 3, '#3e4856', 14, 1); } px(g, 0, 0, '#2e3440', 1, T); px(g, 15, 0, '#2e3440', 1, T); },
+    'կ': genQuad(16, 16), 'հ': genQuad(0, 16), 'ձ': genQuad(16, 0), 'ղ': genQuad(0, 0),
+    'ճ': (g) => {
+      wall(g);
+      px(g, 2, 0, OUTLINE, 12, T); px(g, 3, 0, '#4a6a8a', 10, T); px(g, 4, 0, '#8ab0d0', 2, T); px(g, 11, 0, '#344c64', 2, T);
+      for (const y of [3, 10]) { px(g, 2, y, '#2a3a4a', 12, 2); px(g, 2, y, '#6a8aa8', 12, 1); }
+    },
+    'մ': (g) => {
+      floor(g); px(g, 2, 14, 'rgba(0,0,0,0.3)', 12, 2);
+      px(g, 2, 1, OUTLINE, 12, 14); px(g, 3, 2, '#d0d6cc', 10, 12); px(g, 3, 2, '#eef2ea', 10, 1);
+      px(g, 4, 3, '#16242a', 8, 4); px(g, 5, 5, '#6ae0a0', 3, 1); px(g, 8, 4, '#6ae0a0', 2, 1); px(g, 10, 5, '#e84a3a', 1, 1);
+      for (const [x, c] of [[4, '#e84a3a'], [7, '#5ae08a'], [10, '#f2c02a']] as [number, string][]) px(g, x, 9, c, 2, 2);
+      px(g, 4, 12, '#8a909c', 8, 1);
+    },
+    'յ': pit,
+    'ն': (g) => { floor(g); platform(g); },
+    'ո': (g) => { pit(g); platform(g); },
+    'շ': (g) => {
+      floor(g);
+      px(g, 1, 1, '#4a505c', 14, 1); px(g, 1, 14, '#4a505c', 14, 1); px(g, 1, 1, '#4a505c', 1, 14); px(g, 14, 1, '#4a505c', 1, 14);
+      for (let x = 1; x < 15; x += 4) { px(g, x, 7, '#f2c02a', 2, 2); px(g, x + 2, 7, '#2a2a30', 2, 2); }
+      for (const x of [1, 13]) { px(g, x, 5, OUTLINE, 2, 6); px(g, x, 5, '#f2c02a', 2, 1); }
+    },
+    'չ': (g) => {
+      floor(g); px(g, 4, 14, 'rgba(0,0,0,0.3)', 8, 2);
+      px(g, 6, 8, '#3e4856', 4, 7);
+      px(g, 3, 1, OUTLINE, 10, 8); px(g, 4, 2, '#f2c02a', 8, 6); px(g, 4, 2, '#fff0a0', 8, 1);
+      px(g, 5, 4, '#2ac05a', 2, 2); px(g, 9, 4, '#e84a3a', 2, 2); px(g, 6, 3, '#1a6a3a', 1, 1);
+    },
+    'պ': (g, r, f) => water(g, f ?? 0, '#2a78b4', '#5aa8e0', '#1e5a8e'),
+    'ռ': (g) => {
+      floor(g);
+      for (const x of [1, 8]) px(g, x, 3, '#4a505c', 2, 10);
+      for (const y of [4, 9]) { px(g, 0, y, '#f2c02a', T, 2); px(g, 0, y + 2, '#a87a10', T, 1); }
+    },
+    'վ': (g) => {
+      floor(g);
+      px(g, 0, 3, OUTLINE, T, 11); px(g, 0, 4, '#3e4856', T, 9); px(g, 0, 4, '#5a6878', T, 3);
+      for (const x of [1, 9]) { px(g, x, 5, '#2a6ab0', 6, 3); px(g, x + 1, 6, '#8ac8f0', 3, 1); }
+      for (let x = 2; x < 14; x += 3) px(g, x, 10, ['#e84a3a', '#5ae08a', '#f2c02a', '#8ac8f0'][x % 4], 1, 1);
+    },
+    'տ': (g) => {
+      wall(g);
+      px(g, 1, 2, OUTLINE, 14, 9); px(g, 2, 3, '#14202c', 12, 7);
+      px(g, 3, 4, '#4ab0f0', 10, 1); for (const x of [4, 7, 10]) px(g, x, 5, '#4ab0f0', 1, 3); px(g, 3, 8, '#6ae0a0', 10, 1);
+      px(g, 12, 5, '#e84a3a', 1, 1);
+    },
+  };
+  // las piezas de adentro también se ven fuera de su tema (editor de mapas)
+  for (const ch of 'կհձղճմյնոշչպռվտ') if (!DRAW[ch]) DRAW[ch] = R[ch];
+}

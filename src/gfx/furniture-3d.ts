@@ -632,7 +632,7 @@ def('ӻ', (c) => {
 });
 // Escalera del frigorífico: escalones de chapa que suben hacia el fondo, con la franja amarilla y las barandas.
 def('Ӻ', (c) => {
-  if (c.theme !== 'frigorifico' && c.theme !== 'radio') return false;
+  if (c.theme !== 'frigorifico' && c.theme !== 'radio' && c.theme !== 'represa') return false;
   // en la radio, escalera de madera con alfombra roja y baranda de bronce
   const radio = c.theme === 'radio';
   const cx = c.x + 0.5;

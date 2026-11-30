@@ -953,6 +953,62 @@ test('Frigorífico Anglo: cuatro pisos, la cámara de frío se resuelve y no dej
   }
 });
 
+test('Represa de Salto Grande: mapa propio, enlazada con Salto, y la grúa puente cruza la sala de turbinas de ida y vuelta', async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const { TILE_INFO } = await import('../src/gfx/tiles.ts');
+  const { CRANE_DOCK, R1_STAIRS } = await import('../src/data/represa.ts');
+  const ext = MAPS.represa_ext, sal = MAPS.salto;
+  assert.ok(!ext.indoor && ext.name.includes('Represa'), 'la represa es un mapa de afuera');
+  const toExt = (sal.warps ?? []).find((w) => w.to === 'represa_ext');
+  assert.ok(toExt && sal.tiles[toExt.y][toExt.x] === 'ց', 'Salto entra a la represa por la boca de la galería');
+  assert.ok(!(sal.doors ?? []).some((d) => (typeof d === 'string' ? d : d.to).startsWith('represa')), 'ya no es una puerta de edificio');
+  const back = ext.warps.find((w) => w.to === 'salto');
+  assert.deepEqual([back.tx, back.ty], [toExt.x, toExt.y + 1], 'el portón vuelve frente a la galería de Salto');
+  assert.ok(ext.warps.some((w) => w.to === 'represa_1') && MAPS.represa_1.exitTo.map === 'represa_ext');
+  for (const id of ['represa_1', 'represa_2']) assert.ok(!/[TiPB]/.test(MAPS[id].tiles.join('')), `${id}: sin mesas, alfombras ni macetas de oficina`);
+  // la sala de turbinas: búsqueda sobre (casilla, lado de cada plataforma)
+  const m = MAPS.represa_1;
+  const cranes = m.cranes;
+  const solid = (c) => !!TILE_INFO[c]?.solid;
+  const people = new Set((m.npcs ?? []).map((n) => `${n.x},${n.y}`));
+  const start = cranes.map((c) => (m.tiles[c.path[0][1]][c.path[0][0]] === CRANE_DOCK ? 0 : 1));
+  const tileOf = (x, y, ends) => {
+    for (let i = 0; i < cranes.length; i++) {
+      const p = cranes[i].path, k = p.findIndex(([a, b]) => a === x && b === y);
+      if (k === 0 || k === p.length - 1) return (k === 0 ? 0 : 1) === ends[i] ? 'dock' : 'solid';
+      if (k > 0) return 'solid';
+    }
+    return solid(m.tiles[y]?.[x] ?? 'x') || people.has(`${x},${y}`) ? 'solid' : 'floor';
+  };
+  const reach = (sx, sy, goal) => {
+    const key = (x, y, e) => `${x},${y},${e.join('')}`;
+    const seen = new Set([key(sx, sy, start)]); const q = [[sx, sy, start]];
+    while (q.length) {
+      const [x, y, e] = q.shift();
+      if (x === goal[0] && y === goal[1]) return true;
+      const push = (nx, ny, ne) => { const k = key(nx, ny, ne); if (!seen.has(k)) { seen.add(k); q.push([nx, ny, ne]); } };
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy;
+        cranes.forEach((c, i) => { for (const [px, py, end] of c.panels) if (px === nx && py === ny) { const ne = e.slice(); ne[i] = end; push(x, y, ne); } });
+        const t = tileOf(nx, ny, e);
+        if (t === 'floor') push(nx, ny, e);
+        if (t === 'dock') { // subirse: la grúa lo deja en el otro muelle
+          const i = cranes.findIndex((c) => [c.path[0], c.path.at(-1)].some(([a, b]) => a === nx && b === ny));
+          const p = cranes[i].path, other = p[0][0] === nx && p[0][1] === ny ? p.at(-1) : p[0];
+          const ne = e.slice(); ne[i] = 1 - e[i];
+          push(other[0], other[1], ne);
+        }
+      }
+    }
+    return false;
+  };
+  assert.ok(reach(13, m.tiles.length - 2, [R1_STAIRS.x, R1_STAIRS.y + 1]), 'de la entrada a la escalera');
+  assert.ok(reach(R1_STAIRS.x, R1_STAIRS.y + 1, [13, m.tiles.length - 2]), 'de la escalera a la salida (las plataformas vuelven a su lugar al entrar)');
+  // sin la grúa no se llega: el canal y los fosos cortan la sala
+  const walkOnly = (sx, sy) => { const s2 = new Set([`${sx},${sy}`]); const q = [[sx, sy]]; while (q.length) { const [x, y] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = `${x + dx},${y + dy}`; if (!s2.has(k) && tileOf(x + dx, y + dy, start) === 'floor') { s2.add(k); q.push([x + dx, y + dy]); } } } return s2; };
+  assert.ok(!walkOnly(13, m.tiles.length - 2).has(`${R1_STAIRS.x},${R1_STAIRS.y + 1}`), 'la escalera no se alcanza caminando');
+});
+
 test('gimnasios: cada uno tiene su mecanismo, se resuelve de punta a punta y no deja atrapado', async () => {
   const { MAPS } = await import('../src/data/maps.ts');
   const { TILE_INFO } = await import('../src/gfx/tiles.ts');

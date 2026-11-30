@@ -842,9 +842,10 @@ import { WALL_CAPS, TILE_INFO } from '../gfx/tiles.ts';
 import { MAP_OVERRIDES } from './map-overrides.js';
 import { applyMapEdits, npcKeys } from './map-edits.ts';
 import { scatterDecor } from './decor.ts';
+import { REPRESA_OUTDOOR, REPRESA_INTERIOR, linkRepresa } from './represa.ts';
 
-export const OUTDOOR: Record<string, MapDef> = { ...BASE_OUTDOOR, ...ACT2_OUTDOOR, ...ROUTE_OUTDOOR };
-export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTERIOR, ...RADIO, ...ROUTE_INTERIOR };
+export const OUTDOOR: Record<string, MapDef> = { ...BASE_OUTDOOR, ...ACT2_OUTDOOR, ...ROUTE_OUTDOOR, ...REPRESA_OUTDOOR };
+export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTERIOR, ...RADIO, ...ROUTE_INTERIOR, ...REPRESA_INTERIOR };
 rewire(OUTDOOR);
 export const MAPS: Record<string, MapDef> = { ...OUTDOOR, ...INTERIOR };
 import { addMaldonado } from './gorriti.ts';
@@ -914,7 +915,7 @@ export const ZONE_LEVELS = Object.fromEntries(CHAIN.map((id) => [id, mapBand(id)
 const PLACES = {
   fraybentos: ['gym_frb', 'anglo_1', 'anglo_2', 'anglo_3', 'anglo_4', 'casa_frb_faro', 'ferry_1', 'ferry_2', 'ferry_c1', 'ferry_c2', 'ferry_c3', 'ferry_c4', 'ferry_c5', 'terminal_frb', 'ferry_3', 'ferry_cocina', 'ferry_bodega', 'ferry_deck', 'ferry_cap'],
   paysandu: [],
-  salto: ['gym_sal', 'radio_sal', 'radio_sal2', 'radio_sal3', 'radio_sal4', 'represa_1', 'represa_2'],
+  salto: ['gym_sal', 'radio_sal', 'radio_sal2', 'radio_sal3', 'radio_sal4', 'represa_ext', 'represa_1', 'represa_2'],
   rivera: ['gym_riv', 'aduana_riv', 'torre_1', 'torre_2', 'torre_3', 'safari'],
   tacuarembo: ['gym_tac', 'parrilla_tac', 'ciclovia'],
   quebrada: ['gym_tyt', 'quebrada_cuervos'],
@@ -1597,6 +1598,8 @@ export const MAP_ORIGINALS = Object.fromEntries(Object.entries(MAPS).map(([id, m
   }];
 }));
 applyMapEdits(MAPS, MAP_OVERRIDES);
+// Salto: la boca de la galería del acceso a la represa lleva al mapa propio de la represa (después de los arreglos del editor).
+linkRepresa(OUTDOOR.salto, OUTDOOR.represa_ext);
 // The egg: after the first medal, Tabárez's assistant comes walking up to the player as they leave the Trinidad gym
 // (placed after the editor's patches so the gym door is where the player sees it).
 (function placeEggAssistant() {

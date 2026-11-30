@@ -33,6 +33,7 @@ import { runBattle } from './battle-scene.ts';
 import { openPauseMenu, openShop, openPC, openParty } from './menus.ts';
 import { drawGroundBall, drawPickBall, itemIcon } from '../gfx/items.ts';
 import { EGG } from '../data/egg.ts';
+import { CRANE_DOCK, CRANE_EMPTY, CRANE_MOVING } from '../data/represa.ts';
 import { canoeCanvas } from '../gfx/ui-icons.ts';
 import { fullText, sleepUntil, capital, weekday, dateText } from './calendar.ts';
 
@@ -243,6 +244,7 @@ export function loadMap(id, x, y, dir = 'down') {
   // Scenery that is only there for a while (e.g. the Fiesta de la Patria Gaucha): m.condTiles = [{ cond, x, y, ch }]
   for (const e of (m as any).condTiles ?? []) if (e.cond()) W_.tiles[e.y] = W_.tiles[e.y].slice(0, e.x) + e.ch + W_.tiles[e.y].slice(e.x + 1);
   W_.gp = m.puzzle ? { on: new Set<string>(), steps: 0, plowed: new Set<string>() } : null;
+  W_.ride = null; // grúa puente: las plataformas vuelven a su lugar al entrar (ver craneRide)
   applyGp();
   if (changed) { W_.npcs = []; W_.lit = hasItem('farol') && !!flag(badgeOf('punta')); } // the Farol lights dark maps by itself
   // The bicycle is never used indoors, and bike-only zones put you on it.
@@ -401,6 +403,7 @@ const SPIN_DIR = { 'Ϣ': 'up', 'Ϥ': 'down', 'Ϧ': 'left', 'Ϩ': 'right' };
 /** Launch arrows: standing on one throws the player along it, tile after tile, until a plain tile (or a wall) stops them. */
 function spin() {
   const p = W_.player;
+  if (W_.ride) return craneRide();
   let d = SPIN_DIR[tileAt(p.x, p.y)];
   // Ice (cámara de frío): after a step onto ice the player keeps gliding the same way until something stops them.
   if (!d && tileAt(p.x, p.y) === 'ӵ' && p.from && (p.x - p.from.x) * (DIRS[p.dir]?.[0] ?? 0) + (p.y - p.from.y) * (DIRS[p.dir]?.[1] ?? 0) > 0) d = p.dir;
@@ -437,7 +440,7 @@ function tryMove(d) {
   const warp = m.warps?.find((w) => w.x === nx && w.y === ny);
   if (warp) {
     if (warp.needs && !hasItem(warp.needs) && !(warp.unless && [].concat(warp.unless).some((f) => flag(f)))) return void runScript(async () => { await say(warp.deny ?? 'Está cerrado con llave.'); });
-    return void runScript(() => doWarp(warp.to, warp.tx, warp.ty, 'up'));
+    return void runScript(async () => { if (warp.sfx) sfx(warp.sfx); await doWarp(warp.to, warp.tx, warp.ty, warp.dir ?? 'up'); });
   }
   const door = m.doorWarps?.[`${nx},${ny}`];
   if (door) {
@@ -641,10 +644,60 @@ export function poisonTick() {
   return true;
 }
 
+// ---------------------------------------------------------------- grúa puente (Represa de Salto Grande)
+// m.cranes: [{ path, panels }] (ver data/represa.ts). La plataforma está donde el tile es CRANE_DOCK (muelle con
+// plataforma, se pisa) o CRANE_MOVING (en viaje, sobre el foso o el canal). Al pisar un muelle con plataforma desde el
+// piso, la grúa lleva al jugador hasta el otro muelle; la botonera llama la plataforma a su lado.
+const putTile = (x, y, c) => { W_.tiles[y] = W_.tiles[y].slice(0, x) + c + W_.tiles[y].slice(x + 1); };
+/** El tile de una casilla del recorrido sin plataforma: el muelle vacío, o lo que hay abajo (foso, canal). */
+const craneBase = (x, y) => { const c = W_.map.tiles[y][x]; return c === CRANE_DOCK ? CRANE_EMPTY : c; };
+const onCranePath = (x, y) => (W_.map.cranes ?? []).some((c) => c.path.some(([a, b]) => a === x && b === y));
+/** Extremo (0 o 1) donde está la plataforma, o -1 si está viajando. */
+function craneEnd(c) {
+  const [a, b] = [c.path[0], c.path[c.path.length - 1]];
+  return tileAt(a[0], a[1]) === CRANE_DOCK ? 0 : tileAt(b[0], b[1]) === CRANE_DOCK ? 1 : -1;
+}
+/** Mueve la plataforma una casilla por el riel (de `from` a `to`); `last` la deja en el muelle. */
+function craneStep(from, to, last) {
+  putTile(from[0], from[1], craneBase(from[0], from[1]));
+  putTile(to[0], to[1], last ? CRANE_DOCK : CRANE_MOVING);
+}
+async function callCrane(c, end) {
+  const at = craneEnd(c);
+  if (at === end) return say('La plataforma de la grúa ya está de este lado. Parate arriba y la grúa te cruza.');
+  if (at < 0) return;
+  const cells = end === 1 ? c.path : [...c.path].reverse();
+  sfx('boulder');
+  for (let i = 1; i < cells.length; i++) { await wait(240); craneStep(cells[i - 1], cells[i], i === cells.length - 1); }
+  sfx('confirm');
+  toast('La grúa dejó la plataforma de este lado.', 2200);
+}
+function startRide(x, y) {
+  const c = W_.map.cranes.find((k) => [k.path[0], k.path[k.path.length - 1]].some(([a, b]) => a === x && b === y));
+  if (!c) return;
+  const cells = c.path[0][0] === x && c.path[0][1] === y ? c.path : [...c.path].reverse();
+  W_.ride = { cells, i: 1, last: false };
+  sfx('boulder');
+}
+/** Un tramo del viaje en la grúa: la plataforma y el jugador avanzan juntos una casilla, despacio. */
+function craneRide() {
+  const p = W_.player, r = W_.ride;
+  const to = r.cells[r.i];
+  r.last = r.i === r.cells.length - 1;
+  craneStep(r.cells[r.i - 1], to, r.last);
+  p.from = { x: p.x, y: p.y };
+  p.x = to[0]; p.y = to[1];
+  p.moving = true; p.t = 0; p.dur = 300;
+  r.i++;
+  return true;
+}
+
 function onStep() {
   const S = state();
   const p = W_.player;
   S.stats.steps++;
+  // Arriba de la grúa: nada pasa (ni se guarda la posición) hasta llegar al otro muelle
+  if (W_.ride) { if (!W_.ride.last) return; W_.ride = null; sfx('confirm'); }
   S.pos = { map: W_.map.id, x: p.x, y: p.y, dir: p.dir };
   if (W_.gp) {
     W_.gp.steps++;
@@ -655,6 +708,7 @@ function onStep() {
     else if (plow === 'done') { sfx('confirm'); toast('¡Parcela arada entera! Se abrió su tranquera.', 3000); }
   }
   const ch = tileAt(p.x, p.y);
+  if (ch === CRANE_DOCK && p.from && W_.map.cranes && !onCranePath(p.from.x, p.from.y)) return void startRide(p.x, p.y);
   if (W_.map.indoor && ch === 'm' && p.dir === 'down' && p.from && tileAt(p.from.x, p.from.y) !== 'm') {
     return void runScript(() => (labGuard() ? SCRIPTS.lab_no_exit(api) : exitInterior()));
   }
@@ -1020,6 +1074,8 @@ function interact() {
   if (tileAt(tx, ty) === 'n' || tileAt(tx, ty) === 'Պ') { tx += dx; ty += dy; }
   const lever = W_.map.puzzle?.levers.find((l) => l.x === tx && l.y === ty);
   if (lever && W_.gp) return void runScript(() => pullLever(lever));
+  const panel = (W_.map.cranes ?? []).flatMap((c) => c.panels.map((pn) => ({ c, pn }))).find((o) => o.pn[0] === tx && o.pn[1] === ty);
+  if (panel) return void runScript(() => callCrane(panel.c, panel.pn[2]));
   const n = W_.npcs.find((o) => o.visible && o.x === tx && o.y === ty);
   if (n) return void runScript(() => talkTo(n));
   const it = W_.items.find((o) => o.x === tx && o.y === ty);

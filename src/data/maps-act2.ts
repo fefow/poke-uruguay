@@ -66,7 +66,7 @@ const R31 = route({ seed: 'ruta31', w: 44, h: 16, axis: 'h', from: 8, to: 6, gra
 const SAL = city({
   seed: 'salto', sa: 6, sb: 15,
   a: [['houseV', 3, 'casa_sal'], ['psiquico', 9, 'gym_sal'], ['poli', 18, 'poli_sal'], ['shop', 23, 'shop_sal']],
-  b: [['radio', 3, 'radio_sal'], ['fabrica', 8, 'represa_1'], ['house', 18, 'casa_sal2']],
+  b: [['radio', 3, 'radio_sal'], ['represa', 8, 'represa_ext'], ['house', 18, 'casa_sal2']],
   vroads: [15], sroads: [15], decor: { p: 8, f: 12, '#': 6 },
   water: [[1, 16, 8, 3], [20, 17, 6, 2]],
   signs: [[7, 7], [14, 18]],
@@ -788,22 +788,7 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
     ],
   }),
 
-  // --- Represa de Salto Grande: two floors, Garúa at the end
-  represa_1: room(FLOOR_UP, {
-    name: 'Represa: sala de turbinas', music: 'cave',
-    warps: [{ x: 11, y: 1, to: 'represa_2', tx: 5, ty: 6 }],
-    npcs: [
-      grunt({ x: 2, y: 4 }, 'rp_g1', [44, 45], 'La represa es nuestra.', 'No puede ser.', 'Garúa está más arriba.', { dir: 'right', sight: 4 }),
-      grunt({ x: 8, y: 6 }, 'rp_g2', [45, 46], 'Volvé afuera.', 'Perdí.', 'Pasá nomás.', { dir: 'left', sight: 4 }),
-      tr({ x: 6, y: 2, dir: 'down' }, 'clerk', 'rp_t1', 'Ing. Ferrari', 'Técnico PP', ['electrico', 'agua'], [45, 46], ['Las turbinas son mi trabajo.', 'Me corté la luz.', 'La energía mueve las torres de niebla.'], { sight: 3 }),
-    ],
-    items: [{ x: 1, y: 7, item: 'ultraesfera', id: 'rp_item1' }],
-  }),
-  represa_2: room(FLOOR_TOP, {
-    name: 'Represa: sala de control', music: 'cave',
-    exitTo: { map: 'represa_1', x: 11, y: 2 },
-    npcs: [{ x: 5, y: 2, look: 'garua', dir: 'down', id: 'garua2', cond: (f) => !f.represa_clear, script: 'garua2' }],
-  }),
+  // --- Represa de Salto Grande: ver represa.ts (exterior, sala de turbinas y sala de control)
 
   // --- Frigorífico Anglo (Fray Bentos), cuatro pisos: depósito, cámara de frío (hielo que desliza), oficinas y, arriba,
   // la oficina de Bruma junto a la sala de máquinas de niebla. Bruma espera al final.
