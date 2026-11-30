@@ -1235,6 +1235,41 @@ test('save slots: client count matches the server check and the local provider h
   assert.equal(await p.load(7), null);
 });
 
+test('online save rejected by the server: progress stays on this device and loads back', async () => {
+  const mem = new Map();
+  globalThis.localStorage ??= { get length() { return mem.size; }, key: (i) => [...mem.keys()][i] ?? null, getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  const { signIn } = await import('../src/save/auth.ts');
+  const saves = await import('../src/save/index.ts');
+  const realFetch = globalThis.fetch;
+  const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
+  try {
+    globalThis.fetch = async () => json({ access_token: 'a', refresh_token: 'r', expires_at: Math.floor(Date.now() / 1000) + 3600, expires_in: 3600 });
+    await signIn('facu', 'abcdefgh');
+    await saves.initSaves();
+    assert.equal(saves.isCloud(), true);
+    const S = newState({ name: 'Facu', look: 'player_m' });
+    S.stats.steps = 1234;
+    // the server does not know this build and rejects every write; it has no row for the slot
+    globalThis.fetch = async (url) => String(url).includes('submit_save') ? json({ ok: false, reasons: ['unknown or retired game build'] }) : json([]);
+    await assert.rejects(saves.saveGame(4, S), (err) => err.backedUp === true && /versión del juego/.test(err.message));
+    const list = await saves.listSaves();
+    assert.equal(list.find((s) => s.slot === 4)?.summary.name, 'Facu');
+    const res = await saves.loadGame(4);
+    assert.equal(res.ok, true);
+    assert.equal(res.fromBackup, true);
+    assert.equal(res.state.stats.steps, 1234);
+    // a server copy newer than the device copy wins
+    const older = await saves.loadGame(4);
+    globalThis.fetch = async (url) => String(url).includes('submit_save') ? json({ ok: true }) : json([{ envelope: { format: 'urumon-save', v: 1, build: 'x', savedAt: Date.now() + 60_000, data: { ...older.state, stats: { ...older.state.stats, steps: 2000 } } } }]);
+    const res2 = await saves.loadGame(4);
+    assert.equal(res2.fromBackup, false);
+    assert.equal(res2.state.stats.steps, 2000);
+    await saves.deleteSave(4);
+    globalThis.fetch = async () => json([]);
+    assert.equal((await saves.loadGame(4)).ok, false);
+  } finally { globalThis.fetch = realFetch; saves.setSaveBackend('local'); }
+});
+
 test('trainers: battle portrait, map sprite and name are the same person', async () => {
   const { MAPS } = await import('../src/data/maps.ts');
   const { MINI_STORIES } = await import('../src/data/mini-stories.ts');

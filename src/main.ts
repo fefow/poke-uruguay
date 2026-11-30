@@ -266,6 +266,7 @@ async function continueGame(save) {
   setState(res.state);
   state().slot = save.slot;
   if (res.outdated) await say('Esta partida es de una versión anterior del juego. ¡Se adaptó sin problemas!');
+  if (res.fromBackup) toast('Se cargó la copia guardada en este dispositivo, que tenía el progreso más reciente.', 5000);
   // Saves that went past the Anglo before the Medidor de Niebla existed get it by mail from Tabárez.
   const S = state();
   if (S.flags.anglo_pp && !S.flags.got_medidor) {
@@ -304,16 +305,27 @@ async function enterGame() {
 // and when the tab is hidden or closed.
 let lastSaved = '';
 let saveFailedAt = 0;
+let retryAt = 0;
 function autosave(force = false) {
   const S = state();
   if (mode !== 'game' || !S?.slot || worldState.scriptRunning || document.querySelector('.bhud')) return;
   const sig = `${S.pos.map}|${S.pos.x}|${S.pos.y}|${S.stats.steps}|${S.stats.battlesWon}|${S.party.length}|${Object.keys(S.flags).length}|${Math.floor(S.stats.playtime / 60)}`;
-  if (!force && sig === lastSaved) return;
+  // unchanged: skip, unless the last write failed and its retry time has come
+  if (!force && sig === lastSaved && (!retryAt || Date.now() < retryAt)) return;
   lastSaved = sig;
-  saveGame(S.slot, S).then(() => { flashSaved(); saveFailedAt = 0; }).catch((err) => {
+  saveGame(S.slot, S).then(() => { flashSaved(); saveFailedAt = 0; retryAt = 0; }).catch((err) => {
     console.warn('Autoguardado falló:', err.message);
-    // Tell the player, at most once a minute, instead of losing progress silently.
-    if (Date.now() - saveFailedAt > 60_000) { saveFailedAt = Date.now(); toast(isCloud() ? 'No se pudo guardar online. Se reintenta solo.' : 'No se pudo guardar la partida.', 3500); }
+    // try again soon even if the player stands still
+    retryAt = Date.now() + (err.transient ? 3000 : 20_000);
+    if (err.transient) return;
+    // Tell the player, at most once a minute, with the cause and whether the progress is safe.
+    if (Date.now() - saveFailedAt > 60_000) {
+      saveFailedAt = Date.now();
+      const text = !isCloud() ? `No se pudo guardar la partida: ${err.message}`
+        : err.backedUp ? `No se pudo guardar online (${err.message}). Tu progreso quedó guardado en este dispositivo y se reintenta solo.`
+        : `No se pudo guardar online (${err.message}). Se reintenta solo.`;
+      toast(text, 5000);
+    }
   });
 }
 setInterval(autosave, 6000);
@@ -322,9 +334,16 @@ addEventListener('pagehide', () => autosave(true));
 
 // Offline support when hosted on its own (https, top-level window).
 if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window && document.querySelector('link[rel=manifest]')) {
-  // When a new deploy takes over, reload once so players never keep playing an old build.
+  // When a new deploy takes over: reload right away outside a game; in the middle of a
+  // game never (it used to reload while the player was healing, losing unsaved progress).
+  // The running build keeps working and the new one loads next time the game opens.
   const hadController = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !worldState.scriptRunning) location.reload(); });
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) return;
+    if (mode !== 'game') { location.reload(); return; }
+    autosave(true);
+    toast('Hay una versión nueva del juego. Se aplica la próxima vez que lo abras.', 5000);
+  });
   navigator.serviceWorker.register('./sw.ts').catch(() => {});
 }
 

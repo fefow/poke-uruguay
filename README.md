@@ -63,7 +63,7 @@ Saves go through one interface (`list / load / save / remove`). With `backend: '
 Server setup (once, then on every change to the SQL; both files are idempotent):
 
 1. Run `supabase/schema.sql` and `supabase/bug_reports.sql` in the database.
-2. Register the game's build fingerprint, which `submit_save` requires. It only changes when `SPECIES`, `MOVES` or `ITEMS` change. Print it with `getBuildHash()` in `src/save/index.ts`, then: `insert into game_builds (build) values ('<hash>');`
+2. Build fingerprints (`getBuildHash()` in `src/save/index.ts`, changes when `SPECIES`, `MOVES` or `ITEMS` change) register themselves in `game_builds` on their first save. To retire one: `update game_builds set active = false where build = '<hash>';`
 3. In Auth: email confirmation off, `GOTRUE_PASSWORD_MIN_LENGTH=8`, `SITE_URL` set to the game URL and CORS limited to that origin.
 4. Keep the Supabase origin in `connect-src` of the Content-Security-Policy in `index.html`.
 
