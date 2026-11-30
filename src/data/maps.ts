@@ -1430,7 +1430,8 @@ for (const [id, m] of Object.entries(OUTDOOR)) {
 // Localities get the same treatment, more gently: the open fields around the streets close into tree walls.
 for (const stop of STOPS) {
   if (stop.kind !== 'loc' || !OUTDOOR[stop.id]) continue;
-  guideMap(OUTDOOR[stop.id], stop.id, { width: 4, town: true });
+  // Tranqueras ya trae su plano cerrado (cerros, campos cercados): sin muros de árboles ni desniveles sueltos
+  if (stop.id !== 'baltasar') guideMap(OUTDOOR[stop.id], stop.id, { width: 4, town: true });
   if (!MAP_OVERRIDES[stop.id]?.tiles) TIDY.add(stop.id);
 }
 
