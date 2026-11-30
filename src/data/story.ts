@@ -601,7 +601,7 @@ export const SCRIPTS = {
   // Colonia's storekeeper holds Tabárez's letter (the player needs a few fights before getting the PokeDex).
   async shop_carta(api, npc) {
     if (api.flag('has_starter') && !api.flag('dex') && !api.flag('got_carta')) {
-      await api.say(['¿Venís de parte del Maestro Tabárez? Te estaba esperando.', 'Tengo esta carta para él. Llevásela con cuidado.'], { name: 'Almacenero' });
+      await api.say(['¿Venís de parte del Maestro Tabárez? Te estaba esperando.', 'Tengo esta carta para él. Llevásela con cuidado.'], { name: 'Vendedor' });
       await api.give('carta_tabarez', 1);
       api.setFlag('got_carta');
     }
@@ -609,7 +609,7 @@ export const SCRIPTS = {
   },
 
   async shop(api, npc) {
-    await api.say(npc.greeting ?? 'Buenas. ¿Qué se lleva?', { name: npc.clerkName ?? 'Almacenero', keep: true });
+    await api.say(npc.greeting ?? 'Buenas. ¿Qué se lleva?', { name: npc.clerkName ?? 'Vendedor', keep: true });
     await api.openShop(npc.stock);
   },
 

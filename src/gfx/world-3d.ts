@@ -9,6 +9,7 @@ import { T, TILE_INFO, THEMES, tileCanvas, topCanvas, tileWithoutGround, groundF
 import { TOLL_FLOOR, TOLL_ROOF, TOLL_H, TOLL_V, TOLL_BOARD, tollZone } from '../data/toll-chars.ts';
 import { PROPS_3D, type PropCtx } from './props-3d.ts';
 import { FURN_3D } from './furniture-3d.ts';
+import { checkpointModel, animateCheckpoints, resetCheckpoints } from './checkpoint-3d.ts';
 import { SOIL, FURROW } from '../data/gym-puzzles.ts';
 import { cellCanvas, pieceKey } from './edges.ts';
 import { charSprite, protestSprite } from './characters.ts';
@@ -340,7 +341,7 @@ function kindOf(ch: string): Kind {
   else if (ch === 'p' || name.includes('palmera')) k = 'palm';
   else if (ch === '#' || ch === 'q' || (code >= 0xe040 && code < 0xe080) || name.includes('árbol') || name.includes('ceibo') || name.includes('pino') || name.includes('eucalipto')) k = 'tree';
   else if (name.includes('seto') || name.includes('arbusto') || name.includes('hongos')) k = 'bush';
-  else if (ch === 'R' || ch === 'ϴ' || ch === 'Ӿ' || name === 'roca' || name.includes('piedra')) k = 'rock';
+  else if (ch === 'R' || ch === 'ϴ' || ch === 'Ӿ' || name === 'roca' || (info.solid && name.includes('piedra'))) k = 'rock'; // 'piedras sueltas' es suelo: sin esto cada casillero era una roca grande
   else if (CLIFF.has(ch) || (code >= 0xe000 && code < 0xe040) || name.includes('acantilado') || name.includes('pared de roca')) k = 'cliff';
   else if (ROOF.has(ch) || name.includes('techo') || name.includes('toldo')) k = 'roof';
   else if (WALL.has(ch) || name.includes('fachada') || name.includes('pared') || name.includes('ventana') || name.includes('edificio') || name.includes('emblema') || name.includes('muro')) k = 'wall';
@@ -703,6 +704,8 @@ interface WorldView {
   fog: 'machine' | 'story' | 'weather' | null;
   /** clima exterior actual para oscurecimiento, lluvia 3D y partículas */
   weather?: 'clear' | 'rain' | 'storm' | 'fog';
+  /** punto de control guardado en este mapa (la baliza del mojón de al lado va verde) */
+  checkpoint?: { x: number; y: number } | null;
   entityPos: (e: any) => { x: number; y: number };
   tileAt: (x: number, y: number) => string | null;
 }
@@ -824,6 +827,8 @@ function build(v: WorldView) {
   flames = [];
   const pendingSpinners: { x: number; y: number; z: number; obj: THREE.Object3D; speed: number }[] = [];
   const pendingFlames: { x: number; y: number; z: number; obj: THREE.Object3D; phase: number }[] = [];
+  resetCheckpoints();
+  const cpGroup = new THREE.Group(); // balizas de los mojones (checkpoint-3d.ts), animadas
   const ch = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? null : tiles[y][x]);
   const isWater = (x, y) => { const c = ch(x, y); return c != null && kindOf(c) === 'water'; };
   // Suelo: una grilla de vértices con relieve leve; las orillas bajan hacia el agua.
@@ -1129,6 +1134,11 @@ function build(v: WorldView) {
       }
       case 'prop':
       case 'tallprop': {
+        if (c === 'Щ') { // mojón de ruta = punto de control: poste alto con baliza (checkpoint-3d.ts)
+          checkpointModel(parts, cpGroup, x, y, LIFT);
+          lampSpots.push({ x: cx, y: 1.5 + LIFT, z: cz, color: 0xffb040, always: false });
+          break;
+        }
         if (furn3D(c, x, y)) break;
         const f = k === 'prop' ? furnOf(c) : null;
         const cv = f && objectCanvas(c, theme);
@@ -1410,6 +1420,7 @@ function build(v: WorldView) {
       }
     }
   }
+  staticGroup.add(cpGroup);
   if (bldMesh) staticGroup.add(bldMesh);
   // el techo del peaje (se vuelve transparente cuando el jugador pasa por abajo) y el cartel azul con su nombre
   // lo que tapa al jugador cuando camina por detrás (la caseta del barco): transparente mientras está en su zona
@@ -2086,6 +2097,7 @@ export function drawWorld3D(v: WorldView, t: number) {
   playerLamp.position.set(px, 1.4, pz + 0.3);
   playerLamp.intensity = dark ? 6.5 : indoor ? 0 : night * 1.6;
   playerLamp.distance = dark ? 6.5 : 5.5;
+  animateCheckpoints(t, dark ? 1 : night, v.checkpoint ?? null);
   // faroles y fogones más cercanos (sin crear arreglos grandes innecesarios)
   const activeLamps = lampSpots.filter((l) => l.always || night > 0.25);
   activeLamps.sort((a, b) => (a.x - px) ** 2 + (a.z - pz) ** 2 - ((b.x - px) ** 2 + (b.z - pz) ** 2));

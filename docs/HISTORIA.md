@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-11-30 (v279)
+> Última actualización: 2026-11-30 (v282)
 >
 > Entrenadores: cada entrenador usa en batalla un retrato grande dibujado a partir de su sprite del mapa, y su nombre, título y sprite corresponden a la misma persona (mujer con nombre y título de mujer, hombre con nombre y título de hombre; Don/Doña solo para gente mayor o de campo).
 
@@ -68,7 +68,7 @@ Después de elegir Nueva partida sigue la presentación de Tabárez en el labora
 Cada pareja de ciudades tiene una localidad en medio. Las ciudades sin gimnasio cierran el camino con una persona (`GATE_STORY`) que se va cuando se cumple su condición.
 
 1. **Carmelo.** Inicio. Tu madre te manda con Tabárez. Hablás con él antes de elegir (si después intentás irte sin elegir, el ayudante Gonzalo camina hasta la puerta y te frena: `lab_no_exit`); elegís inicial entre tres Pokeballs y el rival elige la que le gana a la tuya (Fuego → Agua, Agua → Planta, Planta → Fuego): rodea la mesa caminando, la toma del lado del frente (el mismo que el tuyo) y se da vuelta para mirarte.
-2. **Colonia del Sacramento.** Hay que traerle a Tabárez la carta del almacén. A cambio: PokeDex y 5 Pokeballs. Una vecina cierra la Ruta 1 hasta tener la PokeDex.
+2. **Colonia del Sacramento.** Hay que traerle a Tabárez la carta del almacén (se la da el vendedor; todas las tiendas del país las atiende el mismo vendedor, de camisa blanca y delantal verde). A cambio: PokeDex y 5 Pokeballs. Una vecina cierra la Ruta 1 hasta tener la PokeDex.
 3. **Rosario** (localidad). Caña de pescar. En Bosque Grande hay una revancha corta con el rival.
 4. **San José de Mayo.** El recluta **Olivera** se lleva el alambre de la intendencia; se lo vence y se abre el camino. Festival: **Fiesta del Mate**.
 5. **Ecilda Paullier** (localidad).
@@ -165,6 +165,7 @@ Anglo 6, Muelle 4, Represa 10, Radio 3, Torre 8, Aduana 3, Parrilla 3, Ánimas 5
 - **Atracciones opcionales y su pista:** Mi Zoo (Safari, Rivera), Vuelo (Boiso, Florida), Concurso de Bichos (Canelones), Torre de las Ánimas (Melo), premios del Casino (Maldonado). Un vecino errante en cada ciudad lo comenta (`ATTRACTIONS` en `rumors.ts`).
 - **Mates:** Té Marcela 20 PS, Mate 50, Mate dulce 200, Dulce de leche restaura todo.
 - **Medallas:** doce, numeradas por orden de ruta (`badgeOf`). Habilitan MO: Corte/Machete, Surf/Canoa, Fuerza/Guantes, Destello/Farol, Vuelo/Silbato.
+- **Nadadores del agua:** los nadadores de los mares y ríos solo aparecen cuando se puede navegar (con la Medalla Rivera y la Canoa); los de etapas anteriores suben a nivel de Rivera para que volver más tarde no sea un combate fácil. Los del Canal de Gorriti no cambian.
 - **MT:** solo como recompensa de misiones, eventos y líderes (nunca sueltas ni regalos de NPC).
 - **Equipables:** solo de jefes del PP, torres y grandes eventos; no se venden.
 - **Tipos y naturalezas:** 14 tipos (incluye Acero) y 25 naturalezas (`types.ts`, `natures.ts`).

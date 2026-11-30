@@ -339,6 +339,35 @@ export const LOC_ARCHETYPES = {
   rio: (id, w, h, r) => { const x = 10 + Math.floor(r() * (w - 22)); return { w, h, border: '#', road: 'c', lamps: 0, water: [{ rect: [x, 1, 3, h - 2] }], paths: [[[1, h >> 1], [w - 2, h >> 1]]], props: [['ñ', x - 2, 4], ['ñ', x + 4, 6], ['ñ', x - 3, h - 5], ['β', x + 1, 3]], scatter: [['ñ', 3, 'away'], ['ξ', 4, 'away']], animals: [{ sp: 'garza', n: 1, rect: [x + 4, 3, 3, 3] }] }; },
   palmar: (id, w, h, r) => { const y = roadsH(r, w, h); return { w, h, border: 'p', tree: 'p', road: '=', lamps: 0, groves: [{ rect: [2, 2, w - 4, h - 4], tree: 'p', density: 0.35, lanes: 4 }], paths: [[[1, y], [w - 2, y]], [[w >> 1, y], [w >> 1, 1]]], water: [{ blob: [w - 7, h - 5, 4, 2] }], scatter: [['ξ', 4, 'away']], animals: [{ sp: 'tuco', n: 1, rect: [3, y + 2, 8, 3] }] }; },
   laguna: (id, w, h, r) => { const y = 7 + Math.floor(r() * 3); return { w, h, border: '#', road: 'c', lamps: 0, water: [{ blob: [w >> 1, h - 5, w >> 2, 3] }], fills: [{ rect: [1, h - 8, w - 2, 7], ch: 's', only: '.' }], paths: [[[1, y], [w - 2, y]], [[4, y], [4, h - 8]]], scatter: [['ñ', 4, 'away'], ['ξ', 4, 'away']], animals: [{ sp: 'garza', n: 2, rect: [3, h - 9, w - 6, 1] }] }; },
+  // Tranqueras (Rivera): pueblo de la Ruta 30 al pie de los cerros chatos, tierra de sandías y de tranqueras.
+  // Pasto parejo y legible: la ruta cruza de oeste a este, las casas quedan al norte entre la ruta y los cerros,
+  // y al sur hay un sandial y un potrero cercados con alambre, cada uno con su tranquera abierta sobre la ruta.
+  // Sin pedregal de relleno: lo único de piedra son los cerros del fondo.
+  tranqueras: () => {
+    const w = 36, h = 20, y = 10;
+    const wire = (x0, y0, ww, hh, gate) => {
+      const out = [];
+      for (let i = 0; i < ww; i++) for (const yy of [y0, y0 + hh - 1]) out.push([yy === y0 && i === gate ? 'Ԟ' : 'Ԝ', x0 + i, yy]);
+      for (let j = 1; j < hh - 1; j++) for (const xx of [x0, x0 + ww - 1]) out.push(['Ԝ', xx, y0 + j]);
+      return out;
+    };
+    // sandial: hileras de sandías con surcos caminables entre ellas; la columna de la tranquera es surco de punta a punta
+    const melons = [];
+    for (let j = 1; j < 6; j++) for (let i = 1; i < 12; i++) melons.push([j % 2 && i !== 6 ? 'Ӂ' : 'ԛ', 2 + i, y + 2 + j]);
+    return {
+      w, h, border: '#', road: '=', lamps: 0,
+      hills: [{ rect: [1, 1, w - 2, 2], ch: 'μ', density: 0.9 }],
+      fills: [{ rect: [24, y + 3, 9, 5], ch: 'ζ' }, { rect: [1, y + 1, w - 2, 1], ch: 'η' }],
+      paths: [[[1, y], [w - 2, y]]],
+      props: [
+        ...wire(2, y + 2, 13, 7, 6), ...melons,
+        ...wire(23, y + 2, 11, 7, 5), ['Ъ', 25, y + 4], ['א', 31, y + 6], ['א', 32, y + 6],
+        ['ö', 18, y + 6], ['ξ', 16, y + 7], ['ξ', 21, y + 3],
+      ],
+      scatter: [['f', 4, 'away']],
+      animals: [{ sp: 'criollo', n: 2, rect: [24, y + 4, 8, 3] }],
+    };
+  },
   colorada: (id, w, h, r) => { const y = roadsH(r, w, h); return { w, h, border: '#', road: '=', lamps: 0, hills: [{ rect: [w - 9, 1, 8, 5], ch: 'μ', density: 0.5 }], paths: [[[1, y], [w - 2, y]], [[w >> 1, y], [w >> 1, h - 2]]], scatter: [['ö', 2, 'away'], ['R', 5, 'away'], ['ξ', 4, 'away']], animals: [{ sp: 'criollo', n: 2, rect: [3, 2, 10, 3] }] }; },
   puerto: (id, w, h, r) => { const y = 7 + Math.floor(r() * 3); return { w, h, border: '#', road: 'c', lamps: 7, water: [{ rect: [1, h - 5, w - 2, 4] }], fills: [{ rect: [1, h - 7, w - 2, 2], ch: 's', only: '.' }], paths: [[[1, y], [w - 2, y]], [[8, y], [8, h - 7]], [[w - 8, y], [w - 8, h - 7]]], props: [['β', 6, h - 5], ['β', 14, h - 4], ['β', w - 10, h - 5], ['γ', w - 6, h - 8], ['γ', w - 5, h - 8]], scatter: [['τ', 2, 'road']], animals: [] }; },
   monte: (id, w, h, r) => { const y = roadsH(r, w, h); return { w, h, border: '#', road: '=', lamps: 0, groves: [{ rect: [2, 2, w - 4, h - 4], tree: '#', density: 0.55, lanes: 5 }], paths: [[[1, y], [w - 2, y]], [[w >> 1, y], [w >> 1, 1]]], water: [{ blob: [6, h - 5, 3, 2] }], scatter: [['ö', 2, 'away'], ['ξ', 6, 'away']], animals: [{ sp: 'venadito', n: 1, rect: [4, 3, 8, 3] }] }; },
@@ -348,7 +377,7 @@ export const LOC_ARCHETYPES = {
 /** Which archetype (and ground theme) each locality uses. */
 export const LOC_PLAN = {
   rosario: ['rio', null], ecilda: ['campo', 'seca'], palmitas: ['monte', 'seca'], villasoriano: ['puerto', null], young: ['eucaliptal', null],
-  guichon: ['monte', null], belen: ['rio', null], baltasar: ['sierra', 'sierra'], tranqueras: ['rio', 'colorada'], tupambae: ['llanura', 'seca'],
+  guichon: ['monte', null], belen: ['rio', null], baltasar: ['tranqueras', null], tranqueras: ['rio', 'colorada'], tupambae: ['llanura', 'seca'],
   cerrochato: ['campo', 'seca'], lascano: ['laguna', 'arena'], casupa: ['monte', null], sarandi: ['pinar', null], sanramon: ['campo', null],
   laspiedras: ['eucaliptal', 'colorada'], paloma: ['arenal', 'arena'], piriapolis: ['playa', 'arena'],
 };

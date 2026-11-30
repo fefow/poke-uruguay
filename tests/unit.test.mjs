@@ -1276,6 +1276,20 @@ test('online save rejected by the server: progress stays on this device and load
   } finally { globalThis.fetch = realFetch; saves.setSaveBackend('local'); }
 });
 
+test('shops: every shop counter is run by the same vendedor', async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const bad = [];
+  let n = 0;
+  for (const [id, m] of Object.entries(MAPS)) for (const npc of m.npcs ?? []) {
+    if (npc.script !== 'shop' && npc.script !== 'shop_carta') continue;
+    n++;
+    if (npc.look !== 'vendedor') bad.push(`${id}: look ${npc.look}`);
+    if ((npc.clerkName ?? 'Vendedor') !== 'Vendedor') bad.push(`${id}: name ${npc.clerkName}`);
+  }
+  assert.ok(n > 15, `only ${n} shop keepers found`);
+  assert.deepEqual(bad, []);
+});
+
 test('trainers: battle portrait, map sprite and name are the same person', async () => {
   const { MAPS } = await import('../src/data/maps.ts');
   const { MINI_STORIES } = await import('../src/data/mini-stories.ts');

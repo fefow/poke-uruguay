@@ -109,6 +109,7 @@ export const TILE_INFO = {
   'Ԟ': { name: 'tranquera abierta' },
   'ԟ': { name: 'tacurú', solid: true },
   'Ԡ': { name: 'chacra sembrada', solid: true },
+  'Ӂ': { name: 'sandial', solid: true },
   ϲ: { name: 'pared de roca', solid: true },
   ...Object.fromEntries(Object.values(WALL_CAPS).flat().map((c) => [c, { name: 'extremo de pared de roca', solid: true }])),
   λ: { name: 'desnivel', solid: true, ledge: true },
@@ -2340,6 +2341,19 @@ gymFamily(['&', '*', '+'], { type: 'siniestro', roof: '#2e2e42', roofLight: '#5a
   DRAW['Ԡ'] = (g) => {
     px(g, 0, 0, '#6a4424', T, T);
     for (let y = 0; y < T; y += 4) { px(g, 0, y + 3, '#4a2e16', T, 1); for (let x = 1; x < T; x += 3) { px(g, x, y, '#3f8a34', 2, 3); px(g, x, y, '#7ed858', 1, 1); px(g, x + 1, y + 1, '#c8e060', 1, 1); } }
+  };
+  // Sandial (Tranqueras): tierra colorada con la guía de hojas y dos sandías rayadas por casillero.
+  DRAW['Ӂ'] = (g, r) => {
+    px(g, 0, 0, '#9a4a26', T, T);
+    for (let i = 0; i < 10; i++) px(g, r ? r.int(0, 14) : (i * 5) % 14, r ? r.int(0, 14) : (i * 7) % 14, '#b85e30', 2, 1);
+    px(g, 0, 7, '#3f8a34', T, 2); // la guía
+    for (const [x, y] of [[1, 5], [6, 9], [12, 5], [9, 3], [3, 10], [14, 10]] as [number, number][]) { px(g, x, y, '#4ea83c', 3, 2); px(g, x, y, '#86d860', 1, 1); }
+    for (const [x, y, w] of [[2, 6, 6], [9, 8, 5]] as [number, number, number][]) {
+      px(g, x, y + 4, 'rgba(0,0,0,0.25)', w, 1);
+      px(g, x, y, '#2e7a2a', w, 4); px(g, x + 1, y - 1, '#2e7a2a', w - 2, 6);
+      for (let k = x + 1; k < x + w - 1; k += 2) px(g, k, y - 1, '#1a4a1a', 1, 6); // las rayas
+      px(g, x + 1, y, '#9ae070', 2, 1); // el brillo
+    }
   };
   // el galpón: piso de tablones, paredes de chapa y madera con planos de las colonias y bolsas de semilla
   const t = (THEMES as any).gym_tierra;
