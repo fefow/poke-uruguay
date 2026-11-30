@@ -1,111 +1,21 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-11-30T14:39:32.686Z",
+  "exported": "2026-11-30T14:40:50.335Z",
   "build": "c8fae7403809d597",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "represa_1 (14,4)",
+    "where": "represa_2 (20,6)",
     "party": [
-      "tejufogon nv49 138PS",
+      "tejufogon nv49 112PS",
       "butiazal nv33 96PS",
       "volante nv33 91PS",
-      "lobomarino nv33 104PS"
+      "lobomarino nv34 106PS"
     ],
     "badges": 4,
-    "playtime": 14192
+    "playtime": 14264
   },
   "entries": [
-    {
-      "t": "2026-11-28T04:32:30.411Z",
-      "level": "info",
-      "msg": "Entró a r_villasoriano_fraybentos",
-      "where": "villasoriano (0,8)"
-    },
-    {
-      "t": "2026-11-28T04:33:14.121Z",
-      "level": "info",
-      "msg": "Batalla salvaje: teruterito nv17",
-      "where": "r_villasoriano_fraybentos (37,17)"
-    },
-    {
-      "t": "2026-11-28T04:33:18.174Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:42 faint \"¡Tero salvaje se debilitó!\" exp end",
-      "where": "r_villasoriano_fraybentos (37,17)"
-    },
-    {
-      "t": "2026-11-28T04:33:20.866Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_villasoriano_fraybentos (37,17)"
-    },
-    {
-      "t": "2026-11-28T04:33:33.505Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: Servidor de partidas: 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"too many saves\"}",
-      "where": "r_villasoriano_fraybentos (33,22)"
-    },
-    {
-      "t": "2026-11-28T04:35:00.881Z",
-      "level": "info",
-      "msg": "Batalla vs Micaela: teruterazo nv19, caudillo nv19",
-      "where": "r_villasoriano_fraybentos (20,25)"
-    },
-    {
-      "t": "2026-11-28T04:35:06.293Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:50 \"¡Terogarra rival usó Ataque Ala!\" anim dmg0:10",
-      "where": "r_villasoriano_fraybentos (20,25)"
-    },
-    {
-      "t": "2026-11-28T04:35:09.141Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:6 faint \"¡Terogarra rival se debilitó!\" exp foeNext",
-      "where": "r_villasoriano_fraybentos (20,25)"
-    },
-    {
-      "t": "2026-11-28T04:36:06.567Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:62 faint \"¡Lobo de Crin rival se debilitó!\" exp end",
-      "where": "r_villasoriano_fraybentos (20,25)"
-    },
-    {
-      "t": "2026-11-28T04:36:09.017Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_villasoriano_fraybentos (20,25)"
-    },
-    {
-      "t": "2026-11-28T04:36:12.953Z",
-      "level": "info",
-      "msg": "Batalla vs Lorenzo: luciernito nv18, cortadora nv20",
-      "where": "r_villasoriano_fraybentos (17,31)"
-    },
-    {
-      "t": "2026-11-28T04:36:17.733Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:45 \"¡Es súper eficaz!\" faint \"¡Luciérnaga rival se debilitó!\" exp foeNext",
-      "where": "r_villasoriano_fraybentos (17,31)"
-    },
-    {
-      "t": "2026-11-28T04:36:24.051Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:19 \"No es muy eficaz…\" \"¡Cortadora rival usó Malicioso!\" anim stat \"¡Bajó la Defensa de Tejufogón!\"",
-      "where": "r_villasoriano_fraybentos (17,31)"
-    },
-    {
-      "t": "2026-11-28T04:36:27.380Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:45 faint \"¡Cortadora rival se debilitó!\" exp end",
-      "where": "r_villasoriano_fraybentos (17,31)"
-    },
-    {
-      "t": "2026-11-28T04:36:30.092Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_villasoriano_fraybentos (17,31)"
-    },
     {
       "t": "2026-11-28T04:36:37.874Z",
       "level": "info",
@@ -2426,6 +2336,96 @@
       "level": "info",
       "msg": "Batalla vs Recluta PP: yararita nv26, cururu nv26",
       "where": "represa_1 (14,4)"
+    },
+    {
+      "t": "2026-11-30T14:39:42.372Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:57 faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "represa_1 (14,4)"
+    },
+    {
+      "t": "2026-11-30T14:39:48.487Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:85 faint \"¡Cururú rival se debilitó!\" exp end",
+      "where": "represa_1 (14,4)"
+    },
+    {
+      "t": "2026-11-30T14:39:52.287Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "represa_1 (14,4)"
+    },
+    {
+      "t": "2026-11-30T14:39:58.411Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "represa_1 (18,5)"
+    },
+    {
+      "t": "2026-11-30T14:40:00.738Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: viudanegra nv26, carabo nv26",
+      "where": "represa_1 (22,3)"
+    },
+    {
+      "t": "2026-11-30T14:40:05.772Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Fogón!\" anim dmg1:79 dmg0:26 \"Tejufogón también se lastimó.\" faint \"¡Viuda Negra rival se debilitó!\" exp foeNext",
+      "where": "represa_1 (22,3)"
+    },
+    {
+      "t": "2026-11-30T14:40:12.091Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:75 faint \"¡Cárabo rival se debilitó!\" exp end",
+      "where": "represa_1 (22,3)"
+    },
+    {
+      "t": "2026-11-30T14:40:15.969Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "represa_1 (22,3)"
+    },
+    {
+      "t": "2026-11-30T14:40:18.357Z",
+      "level": "info",
+      "msg": "Entró a represa_2",
+      "where": "represa_1 (25,2)"
+    },
+    {
+      "t": "2026-11-30T14:40:25.863Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: yararita nv25, carabo nv26",
+      "where": "represa_2 (10,9)"
+    },
+    {
+      "t": "2026-11-30T14:40:30.749Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:57 faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "represa_2 (10,9)"
+    },
+    {
+      "t": "2026-11-30T14:40:37.184Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:74 faint \"¡Cárabo rival se debilitó!\" exp end",
+      "where": "represa_2 (10,9)"
+    },
+    {
+      "t": "2026-11-30T14:40:41.830Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "represa_2 (10,9)"
+    },
+    {
+      "t": "2026-11-30T14:40:46.433Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "represa_2 (18,5)"
+    },
+    {
+      "t": "2026-11-30T14:40:47.605Z",
+      "level": "info",
+      "msg": "Batalla vs Ing. Acosta: carabela nv25, fatuo nv26",
+      "where": "represa_2 (20,6)"
     }
   ]
 }
