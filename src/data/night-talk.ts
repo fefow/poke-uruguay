@@ -10,6 +10,15 @@
  */
 
 export const NIGHT_TALK: Record<string, string[]> = {
+  "Trabajo en la represa hace veinte años. Nunca vi el vertedero así de abierto.":
+    ["De noche el vertedero se oye desde Salto. Nunca lo vi así de abierto en veinte años.",
+     "Los de gris echaron a todo el turno y se encerraron adentro, en la sala de control."],
+  "Volvimos al turno de siempre. Las turbinas giran para la ciudad y no para la niebla.":
+    ["Turno de noche. Las turbinas giran para la ciudad y no para la niebla.",
+     "Si querés verlas de cerca, la galería queda abierta."],
+  "Abajo del vertedero el agua viene oxigenada y los dorados suben a comer.":
+    ["De noche los dorados suben a comer abajo del vertedero.",
+     "Cuando abren las compuertas, mejor alejarse de la orilla."],
   "Los turistas vienen desde Buenos Aires en lancha, a ver los astilleros.":
     ["A esta hora ya no queda ningún turista. Las lanchas duermen amarradas frente a los astilleros.",
      "Con la luna, el río parece todavía más ancho que de día."],

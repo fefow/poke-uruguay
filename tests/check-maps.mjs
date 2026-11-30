@@ -48,6 +48,8 @@ for (const [id, m] of Object.entries(OUTDOOR)) {
     const cells = side === 'e' ? m.tiles.map((_, y) => [w - 1, y]) : side === 'w' ? m.tiles.map((_, y) => [0, y]) : side === 'n' ? [...m.tiles[0]].map((_, x) => [x, 0]) : [...m.tiles[h - 1]].map((_, x) => [x, h - 1]);
     for (const [x, y] of cells) if (walkable(m, x, y)) starts.push([x, y, side]);
   }
+  // maps reached only through warps (the Represa de Salto Grande) start where those warps land
+  if (!starts.length) for (const o of Object.values(MAPS)) for (const wp of o.warps ?? []) if (wp.to === id && walkable(m, wp.tx, wp.ty)) starts.push([wp.tx, wp.ty, 'warp']);
   if (!starts.length) continue;
   const seen = new Set([`${starts[0][0]},${starts[0][1]}`]);
   const q = [[starts[0][0], starts[0][1]]];

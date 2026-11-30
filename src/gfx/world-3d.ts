@@ -18,6 +18,8 @@ import { creatureSprite } from './creatures.ts';
 import { overworldCreature } from './overworld-creatures.ts';
 import { skyHour } from './screen.ts';
 import { updateFishing3D, type Fishing3D } from './fishing-3d.ts';
+import { craneParts, cranePlatform } from './represa-3d.ts';
+import { CRANE_DOCK, CRANE_EMPTY, CRANE_MOVING } from '../data/represa.ts';
 
 const PHI_CAM = Math.atan2(0.95, 0.78); // inclinación de la cámara
 const RW = 1920, RH = 1080; // resolución completa: los sprites pixel art quedan nítidos
@@ -576,6 +578,10 @@ let behindFade: { mat: THREE.MeshStandardMaterial; k: number; zones: [number, nu
 let furrows: { x: number; y: number; mesh: THREE.Mesh }[] = [];
 /** Una fila del mapa con los surcos vueltos tierra: lo que el 3D arma de una vez. */
 const unplow = (r: string | string[]) => (typeof r === 'string' ? r : r.join('')).replaceAll(FURROW, SOIL);
+/** Grúa puente (Represa): la plataforma se mueve sin rearmar la escena; la escena se arma siempre con los muelles vacíos. */
+const craneless = (m: any, rows: string[]) => (!m.cranes ? rows : rows.map((r, y) => (r.includes(CRANE_DOCK) || r.includes(CRANE_MOVING)
+  ? [...r].map((c, x) => (c === CRANE_DOCK ? CRANE_EMPTY : c === CRANE_MOVING ? (m.tiles[y][x] === CRANE_DOCK ? CRANE_EMPTY : m.tiles[y][x]) : c)).join('') : r)));
+let cranePlats: { x: number; y: number; mesh: THREE.Mesh }[] = [];
 const TOLL_PAVED = new Set([TOLL_H, TOLL_V].flatMap((s) => [s.island, s.open, s.closed, s.nose, s.paved]));
 const TC = {
   concrete: new THREE.Color(0xd4d0c4), booth: new THREE.Color(0xf4f6f8), blue: new THREE.Color(0x1f4fa8), glass: new THREE.Color(0x8ac8e8),
@@ -662,7 +668,7 @@ function build(v: WorldView) {
   bldMesh = null;
   const m = v.map;
   // los surcos de las parcelas (Colonización) se prenden y apagan sin rearmar la escena: el suelo es siempre la tierra
-  const tiles = (v.tiles as any[]).map(unplow) as any;
+  const tiles = craneless(m, (v.tiles as any[]).map(unplow)) as any;
   const W = m.w, H = m.h;
   const theme = m.theme ?? null;
   const parts: THREE.BufferGeometry[] = [];
@@ -821,6 +827,10 @@ function build(v: WorldView) {
         q.rotateX(-Math.PI / 2);
         q.translate(cx, -0.12, cz);
         waterGeo.push(q);
+        if (c === 'զ') for (let i = 0; i < 4; i++) { // espuma al pie del vertedero
+          const fg = new THREE.IcosahedronGeometry(0.12 + rnd(x, y, i) * 0.1, 0); fg.scale(1, 0.35, 1);
+          parts.push(paint(at(fg, x + 0.15 + rnd(x, y, i + 4) * 0.7, -0.06, y + 0.15 + rnd(x, y, i + 8) * 0.7, rnd(x, y, i) * 6), new THREE.Color(0xf4fbff), 0.04, i));
+        }
         if (c === 'Ӥ') parts.push(paint(at(new THREE.DodecahedronGeometry(0.32, 0), cx, -0.05, cz, x), new THREE.Color(0x7a7a84), 0.1, x));
         if (c === 'Ӣ') {
           parts.push(paint(at(new THREE.CylinderGeometry(0.14, 0.18, 0.5, 6), cx, 0.1, cz), new THREE.Color(0xe0263a), 0.05, x));
@@ -1052,6 +1062,19 @@ function build(v: WorldView) {
     fm.visible = false;
     staticGroup.add(fm);
     furrows.push({ x, y, mesh: fm });
+  }
+  // Grúa puente: el riel queda fijo; en cada casilla del recorrido hay una plataforma que se ve solo cuando está ahí
+  cranePlats = [];
+  for (const c of (m as any).cranes ?? []) {
+    craneParts(parts, c.path);
+    for (const [x, y] of c.path) {
+      const pm = new THREE.Mesh(mergeGeometries(cranePlatform(x, y).map(onlyPosColor), false), mat);
+      pm.geometry.computeVertexNormals();
+      pm.castShadow = true;
+      pm.visible = false;
+      staticGroup.add(pm);
+      cranePlats.push({ x, y, mesh: pm });
+    }
   }
   if (parts.length) {
     const merged = mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)).map(onlyPosColor), false);
@@ -1509,7 +1532,7 @@ function poseOf(n: any, player: boolean, rowing: boolean) {
 export function drawWorld3D(v: WorldView, t: number) {
   if (!renderer) return;
   const m = v.map;
-  const key = m.id + '|' + (v.tiles as any[]).map(unplow).join('/');
+  const key = m.id + '|' + craneless(m, (v.tiles as any[]).map(unplow)).join('/');
   if (key !== builtKey) {
     build(v);
     builtKey = key;
@@ -1519,6 +1542,7 @@ export function drawWorld3D(v: WorldView, t: number) {
   }
   waterTime.value = t / 1000;
   for (const f of furrows) f.mesh.visible = v.tileAt(f.x, f.y) === FURROW;
+  for (const f of cranePlats) { const c = v.tileAt(f.x, f.y); f.mesh.visible = c === CRANE_DOCK || c === CRANE_MOVING; }
   if (tollRoof) {
     const under = tollZone(m.toll, v.player.x, v.player.y);
     tollRoof.k += ((under ? 0.3 : 1) - tollRoof.k) * 0.15;
