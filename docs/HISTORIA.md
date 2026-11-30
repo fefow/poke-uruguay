@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-11-29 (v270)
+> Última actualización: 2026-11-30 (v274)
 >
 > Entrenadores: cada entrenador usa en batalla un retrato grande dibujado a partir de su sprite del mapa, y su nombre, título y sprite corresponden a la misma persona (mujer con nombre y título de mujer, hombre con nombre y título de hombre; Don/Doña solo para gente mayor o de campo).
 
@@ -147,10 +147,12 @@ Cada vez que el jugador vuelve al laboratorio, Tabárez comenta lo último que p
 | Depósito de la refinería | Durazno | Capataz Ferreira | Descarga | `refineria_clear` |
 | Parrilla de la Patria Gaucha | Tacuarembó | Capataz Rondeau | Parrillada | `parrilla_clear` |
 | Aduana | Rivera | Inspector Bianchi | Puño Gaucho | `aduana_clear` |
-| Radio | Salto | Locutora Cáceres | Psíquico | `radio_clear` |
+| Radio | Salto | Locutora Cáceres (en la dirección; vuelve el Director Etchebarne) | Psíquico | `radio_clear` |
 | Muelle | Paysandú | Contramaestre Vidal | Bomba Lodo | `muelle_clear` (abre `open_paysandu`) |
 
 Los reclutas desaparecen al ser vencidos y entonces aparece el jefe. Cada jefe suelta además un objeto equipable.
+
+**Radio de Salto** (`radio.ts`, cuatro plantas con tema `radio`): recepción y discoteca; los estudios, donde cada puerta acolchada queda cerrada mientras su luz de «al aire» está prendida y las consolas de los dos controles pasan el aire de un estudio a otro (la del control 1 cambia los estudios B y C, la del control 2, detrás del estudio B, libera el estudio A con la escalera); la redacción con el rack del transmisor, donde el último recluta cuida la puerta de la dirección y al perder entrega la **Llave de la dirección** (`llave_radio`); y la dirección, donde la Locutora Cáceres espera desde el principio sentada en el escritorio. Al vencerla vuelve el **Director Etchebarne** (director de la radio, personaje ficticio, look `director_radio`), recibe su llave y entrega la MT; desde entonces los reclutas ya no están y vuelven los trabajadores (recepcionista, programador, operador, locutora, productor, periodista y técnico) y las puertas de los estudios quedan abiertas.
 
 ## Medidor de Niebla (PP_PLANTS)
 

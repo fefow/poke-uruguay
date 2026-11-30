@@ -881,7 +881,7 @@ function build(v: WorldView) {
         // muros de interiores (los edificios de afuera los arma buildBuildings): llevan su dibujo, con cuadros y relojes
         // Solo el muro del fondo de cada sala (con piso adelante) va alto y muestra su dibujo de frente; el resto
         // queda bajo, como una maqueta cortada, para que ningún muro tape al jugador ni la sala de adelante.
-        if (c === 'Ϫ' && furn3D(c, x, y)) break; // puerta de barco con modelo propio
+        if ((c === 'Ϫ' || c === 'ԩ' || c === 'ԯ') && furn3D(c, x, y)) break; // puertas con modelo propio (barco, estudio y dirección de la radio)
         const [a] = colors();
         const below = ch(x, y + 1);
         // es muro de fondo si adelante no hay otro muro (un mueble contra la pared no lo baja)
@@ -896,6 +896,7 @@ function build(v: WorldView) {
         const cap = atlas.rect(`wc|${capCol.getHexString()}`, () => solidCanvas(capCol));
         tg.add(at(box(1, hh, 1), cx, hh / 2, cz), r, 'box', { x0: x, y0: 0, z0: y, w: 1, h: hh, d: 1 }, [0, 1], x + y, cap);
         if (theme === 'frigorifico' && m.indoor && back && outer && c === 'x') frigoPipes(parts, glow, x, y, ch);
+        if (c === 'Ԭ' && back && outer) furn3D(c, x, y); // la caja encendida del cartel de «al aire»
         break;
       }
       case 'door': {
@@ -1210,6 +1211,26 @@ function frigoPipes(parts: THREE.BufferGeometry[], glow: THREE.BufferGeometry[],
 const FACADE_H = Math.tan(PHI_CAM); // así una fila de fachada se ve en pantalla igual de alta que en el mapa 2D
 /** Tiles que un tema redibuja pero siguen siendo lo mismo (la colmena y el busto de los gimnasios, la cueva). */
 const SAME_IN_THEMES = new Set(['ҳ', 'ϯ', ...Object.keys(PROPS_3D).filter((c) => /^(estalagmita|cristales)$/.test(TILE_INFO[c]?.name ?? ''))]);
+/** Torre reticulada de la antena de la radio: tres patas que se afinan, travesaños, platos de microondas y la luz roja arriba. */
+function radioMast(parts: THREE.BufferGeometry[], x: number, y0: number, z: number) {
+  const H = 2.4, red = new THREE.Color(0xd83a2a), white = new THREE.Color(0xf2f2f2);
+  const legs = [0, 2.094, 4.189].map((a) => [Math.cos(a), Math.sin(a)]);
+  for (const [lx, lz] of legs) {
+    const g = new THREE.CylinderGeometry(0.02, 0.03, H, 4);
+    const tilt = Math.atan2(0.22, H);
+    g.rotateX(lz * tilt); g.rotateZ(-lx * tilt);
+    parts.push(paint(at(g, x + lx * 0.11, y0 + H / 2, z + lz * 0.11), new THREE.Color(0xb8bcc4), 0.03, 1));
+  }
+  // franjas rojas y blancas de balizamiento en los travesaños
+  for (let i = 0; i < 6; i++) {
+    const t = i / 6, r = 0.21 * (1 - t) + 0.02;
+    parts.push(paint(at(new THREE.TorusGeometry(r, 0.012, 3, 3).rotateX(Math.PI / 2), x, y0 + 0.2 + t * H * 0.9, z), i % 2 ? white : red, 0, i));
+  }
+  const dish = new THREE.CylinderGeometry(0.16, 0.05, 0.08, 10); dish.rotateX(Math.PI / 2);
+  parts.push(paint(at(dish, x, y0 + H * 0.62, z + 0.12), white, 0.03, 2));
+  parts.push(paint(at(new THREE.CylinderGeometry(0.008, 0.008, 0.6, 3), x, y0 + H + 0.3, z), new THREE.Color(0xc8c8c8), 0, 3));
+  parts.push(paint(at(new THREE.SphereGeometry(0.05, 6, 4), x, y0 + H + 0.62, z), new THREE.Color(0xff3a2a), 0, 4));
+}
 function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeometry[], groundColor: (x: number, y: number) => THREE.Color) {
   const W = m.w, H = m.h;
   const used = new Set<number>();
@@ -1308,6 +1329,7 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
       };
       if (!left) gable(x0);
       if (!right) gable(x1);
+      if (roofRows.includes('Ҡ')) radioMast(parts, x + 0.5, ridge, zm); // la radio: torre de la antena sobre el caballete
       const bw = box(1, top, 0.02);
       parts.push(paint(at(bw, x + 0.5, top / 2, back + 0.01), wallCol, 0.03, x));
       // escalón de la vereda frente a la fachada

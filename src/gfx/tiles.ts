@@ -65,6 +65,19 @@ export const TILE_INFO = {
   'ԡ': { name: 'frente de la caseta del barco', solid: true },
   'Ԣ': { name: 'cubierta de la caseta del barco', solid: true },
   'ԣ': { name: 'chimenea del barco', solid: true },
+  // Radio de Salto (tema radio): consolas, estudios con vidrio y puertas con luz de «al aire», discoteca y dirección
+  'Ԥ': { name: 'consola del control (selector abajo)', solid: true },
+  'ԥ': { name: 'consola del control (selector arriba)', solid: true },
+  'Ԧ': { name: 'mesa de mezcla', solid: true },
+  'ԧ': { name: 'mesa de estudio con micrófonos', solid: true },
+  'Ԩ': { name: 'vidrio del estudio', solid: true },
+  'ԩ': { name: 'puerta del estudio (al aire)', solid: true },
+  'Ԫ': { name: 'puerta del estudio (abierta)' },
+  'ԫ': { name: 'estante de discos', solid: true },
+  'Ԭ': { name: 'pared con cartel de al aire', solid: true },
+  'ԭ': { name: 'pared con paneles acústicos', solid: true },
+  'Ԯ': { name: 'rack del transmisor', solid: true },
+  'ԯ': { name: 'puerta de la dirección', solid: true },
   ϭ: { name: 'salvavidas', solid: true },
   Ϣ: { name: 'flecha lanzadora' },
   Ϥ: { name: 'flecha lanzadora' },
@@ -2412,6 +2425,105 @@ DRAW['ϭ'] = (g, r) => {
   px(g, 6, 5, '#eef3f7', 4, 6); px(g, 5, 6, '#eef3f7', 6, 4); px(g, 7, 7, '#2a3a5a', 2, 2);
   px(g, 4, 6, '#f4f8fc', 2, 2); px(g, 10, 8, '#f4f8fc', 2, 2);
 };
+
+// Radio de Salto (tema «radio»): alfombra gris azulada, paredes con listones claros y zócalo de madera, la alfombra roja de
+// la entrada, escritorios de la redacción y, como piezas propias, consolas, mesas con micrófonos, vidrios de estudio, puertas
+// acolchadas con la luz de «al aire», estantes de discos, el rack del transmisor y la puerta de la dirección.
+{
+  const carpet = (g, r?) => {
+    px(g, 0, 0, '#4c566c', T, T);
+    for (let i = 0; i < 9; i++) px(g, r ? r.int(0, 15) : (i * 7) % 15, r ? r.int(0, 15) : (i * 5) % 15, i % 2 ? '#56627a' : '#434c60', 1, 1);
+    px(g, 0, 15, '#3e4658', T, 1); px(g, 15, 0, '#3e4658', 1, T);
+  };
+  const wall = (g) => {
+    px(g, 0, 0, '#d4c8ae', T, 11);
+    for (const x of [1, 5, 9, 13]) { px(g, x, 2, '#bcae90', 1, 8); px(g, x + 1, 2, '#e4dac4', 1, 8); }
+    px(g, 0, 0, '#ece4d2', T, 2); px(g, 0, 2, '#a8987a', T, 1);
+    px(g, 0, 10, '#4a3222', T, 1); px(g, 0, 11, '#7a5438', T, 4); px(g, 0, 11, '#9a6e4a', T, 1); px(g, 0, 15, '#2a1c14', T, 1);
+  };
+  const R_: any = (THEMES as any).radio = roomTheme({}, (g) => carpet(g), wall);
+  R_.Y = carpet; R_.i = carpet; R_.x = wall;
+  R_.X = (g) => { wall(g); px(g, 2, 2, '#3e2a1c', 12, 8); px(g, 3, 3, '#7ab8e0', 10, 6); px(g, 3, 3, '#c4e4f6', 10, 1); px(g, 8, 3, '#3e2a1c', 1, 6); px(g, 4, 6, '#a8d4ee', 2, 1); };
+  R_.A = (g) => { px(g, 0, 0, '#a8303a', T, T); px(g, 1, 0, '#e0b040', 1, T); px(g, 14, 0, '#e0b040', 1, T); px(g, 0, 0, '#c04450', T, 1); px(g, 5, 7, '#c04450', 6, 1); };
+  R_.m = (g) => { carpet(g); px(g, 1, 3, '#2a1c14', 14, 10); px(g, 2, 4, '#6a4a30', 12, 8); for (let x = 3; x < 13; x += 2) px(g, x, 5, '#8a6446', 1, 6); };
+  R_['Ӻ'] = (g) => { px(g, 0, 0, '#6a4a32', T, T); for (let i = 0; i < 4; i++) { px(g, 1, 2 + i * 3, '#c8a47a', 14, 2); px(g, 1, 4 + i * 3, '#5a3e28', 14, 1); } px(g, 0, 0, '#2a1c14', 1, T); px(g, 15, 0, '#2a1c14', 1, T); px(g, 1, 1, '#a8303a', 14, 1); };
+  R_['ӹ'] = (g) => { carpet(g); px(g, 0, 3, '#3e2a1c', T, 11); px(g, 0, 3, '#8a6446', T, 3); px(g, 1, 14, '#2a1c14', 14, 2); px(g, 2, 4, '#f4f4f0', 4, 3); px(g, 9, 3, '#23283c', 5, 3); px(g, 10, 4, '#5ab0e8', 3, 1); };
+
+  // Consola del control: cuerpo oscuro, filas de perillas, faders y un selector grande que dice qué estudio sale al aire.
+  const console_ = (sel: 'A' | 'B' | null) => (g) => {
+    carpet(g);
+    px(g, 0, 4, '#1e2029', T, 11); px(g, 1, 5, '#3a3e4c', 14, 8); px(g, 0, 4, '#5a6070', T, 1);
+    for (let x = 2; x < 14; x += 3) { px(g, x, 6, '#e8c040', 1, 1); px(g, x + 1, 6, '#e84a3a', 1, 1); px(g, x, 8, '#1e2029', 1, 4); px(g, x, 9 + (x % 3), '#f4f4f0', 2, 1); }
+    px(g, 1, 14, '#111218', 14, 1);
+    if (sel) { px(g, 11, 0, '#1e2029', 5, 5); px(g, 12, 1, sel === 'A' ? '#ff4a3a' : '#5ae08a', 3, 3); px(g, 13, 2, '#ffffff', 1, 1); }
+    else { px(g, 2, 1, '#1e2029', 12, 4); for (let x = 3; x < 13; x++) px(g, x, 2 + (x % 3 ? 1 : 0), x < 10 ? '#5ae08a' : '#ffb040', 1, 3 - (x % 3 ? 1 : 0)); }
+  };
+  DRAW['Ԥ'] = console_('A'); DRAW['ԥ'] = console_('B'); DRAW['Ԧ'] = console_(null);
+  // Mesa redonda del estudio: tapa de madera, dos micrófonos con su brazo y filtro, auriculares.
+  DRAW['ԧ'] = (g) => {
+    carpet(g);
+    blob(g, 8, 8, 7, 6, '#3e2a1c'); blob(g, 8, 8, 6, 5, '#a8784e'); px(g, 4, 4, '#c8966a', 6, 1);
+    // dos micrófonos en diagonal (uno de cada lado de la mesa), con su brazo y la rejilla plateada
+    px(g, 3, 6, '#2a2a32', 4, 1); blob(g, 7, 6, 1.6, 1.6, '#c8ccd8'); px(g, 7, 6, '#ffffff', 1, 1);
+    px(g, 9, 10, '#2a2a32', 4, 1); blob(g, 9, 10, 1.6, 1.6, '#c8ccd8'); px(g, 9, 10, '#ffffff', 1, 1);
+    // auriculares y el guion
+    px(g, 3, 10, '#14141a', 3, 1); px(g, 3, 11, '#c83a3a', 1, 1); px(g, 5, 11, '#c83a3a', 1, 1);
+    px(g, 10, 4, '#f4f4f0', 3, 3); px(g, 10, 5, '#9aa0ac', 3, 1);
+  };
+  // Vidrio entre el control y el estudio: antepecho de madera, el vidrio celeste con reflejos y el marco oscuro.
+  DRAW['Ԩ'] = (g) => {
+    px(g, 0, 0, '#2a2e38', T, T); px(g, 1, 1, '#9ad0ec', 14, 9); px(g, 1, 1, '#d4eefa', 14, 1); px(g, 3, 3, '#e8f8ff', 1, 4); px(g, 4, 2, '#e8f8ff', 1, 2); px(g, 10, 6, '#c4e6f6', 3, 1);
+    px(g, 0, 10, '#7a5438', T, 5); px(g, 0, 10, '#9a6e4a', T, 1); px(g, 0, 15, '#2a1c14', T, 1);
+  };
+  // Puerta acolchada del estudio: cerrada con la luz roja encendida arriba; abierta, el vano con la luz apagada.
+  DRAW['ԩ'] = (g) => {
+    wall(g);
+    px(g, 2, 3, '#2a1c14', 12, 13); px(g, 3, 4, '#7a2a34', 10, 12);
+    for (const [x, y] of [[5, 6], [10, 6], [5, 10], [10, 10], [7, 8]]) px(g, x, y, '#a8404c', 1, 1);
+    px(g, 11, 9, '#e0b040', 2, 1);
+    px(g, 4, 0, '#2a1c14', 8, 3); px(g, 5, 0, '#ff3a2a', 6, 2); px(g, 6, 0, '#ffd0c8', 4, 1);
+  };
+  DRAW['Ԫ'] = (g) => {
+    carpet(g);
+    px(g, 0, 0, '#2a1c14', 2, T); px(g, 14, 0, '#2a1c14', 2, T); px(g, 2, 0, '#7a2a34', 2, 14); px(g, 2, 0, '#a8404c', 1, 14);
+    px(g, 5, 0, '#2a1c14', 6, 2); px(g, 6, 0, '#5a2a24', 4, 1);
+  };
+  // Estante de la discoteca: lomos de discos de colores en dos repisas.
+  DRAW['ԫ'] = (g) => {
+    carpet(g);
+    px(g, 0, 1, '#3e2a1c', T, 14); px(g, 1, 2, '#6a4a30', 14, 12);
+    const cols = ['#e84a3a', '#2a2a2a', '#f2c040', '#3a7ad8', '#f4f4f0', '#5ab05a', '#a84ad8', '#2a2a2a'];
+    for (const y0 of [2, 8]) { for (let x = 1; x < 15; x++) px(g, x, y0, cols[(x * 3 + y0) % cols.length], 1, 5); px(g, 0, y0 + 5, '#3e2a1c', T, 1); }
+    px(g, 1, 15, '#00000050', 14, 1);
+  };
+  // Cartel de «al aire» en la pared: la caja roja encendida con letras blancas.
+  DRAW['Ԭ'] = (g) => {
+    wall(g);
+    px(g, 1, 3, '#2a1c14', 14, 7); px(g, 2, 4, '#e83a2a', 12, 5); px(g, 2, 4, '#ff7a6a', 12, 1);
+    for (const x of [3, 5, 9, 11]) px(g, x, 5, '#ffffff', 1, 3);
+    px(g, 3, 5, '#ffffff', 2, 1); px(g, 3, 6, '#ffffff', 2, 1); px(g, 9, 5, '#ffffff', 2, 1); px(g, 9, 6, '#ffffff', 2, 1); px(g, 7, 5, '#ffffff', 1, 3);
+  };
+  // Pared del estudio: paneles acústicos de espuma en damero.
+  DRAW['ԭ'] = (g) => {
+    wall(g);
+    for (let y = 2; y < 10; y += 4) for (let x = 0; x < T; x += 4) { const odd = ((x + y) >> 2) % 2; px(g, x, y, odd ? '#3a3e4c' : '#4a5060', 4, 4); for (let k = 0; k < 4; k += 2) odd ? px(g, x, y + k, '#2a2e38', 4, 1) : px(g, x + k, y, '#3a3e4c', 1, 4); }
+  };
+  // Rack del transmisor: gabinete negro con equipos, lucecitas y un medidor.
+  DRAW['Ԯ'] = (g) => {
+    carpet(g);
+    px(g, 2, 0, '#111218', 12, 15); px(g, 3, 1, '#2a2e38', 10, 13);
+    for (let y = 2; y < 13; y += 3) { px(g, 3, y, '#4a5060', 10, 2); px(g, 4, y, y % 2 ? '#5ae08a' : '#ffb040', 1, 1); px(g, 6, y, '#ff3a2a', 1, 1); px(g, 9, y, '#7ab8e0', 3, 1); }
+    px(g, 2, 15, '#00000050', 12, 1);
+  };
+  // Puerta de la dirección: madera lustrada con la chapa dorada y la cerradura.
+  DRAW['ԯ'] = (g) => {
+    wall(g);
+    px(g, 2, 1, '#2a1c14', 12, 15); px(g, 3, 2, '#8a5a34', 10, 14); px(g, 3, 2, '#a8723c', 10, 1);
+    px(g, 4, 5, '#6a4426', 3, 9); px(g, 9, 5, '#6a4426', 3, 9);
+    px(g, 5, 3, '#e0b040', 6, 2); px(g, 6, 3, '#fff0a0', 4, 1);
+    px(g, 11, 9, '#e0b040', 2, 2); px(g, 11, 11, '#2a1c14', 1, 1);
+  };
+}
 
 // The Buquebus "China Zorrilla": a 12x3-tile ship (bow to the left) drawn once and sliced into tiles over animated water.
 export const SHIP_W = 12, SHIP_H = 3, SHIP_BASE = 0xe400;

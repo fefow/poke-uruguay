@@ -188,6 +188,8 @@ export const LOOKS = {
   champion: { h: '#2a2a2a', H: '#5aa8e8', s: '#a87a5a', S: '#8a5a3a', c: '#5aa8e8', C: '#ffffff', p: '#1a1a1a', b: '#1a1a1a' },
   // Intendente: elegant dark suit, white shirt, celeste tie, silver hair.
   intendente: { h: '#b8b8c4', H: '#b8b8c4', s: '#e8b890', S: '#c89870', c: '#23283c', C: '#141828', p: '#23283c', b: '#0e0e16' },
+  // Director de la Radio de Salto: pelo castaño con canas, cárdigan bordó sobre camisa celeste, pantalón gris oscuro.
+  director_radio: { h: '#5a4232', H: '#5a4232', s: '#e8b890', S: '#c89870', c: '#7a2a34', C: '#5a1e26', p: '#3a3e4c', b: '#1e1a1a' },
   keeper: { h: '#5a5a5a', H: '#1a2a5a', s: '#e8b890', S: '#c89870', c: '#1a2a5a', C: '#f2f2f2', p: '#3a3a3a', b: '#1a1a1a' },
 };
 // Looks made in the sprite editor start as a copy of an existing one; their drawings come from the overrides.
@@ -292,6 +294,16 @@ const DECO = {
     if (dir === 'down') { d(6, 9, '#f4f4f4', 4, 3); d(7, 9, '#6cb4ee', 2, 3); d(4, 10, '#141828', 1, 3); d(11, 10, '#141828', 1, 3); }
     else if (dir === 'up') d(7, 9, '#141828', 2, 3);
     else { d(6, 9, '#f4f4f4', 2, 3); d(6, 10, '#6cb4ee', 1, 2); }
+  },
+  // Director de la radio: canas en las sienes, bigote gris, camisa celeste bajo el cárdigan y los auriculares colgados del cuello.
+  director_radio: (d, dir) => {
+    if (dir === 'down') {
+      d(3, 3, '#c8c8d0', 1, 2); d(12, 3, '#c8c8d0', 1, 2); // canas
+      d(6, 7, '#8a8278', 4, 1); // bigote
+      d(6, 9, '#f4f4f4', 1, 1); d(9, 9, '#f4f4f4', 1, 1); d(7, 9, '#9ad0ec', 2, 2); // cuello de la camisa
+      d(4, 9, '#14141a', 2, 2); d(10, 9, '#14141a', 2, 2); d(4, 9, '#c83a3a', 1, 1); d(11, 9, '#c83a3a', 1, 1); // auriculares
+    } else if (dir === 'up') { d(3, 3, '#c8c8d0', 1, 2); d(12, 3, '#c8c8d0', 1, 2); d(4, 8, '#14141a', 8, 1); }
+    else { d(4, 3, '#c8c8d0', 1, 2); d(9, 7, '#8a8278', 2, 1); d(7, 9, '#9ad0ec', 1, 2); d(6, 9, '#14141a', 2, 2); d(6, 9, '#c83a3a', 1, 1); }
   },
   // Calima: white coat, dark round glasses, red tie and the PP badge.
   calima: (d, dir) => {

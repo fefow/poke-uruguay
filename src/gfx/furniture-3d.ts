@@ -632,17 +632,19 @@ def('ӻ', (c) => {
 });
 // Escalera del frigorífico: escalones de chapa que suben hacia el fondo, con la franja amarilla y las barandas.
 def('Ӻ', (c) => {
-  if (c.theme !== 'frigorifico') return false;
+  if (c.theme !== 'frigorifico' && c.theme !== 'radio') return false;
+  // en la radio, escalera de madera con alfombra roja y baranda de bronce
+  const radio = c.theme === 'radio';
   const cx = c.x + 0.5;
   for (let i = 0; i < 4; i++) {
     const h = 0.12 + i * 0.15, z1 = c.y + 1 - i * 0.22;
-    put(c.parts, box(0.84, h, 0.22), cx, h / 2, z1 - 0.11, i % 2 ? 0xc2d0dc : 0xd4e0ea, 0.02, i);
-    put(c.parts, box(0.84, 0.02, 0.04), cx, h + 0.005, z1 - 0.02, 0xf2c02a, 0);
+    put(c.parts, box(0.84, h, 0.22), cx, h / 2, z1 - 0.11, radio ? (i % 2 ? 0xb08a5e : 0xc8a47a) : i % 2 ? 0xc2d0dc : 0xd4e0ea, 0.02, i);
+    put(c.parts, box(radio ? 0.5 : 0.84, 0.02, radio ? 0.22 : 0.04), cx, h + 0.005, z1 - (radio ? 0.11 : 0.02), radio ? 0xa8303a : 0xf2c02a, 0);
   }
   for (const s of [-1, 1]) {
-    put(c.parts, box(0.05, 1.05, 1), cx + s * 0.45, 0.525, c.y + 0.5, 0x3e5468, 0.03, s);
+    put(c.parts, box(0.05, 1.05, 1), cx + s * 0.45, 0.525, c.y + 0.5, radio ? 0x6a4a32 : 0x3e5468, 0.03, s);
     const rail = box(0.04, 0.04, 1.0); rail.rotateX(0.55);
-    put(c.parts, rail, cx + s * 0.4, 0.75, c.y + 0.55, 0xf2c02a, 0);
+    put(c.parts, rail, cx + s * 0.4, 0.75, c.y + 0.55, radio ? 0xe0b040 : 0xf2c02a, 0);
   }
 });
 
@@ -755,4 +757,147 @@ def(DECKHOUSE, (c) => {
     put(L, cyl(0.15, 0.1, 0.1, 8), vx, top + 0.36, z0 + 0.45, 0xe8eef4, 0.03);
     put(L, cyl(0.11, 0.11, 0.02, 8), vx, top + 0.42, z0 + 0.45, 0x2a2a34, 0);
   }
+});
+
+// ---------------------------------------------------------------- Radio de Salto
+// Consolas del control, mesas de estudio con micrófonos, vidrios, puertas acolchadas con la luz de «al aire», estantes de
+// discos de la discoteca, el rack del transmisor y la puerta de la dirección. Los tabiques de adentro miden 0,55 (maqueta
+// cortada): vidrios y puertas de estudio van a esa altura; la puerta de la dirección está en la pared del fondo (1,05).
+const RADIO_WALL = 0xd4c8ae, RADIO_WOOD = 0x8a5e3c, RADIO_DARK = 0x1e2029, RADIO_RED = 0xff3a2a;
+const PART_H = 0.55;
+/** Consola: mueble con la tapa inclinada, faders y perillas, dos parlantes de monitor y, en las del control, el selector. */
+function radioConsole(c: FurnCtx, sel: 'A' | 'B' | null) {
+  const { cx, len, w, e } = span(c, 'ԤԥԦ', 0.05);
+  const cz = c.y + 0.55;
+  put(c.parts, box(len, 0.42, 0.62), cx, 0.21, cz, 0x3a2a20, 0.03, c.x);
+  const top = box(len, 0.06, 0.66); top.rotateX(0.32);
+  put(c.parts, top, cx, 0.47, cz, RADIO_DARK, 0.03, c.y);
+  // faders y perillas sobre la tapa (sigue la inclinación: más alto atrás)
+  const n = Math.max(3, Math.round(len * 6));
+  for (let i = 0; i < n; i++) {
+    const fx = cx - len / 2 + (i + 0.5) * (len / n);
+    const z = cz + 0.12, y = 0.47 + 0.06 - 0.12 * Math.tan(0.32) + 0.02;
+    put(c.parts, box(0.03, 0.02, 0.16), fx, y, z, 0x0a0a10, 0);
+    put(c.parts, box(0.05, 0.035, 0.03), fx, y + 0.02, z + (rnd(c.x + i, c.y) - 0.5) * 0.12, 0xf4f4f0, 0);
+    put(c.parts, cyl(0.018, 0.018, 0.03, 6), fx, 0.55, cz - 0.12, [0xe8c040, 0xe84a3a, 0x5ab0e8][i % 3], 0);
+  }
+  // vúmetros: tira que brilla en el borde de atrás
+  put(c.glow, box(len * 0.6, 0.04, 0.02), cx, 0.6, cz - 0.3, 0x5ae08a, 0);
+  if (!w) put(c.parts, box(0.16, 0.24, 0.16), cx - len / 2 + 0.1, 0.66, cz - 0.24, 0x14141a, 0.03, c.x + 1); // monitor
+  if (!e) put(c.parts, box(0.16, 0.24, 0.16), cx + len / 2 - 0.1, 0.66, cz - 0.24, 0x14141a, 0.03, c.x + 2);
+  if (sel) {
+    // selector de estudio: una perilla grande y la luz roja (A al aire) o verde (A libre, B al aire)
+    put(c.parts, cyl(0.06, 0.07, 0.05, 8), cx + len / 2 - 0.22, 0.56, cz + 0.02, 0xc8c8d0, 0.02);
+    put(c.glow, sph(0.05), cx + len / 2 - 0.22, 0.66, cz - 0.12, sel === 'A' ? RADIO_RED : 0x5ae08a, 0);
+  }
+}
+def('Ԥ', (c) => radioConsole(c, 'A'));
+def('ԥ', (c) => radioConsole(c, 'B'));
+def('Ԧ', (c) => radioConsole(c, null));
+// Mesa redonda del estudio: pie central, tapa de madera, dos micrófonos en brazos articulados con filtro, auriculares.
+def('ԧ', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.55;
+  put(c.parts, cyl(0.42, 0.42, 0.05, 12), cx, 0.47, cz, 0xa8784e, 0.03, c.x);
+  put(c.parts, cyl(0.43, 0.43, 0.02, 12), cx, 0.44, cz, 0x3e2a1c, 0.02);
+  put(c.parts, cyl(0.06, 0.1, 0.44, 6), cx, 0.22, cz, 0x2a2a30, 0.03);
+  put(c.parts, cyl(0.2, 0.22, 0.03, 8), cx, 0.015, cz, 0x2a2a30, 0.03);
+  for (const s of [-1, 1]) {
+    // micrófono de estudio en su brazo: base, columna, brazo hacia la mesa, cuerpo grande con rejilla y filtro anti-pop
+    const mx = cx + s * 0.22, mz = cz - 0.2 + (s > 0 ? 0.22 : 0); // en diagonal, no en espejo
+    put(c.parts, cyl(0.05, 0.05, 0.03, 8), mx, 0.505, mz, 0x1a1a20, 0);
+    put(c.parts, cyl(0.016, 0.016, 0.34, 5), mx, 0.68, mz, 0x2a2a32, 0);
+    const arm = cyl(0.014, 0.014, 0.3, 5); arm.rotateX(1.0);
+    put(c.parts, arm, mx, 0.9, mz + 0.12, 0x2a2a32, 0);
+    const mic = cyl(0.06, 0.055, 0.2, 10); mic.rotateX(Math.PI / 2 - 0.35);
+    put(c.parts, mic, mx, 0.92, mz + 0.28, 0x9aa0ac, 0.03);
+    const grill = sph(0.065, 8, 6); put(c.parts, grill, mx, 0.95, mz + 0.36, 0xdce0e8, 0.03);
+    put(c.parts, cyl(0.09, 0.09, 0.012, 12).rotateX(Math.PI / 2 - 0.35), mx, 0.96, mz + 0.45, 0x14141a, 0);
+    // auriculares sobre la mesa, del lado del invitado
+    put(c.parts, new THREE.TorusGeometry(0.08, 0.016, 4, 10, Math.PI).rotateX(-Math.PI / 2), mx, 0.51, cz + 0.2, 0x14141a, 0);
+    for (const k of [-1, 1]) put(c.parts, cyl(0.04, 0.04, 0.03, 8), mx + k * 0.08, 0.51, cz + 0.2, 0xc83a3a, 0);
+  }
+  // una taza de mate o de café y unas hojas con el guion
+  put(c.parts, box(0.18, 0.01, 0.24), cx, 0.5, cz + 0.08, 0xf4f4ee, 0, c.x, 0.2);
+  put(c.parts, cyl(0.04, 0.035, 0.08, 8), cx - 0.02, 0.53, cz - 0.1, 0xe8e0d0, 0.03);
+});
+// Vidrio del estudio: antepecho de madera, el vidrio celeste y el marco oscuro, a la altura de los tabiques.
+def('Ԩ', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  const isG = (x: number, y: number) => c.ch(x, y) === 'Ԩ';
+  const vert = isG(c.x, c.y - 1) || isG(c.x, c.y + 1);
+  const [w, d] = vert ? [0.34, 1] : [1, 0.34];
+  put(c.parts, box(w, 0.26, d), cx, 0.13, cz, 0x7a5438, 0.03, c.x);
+  put(c.parts, box(w, 0.03, d), cx, 0.275, cz, 0x9a6e4a, 0.02);
+  // el vidrio: grueso para que se lea desde arriba, celeste con un reflejo blanco
+  const gh = PART_H - 0.29;
+  put(c.parts, box(vert ? 0.12 : 1, gh, vert ? 1 : 0.12), cx, 0.29 + gh / 2, cz, 0x8ac4e4, 0.03, c.y);
+  put(c.parts, box(vert ? 0.13 : 0.2, gh * 0.7, vert ? 0.2 : 0.13), vert ? cx : cx - 0.2, 0.29 + gh / 2, vert ? cz - 0.2 : cz, 0xe0f4ff, 0);
+  put(c.parts, box(vert ? 0.16 : 1, 0.03, vert ? 1 : 0.16), cx, PART_H + 0.015, cz, 0x2a2e38, 0.02);
+});
+/** Tramo de tabique con la puerta del estudio: cerrada (hoja acolchada bordó y luz roja prendida) o abierta (hoja contra el marco). */
+function studioDoor(c: FurnCtx, open: boolean) {
+  const cx = c.x + 0.5, zf = c.y + 1;
+  for (const s of [-1, 1]) put(c.parts, box(0.12, PART_H, 1), cx + s * 0.44, PART_H / 2, c.y + 0.5, RADIO_WALL, 0.03, s);
+  // la caja de la luz arriba del vano: roja y prendida con el estudio al aire, apagada si se puede pasar
+  put(c.parts, box(0.76, 0.06, 0.3), cx, PART_H + 0.03, c.y + 0.6, 0x2a1c14, 0);
+  put(open ? c.parts : c.glow, box(0.5, 0.12, 0.2), cx, PART_H + 0.1, c.y + 0.6, open ? 0x4a2a28 : RADIO_RED, 0);
+  if (open) {
+    // la hoja abierta, pegada al marco, del lado de adentro del estudio
+    put(c.parts, box(0.06, PART_H - 0.06, 0.7), cx - 0.33, (PART_H - 0.06) / 2, c.y + 0.1 - 0.35 + 0.35, 0x7a2a34, 0.03, c.x);
+    put(c.parts, box(0.6, 0.015, 0.9), cx, 0.008, c.y + 0.5, 0x3a3e4c, 0.02);
+    return;
+  }
+  put(c.parts, box(0.76, PART_H, 0.5), cx, PART_H / 2, c.y + 0.5, 0x5a2a24, 0.03, c.x);
+  put(c.parts, box(0.7, PART_H - 0.04, 0.06), cx, (PART_H - 0.04) / 2, zf - 0.22, 0x8a2e3a, 0.04, c.y);
+  for (const [dx, dy] of [[-0.18, 0.13], [0.18, 0.13], [-0.18, 0.36], [0.18, 0.36], [0, 0.25]]) put(c.parts, sph(0.03, 5, 4), cx + dx, dy, zf - 0.19, 0xb8505c, 0);
+  put(c.parts, box(0.12, 0.035, 0.05), cx + 0.24, 0.25, zf - 0.17, 0xe0b040, 0);
+}
+def('ԩ', (c) => studioDoor(c, false));
+def('Ԫ', (c) => studioDoor(c, true));
+// Estante de la discoteca: mueble de madera con dos repisas de discos de lomo de colores (en fila, un solo mueble).
+def('ԫ', (c) => {
+  const { x0, x1, w, e, cx, len } = span(c, 'ԫ', 0.04);
+  const cz = c.y + 0.5, d = 0.5, h = 0.95;
+  put(c.parts, box(len, 0.04, d), cx, h, cz, 0x3e2a1c, 0.03, c.x);
+  put(c.parts, box(len, h, 0.03), cx, h / 2, cz - d / 2 + 0.015, 0x5a3e28, 0.03, c.y);
+  if (!w) put(c.parts, box(0.04, h, d), x0 + 0.02, h / 2, cz, 0x3e2a1c, 0.03);
+  if (!e) put(c.parts, box(0.04, h, d), x1 - 0.02, h / 2, cz, 0x3e2a1c, 0.03);
+  const cols = [0xe84a3a, 0x2a2a2a, 0xf2c040, 0x3a7ad8, 0xf4f4f0, 0x5ab05a, 0xa84ad8, 0x2a2a2a];
+  for (const sy of [0.03, 0.49]) {
+    put(c.parts, box(len, 0.03, d), cx, sy, cz, 0x6a4a30, 0.03, c.x + sy * 9);
+    let px = x0 + 0.05, i = 0;
+    while (px < x1 - 0.05) {
+      const t = 0.035 + rnd(c.x, c.y, sy * 40 + i) * 0.03;
+      if (rnd(c.x, c.y, sy * 60 + i) > 0.08) put(c.parts, box(Math.min(t, x1 - 0.05 - px), 0.36, d - 0.1), px + t / 2, sy + 0.2, cz + 0.02, cols[(i * 3 + c.x + Math.round(sy * 7)) % cols.length], 0.05, i);
+      px += t + 0.004; i++;
+    }
+  }
+});
+// Cartel de «al aire» sobre la pared del fondo: la caja roja encendida, un poco salida de la pared.
+def('Ԭ', (c) => {
+  put(c.parts, box(0.7, 0.26, 0.06), c.x + 0.5, 0.72, c.y + 1.02, 0x2a1c14, 0);
+  put(c.glow, box(0.62, 0.19, 0.04), c.x + 0.5, 0.72, c.y + 1.05, RADIO_RED, 0);
+});
+// Rack del transmisor: gabinete negro alto con equipos, lucecitas que brillan y la manija del frente.
+def('Ԯ', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.45, h = 1.1;
+  put(c.parts, box(0.7, h, 0.6), cx, h / 2, cz, 0x111218, 0.03, c.x);
+  for (let i = 0; i < 5; i++) {
+    const y = 0.15 + i * 0.19;
+    put(c.parts, box(0.6, 0.14, 0.02), cx, y, cz + 0.31, 0x3a3e4c, 0.03, i);
+    put(c.glow, box(0.03, 0.03, 0.02), cx - 0.24, y + 0.03, cz + 0.325, [0x5ae08a, 0xffb040, RADIO_RED][(i + c.x) % 3], 0);
+    put(c.glow, box(0.14, 0.02, 0.02), cx + 0.12, y, cz + 0.325, 0x7ab8e0, 0);
+  }
+  put(c.parts, box(0.74, 0.04, 0.64), cx, h, cz, 0x2a2e38, 0.02);
+});
+// Puerta de la dirección: tramo de pared del fondo con la puerta de madera lustrada, la chapa dorada y el picaporte.
+def('ԯ', (c) => {
+  const cx = c.x + 0.5, zf = c.y + 1, h = 1.05;
+  put(c.parts, box(1, h, 1), cx, h / 2, c.y + 0.5, RADIO_WALL, 0.03, c.x);
+  put(c.parts, box(0.74, 0.92, 0.05), cx, 0.46, zf + 0.02, 0x2a1c14, 0.02);
+  put(c.parts, box(0.64, 0.86, 0.05), cx, 0.43, zf + 0.04, 0x8a5a34, 0.04, c.y);
+  for (const s of [-1, 1]) put(c.parts, box(0.2, 0.6, 0.02), cx + s * 0.15, 0.4, zf + 0.07, 0x6a4426, 0.03, s);
+  put(c.parts, box(0.3, 0.08, 0.02), cx, 0.78, zf + 0.07, 0xe0b040, 0);
+  put(c.parts, sph(0.035, 6, 4), cx + 0.22, 0.42, zf + 0.09, 0xe0b040, 0);
+  put(c.parts, box(0.7, 0.016, 0.3), cx, 0.008, zf + 0.17, 0xa8303a, 0.02); // felpudo rojo
 });

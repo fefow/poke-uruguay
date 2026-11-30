@@ -272,8 +272,9 @@ export const EVENTS = {
     team: [['vespertino', 46], ['pombero', 46], ['caudillo', 47], ['temblador', 48]],
     intro: ['Esta radio ahora transmite lo que el Equipo PP quiere que se oiga. Nada de pronósticos reales.', 'Salí al aire sin permiso, y no pienso callarme.'],
     lose: 'Se cortó la transmisión…',
-    after: ['Está bien, me voy. Que vuelva la programación de siempre.'],
-    thanks: ['La radio de Salto vuelve al aire. Gracias, {player}.', 'Tomá esta MT: con ella las ondas viajan directo a la mente de cualquiera.'],
+    after: ['Está bien, me voy. Que vuelva la programación de siempre.', 'Igual ya lo dijimos al aire cien veces: niebla, niebla, niebla. Alguien se lo va a creer.'],
+    owner: 'Director Etchebarne',
+    thanks: ['Soy Etchebarne, el director de la radio. Nos tuvieron afuera una semana, a mí y a todo el equipo.', 'Ya están volviendo los compañeros a sus puestos. La Radio de Salto vuelve al aire. Gracias, {player}.', 'Tomá esta MT: con ella las ondas viajan directo a la mente de cualquiera.'],
   },
   muelle: {
     flag: 'muelle_clear', opens: 'open_paysandu', name: 'Contramaestre Vidal', mt: 'mt_bomba_lodo', held: 'poncho_lluvia', prize: 3600,
@@ -851,6 +852,7 @@ export const SCRIPTS = {
     await api.npcLeave(`boss_${npc.event}`);
     await api.ownerArrives(npc.event);
     await api.say(E.thanks, { name: E.owner ?? 'Dueño' });
+    if (npc.event === 'radio' && api.hasItem('llave_radio')) { api.takeItem('llave_radio'); await api.say('Le devolviste al director la Llave de la dirección.'); }
     await api.give(E.mt, 1);
     if (E.held) { await api.say('Además, entre las cosas del capataz había un objeto que sirve para equipar a una criatura.'); await api.give(E.held, 1); }
   },

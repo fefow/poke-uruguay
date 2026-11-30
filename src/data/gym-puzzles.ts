@@ -18,7 +18,7 @@ export type Gate = {
 /** Parcela: la tierra se vuelve surco al pisarla; pisar un surco de una parcela sin terminar la deja como al principio. */
 export type Plot = { id: string; tiles: [number, number][]; entry?: [number, number] }; // entry: la casilla por donde se entra (pruebas)
 export const SOIL = 'Ԛ', FURROW = 'ԛ';
-export type Lever = { id: string; x: number; y: number; flips: string[] };
+export type Lever = { id: string; x: number; y: number; flips: string[]; chars?: [string, string] }; // chars: dibujo apagada/encendida (por defecto, la válvula)
 export type Puzzle = {
   gates: Gate[]; levers: Lever[];
   period?: number; phases?: number;     // reloj: cada `period` pasos cambia la fase (de `phases`)
@@ -26,6 +26,7 @@ export type Puzzle = {
   hint?: string[];                      // lo que cuenta el guía de la entrada
   use?: [string, string];               // mensaje al accionar una palanca (encendida, apagada)
   plots?: Plot[];                       // parcelas para arar (Colonización)
+  openFlag?: string;                    // con esta flag de historia, todas las compuertas quedan abiertas (la radio liberada)
 };
 export type PuzzleState = { on: Set<string>; steps: number; beaten: (id: string) => boolean; plowed?: Set<string> };
 
@@ -63,7 +64,7 @@ export function applyPuzzle(rows: string[], p: Puzzle, st: PuzzleState): boolean
   let changed = false;
   const put = (x: number, y: number, c: string) => { if (rows[y]?.[x] !== undefined && rows[y][x] !== c) { rows[y] = rows[y].slice(0, x) + c + rows[y].slice(x + 1); changed = true; } };
   for (const g of p.gates) { const ch = gateOpen(p, g, st) ? (g.open ?? 'Y') : g.closed; for (const [x, y] of g.tiles) put(x, y, ch); }
-  for (const l of p.levers) put(l.x, l.y, leverChar(st.on.has(l.id)));
+  for (const l of p.levers) put(l.x, l.y, l.chars ? l.chars[st.on.has(l.id) ? 1 : 0] : leverChar(st.on.has(l.id)));
   for (const pl of p.plots ?? []) for (const [x, y] of pl.tiles) put(x, y, st.plowed?.has(`${x},${y}`) ? FURROW : SOIL);
   return changed;
 }
