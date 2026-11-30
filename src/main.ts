@@ -23,6 +23,7 @@ import { createCreature } from './game/creature.ts';
 import { mountHud, updateHud, flashSaved } from './game/hud.ts';
 import { mountSidebar, updateSidebar } from './game/sidebar.ts';
 import { VERSION } from './version.ts';
+import { mountFitText } from './core/fit-text.ts';
 import { MAPS } from './data/maps.ts';
 import { initSaves, listSaves, loadGame, saveGame, getBuildHash, setSaveBackend, isCloud, localSavesToMigrate, migrateLocalToCloud, deleteSave } from './save/index.ts';
 import { authScreen, savesHub, confirmModal } from './game/account-screens.ts';
@@ -92,6 +93,7 @@ async function boot() {
     if (!on && pixiOk) renderPixi();
   });
   mountUI($('#ui'));
+  mountFitText();
   mountSidebar($('#stage'), { menu: null, bag: () => runScript(() => openBag({ mode: 'field' })), party: () => runScript(() => openParty({ mode: 'field' })), dex: () => runScript(() => openDex()), map: () => runScript(() => openMap()), options: () => runScript(() => openOptions()), fog: () => runScript(() => openFogMeter()) });
   mountHud({ screen: $('#screen'), game: () => mode === 'game', openSettings: () => runScript(() => openOptions()), openMap: () => runScript(() => openMap()) });
   mountDebugPanel({ blockInput: () => input.push(() => {}), getBuild: getBuildHash });
