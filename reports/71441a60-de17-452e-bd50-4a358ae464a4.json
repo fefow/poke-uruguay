@@ -1,129 +1,21 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-11-30T14:02:34.639Z",
+  "exported": "2026-11-30T14:34:49.823Z",
   "build": "c8fae7403809d597",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "represa_1 (5,6)",
+    "where": "represa_ext (19,16)",
     "party": [
-      "tejufogon nv49 138PS",
-      "butiazal nv32 93PS",
-      "volante nv32 88PS",
-      "lobomarino nv32 101PS"
+      "tejufogon nv49 81PS",
+      "butiazal nv33 96PS",
+      "volante nv33 91PS",
+      "lobomarino nv33 104PS"
     ],
     "badges": 4,
-    "playtime": 13945
+    "playtime": 14082
   },
   "entries": [
-    {
-      "t": "2026-11-28T04:27:47.633Z",
-      "level": "info",
-      "msg": "Entró a poli_mercedes",
-      "where": "mercedes (16,20)"
-    },
-    {
-      "t": "2026-11-28T04:27:51.939Z",
-      "level": "info",
-      "msg": "Entró a mercedes",
-      "where": "poli_mercedes (5,7)"
-    },
-    {
-      "t": "2026-11-28T04:27:54.293Z",
-      "level": "info",
-      "msg": "Entró a gym_mercedes",
-      "where": "mercedes (25,20)"
-    },
-    {
-      "t": "2026-11-28T04:28:02.939Z",
-      "level": "info",
-      "msg": "Batalla vs Nahuel: nandulin nv15, teruterazo nv18",
-      "where": "gym_mercedes (19,10)"
-    },
-    {
-      "t": "2026-11-28T04:28:16.329Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:40 faint \"¡Ñandú rival se debilitó!\" exp foeNext",
-      "where": "gym_mercedes (19,10)"
-    },
-    {
-      "t": "2026-11-28T04:28:20.905Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Ascuas!\" anim dmg1:47 \"¡Terogarra rival usó Ataque Ala!\" anim dmg0:9",
-      "where": "gym_mercedes (19,10)"
-    },
-    {
-      "t": "2026-11-28T04:28:23.375Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:4 faint \"¡Terogarra rival se debilitó!\" exp end",
-      "where": "gym_mercedes (19,10)"
-    },
-    {
-      "t": "2026-11-28T04:28:27.323Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_mercedes (19,10)"
-    },
-    {
-      "t": "2026-11-28T04:28:34.182Z",
-      "level": "info",
-      "msg": "Batalla vs Rocío: nandulin nv16, teruterazo nv18",
-      "where": "gym_mercedes (5,7)"
-    },
-    {
-      "t": "2026-11-28T04:28:38.855Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:43 faint \"¡Ñandú rival se debilitó!\" exp foeNext",
-      "where": "gym_mercedes (5,7)"
-    },
-    {
-      "t": "2026-11-28T04:28:43.726Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:51 faint \"¡Terogarra rival se debilitó!\" exp end",
-      "where": "gym_mercedes (5,7)"
-    },
-    {
-      "t": "2026-11-28T04:28:46.116Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_mercedes (5,7)"
-    },
-    {
-      "t": "2026-11-28T04:29:34.139Z",
-      "level": "info",
-      "msg": "Batalla vs Marta: teruterazo nv18, criollo nv19",
-      "where": "gym_mercedes (13,2)"
-    },
-    {
-      "t": "2026-11-28T04:29:38.959Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:49 \"¡Terogarra rival usó Ataque Ala!\" anim dmg0:9",
-      "where": "gym_mercedes (13,2)"
-    },
-    {
-      "t": "2026-11-28T04:29:43.223Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Marta usó Mate!\" heal hud \"Terogarra rival tomó un mate y recuperó 49 PS.\" \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:52 faint \"¡Terogarra rival se debilitó!\" exp foeNext",
-      "where": "gym_mercedes (13,2)"
-    },
-    {
-      "t": "2026-11-28T04:29:48.697Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Tejufogón usó Ascuas!\" anim dmg1:46 \"¡Criollo rival usó Griterío!\" anim dmg0:10",
-      "where": "gym_mercedes (13,2)"
-    },
-    {
-      "t": "2026-11-28T04:29:51.325Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:9 \"¡Es súper eficaz!\" faint \"¡Criollo rival se debilitó!\" exp end",
-      "where": "gym_mercedes (13,2)"
-    },
-    {
-      "t": "2026-11-28T04:29:54.009Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_mercedes (13,2)"
-    },
     {
       "t": "2026-11-28T04:30:14.234Z",
       "level": "info",
@@ -2420,6 +2312,116 @@
       "level": "info",
       "msg": "Batalla vs Ing. Ferrari: luciernito nv25, lobomarino nv26",
       "where": "represa_1 (5,6)"
+    },
+    {
+      "t": "2026-11-30T14:02:37.332Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:28 \"No es muy eficaz…\" \"¡Luciérnaga rival usó Onda Trueno!\" anim statusAnim hud \"¡Tejufogón está paralizado!\"",
+      "where": "represa_1 (5,6)"
+    },
+    {
+      "t": "2026-11-30T14:02:40.713Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:28 \"No es muy eficaz…\" \"¡Luciérnaga rival usó Chispa!\" anim dmg0:8",
+      "where": "represa_1 (5,6)"
+    },
+    {
+      "t": "2026-11-30T14:02:43.691Z",
+      "level": "info",
+      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:1 \"No es muy eficaz…\" faint \"¡Luciérnaga rival se debilitó!\" exp foeNext",
+      "where": "represa_1 (5,6)"
+    },
+    {
+      "t": "2026-11-30T14:02:51.490Z",
+      "level": "info",
+      "msg": "Turno 4: move #1 | \"¡Tejufogón usó Fogón!\" anim dmg1:66 \"No es muy eficaz…\" dmg0:21 \"Tejufogón también se lastimó.\" \"¡Lobo Marino rival usó Hidropulso!\" anim dmg0:22 \"¡Es súper eficaz!\"",
+      "where": "represa_1 (5,6)"
+    },
+    {
+      "t": "2026-11-30T14:02:55.569Z",
+      "level": "info",
+      "msg": "Turno 5: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:18 \"No es muy eficaz…\" faint \"¡Lobo Marino rival se debilitó!\" exp end",
+      "where": "represa_1 (5,6)"
+    },
+    {
+      "t": "2026-11-30T14:02:59.977Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "represa_1 (5,6)"
+    },
+    {
+      "t": "2026-11-30T14:03:18.882Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "represa_1 (1,5)",
+      "count": 2
+    },
+    {
+      "t": "2026-11-30T14:03:20.296Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: yararita nv25, carabo nv26",
+      "where": "represa_1 (8,13)"
+    },
+    {
+      "t": "2026-11-30T14:03:24.007Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:54 \"No es muy eficaz…\" \"¡Yarará rival usó Mordisco!\" anim dmg0:6",
+      "where": "represa_1 (8,13)"
+    },
+    {
+      "t": "2026-11-30T14:03:26.527Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:2 \"No es muy eficaz…\" faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "represa_1 (8,13)"
+    },
+    {
+      "t": "2026-11-30T14:03:34.369Z",
+      "level": "info",
+      "msg": "Turno 3: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:76 faint \"¡Cárabo rival se debilitó!\" exp end",
+      "where": "represa_1 (8,13)"
+    },
+    {
+      "t": "2026-11-30T14:03:38.433Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "represa_1 (8,13)"
+    },
+    {
+      "t": "2026-11-30T14:34:16.422Z",
+      "level": "info",
+      "msg": "Entró a represa_ext",
+      "where": "represa_1 (13,16)",
+      "count": 2
+    },
+    {
+      "t": "2026-11-30T14:34:23.637Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: escolopendra nv25, cururu nv26",
+      "where": "represa_ext (8,9)"
+    },
+    {
+      "t": "2026-11-30T14:34:26.958Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:76 faint \"¡Escolopendra rival se debilitó!\" exp foeNext",
+      "where": "represa_ext (8,9)"
+    },
+    {
+      "t": "2026-11-30T14:34:33.416Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:82 faint \"¡Cururú rival se debilitó!\" exp end",
+      "where": "represa_ext (8,9)"
+    },
+    {
+      "t": "2026-11-30T14:34:39.706Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "represa_ext (8,9)"
+    },
+    {
+      "t": "2026-11-30T14:34:46.340Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "represa_ext (19,16)"
     }
   ]
 }
