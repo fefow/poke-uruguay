@@ -1,69 +1,21 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-11-30T14:42:56.270Z",
+  "exported": "2026-11-30T14:44:08.489Z",
   "build": "c8fae7403809d597",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "represa_1 (25,7)",
+    "where": "salto (16,23)",
     "party": [
-      "tejufogon nv50 11PS",
+      "tejufogon nv50 141PS",
       "butiazal nv34 98PS",
       "capitan nv34 106PS",
       "lobomarino nv34 106PS"
     ],
     "badges": 4,
-    "playtime": 14390
+    "playtime": 14460
   },
   "entries": [
-    {
-      "t": "2026-11-29T02:24:15.471Z",
-      "level": "info",
-      "msg": "Entró a anglo_1",
-      "where": "title"
-    },
-    {
-      "t": "2026-11-29T02:24:20.675Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: murcielago nv20, cururu nv21",
-      "where": "anglo_1 (8,10)"
-    },
-    {
-      "t": "2026-11-29T02:24:25.800Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:51 faint \"¡Murciélago rival se debilitó!\" exp foeNext",
-      "where": "anglo_1 (8,10)"
-    },
-    {
-      "t": "2026-11-29T02:24:30.497Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:55 \"¡Cururú rival usó Gas Venenoso!\" anim statusAnim hud \"¡Tejufogón está envenenado!\" statusAnim dmg0:14 \"Tejufogón sufre por el veneno.\"",
-      "where": "anglo_1 (8,10)"
-    },
-    {
-      "t": "2026-11-29T02:24:36.034Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:16 \"No es muy eficaz…\" faint \"¡Cururú rival se debilitó!\" exp end",
-      "where": "anglo_1 (8,10)"
-    },
-    {
-      "t": "2026-11-29T02:24:39.022Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "anglo_1 (8,10)"
-    },
-    {
-      "t": "2026-11-29T02:24:54.342Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: yararita nv20, cururu nv21",
-      "where": "anglo_1 (10,6)"
-    },
-    {
-      "t": "2026-11-29T02:24:59.110Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Tejufogón usó Rueda Fuego!\" anim dmg1:48 faint \"¡Yarará rival se debilitó!\" exp foeNext",
-      "where": "anglo_1 (10,6)"
-    },
     {
       "t": "2026-11-29T02:25:04.047Z",
       "level": "info",
@@ -2425,6 +2377,55 @@
       "level": "info",
       "msg": "Entró a represa_1",
       "where": "represa_2 (3,11)"
+    },
+    {
+      "t": "2026-11-30T14:43:16.522Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "represa_1 (23,6)",
+      "count": 4
+    },
+    {
+      "t": "2026-11-30T14:43:17.281Z",
+      "level": "info",
+      "msg": "Entró a represa_ext",
+      "where": "represa_1 (14,16)"
+    },
+    {
+      "t": "2026-11-30T14:43:22.435Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "represa_ext (28,16)"
+    },
+    {
+      "t": "2026-11-30T14:43:28.353Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "represa_ext (39,11)"
+    },
+    {
+      "t": "2026-11-30T14:43:33.945Z",
+      "level": "info",
+      "msg": "Entró a poli_sal",
+      "where": "salto (16,23)"
+    },
+    {
+      "t": "2026-11-30T14:43:34.945Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "poli_sal (5,3)"
+    },
+    {
+      "t": "2026-11-30T14:43:37.587Z",
+      "level": "info",
+      "msg": "Entró a salto",
+      "where": "poli_sal (5,7)"
+    },
+    {
+      "t": "2026-11-30T14:44:04.965Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
+      "where": "salto (16,23)"
     }
   ]
 }
