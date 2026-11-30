@@ -10,7 +10,7 @@ import { isTouch } from '../core/touchpad.ts';
 
 // Speaker looks so each voice gets its own face and tint in the dialog box.
 const FACES = {
-  'Maestro Tabárez': 'prof', Madre: 'mom', Enfermera: 'nurse', Comerciante: 'clerk', Dueño: 'clerk', Intendente: 'intendente', 'Director Etchebarne': 'director_radio', Policía: 'cop',
+  'Maestro Tabárez': 'prof', Madre: 'mom', Enfermera: 'nurse', Comerciante: 'clerk', Dueño: 'clerk', Vendedor: 'vendedor', Intendente: 'intendente', 'Director Etchebarne': 'director_radio', Policía: 'cop',
   Marinero: 'sailor', Surfista: 'turista', Abuelo: 'oldman', Vecina: 'girl', Vecino: 'oldman', Hermana: 'girl',
   Sofía: 'leader_ute', Lucía: 'leader_ose', 'Juan A. Lavalleja': 'leader_lavalleja', Candelaria: 'leader_ancap',
   Elena: 'leader_inc', Marta: 'leader_correo', 'Juan M. Boiso Lanza': 'leader_boiso', Tomás: 'leader_inavi', Ramón: 'leader_mgap', Mariela: 'leader_defensa', 'Horacio Quiroga': 'leader_quiroga', Capitán: 'ferry_captain',

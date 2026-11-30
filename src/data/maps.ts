@@ -805,7 +805,7 @@ const BASE_INTERIOR: Record<string, MapDef> = {
       { x: 5, y: 7, look: 'rival', dir: 'down', id: 'rival_final', cond: (f) => !f.rival4, script: 'rival_final' },
       { x: 6, y: 7, look: 'cop', dir: 'down', cond: (f) => !f.rival4, text: ['Primero tenés que vencer a {rival}.'] },
       { x: 2, y: 10, look: 'nurse', dir: 'right', script: 'nurse' },
-      { x: 9, y: 10, look: 'clerk', dir: 'left', script: 'shop', stock: ['ultraesfera', 'mate_dulce', 'dulce_de_leche', 'chivito', 'alfajor', 'torta_frita'] },
+      { x: 9, y: 10, look: 'vendedor', dir: 'left', script: 'shop', stock: ['ultraesfera', 'mate_dulce', 'dulce_de_leche', 'chivito', 'alfajor', 'torta_frita'] },
     ],
     legend: { x: 6, y: 1, species: 'soldemayo', level: 60, flag: 'caught_soldemayo', cond: (f) => f.champion && f.caught_pamperon && f.caught_ballenaplata, text: 'El sol de la bandera aparece sobre la Torre de los Homenajes…' },
   }),
@@ -1249,16 +1249,16 @@ makePPCave(OUTDOOR.r_palmitas_mercedes);
   type Store = [string[], string, string, string]; // stock, clerk look, clerk name, greeting
   const floors: { id: string; name: string; stores: [Store, Store]; folk: [string, string[]] }[] = [
     { id: 'shop_mvd', name: 'Shopping de Montevideo · Planta baja', folk: ['abuela', ['Vengo todos los sábados a mirar vidrieras. Comprar, casi nunca.', 'El ascensor sube hasta la confitería.']], stores: [
-      [['esfera', 'superesfera', 'ultraesfera', 'mate', 'mate_dulce', 'dulce_de_leche'], 'clerk', 'Almacenero', 'Almacén Central. ¿Qué se lleva?'],
-      [['aloe', 'ruda', 'linimento', 'despertador', 'repelente'], 'maestra', 'Farmacéutica', 'Farmacia del Shopping. Pase, pase.'],
+      [['esfera', 'superesfera', 'ultraesfera', 'mate', 'mate_dulce', 'dulce_de_leche'], 'vendedor', 'Vendedor', 'Almacén Central. ¿Qué se lleva?'],
+      [['aloe', 'ruda', 'linimento', 'despertador', 'repelente'], 'vendedor', 'Vendedor', 'Farmacia del Shopping. Pase, pase.'],
     ] },
     { id: 'shopping_2', name: 'Shopping de Montevideo · Primer piso', folk: ['hincha', ['Entrené tres meses con los suplementos de arriba y ni así le gané a mi primo.', 'Arriba hay una confitería que es una locura.']], stores: [
-      [['refuerzo_ataque', 'refuerzo_defensa', 'refuerzo_especial', 'refuerzo_velocidad', 'refuerzo_precision', 'refuerzo_resistencia', 'concentracion'], 'obrero', 'Preparador', 'Suplementos para entrenadores. Todo con boleta.'],
-      [['repelente', 'repelente_super', 'repelente_max'], 'campesina', 'Vendedora', 'Casa del Campo. Repelentes de todo tipo.'],
+      [['refuerzo_ataque', 'refuerzo_defensa', 'refuerzo_especial', 'refuerzo_velocidad', 'refuerzo_precision', 'refuerzo_resistencia', 'concentracion'], 'vendedor', 'Vendedor', 'Suplementos para entrenadores. Todo con boleta.'],
+      [['repelente', 'repelente_super', 'repelente_max'], 'vendedor', 'Vendedor', 'Casa del Campo. Repelentes de todo tipo.'],
     ] },
     { id: 'shopping_3', name: 'Shopping de Montevideo · Confitería y joyas', folk: ['boy', ['Me gasté la mesada en una torta frita. Valió la pena.', 'El ascensor de este piso baja directo a la planta baja.']], stores: [
-      [['alfajor', 'torta_frita', 'chivito', 'pan_casero', 'alfajor_triple'], 'cocinero', 'Confitero', 'Confitería. Lo que cura, cura rico.'],
-      [['piedra_agata', 'piedra_amatista', 'piedra_basalto'], 'artesana', 'Joyera', 'Piedras de las sierras. Cada una despierta algo distinto.'],
+      [['alfajor', 'torta_frita', 'chivito', 'pan_casero', 'alfajor_triple'], 'vendedor', 'Vendedor', 'Confitería. Lo que cura, cura rico.'],
+      [['piedra_agata', 'piedra_amatista', 'piedra_basalto'], 'vendedor', 'Vendedor', 'Piedras de las sierras. Cada una despierta algo distinto.'],
     ] },
   ];
   floors.forEach((f, k) => {
