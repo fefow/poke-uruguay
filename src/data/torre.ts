@@ -1,11 +1,11 @@
-// Torre de Niebla de Artigas: la antena del Equipo PP que tapa de niebla la ciudad y el río Cuareim. Cuatro plantas:
+// Torre de Niebla de Artigas: la antena del Equipo PP que tapa de niebla la ciudad y el río Cuareim. Tres plantas:
 //  - planta baja, la sala de compresores: máquinas y tanques de niebla, y los cajones de geodas de la cantera que el PP
 //    usa para cargar los compresores;
 //  - la sala de difusores: tres difusores soplan niebla espesa y casi no se ve nada. Cada uno se cierra con su válvula
 //    (queda cerrado para siempre: es una flag de historia) y la niebla de la sala afloja; con los tres cerrados se deshace
 //    la cortina de niebla que tapa la escalera. En la niebla los reclutas tampoco ven lejos;
-//  - la sala de control del transmisor: racks y escritorios, y el último recluta cuida la escalera a la cima;
-//  - la cima, el despacho de Bruma junto al núcleo del transmisor. Al vencerla la baliza se apaga (torre_clear).
+//  - la cima: la sala de control del transmisor, con racks y escritorios, y Bruma esperando delante del núcleo con
+//    la baliza. Al vencerla la baliza se apaga (torre_clear).
 // Al liberarla vuelven los mineros de la cooperativa a buscar sus geodas.
 import type { MapDef } from '../types.ts';
 import { room } from './map-kit.ts';
@@ -76,27 +76,19 @@ const DIFUSORES = (() => {
   return t;
 })();
 
-/** Sala de control del transmisor: racks contra la pared, escritorios y la escalera a la cima. */
-const CONTROL = (() => {
+/** Piso 3, la cima: la sala de control del transmisor (racks y escritorios) y, al fondo, el núcleo con la baliza.
+ *  Bruma espera sobre la alfombra, delante del núcleo; un recluta le cuida el paso. */
+const CIMA = (() => {
   const g = grid(18, 11);
   fill(g, 1, 1, 16, 9, 'Y');
-  g[0][3] = 'X'; g[0][7] = 'X'; g[0][11] = 'X'; g[0][15] = 'Ӻ'; g[0][1] = 'Ⴎ'; g[0][13] = 'Ⴎ';
-  fill(g, 2, 1, 6, 1, 'Ԯ'); fill(g, 9, 1, 11, 1, 'Ԯ');
-  fill(g, 3, 4, 5, 4, 'ӹ'); fill(g, 10, 4, 12, 4, 'ӹ'); fill(g, 3, 7, 5, 7, 'ӹ');
-  g[6][14] = 'Ⴍ'; g[7][14] = 'Ⴍ';
-  g[10][2] = 'm'; g[10][3] = 'm';
-  return rows(g);
-})();
-
-/** La cima: el núcleo del transmisor con su baliza, ventanales y el escritorio de Bruma. */
-const CIMA = (() => {
-  const g = grid(14, 10);
-  fill(g, 1, 1, 12, 8, 'Y');
-  for (const x of [2, 4, 9, 11]) g[0][x] = 'X';
-  g[1][6] = 'Ⴏ'; g[1][7] = 'Ⴏ'; g[1][5] = 'Ԯ'; g[1][8] = 'Ԯ';
-  fill(g, 6, 3, 7, 8, 'A');
-  g[3][2] = 'ӹ'; g[3][3] = 'ӹ'; g[1][1] = 'Ⴍ'; g[1][12] = 'Ⴍ'; g[6][11] = 'Э';
-  g[9][6] = 'm'; g[9][7] = 'm';
+  for (const x of [3, 5, 12, 14]) g[0][x] = 'X';
+  g[0][1] = 'Ⴎ'; g[0][16] = 'Ⴎ';
+  g[1][8] = 'Ⴏ'; g[1][9] = 'Ⴏ'; g[1][7] = 'Ԯ'; g[1][10] = 'Ԯ';
+  fill(g, 1, 1, 4, 1, 'Ԯ'); fill(g, 13, 1, 16, 1, 'Ԯ');
+  fill(g, 8, 3, 9, 9, 'A');                          // alfombra de la puerta al núcleo
+  fill(g, 2, 4, 4, 4, 'ӹ'); fill(g, 13, 4, 15, 4, 'ӹ'); fill(g, 2, 7, 4, 7, 'ӹ');
+  g[7][14] = 'Ⴍ'; g[8][14] = 'Ⴍ'; g[6][12] = 'Э';
+  g[10][8] = 'm'; g[10][9] = 'm';
   return rows(g);
 })();
 
@@ -119,7 +111,7 @@ export const TORRE: Record<string, MapDef> = {
   torre_2: room(DIFUSORES, {
     name: 'Torre de Niebla: sala de difusores', music: 'cave', theme: 'torre',
     exitTo: { map: 'torre_1', x: 17, y: 1 },
-    warps: [{ x: STAIRS_2[0], y: STAIRS_2[1], to: 'torre_3', tx: 2, ty: 9 }],
+    warps: [{ x: STAIRS_2[0], y: STAIRS_2[1], to: 'torre_3', tx: 8, ty: 9 }],
     puzzle: FOG_PUZZLE,
     fogRoom: true,
     flagTiles: FOG_PUZZLE.levers.map((l) => ({ flag: 'torre_clear', x: l.x, y: l.y, ch: EMITTER_OFF })),
@@ -130,20 +122,14 @@ export const TORRE: Record<string, MapDef> = {
     ],
     items: [{ x: 1, y: 7, item: 'alfajor_triple', id: 'tw_item2' }],
   }),
-  torre_3: room(CONTROL, {
-    name: 'Torre de Niebla: control del transmisor', music: 'cave', theme: 'torre',
-    exitTo: { map: 'torre_2', x: 20, y: 1 },
-    warps: [{ x: 15, y: 0, to: 'torre_4', tx: 6, ty: 8 }],
-    npcs: [
-      G('tw_g6', 8, 7, 'left', LV[6], 'Desde estos racks se manda la niebla a toda la frontera.', 'Se me cortó la señal.', 'Bruma está en la cima, junto al transmisor.'),
-      G('tw_g7', 15, 1, 'down', LV[7], 'Soy el último antes de la cima. Bruma no quiere visitas.', 'Bueno, se terminó.', 'Subí. Ella te está esperando desde que entraste.', 3),
-      npc(10, 6, 'clerk', 'Técnica de la cooperativa', ['Estoy apagando los racks uno por uno. Mandaban la señal de los difusores a cada máquina de la zona.'], 'up'),
-    ],
-  }),
-  torre_4: room(CIMA, {
+  torre_3: room(CIMA, {
     name: 'Torre de Niebla: cima', music: 'cave', theme: 'torre',
-    exitTo: { map: 'torre_3', x: 15, y: 1 },
-    flagTiles: [{ flag: 'torre_clear', x: 6, y: 1, ch: 'Ⴐ' }, { flag: 'torre_clear', x: 7, y: 1, ch: 'Ⴐ' }],
-    npcs: [{ x: 6, y: 3, look: 'bruma', dir: 'down', id: 'bruma2', cond: PP, script: 'bruma2' }],
+    exitTo: { map: 'torre_2', x: 20, y: 1 },
+    flagTiles: [{ flag: 'torre_clear', x: 8, y: 1, ch: 'Ⴐ' }, { flag: 'torre_clear', x: 9, y: 1, ch: 'Ⴐ' }],
+    npcs: [
+      G('tw_g6', 6, 6, 'right', LV[6], 'Desde estos racks se manda la niebla a toda la frontera. Bruma no quiere visitas.', 'Se me cortó la señal.', 'Ella te está esperando desde que entraste.', 3),
+      { x: 8, y: 3, look: 'bruma', dir: 'down', id: 'bruma2', cond: PP, script: 'bruma2' },
+      npc(13, 6, 'clerk', 'Técnica de la cooperativa', ['Estoy apagando los racks uno por uno. Mandaban la señal de los difusores a cada máquina de la zona.'], 'up'),
+    ],
   }),
 };

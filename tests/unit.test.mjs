@@ -1494,8 +1494,8 @@ test('Torre de Niebla: está en Artigas (no en Rivera), tiene cuatro plantas y l
   assert.ok(doors('rivera').includes('aduana_riv') && doors('rivera').includes('gym_riv'));
   assert.ok(MAPS.artigas.signs.some((t) => t.startsWith('TORRE DE NIEBLA')) && !MAPS.rivera.signs.some((t) => t.includes('TORRE')));
   const hop = (a, b) => assert.ok((MAPS[a].warps ?? []).some((w) => w.to === b) || MAPS[a].exitTo?.map === b, `${a} -> ${b}`);
-  for (const [a, b] of [['torre_1', 'torre_2'], ['torre_2', 'torre_3'], ['torre_3', 'torre_4']]) { hop(a, b); hop(b, a); }
-  for (const id of ['torre_1', 'torre_2', 'torre_3', 'torre_4']) assert.equal(MAPS[id].theme, 'torre');
+  for (const [a, b] of [['torre_1', 'torre_2'], ['torre_2', 'torre_3']]) { hop(a, b); hop(b, a); }
+  for (const id of ['torre_1', 'torre_2', 'torre_3']) assert.equal(MAPS[id].theme, 'torre');
   // la sala de difusores: sin cerrar los tres difusores la cortina tapa la escalera
   const m = MAPS.torre_2;
   const solid = (c) => !!TILE_INFO[c]?.solid;
@@ -1508,9 +1508,9 @@ test('Torre de Niebla: está en Artigas (no en Rivera), tiene cuatro plantas y l
   // al volver de arriba se llega a la escalera de la sala, que da al nicho: con las válvulas guardadas la cortina ya no está
   assert.ok(m.puzzle.gates[0].allLevers.every((id) => m.puzzle.levers.some((l) => l.id === id)));
   // Bruma espera en la cima y al vencerla la baliza se apaga
-  const bruma = MAPS.torre_4.npcs.find((n) => n.script === 'bruma2');
+  const bruma = MAPS.torre_3.npcs.find((n) => n.script === 'bruma2');
   assert.ok(bruma.cond({}) && !bruma.cond({ torre_clear: true }));
-  assert.ok(MAPS.torre_4.flagTiles.length === 2 && MAPS.torre_4.tiles.join('').includes('Ⴏ'));
+  assert.ok(MAPS.torre_3.flagTiles.length === 2 && MAPS.torre_3.tiles.join('').includes('Ⴏ'));
   for (const id of ['torre_1', 'torre_2', 'torre_3']) assert.ok(MAPS[id].npcs.filter((n) => n.trainer).every((n) => !n.cond({ torre_clear: true })), `${id}: los reclutas se van`);
 });
 

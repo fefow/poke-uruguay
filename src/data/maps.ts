@@ -932,7 +932,7 @@ const PLACES = {
   fraybentos: ['gym_frb', 'anglo_1', 'anglo_2', 'anglo_3', 'anglo_4', 'casa_frb_faro', 'ferry_1', 'ferry_2', 'ferry_c1', 'ferry_c2', 'ferry_c3', 'ferry_c4', 'ferry_c5', 'terminal_frb', 'ferry_3', 'ferry_cocina', 'ferry_bodega', 'ferry_deck', 'ferry_cap'],
   paysandu: [],
   salto: ['gym_sal', 'radio_sal', 'radio_sal2', 'radio_sal3', 'radio_sal4', 'represa_ext', 'represa_1', 'represa_2'],
-  artigas: ['torre_1', 'torre_2', 'torre_3', 'torre_4'],
+  artigas: ['torre_1', 'torre_2', 'torre_3'],
   rivera: ['gym_riv', 'aduana_riv', 'aduana_riv2', 'safari'],
   tacuarembo: ['gym_tac', 'parrilla_tac', 'ciclovia'],
   quebrada: ['gym_tyt', 'quebrada_cuervos'],
