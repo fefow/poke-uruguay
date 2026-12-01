@@ -6,7 +6,7 @@ import { TR, room, HOUSE, GYM, poli, shop, casaNpc } from './map-kit.ts';
 import { route, wildList, teamOf, fitToMap, rng } from './map-gen.ts';
 import { retown } from './town-build.ts';
 import { CITY_SPECS, LOC_ARCHETYPES, LOC_PLAN, customizeLocality } from './town-specs.ts';
-import { STOPS, STOP_INDEX, CHAIN, mapBand, openFlag } from './route.ts';
+import { STOPS, STOP_INDEX, CHAIN, mapBand, gymAce, openFlag } from './route.ts';
 import { BIOMES, DEPARTMENTS, PLACES } from './atlas.ts';
 import { TILE_INFO } from '../gfx/tiles.ts';
 import { SPECIES, CUSTOM_KEYS } from './species.ts';
@@ -186,6 +186,13 @@ const GYM_TRAINERS = {
   bicho: [['Gabriel', 'Viñatero', ['Los bichos cuidan mis uvas.', 'Cosecha perdida.', 'Tomás te espera.']], ['Rosa', 'Apicultora', ['Cuidado con el aguijón.', 'Me picó la derrota.', 'Seguí, no te voy a frenar.']]],
 };
 const NOT_FOR_GYMS = new Set(['pamperon', 'ballenaplata', 'soldemayo', 'yaguarete', 'ombu', 'ceibito', 'ceibal', 'ceibarbol', 'tejuchispa', 'tejubrasa', 'tejufogon', 'carpinchito', 'carpincho', 'carpinchon']);
+/** Gives gym trainers smart AI and a level-appropriate healing item so gyms require real preparation. */
+export function tuneGymTrainer(trainer, ace: number) {
+  trainer.ai = 'smart';
+  if (!trainer.items?.length) trainer.items = [ace < 24 ? 'mate' : 'mate_dulce'];
+  return trainer;
+}
+
 /** A gym trainer's team: only creatures of the gym's type (primary type first), each at the evolution stage that suits its level. */
 function gymTeam(type, levels, seed) {
   const r = rng(seed);
@@ -324,14 +331,15 @@ for (const [id, [kind, lines, place]] of Object.entries(NEW)) {
   const plan = retown(m, id, cfg);
   if (id === 'artigas') signBeside(m, plan, 'torre_1', 'TORRE DE NIEBLA\nPropiedad del Equipo PP. Prohibido el paso.\nDebajo, alguien escribió con tiza: «Devuelvan el sol».');
   if (gymType) {
-    const [lo2, hi2] = [Math.max(2, mapBand(id)[1] - 3), mapBand(id)[1] + 1];
+    const ace = gymAce(id);
+    const [lo2, hi2] = [Math.max(2, ace - 4), ace - 1];
     ROUTE_INTERIOR[`gym_${id}`] = room(GYM, {
       name: `${GYM_NAME[stop.gym]} (${stop.name})`, theme: `gym_${gymType}`,
       npcs: [
         { x: 5, y: 2, look: `leader_${stop.gym}`, dir: 'down', script: 'leader', leader: stop.gym },
         ...GYM_TRAINERS[gymType].map(([nm, cls, [intro, lose, after]], k) => {
           const spot = k ? { x: 3, y: 9, dir: 'right' } : { x: 8, y: 6, dir: 'left' };
-          return { ...spot, look: CLASS_LOOK[cls] ?? LOOKS[(i + k) % LOOKS.length], sight: 4, trainer: TR(`g_${id}_${k}`, nm, cls, gymTeam(gymType, [lo2 + k, hi2], `g${id}${k}`), (hi2 + 2) * 20, intro, lose, after) };
+          return { ...spot, look: CLASS_LOOK[cls] ?? LOOKS[(i + k) % LOOKS.length], sight: 4, trainer: tuneGymTrainer(TR(`g_${id}_${k}`, nm, cls, gymTeam(gymType, [lo2 + k, hi2], `g${id}${k}`), (hi2 + 2) * 20, intro, lose, after), ace) };
         }),
       ],
     });

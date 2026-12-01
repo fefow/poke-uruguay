@@ -64,8 +64,8 @@ const gymsBefore = (i) => STOPS.slice(0, i).filter((s) => s.gym).length;
 export const stopCentre = (i) => (i <= 8 ? 2.5 + 1.7 * i : 16.1 + (i - 8) * 1.06) + 0.9 * gymsBefore(i);
 /** Wild level band [lo, hi] of stop i. */
 export const stopBand = (i) => { const c = stopCentre(i); return [Math.max(2, Math.round(c - 2)), Math.max(3, Math.round(c + 1.2))]; };
-/** Level of a gym leader's ace: just above the wild creatures of their city. */
-export const gymAce = (stopId) => stopBand(STOP_INDEX[stopId])[1] + 2;
+/** Level of a gym leader's ace: noticeably above the wild creatures of their city. */
+export const gymAce = (stopId) => stopBand(STOP_INDEX[stopId])[1] + 4;
 
 /** Band of any map on the chain (routes take the mean of their neighbours). */
 export function mapBand(mapId) {

@@ -54,7 +54,8 @@ export function bossTeam(team, size, ace, types, seed) {
   }
   const step = size > 1 ? Math.min(3, Math.max(1, Math.round(ace / 12))) : 0;
   return out.map(([sp], i) => {
-    const lv = Math.max(2, ace - (size - 1 - i) * step * 0.7);
+    const isAce = i === out.length - 1;
+    const lv = isAce ? ace : Math.max(2, ace - 3 - (out.length - 2 - i) * step * 0.7);
     const n = Math.round(lv);
     return [fitSpecies(sp, n), n];
   });

@@ -1699,7 +1699,10 @@ export const api = {
     return res;
   },
   async battle(trainer, { canLose = false, music }: { canLose?: boolean; music?: string } = {}) {
-    const foes = trainer.team.map(([sp, lvl]) => createCreature(sp, lvl));
+    const foes = trainer.team.map(([sp, lvl], i) => {
+      const isAce = trainer.aceIvs && i === trainer.team.length - 1;
+      return createCreature(sp, lvl, isAce ? { ivs: trainer.aceIvs } : undefined);
+    });
     const res = await runBattle({ foes, wild: false, trainer, bg: battleBg(), canLose, music });
     if (res === 'lose') {
       if (canLose) { for (const c of state().party) healCreature(c); W_.sendHome = true; }

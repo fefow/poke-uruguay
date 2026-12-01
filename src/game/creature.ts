@@ -76,8 +76,8 @@ export function newUid() {
   return `${Date.now().toString(36)}${(uidCounter++).toString(36)}${Math.floor(worldRng.next() * 1e6).toString(36)}`;
 }
 
-export function createCreature(speciesKey: string, level: number, { rng = worldRng, moves, nickname, ot }: { rng?: Rng; moves?: string[]; nickname?: string | null; ot?: string | null } = {}): Creature {
-  const ivs = Array.from({ length: 6 }, () => rng.int(0, 15));
+export function createCreature(speciesKey: string, level: number, { rng = worldRng, moves, nickname, ot, ivs: fixedIvs }: { rng?: Rng; moves?: string[]; nickname?: string | null; ot?: string | null; ivs?: number[] } = {}): Creature {
+  const ivs = fixedIvs ? [...fixedIvs] : Array.from({ length: 6 }, () => rng.int(0, 15));
   const c: Creature = {
     uid: newUid(),
     species: speciesKey,

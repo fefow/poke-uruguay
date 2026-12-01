@@ -819,7 +819,7 @@ import { TORRE } from './torre.ts';
 import { SAFARI_MAPS, SAFARI_GATE_MAP } from './safari.ts';
 import { SPECIES, STARTERS } from './species.ts';
 import { MAP_BIOME, BIOMES } from './atlas.ts';
-import { ROUTE_OUTDOOR, ROUTE_INTERIOR, rewire } from './maps-route.ts';
+import { ROUTE_OUTDOOR, ROUTE_INTERIOR, rewire, tuneGymTrainer } from './maps-route.ts';
 import { CHAIN, STOPS, GYM_STOPS, mapBand, STOP_INDEX, stopBand, gymAce, badgeOf, openFlag } from './route.ts';
 import { fitDown, fitSpecies } from './levels.ts';
 import { fitToMap, wildList, teamOf, rng, block } from './map-gen.ts';
@@ -995,7 +995,9 @@ addMuelleStory(OUTDOOR.paysandu);
         const sc = (v) => (wb === wa ? lo : Math.round(lo + ((v - wa) * (hi - lo)) / (wb - wa)));
         for (const l of lists) for (const e of l) { e[1] = sc(e[1]); e[2] = Math.max(e[1], sc(e[2])); e[0] = fitDown(e[0], e[1]); }
       }
-      const teams = (m.npcs ?? []).filter((n) => n.trainer).map((n) => n.trainer.team);
+      const trainers = (m.npcs ?? []).filter((n) => n.trainer).map((n) => n.trainer);
+      if (gym) for (const t of trainers) tuneGymTrainer(t, ace);
+      const teams = trainers.map((t) => t.team);
       const all = teams.flat().map((t) => t[1]);
       if (!all.length) continue;
       const a = Math.min(...all), b = Math.max(...all);
