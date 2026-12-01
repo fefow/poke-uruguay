@@ -1572,3 +1572,27 @@ test('guardado: las válvulas de la Torre de Niebla son flags válidas', () => {
   assert.equal(r.ok, true, r.errors.join(', '));
   assert.ok(r.data.flags.tw_e3);
 });
+
+test('Mi Zoo: cuatro sectores con criaturas propias; las de agua solo en las lagunas', async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const { encounterList, tileBiome, parkZone } = await import('../src/data/encounters.ts');
+  const m = MAPS.safari;
+  const at = (x, y) => m.tiles[y]?.[x];
+  const seen = new Map();
+  m.tiles.forEach((row, y) => [...row].forEach((c, x) => {
+    const z = parkZone(m, x, y);
+    assert.ok(z, `sin sector en ${x},${y}`);
+    if (c !== ',') return;
+    const l = encounterList(m, tileBiome(m, at, x, y), 0, x, y);
+    assert.ok(l.length >= 8, `${z.id} con pocas criaturas`);
+    assert.ok(l.every(([sp]) => !SPECIES[sp].types.includes('agua')), `${z.id}: criatura de agua en el pasto`);
+    seen.set(z.id, new Set(l.map((e) => e[0])));
+  }));
+  assert.deepEqual([...seen.keys()].sort(), ['banado', 'monte', 'pampa', 'sierra']);
+  // cada sector tiene su gente: ninguna lista es igual a otra
+  const ids = [...seen.values()].map((s) => [...s].sort().join());
+  assert.equal(new Set(ids).size, 4);
+  const water = encounterList(m, 'water', 0, 40, 29);
+  assert.ok(water.length >= 4 && water.every(([sp]) => SPECIES[sp].types.includes('agua')));
+  assert.ok(m.tiles.join('').length > 60 * 40, 'el parque es grande');
+});

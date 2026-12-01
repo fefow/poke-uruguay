@@ -816,6 +816,7 @@ import { ACT2_OUTDOOR, ACT2_INTERIOR } from './maps-act2.ts';
 import { RADIO } from './radio.ts';
 import { ADUANA } from './aduana.ts';
 import { TORRE } from './torre.ts';
+import { SAFARI_MAPS, SAFARI_GATE_MAP } from './safari.ts';
 import { SPECIES, STARTERS } from './species.ts';
 import { MAP_BIOME, BIOMES } from './atlas.ts';
 import { ROUTE_OUTDOOR, ROUTE_INTERIOR, rewire } from './maps-route.ts';
@@ -847,8 +848,8 @@ import { applyMapEdits, npcKeys } from './map-edits.ts';
 import { scatterDecor } from './decor.ts';
 import { REPRESA_OUTDOOR, REPRESA_INTERIOR } from './represa.ts';
 
-export const OUTDOOR: Record<string, MapDef> = { ...BASE_OUTDOOR, ...ACT2_OUTDOOR, ...ROUTE_OUTDOOR, ...REPRESA_OUTDOOR };
-export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTERIOR, ...RADIO, ...ADUANA, ...TORRE, ...ROUTE_INTERIOR, ...REPRESA_INTERIOR };
+export const OUTDOOR: Record<string, MapDef> = { ...BASE_OUTDOOR, ...ACT2_OUTDOOR, ...SAFARI_MAPS, ...ROUTE_OUTDOOR, ...REPRESA_OUTDOOR };
+export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTERIOR, ...RADIO, ...ADUANA, ...TORRE, ...SAFARI_GATE_MAP, ...ROUTE_INTERIOR, ...REPRESA_INTERIOR };
 rewire(OUTDOOR);
 export const MAPS: Record<string, MapDef> = { ...OUTDOOR, ...INTERIOR };
 import { addMaldonado } from './gorriti.ts';

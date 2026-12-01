@@ -4,7 +4,7 @@ import { applyPuzzle, plowStep } from '../data/gym-puzzles.ts';
 import { MAPS, OUTDOOR, INTERIOR, refGymOrder } from '../data/maps.ts';
 import { SCRIPTS } from '../data/story.ts';
 import { SPECIES } from '../data/species.ts';
-import { encounterList, waterTable, tileBiome } from '../data/encounters.ts';
+import { encounterList, waterTable, tileBiome, parkZone } from '../data/encounters.ts';
 import { badgeOf, STOPS } from '../data/route.ts';
 import { TYPES } from '../data/types.ts';
 import { ITEMS, isKeyItem } from '../data/items.ts';
@@ -229,6 +229,8 @@ export function loadMap(id, x, y, dir = 'down') {
     dir = 'down';
   }
   const m = MAPS[id];
+  // a park redrawn since the save (Mi Zoo grew): a visitor saved on what is now a tree or a pond goes back to the entrance
+  if ((m as any).start && (TILE_INFO[m.tiles[y]?.[x]]?.solid ?? true)) ({ x, y } = (m as any).start);
   if (W_.map?.safari && !m.safari) safariStrip();
   const changed = W_.map?.id !== id;
   if (changed) logInfo(`Entró a ${id}`);
@@ -255,6 +257,7 @@ export function loadMap(id, x, y, dir = 'down') {
   else if (m.bikeOnly && hasItem('bici')) W_.bike = true;
   W_.player = { ...W_.player, x, y, dir, moving: false, from: null };
   S.pos = { map: id, x, y, dir };
+  W_.parkZone = (m as any).parkZones ? parkZone(m, x, y)?.id ?? null : null;
   refreshEntities();
   playMusic(musicFor(id, m));
   setRenderer(drawWorld);
@@ -305,7 +308,7 @@ function safariClock() {
       for (let i = 0; i < 3; i++) { sfx('levelup'); await wait(450); }
       const g = gateFor(W_.map.id);
       if ((W_.map as any).contest) await say(['¡Ding, dong! Se terminó el tiempo del concurso.', 'Los guardaparques te acompañan de vuelta con los jueces.']);
-      else await say(['¡Ding, dong! Se terminó el tiempo contratado.', 'Los guardias del Safari te acompañan hasta la salida.']);
+      else await say(['¡Ding, dong! Se terminó el tiempo contratado.', 'Los guardaparques de Mi Zoo te acompañan hasta la salida.']);
       safariStrip();
       await doWarp(g.map, g.x, g.y, 'down');
     }).finally(() => { W_.safariEnding = false; });
@@ -787,6 +790,11 @@ function onStep() {
       toast('Punto de control guardado. Si tus criaturas caen, volverás acá.', 3500);
     }
   }
+  // Parks with zones (Mi Zoo): crossing into another zone shows its name, like a sign at the edge of each area.
+  if (W_.map.parkZones) {
+    const z = parkZone(W_.map, p.x, p.y);
+    if (z && W_.parkZone !== z.id) { if (W_.parkZone) toast(z.name, 2600); W_.parkZone = z.id; }
+  }
   // Scripted triggers
   for (const tr of W_.map.triggers ?? []) {
     if (p.x >= tr.x && p.x < tr.x + tr.w && p.y >= tr.y && p.y < tr.y + tr.h && cond(tr.cond)) {
@@ -810,7 +818,7 @@ function onStep() {
     const biome = tileBiome(W_.map, tileAt, p.x, p.y);
     const floor = cave && !surfing && !TILE_INFO[ch]?.solid;
     if (biome && (surfing || grass || floor || biome === 'sand')) {
-      const pick = encounterList(W_.map, biome, isCave(W_.map) ? 1 : W_.map.indoor ? 0 : nightLevel()); // caves: always the night crowd
+      const pick = encounterList(W_.map, biome, isCave(W_.map) ? 1 : W_.map.indoor ? 0 : nightLevel(), p.x, p.y); // caves: always the night crowd
       const rate = surfing ? Math.max(0.1, base * 0.7) : biome === 'sand' ? Math.min(0.08, base) : floor && !grass ? Math.min(0.1, base) : base;
       if (pick.length && worldRng.chance(rate)) {
         const e = worldRng.weighted(pick.map(([sp, lo, hi, w]) => ({ sp, lo, hi, w })));
@@ -1121,13 +1129,14 @@ function updateNpc(n, now, dt) {
 }
 
 // ---------------------------------------------------------------- interaction
+const TALK_ACROSS = new Set(['n', 'Պ', 'Ꭾ', 'Ꭼ']); // counters, the Mi Zoo ticket window and its turnstiles
 function interact() {
   const p = W_.player;
   const [dx, dy] = DIRS[p.dir];
   let tx = p.x + dx;
   let ty = p.y + dy;
-  // talk across counters
-  if (tileAt(tx, ty) === 'n' || tileAt(tx, ty) === 'Պ') { tx += dx; ty += dy; }
+  // talk across counters (and across the Mi Zoo turnstiles and its ticket window)
+  if (TALK_ACROSS.has(tileAt(tx, ty))) { tx += dx; ty += dy; }
   const lever = W_.map.puzzle?.levers.find((l) => l.x === tx && l.y === ty);
   if (lever && W_.gp) return void runScript(() => pullLever(lever));
   const panel = (W_.map.cranes ?? []).flatMap((c) => c.panels.map((pn) => ({ c, pn }))).find((o) => o.pn[0] === tx && o.pn[1] === ty);
@@ -1142,6 +1151,8 @@ function interact() {
   if (tileAt(p.x + dx, p.y + dy) === 'S' && W_.map.signText?.[key]) {
     return void runScript(() => say(W_.map.signText[key].split('\n').join(' — ')));
   }
+  // things on the wall or on a stand that can be read (m.reads: { 'x,y': text }), e.g. the Mi Zoo park map and brochures
+  if (W_.map.reads?.[key]) return void runScript(() => say(W_.map.reads[key]));
   if (tileAt(p.x + dx, p.y + dy) === 'B') return void runScript(() => say(worldRng.pick(BOOKS)));
   if (tileAt(p.x + dx, p.y + dy) === 'Щ') return void runScript(() => say(['Un mojón de la ruta, con el kilómetro pintado en rojo.', 'Quien pasa a su lado queda anotado en el punto de control: si las criaturas caen, se despierta acá con la salud completa.', 'No se puede curar a nadie en este lugar. Para eso hace falta una Policlínica.']));
   if (tileAt(p.x + dx, p.y + dy) === 'E') return void runScript(() => sleepInBed());

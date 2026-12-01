@@ -159,7 +159,7 @@ export const CITY_SPECS = {
       scatter: [['Ω', 8, 'road'], ['#', 10, 'away'], ['Ь', 3, 'road']],
       animals: [],
     },
-    bld: [['lucha', 'gym_riv', [12, 14]], ['poli', 'poli_riv', [24, 4]], ['shop', 'shop_riv', [38, 4]], ['houseB', 'casa_riv', [8, 28]], ['aduana', 'aduana_riv', [26, 30]], ['houseG', 'safari_gate', [52, 14]], ['houseO', 'casa_riv2', [54, 28]]],
+    bld: [['lucha', 'gym_riv', [12, 14]], ['poli', 'poli_riv', [24, 4]], ['shop', 'shop_riv', [38, 4]], ['houseB', 'casa_riv', [8, 28]], ['aduana', 'aduana_riv', [26, 30]], ['zoo', 'safari_gate', [52, 14]], ['houseO', 'casa_riv2', [54, 28]]],
     fill: 14,
   },
   // Tacuarembó: gaucho country: red earth, pine plantations to the west, eucalyptus to the east, parrilla.

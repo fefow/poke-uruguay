@@ -344,6 +344,16 @@ export function openSummary(index) {
 
 // ---------------------------------------------------------------- BAG
 const POCKETS = [['items', 'Objetos'], ['tm', 'MT'], ['held', 'Equipables'], ['balls', 'Pokeballs'], ['key', 'Clave'], ['quest', 'Misión']];
+/**
+ * Inside Mi Zoo the bag only shows what the park lends at the ticket office: Safari Balls and Galletas de Campaña.
+ * Everything else stays put away until the visit ends (in the field and in battle), so no other ball or item can be used.
+ */
+export const SAFARI_BAG = ['safari_ball', 'cebo'];
+const SAFARI_POCKETS = [['safari', 'Safari']];
+export function inSafariPark() {
+  const m: any = MAPS[state()?.pos?.map];
+  return !!(m?.safari && !m.contest);
+}
 
 function itemUsable(key, c) {
   const it = ITEMS[key];
@@ -361,24 +371,26 @@ function itemUsable(key, c) {
 /** mode 'field' | 'battle'. Battle returns {item, target} or null. */
 export function openBag({ mode = 'field', wild = false } = {}) {
   const S = state();
+  const park = inSafariPark();
+  const pockets = park ? SAFARI_POCKETS : POCKETS;
   let pocket = 0;
   return panel('panel-bag', (el, close) => {
     const tabs = h('nav', { class: 'bag-tabs' });
     const list = h('ul', { class: 'bag-list' });
     const desc = h('p', { class: 'bag-desc' });
-    el.append(h('header', { class: 'panel-title', text: 'Mochila' }), tabs, list, desc, h('footer', { class: 'panel-foot', text: isTouch() ? 'Tocá una pestaña para cambiar de bolsillo · tocá un objeto para usarlo' : `←→ bolsillo · ${keyName('a')} usar · ${keyName('b')} volver` }));
+    el.append(h('header', { class: 'panel-title', text: 'Mochila' }), tabs, list, desc, h('footer', { class: 'panel-foot', text: park ? (isTouch() ? 'Dentro del Safari solo se usan las Safari Balls y las galletas · tocá una para usarla' : `Solo objetos del Safari · ${keyName('a')} usar · ${keyName('b')} volver`) : isTouch() ? 'Tocá una pestaña para cambiar de bolsillo · tocá un objeto para usarlo' : `←→ bolsillo · ${keyName('a')} usar · ${keyName('b')} volver` }));
     let keys = [];
     let nav;
     const render = (start = 0) => {
-      tabs.replaceChildren(...POCKETS.map(([, n], i) => {
+      tabs.replaceChildren(...pockets.map(([, n], i) => {
         const tab = h('span', { class: i === pocket ? 'is-active' : '', text: n });
         // tapping a tab switches pocket: on phones the pad can be hidden (a battle menu underneath) and ← → are out of reach
         tab.addEventListener('click', () => { if (i === pocket || el.classList.contains('is-suspended')) return; pocket = i; sfx('select'); render(); });
         return tab;
       }));
-      keys = Object.keys(S.bag).filter((k) => ITEMS[k]?.pocket === POCKETS[pocket][0]);
+      keys = park ? SAFARI_BAG.filter((k) => S.bag[k]) : Object.keys(S.bag).filter((k) => ITEMS[k]?.pocket === pockets[pocket][0]);
       const rows = keys.map((k) => h('li', {}, h('span', { class: 'item-name' }, h('img', { class: 'item-icon', src: itemIcon(k), alt: '' }), ITEMS[k].name), h('b', { text: isKeyItem(k) ? '' : `×${S.bag[k]}` })));
-      if (!rows.length) desc.textContent = POCKETS[pocket][0] === 'quest' ? 'No tenés encargos en curso. Lo que te den para entregar aparece acá, y se va cuando lo entregás.' : 'No hay nada en este bolsillo.';
+      if (!rows.length) desc.textContent = park ? 'Ya no te quedan Safari Balls ni Galletas de Campaña.' : pockets[pocket][0] === 'quest' ? 'No tenés encargos en curso. Lo que te den para entregar aparece acá, y se va cuando lo entregás.' : 'No hay nada en este bolsillo.';
       list.replaceChildren(...rows);
       nav = listNav(rows, {
         start,
@@ -387,7 +399,7 @@ export function openBag({ mode = 'field', wild = false } = {}) {
         onPick: (i) => suspend(el, () => use(keys[i], i)),
         extra: (a) => {
           if (a === 'left' || a === 'right') {
-            pocket = (pocket + (a === 'left' ? -1 : 1) + POCKETS.length) % POCKETS.length;
+            pocket = (pocket + (a === 'left' ? -1 : 1) + pockets.length) % pockets.length;
             sfx('select');
             render();
             return true;
@@ -397,7 +409,7 @@ export function openBag({ mode = 'field', wild = false } = {}) {
       });
     };
     const use = async (key, i) => {
-      if (!key) return;
+      if (!key || (park && !SAFARI_BAG.includes(key))) return;
       const it = ITEMS[key];
       if (mode === 'battle') {
         if (isKeyItem(key)) return say('¡No es momento de usar eso!');
