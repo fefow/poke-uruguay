@@ -173,6 +173,10 @@ const SFX = {
   grass: (t) => noise(t, 0.05, 0.12, sfxGain, { hp: 4000 }),
   splash: (t) => { noise(t, 0.22, 0.45, sfxGain, { hp: 1200 }); tone(700, t, 0.12, { type: 'sine', slide: -350, vol: 0.25 }); },
   boulder: (t) => { noise(t, 0.3, 0.7, sfxGain); tone(70, t, 0.3, { type: 'triangle', vol: 0.8 }); },
+  // Aduana: la alarma del pórtico escáner, tres pitidos agudos que alternan
+  alarm: (t) => { for (let i = 0; i < 6; i++) tone(i % 2 ? 1568 : 1175, t + i * 0.11, 0.1, { duty: 0.5, vol: 0.45 }); },
+  // Torre de Niebla: la válvula que se cierra (chirrido metálico) y el último resoplido del difusor
+  hiss: (t) => { tone(260, t, 0.14, { duty: 0.25, slide: -90, vol: 0.4 }); noise(t + 0.12, 0.45, 0.4, sfxGain, { hp: 2600 }); },
   run: (t) => [0, 1, 2].forEach((i) => tone(600 - i * 120, t + i * 0.06, 0.06, { duty: 0.125, vol: 0.35 })),
   expTick: (t) => tone(1760, t, 0.02, { duty: 0.125, vol: 0.18 }),
   lowhp: (t) => { tone(1568, t, 0.07, { duty: 0.5, vol: 0.25 }); tone(1568, t + 0.12, 0.07, { duty: 0.5, vol: 0.25 }); },

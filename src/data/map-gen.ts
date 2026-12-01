@@ -32,7 +32,7 @@ const BLOCKS = {
   houseG: ['ggggg', 'ggggg', 'HwDwH'],
   houseO: ['ooooo', 'ooooo', 'HwDwH'],
   houseV: ['vvvvv', 'vvvvv', 'HwDwH'],
-  torre: ['ѪѪѪ', 'zzz', 'zDz'],
+  torre: ['ѪѪѪѪѪ', 'zzѬzz', 'zzzzz', 'zzzzz', 'zzDzz'], // Torre de Niebla (Artigas): cinco pisos de alto
   guarida: ['ѭѫѭѭѭѫѭ', 'ѭѭѭѬѭѭѭ', 'ѮѮѮDѮѮѮ'],
   refineria: ['ґґґґґ', 'ҐҐҒҐҐ', 'ғҔDҔғ'],
   parrilla: ['ҕҕҕҖҕ', 'ҕҕҗҕҕ', 'ҘҙDҙҘ'],

@@ -9,7 +9,7 @@ export const PP_PLANTS: [string, string, number][] = [
   ['muelle_clear', 'Muelle del puerto · Paysandú', 4],
   ['represa_clear', 'Represa de Salto Grande · Salto', 10],
   ['radio_clear', 'Radio de Salto', 3],
-  ['torre_clear', 'Torre del transmisor · Rivera', 8],
+  ['torre_clear', 'Torre de Niebla · Artigas', 8],
   ['aduana_clear', 'Aduana de Rivera', 3],
   ['parrilla_clear', 'Parrilla de la Patria Gaucha · Tacuarembó', 3],
   ['anima_clear', 'Torre de las Ánimas · Melo', 5],

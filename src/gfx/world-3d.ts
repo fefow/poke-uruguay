@@ -702,6 +702,8 @@ interface WorldView {
   fishing: Fishing3D | null;
   /** niebla: 'machine' (máquina del PP encendida, densa), 'story' (Cabo Polonio / Quebrada sin despejar), 'weather' (clima) */
   fog: 'machine' | 'story' | 'weather' | null;
+  /** niebla de una sala (difusores de la Torre de Niebla): [radio despejado, radio tapado] alrededor del jugador */
+  fogRing?: [number, number] | null;
   /** clima exterior actual para oscurecimiento, lluvia 3D y partículas */
   weather?: 'clear' | 'rain' | 'storm' | 'fog';
   /** punto de control guardado en este mapa (la baliza del mojón de al lado va verde) */
@@ -2210,7 +2212,7 @@ export function drawWorld3D(v: WorldView, t: number) {
   // Niebla del PP y del clima: medida en el suelo desde el jugador (near negativo, ver fog_vertex arriba), con los
   // mismos radios que el degradé 2D: la máquina encendida deja ver poco más de un casillero alrededor.
   const FOG_RING = { machine: [1.1, 4.2], story: [2.5, 8], weather: [4, 12] } as const;
-  const ring = !dark && !cave && !indoor && v.fog ? FOG_RING[v.fog] : null;
+  const ring = v.fogRing ?? (!dark && !cave && !indoor && v.fog ? FOG_RING[v.fog] : null);
   _fogCol.copy(_fogDay).lerp(_fogNight, night * 0.82);
   if (dark) scene.fog = new THREE.Fog(0x05050c, camD - 1, camD + 5);
   else if (cave) scene.fog = new THREE.Fog(0x05050c, camD - 1, camD + 10);
@@ -2234,6 +2236,7 @@ export function drawWorld3D(v: WorldView, t: number) {
     const fit = (p: number, size: number, view: number, lo: number) => (view >= size + lo ? size / 2 : Math.min(Math.max(p, view / 2 - lo / 2), size - view / 2 + lo / 2));
     tx = fit(px, m.w, viewW, 0.4);
     tz = fit(pz - 0.3, m.h, viewH, 0.8) + 0.25; // el muro del fondo se ve de frente: un poco más de lugar abajo
+    if (v.fogRing) { tx = px; tz = pz; } // sala con niebla (Torre de Niebla): la niebla se mide desde donde mira la cámara, que sigue al jugador
     _look.set(tx, 0, tz);
     _want.set(tx, D * Math.sin(pitch), tz + D * Math.cos(pitch));
   } else {

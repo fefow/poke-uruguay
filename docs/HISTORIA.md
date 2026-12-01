@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-11-30 (v283)
+> Última actualización: 2026-12-01 (v284)
 >
 > Entrenadores: cada entrenador usa en batalla un retrato grande dibujado a partir de su sprite del mapa, y su nombre, título y sprite corresponden a la misma persona (mujer con nombre y título de mujer, hombre con nombre y título de hombre; Don/Doña solo para gente mayor o de campo).
 
@@ -53,7 +53,7 @@ Después de elegir Nueva partida sigue la presentación de Tabárez en el labora
 
 | Personaje | Rol | Dónde | Notas |
 |---|---|---|---|
-| **Bruma** | Administradora | Frigorífico Anglo (Fray Bentos), Torre de Niebla (Rivera), Cabo Polonio | Tres combates |
+| **Bruma** | Administradora | Frigorífico Anglo (Fray Bentos), Torre de Niebla (Artigas), Cabo Polonio | Tres combates |
 | **Garúa** | Comandante | Represa (Salto), Fábrica de Minas | Dos combates |
 | **Brumario** | Jefe del este | Quebrada de los Cuervos (Treinta y Tres) | Tiene al Cardenal Azul entre dos máquinas de niebla |
 | **Almada** | Investigador, ex alumno de Tabárez | Observatorio del Cerro (Piriápolis) | Deja el PP al perder y lleva el registro a Tabárez |
@@ -79,8 +79,8 @@ Cada pareja de ciudades tiene una localidad en medio. Las ciudades sin gimnasio 
 10. **Fray Bentos. Gimnasio 3.** Zoraida, Centro de Información Toxicológica, **Veneno** (líder y entrenadores son todos de Veneno; las cajas de reactivos son el recorrido; la fachada y la sala conservan el arte original; el id interno sigue siendo `anglo`). Antes, el **Frigorífico Anglo** tiene cuatro pisos: **depósito** (estantes en serpentina, tres reclutas), **cámara de frío** (piso de hielo: el jugador patina en la dirección en que camina hasta que un cajón, una pared o una persona lo frena; hay que averiguar la secuencia de paradas hasta la escalera, la Credencial del operario está al otro lado), **oficinas** (despachos, el operario encerrado, un contador PP y la escalera) y la **oficina de Bruma junto a la sala de máquinas de niebla** (se llega por la sala de máquinas y se cruza hasta la oficina). Bruma defiende las máquinas; Tabárez llega, confiesa el origen del compañero y entrega el **Medidor de Niebla** (flag `anglo_pp`). Un obrero neutral del Anglo da el Ticket del Buquebus.
 11. **Young** (localidad) y **Paysandú.** Misión del **Muelle** (Vidal, MT Bomba Lodo; al liberarlo, el Intendente de Paysandú agradece y entrega la MT: el muelle es de la comunidad, no tiene dueño). Caña Vieja en el muelle, Súper Caña en una casa.
 12. **Termas de Guaviyú** (localidad) y **Salto. Gimnasio 4.** Horacio Quiroga, **Psíquico**. Misión de la **Radio** (Cáceres, MT Psíquico) y la **Represa** (Garúa, flag `represa_clear`). La Represa de Salto Grande es un mapa propio (`represa_ext`): es una **zona**, no un edificio: desde el borde oeste de Salto (la avenida) se pasa a la represa, como de una ciudad a una ruta, y se vuelve por el borde este. Se llega a la orilla este del muro, sobre el río Uruguay (vertedero, estación transformadora, torres de alta tensión; dos reclutas en la orilla, uno guarda el puente peatonal). La boca de la galería, al pie del muro en la orilla oeste, lleva a la **sala de turbinas** (`represa_1`), cruzada por el canal de fuga y dos fosos de turbina: se pasa con la **grúa puente** (la botonera llama la plataforma y la grúa cruza al jugador). Arriba, la galería de inspección y la **sala de control** (`represa_2`), donde espera Garúa. Mini historia El cuaderno de Quiroga.
-13. **Belén** (localidad) y **Artigas.** Un minero pide echar a un recluta que se lleva geodas (otra vez Olivera). Festival: **el carnaval de Artigas**. Mini historia La canoa del Cuareim (Surf).
-14. **Tranqueras** (localidad) y **Rivera. Gimnasio 5.** En la ruta, antes de la ciudad, Facu mide el viento para «el estudio» y no cree que sea del PP; tras el combate va a ver la Torre con sus propios ojos (`rival7`). Mariela, Ministra de Defensa, **Lucha**. Hay que apagar la **Torre de Niebla** (Bruma). Misión de la **Aduana** (Bianchi, MT Puño Gaucho). Mi Zoo (safari).
+13. **Belén** (localidad) y **Artigas.** Un minero pide echar a un recluta que se lleva geodas (otra vez Olivera). En el barrio de las canteras está la **Torre de Niebla** del PP (puerta `torre_1`, cartel al lado): el minero de la cooperativa no deja salir hacia Rivera hasta que se apague (`torre_clear`). Son cuatro pisos (`torre.ts`, tema `torre`): **compresores** (tanques, cajones de geodas, tres reclutas y un minero retenido), **sala de difusores** (niebla densa que achica la vista del jugador y de los reclutas; tres difusores encendidos en tres zonas separadas por tabiques de tanques; cada uno tiene su **válvula**, que se cierra una vez y queda cerrada; con cada válvula la niebla se abre, y con las tres se corre la cortina de niebla que tapa la escalera; está el **Dr. Salazar**), **control del transmisor** (racks y escritorios, un recluta cuida la escalera) y la **cima**, donde Bruma defiende el núcleo del transmisor. Al vencerla el núcleo se apaga, los reclutas se van y vuelven los mineros de la cooperativa. Festival: **el carnaval de Artigas**. Mini historia La canoa del Cuareim (Surf).
+14. **Tranqueras** (localidad) y **Rivera. Gimnasio 5.** En la ruta, antes de la ciudad, Facu mide el viento para «el estudio» y no cree que sea del PP; tras el combate cuenta que vio la Torre de Artigas con sus propios ojos (`rival7`). Mariela, Ministra de Defensa, **Lucha**. Rivera tiene tres lugares: el gimnasio, la **Aduana** (misión de Bianchi, MT Puño Gaucho) y Mi Zoo (safari); donde estaba la Torre ahora hay una plaza.
 15. **Paso del Río Tacuarembó** (localidad) y **Tacuarembó. Gimnasio 6.** Ramón, Ministro de Ganadería, **Planta**; lo conociste antes sin saber quién era (`amistad.ts`). Bicicleta y ciclovía. Misión de la **Parrilla** (Rondeau, MT Parrillada). Mini historia El potro del domador (Fuerza). **Fiesta de la Patria Gaucha** (`fiesta.ts`): empieza la primera vez que entrás al pueblo y dura dos días del reloj; el campo al noreste se vuelve predio con sortija, jineteada y taba (premios sin MT ni equipables) y regalo de un Criollo; al terminar el segundo día se desarma para siempre.
 16. **Tupambaé** (localidad) y **Melo.** En la **Torre de las Ánimas** el Ánima del Sereno (`anima_clear`, MT Triturar) abre el camino.
 17. **Arbolito** (localidad) y **Treinta y Tres. Gimnasio 7.** Juan A. Lavalleja, **Roca**. Al este está la **Quebrada de los Cuervos** (mapa propio, pide la medalla): el ayudante **Martín** sube detrás del jugador; **Brumario** custodia al Cardenal Azul; al vencerlo el Cardenal se va, Tabárez llega, cuenta la historia completa y entrega la **Pluma Azul** (`quebrada_clear`). El Cardenal se captura después de la Liga. Festival: **Festival del Olimar**.
@@ -140,7 +140,7 @@ El viento, el mar, el sol, el monte y el árbol. Durante el viaje, un **cuentero
 
 ## Maestro Tabárez como mentor
 
-Cada vez que el jugador vuelve al laboratorio, Tabárez comenta lo último que pasó en el camino y que todavía no comentó (`NEWS` en `leyendas.ts`, flags `ev_tab_<n>`): la medalla de Trinidad y el huevo, los planos de Marta, la confesión del Anglo, la Represa (Garúa es ingeniera), la Torre de Rivera (Bruma cree que cuida el clima), el vuelo del Cardenal, el faro, la vuelta de Almada, la fábrica de Minas y la caída de Díaz. Después ofrece revisar la PokeDex.
+Cada vez que el jugador vuelve al laboratorio, Tabárez comenta lo último que pasó en el camino y que todavía no comentó (`NEWS` en `leyendas.ts`, flags `ev_tab_<n>`): la medalla de Trinidad y el huevo, los planos de Marta, la confesión del Anglo, la Represa (Garúa es ingeniera), la Torre de Artigas (Bruma cree que cuida el clima), el vuelo del Cardenal, el faro, la vuelta de Almada, la fábrica de Minas y la caída de Díaz. Después ofrece revisar la PokeDex.
 
 ## Misiones de edificios tomados por el PP
 
@@ -148,13 +148,15 @@ Cada vez que el jugador vuelve al laboratorio, Tabárez comenta lo último que p
 |---|---|---|---|---|
 | Depósito de la refinería | Durazno | Capataz Ferreira | Descarga | `refineria_clear` |
 | Parrilla de la Patria Gaucha | Tacuarembó | Capataz Rondeau | Parrillada | `parrilla_clear` |
-| Aduana | Rivera | Inspector Bianchi | Puño Gaucho | `aduana_clear` |
+| Aduana | Rivera | Inspector Bianchi (al vencerlo vuelve el Administrador Núñez) | Puño Gaucho | `aduana_clear` |
 | Radio | Salto | Locutora Cáceres (en la dirección; vuelve el Director Etchebarne) | Psíquico | `radio_clear` |
 | Muelle | Paysandú | Contramaestre Vidal | Bomba Lodo | `muelle_clear` (abre `open_paysandu`) |
 
 Los reclutas desaparecen al ser vencidos y entonces aparece el jefe. Cada jefe suelta además un objeto equipable.
 
 **Radio de Salto** (`radio.ts`, cuatro plantas con tema `radio`): recepción y discoteca; los estudios, donde cada puerta acolchada queda cerrada mientras su luz de «al aire» está prendida y las consolas de los dos controles pasan el aire de un estudio a otro (la del control 1 cambia los estudios B y C, la del control 2, detrás del estudio B, libera el estudio A con la escalera); la redacción con el rack del transmisor, donde el último recluta cuida la puerta de la dirección y al perder entrega la **Llave de la dirección** (`llave_radio`); y la dirección, donde la Locutora Cáceres espera desde el principio sentada en el escritorio. Al vencerla vuelve el **Director Etchebarne** (director de la radio, personaje ficticio, look `director_radio`), recibe su llave y entrega la MT; desde entonces los reclutas ya no están y vuelven los trabajadores (recepcionista, programador, operador, locutora, productor, periodista y técnico) y las puertas de los estudios quedan abiertas.
+
+**Aduana de Rivera** (`aduana.ts`, dos plantas con tema `aduana`): es un paso de frontera, no una oficina. En el hall esperan la fila con sus postes y cinta, un camionero y una pasajera. Tres carriles con casillas cruzan hacia el área de inspección; cada carril tiene un **escáner**: si está encendido (rojo) y el jugador lo cruza hacia adentro, suena la alarma y los reclutas lo devuelven al hall; hacia afuera siempre se puede salir. Al principio solo el carril 1 está libre y lleva a la sala de **monitoreo**, donde dos **paneles** cambian los escáneres (uno alterna los carriles 1 y 2, el otro los carriles 1 y 3). Detrás de los carriles están la sala de **equipaje** (máquina de rayos X) y el **depósito de decomisos** (estanterías y pallets), con la escalera a la **jefatura**: archivo y despacho del administrador, donde espera Bianchi. Al vencerlo vuelve el **Administrador Núñez** (personaje ficticio), entrega la MT y la aduana se llena de aduaneros: los escáneres quedan abiertos.
 
 ## Medidor de Niebla (PP_PLANTS)
 

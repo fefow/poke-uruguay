@@ -1023,7 +1023,7 @@ test('gimnasios: cada uno tiene su mecanismo, se resuelve de punta a punta y no 
   const { TILE_INFO } = await import('../src/gfx/tiles.ts');
   const { solveLevers, solvePushes, plowPaths } = await import('../src/data/gym-puzzles.ts');
   const solid = (c) => !!TILE_INFO[c]?.solid;
-  const gyms = Object.entries(MAPS).filter(([id, m]) => m.puzzle && !id.startsWith('radio_'));
+  const gyms = Object.entries(MAPS).filter(([id, m]) => m.puzzle && !/^(radio|aduana|torre)_/.test(id));
   assert.equal(gyms.length, 10, 'OSE, UTE, Quiroga, ANCAP, INAVI, Defensa, MGAP, Lavalleja, Boiso y Colonización');
   for (const [id, m] of gyms) {
     const pz = m.puzzle;
@@ -1482,4 +1482,93 @@ test('rutas con manifestación o paso bloqueado no se pueden rodear sin resolver
     checked++;
   }
   assert.ok(checked >= 4, `se verificaron ${checked} rutas con palancas/manifestación`);
+});
+
+test('Torre de Niebla: está en Artigas (no en Rivera), tiene cuatro plantas y la sala de difusores se despeja cerrando sus válvulas', async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const { TILE_INFO } = await import('../src/gfx/tiles.ts');
+  const { solveLevers } = await import('../src/data/gym-puzzles.ts');
+  const doors = (id) => (MAPS[id].doors ?? []).map((d) => (typeof d === 'string' ? d : d.to));
+  assert.ok(doors('artigas').includes('torre_1'), 'la puerta de la torre está en Artigas');
+  assert.ok(!doors('rivera').includes('torre_1'), 'Rivera ya no tiene la torre');
+  assert.ok(doors('rivera').includes('aduana_riv') && doors('rivera').includes('gym_riv'));
+  assert.ok(MAPS.artigas.signs.some((t) => t.startsWith('TORRE DE NIEBLA')) && !MAPS.rivera.signs.some((t) => t.includes('TORRE')));
+  const hop = (a, b) => assert.ok((MAPS[a].warps ?? []).some((w) => w.to === b) || MAPS[a].exitTo?.map === b, `${a} -> ${b}`);
+  for (const [a, b] of [['torre_1', 'torre_2'], ['torre_2', 'torre_3'], ['torre_3', 'torre_4']]) { hop(a, b); hop(b, a); }
+  for (const id of ['torre_1', 'torre_2', 'torre_3', 'torre_4']) assert.equal(MAPS[id].theme, 'torre');
+  // la sala de difusores: sin cerrar los tres difusores la cortina tapa la escalera
+  const m = MAPS.torre_2;
+  const solid = (c) => !!TILE_INFO[c]?.solid;
+  const last = m.tiles.length - 1;
+  const sim = { tiles: m.tiles, blocked: new Set(), solid, puzzle: m.puzzle, start: [m.tiles[last].indexOf('m'), last - 1] };
+  const r = solveLevers(sim);
+  assert.ok(r.solved && !r.softLock && r.steps >= 40, `se llega a la escalera (${r.steps} pasos)`);
+  assert.ok(!solveLevers({ ...sim, puzzle: { ...m.puzzle, levers: m.puzzle.levers.slice(0, 2) } }).solved, 'con un difusor soplando la cortina sigue');
+  assert.ok(m.fogRoom && m.puzzle.keep, 'las válvulas quedan cerradas (flags de historia)');
+  // al volver de arriba se llega a la escalera de la sala, que da al nicho: con las válvulas guardadas la cortina ya no está
+  assert.ok(m.puzzle.gates[0].allLevers.every((id) => m.puzzle.levers.some((l) => l.id === id)));
+  // Bruma espera en la cima y al vencerla la baliza se apaga
+  const bruma = MAPS.torre_4.npcs.find((n) => n.script === 'bruma2');
+  assert.ok(bruma.cond({}) && !bruma.cond({ torre_clear: true }));
+  assert.ok(MAPS.torre_4.flagTiles.length === 2 && MAPS.torre_4.tiles.join('').includes('Ⴏ'));
+  for (const id of ['torre_1', 'torre_2', 'torre_3']) assert.ok(MAPS[id].npcs.filter((n) => n.trainer).every((n) => !n.cond({ torre_clear: true })), `${id}: los reclutas se van`);
+});
+
+test('Aduana de Rivera: control de frontera con carriles y escáneres, depósito de decomisos y jefatura', async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const { TILE_INFO } = await import('../src/gfx/tiles.ts');
+  const { applyPuzzle } = await import('../src/data/gym-puzzles.ts');
+  const { EVENTS } = await import('../src/data/story.ts');
+  const { SCANNER_ON } = await import('../src/data/aduana.ts');
+  const hop = (a, b) => assert.ok((MAPS[a].warps ?? []).some((w) => w.to === b) || MAPS[a].exitTo?.map === b, `${a} -> ${b}`);
+  hop('aduana_riv', 'aduana_riv2'); hop('aduana_riv2', 'aduana_riv');
+  const m = MAPS.aduana_riv;
+  assert.equal(m.theme, 'aduana');
+  // ya no es la misma sala que la torre: piezas propias en cada una
+  const own = (id, chars) => [...chars].filter((c) => MAPS[id].tiles.join('').includes(c)).length;
+  assert.ok(own('aduana_riv', 'ႠႡႢႣႤႦႧႨႩ') >= 7 && own('torre_1', 'ႠႡႢႣႤႦႧႨ') === 0, 'la aduana tiene carriles, escáneres, rayos X y depósito');
+  assert.ok(own('torre_2', 'ႪႫႬႭ') >= 3 && own('aduana_riv', 'ႪႫႬႭ') === 0, 'la torre tiene difusores, cortina y tanques');
+  assert.notDeepEqual(MAPS.aduana_riv.tiles, MAPS.torre_1.tiles);
+  // recorrido: un pórtico en rojo no deja entrar (devuelve a la fila), salir siempre se puede
+  const solid = (c) => !!TILE_INFO[c]?.solid;
+  const pz = m.puzzle;
+  const last = m.tiles.length - 1;
+  const start = [m.tiles[last].indexOf('m'), last - 1];
+  const solve = (levers) => {
+    const tilesFor = (mask) => { const t = [...m.tiles]; applyPuzzle(t, { ...pz, levers }, { on: new Set(levers.filter((_, i) => mask & (1 << i)).map((l) => l.id)), steps: 0, beaten: () => false }); return t; };
+    const seen = new Set([`${start}|0`]);
+    const q = [[...start, 0]];
+    while (q.length) {
+      const [x, y, mask] = q.shift();
+      if (x === pz.goal[0] && y === pz.goal[1]) return true;
+      const t = tilesFor(mask);
+      for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) {
+        const nx = x + dx, ny = y + dy, c = t[ny]?.[nx];
+        const li = levers.findIndex((l) => l.x === nx && l.y === ny);
+        if (li >= 0) { const k = `${x},${y}|${mask ^ (1 << li)}`; if (!seen.has(k)) { seen.add(k); q.push([x, y, mask ^ (1 << li)]); } continue; }
+        if (c == null || solid(c) || (c === SCANNER_ON && dy < 0)) continue;
+        const k = `${nx},${ny}|${mask}`;
+        if (!seen.has(k)) { seen.add(k); q.push([nx, ny, mask]); }
+      }
+    }
+    return false;
+  };
+  assert.ok(solve(pz.levers), 'con los paneles se llega a la escalera del depósito');
+  assert.ok(!solve([]), 'sin tocar los paneles el carril del depósito sigue en rojo');
+  assert.ok(!TILE_INFO[SCANNER_ON].solid && m.alarm && !solid(m.tiles[m.alarm.y][4]), 'la alarma devuelve a una fila caminable');
+  // el inspector espera en el despacho y después vuelve el administrador
+  const office = MAPS.aduana_riv2.npcs;
+  const boss = office.find((n) => n.script === 'event_boss');
+  assert.ok(boss.cond({}) && !boss.cond({ aduana_clear: true }));
+  const owner = office.find((n) => n.script === 'event_owner');
+  assert.equal(EVENTS.aduana.owner, owner.name);
+  for (const id of ['aduana_riv', 'aduana_riv2']) assert.ok(MAPS[id].npcs.filter((n) => n.trainer).every((n) => !n.cond({ aduana_clear: true })), `${id}: los reclutas se van`);
+});
+
+test('guardado: las válvulas de la Torre de Niebla son flags válidas', () => {
+  const s = goodSave();
+  Object.assign(s.flags, { tw_e1: true, tw_e2: true, tw_e3: true });
+  const r = validateSave(s);
+  assert.equal(r.ok, true, r.errors.join(', '));
+  assert.ok(r.data.flags.tw_e3);
 });

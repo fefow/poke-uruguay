@@ -274,6 +274,7 @@ for (const [id, [kind, lines, place]] of Object.entries(NEW)) {
   const gymType = isCity && stop.gym ? GYM_TYPE[stop.gym] : null;
   const doors = [
     ...(id === 'melo' ? ['anima_1'] : []),
+    ...(id === 'artigas' ? ['torre_1'] : []),
     ...(gymType ? [`gym_${id}`] : []),
     ...(isCity ? [`poli_${id}`] : []),
     ...(isCity ? [`shop_${id}`] : []),
@@ -310,13 +311,18 @@ for (const [id, [kind, lines, place]] of Object.entries(NEW)) {
         npc(0, 0, 'gaucho', ['Los camiones de gris pasan de noche con unas máquinas tapadas con lona.', 'Dicen que van a Palmitas. Si vas para allá, andá con cuidado.'], { dir: 'down' }),
       ] : []),
       ...(LOC_FOLK[id] ? locFolk(id, types, lo, hi) : []),
+      ...(id === 'artigas' ? [
+        npc(0, 0, 'oldman', ['La niebla de la Torre nos tiene sin sol desde hace días. Del puente del Cuareim no se ve Quaraí.', 'La policía no puede entrar. Adentro está lleno de gente de gris.'], { dir: 'down', cond: (f) => !f.torre_clear }),
+        npc(0, 0, 'oldman', ['Volvió el sol a Artigas. Desde el puente se ve Quaraí de nuevo.', 'Dicen que la torre la desarman los de la cooperativa, pieza por pieza.'], { dir: 'down', cond: (f) => f.torre_clear }),
+      ] : []),
       ...(id === 'melo' ? [npc(0, 0, 'oldman', ['La torre vieja del Cabildo tiene luces de noche. Dicen que es el Sereno, que sigue de guardia.', 'Nadie se anima a subir.'], { dir: 'down' })] : []),
       ...(isCity && !stop.gym ? [{ x: 0, y: 0, look: GATE_LOOK[id] ?? 'cop', dir: 'right', script: 'town_gate', stop: id, id: `gate_${id}`, cond: (f) => !f[openFlag(id)] && !(id === 'colonia' && f.dex) }] : []),
     ],
   };
   addFolk(m, id, isCity ? 7 : 4);
   ROUTE_OUTDOOR[id] = m as any;
-  retown(m, id, cfg);
+  const plan = retown(m, id, cfg);
+  if (id === 'artigas') signBeside(m, plan, 'torre_1', 'TORRE DE NIEBLA\nPropiedad del Equipo PP. Prohibido el paso.\nDebajo, alguien escribió con tiza: «Devuelvan el sol».');
   if (gymType) {
     const [lo2, hi2] = [Math.max(2, mapBand(id)[1] - 3), mapBand(id)[1] + 1];
     ROUTE_INTERIOR[`gym_${id}`] = room(GYM, {
@@ -336,6 +342,21 @@ for (const [id, [kind, lines, place]] of Object.entries(NEW)) {
   ROUTE_INTERIOR[`casa_${id}`] = room(HOUSE, { name: `Casa en ${stop.name}`, npcs: houseFolk(casaNpc(HOUSE_LOOKS[(i * 5 + 1) % HOUSE_LOOKS.length], isCity && place ? [WORK_AT[id] ?? `Trabajo en ${place}.`, lines[1]] : lines), i % 2 ? HOUSE_LOOKS[(i * 3 + 2) % HOUSE_LOOKS.length] : null, (DEPT_FOLK[stop.dept] ?? FOLK).slice(0, 2)) });
   if (id === 'colonia') ROUTE_INTERIOR.casa_colonia.npcs.push({ x: 7, y: 5, look: 'clerk', dir: 'left', script: 'gift_mapa' });
   if (isCity) ROUTE_INTERIOR[`casa_${id}2`] = room(HOUSE, { name: `Otra casa en ${stop.name}`, npcs: houseFolk(casaNpc(HOUSE_LOOKS[(i * 5 + 4) % HOUSE_LOOKS.length], [lines[1], 'Cuando pasa gente de afuera, se anima el pueblo.']), HOUSE_LOOKS[(i * 5 + 9) % HOUSE_LOOKS.length], (DEPT_FOLK[stop.dept] ?? FOLK).slice(1, 3)) });
+}
+
+/** A sign right beside a building's door (on the first free ground tile next to its facade); texts stay in reading order. */
+function signBeside(m, plan, to: string, text: string) {
+  const d = plan.doorPos.find((p) => p.to === to);
+  if (!d) return;
+  const rows = m.tiles.map((r) => [...r]);
+  const free = (x, y) => rows[y]?.[x] === '.' && !(m.npcs ?? []).some((n) => n.x === x && n.y === y) && !(m.items ?? []).some((it) => it.x === x && it.y === y);
+  const spot = [[3, 0], [-3, 0], [4, 0], [-4, 0]].map(([dx, dy]) => [d.x + dx, d.y + dy]).find(([x, y]) => free(x, y));
+  if (!spot) return;
+  const before = rows.flatMap((r, y) => r.flatMap((c, x) => (c === 'S' ? [[x, y]] : [])));
+  const k = before.filter(([x, y]) => y < spot[1] || (y === spot[1] && x < spot[0])).length;
+  rows[spot[1]][spot[0]] = 'S';
+  m.tiles = rows.map((r) => r.join(''));
+  m.signs = [...m.signs.slice(0, k), text, ...m.signs.slice(k)];
 }
 
 /** Older cities and localities built by hand keep their buildings, people and exits but get a new plan. */

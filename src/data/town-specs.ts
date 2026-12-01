@@ -144,12 +144,12 @@ export const CITY_SPECS = {
       props: [['ƀ', 48, 34], ['ƀ', 50, 35], ['ƀ', 52, 37], ['ƀ', 57, 34], ['ƀ', 59, 37], ['γ', 58, 35], ['γ', 59, 35], ['ƍ', 34, 23], ['ƈ', 20, 29]],
       animals: [{ sp: 'mulitin', n: 3, rect: [46, 32, 16, 9] }],
     },
-    bld: [['poli', 'poli_artigas', [16, 18]], ['shop', 'shop_artigas', [30, 18]], ['house', 'casa_artigas', [24, 34]], ['houseG', 'casa_artigas2', [6, 26]]],
+    bld: [['poli', 'poli_artigas', [16, 18]], ['shop', 'shop_artigas', [30, 18]], ['house', 'casa_artigas', [24, 34]], ['houseG', 'casa_artigas2', [6, 26]], ['torre', 'torre_1', [52, 16]]],
     fill: 14,
   },
   // Rivera: twin plazas on the border with a line of boundary stones down the middle.
   // Rivera (64x42): the dry border runs down the middle (marker posts, 'ρ'); two squares face each other across it, the
-  // customs house stands on the avenue and the Mi Zoo gate and the tower sit in the east barrios.
+  // customs house stands on the avenue and the Mi Zoo gate sits in the east barrios (the Torre de Niebla moved to Artigas).
   rivera: {
     spec: {
       w: 64, h: 42, border: '#', road: 'c', lamps: 14,
@@ -159,7 +159,7 @@ export const CITY_SPECS = {
       scatter: [['Ω', 8, 'road'], ['#', 10, 'away'], ['Ь', 3, 'road']],
       animals: [],
     },
-    bld: [['lucha', 'gym_riv', [12, 14]], ['poli', 'poli_riv', [24, 4]], ['shop', 'shop_riv', [38, 4]], ['houseB', 'casa_riv', [8, 28]], ['aduana', 'aduana_riv', [26, 30]], ['houseG', 'safari_gate', [52, 14]], ['houseO', 'casa_riv2', [54, 28]], ['torre', 'torre_1', [44, 30]]],
+    bld: [['lucha', 'gym_riv', [12, 14]], ['poli', 'poli_riv', [24, 4]], ['shop', 'shop_riv', [38, 4]], ['houseB', 'casa_riv', [8, 28]], ['aduana', 'aduana_riv', [26, 30]], ['houseG', 'safari_gate', [52, 14]], ['houseO', 'casa_riv2', [54, 28]]],
     fill: 14,
   },
   // Tacuarembó: gaucho country: red earth, pine plantations to the west, eucalyptus to the east, parrilla.

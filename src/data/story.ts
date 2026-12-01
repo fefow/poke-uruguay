@@ -119,7 +119,7 @@ export const LEADERS = {
     team: [['capataz', 42], ['grison', 42], ['coatimundi', 43], ['toro', 44], ['capitan', 45]], prize: 5200, badge: 'badge3', badgeName: 'Medalla Rivera', reward: 'alfajor_triple', rewardQty: 3, tm: 'mt_garra_charrua',
     intro: ['Soy Mariela, ministra de Defensa Nacional.', 'Cuido la frontera y entreno acá, en Rivera, con disciplina de cuartel.', 'Mostrame qué sabés hacer.'],
     lose: 'Ganaste con respeto. Eso vale mucho.',
-    after: ['La Medalla Rivera es tuya.', 'La niebla de la Torre sigue ahí, al norte de la plaza. Si querés apagarla, adelante.', 'Seguí hacia Tacuarembó: el ministro de Ganadería te espera.'],
+    after: ['La Medalla Rivera es tuya.', 'Desde que la Torre de Niebla de Artigas dejó de soplar, la frontera se ve otra vez desde el cuartel.', 'Seguí hacia Tacuarembó: el ministro de Ganadería te espera.'],
   },
   quiroga: {
     order: 2, id: 'leader_quiroga', name: 'Horacio Quiroga', cls: 'Escritor', look: 'leader_quiroga', ai: 'smart', items: ['dulce_de_leche'],
@@ -162,7 +162,7 @@ const CONTRIB = {
   correo: 'Tengo cartas de todo el litoral que hablan de una niebla comprada. Que el Correo avise: la próxima torre está cerca del frigorífico.',
   anglo: 'Analicé una muestra de esa niebla: no es vapor, es un compuesto. Las máquinas que lo producen están en el último piso del Anglo: subí.',
   quiroga: 'Escribí un cuento sobre una niebla que se vende. El final marca una represa. Mirá al oeste de la ciudad.',
-  defensa: 'Cerré la frontera para sus camiones. Hasta que apagues la Torre, no pasan más.',
+  defensa: 'Cerré la frontera para sus camiones. Sin la Torre de Artigas tapando el Cuareim, ya no tienen por dónde pasar a escondidas.',
   mgap: 'La niebla ya le mata terneros al ganado de la zona. Esto es una cuestión de campo, no de ciencia.',
   lavalleja: 'Treinta y tres hombres cruzaron un río sin saber si volvían. A vos no te va a frenar una niebla.',
   ose: 'Corté el agua de la bomba que alimenta una de sus máquinas. No va a durar mucho, apurate.',
@@ -220,7 +220,8 @@ const GATE_STORY = {
     open: ['Desde que se fue ese tipo, no falta más alambre.'],
   },
   artigas: {
-    name: 'Minero de la cooperativa',
+    name: 'Minero de la cooperativa', need: 'torre_clear',
+    waiting: ['Con la Torre de Niebla echando humo no se ve ni el camino a Tranqueras. Los camiones se salen de la ruta.', 'La torre es del Equipo PP. Está en el barrio de los cerros, al este de la plaza.', 'Desde que la levantaron, a la cantera le faltan geodas todas las semanas.'],
     intro: ['Un tipo de capa gris se metió en la cantera y se lleva las geodas en bolsas.', 'Dice que las piedras sirven para cargar las máquinas de niebla. Está acá nomás, en la salida.'],
     foe: { name: 'Recluta Olivera', types: ['roca', 'siniestro'], intro: ['¿Otra vez vos? El del alambre de San José, sí. Me mandaron al norte por tu culpa.', 'Estas geodas son del Proyecto Pampero ahora. Andá a buscar las tuyas.'], lose: 'Las piedras pesan demasiado.', after: ['Me llevo lo que pude. El jefe va a estar furioso.', 'Me dijeron que esto era un estudio del clima. Cada vez cargo más bolsas y veo menos ciencia.'] },
     thanks: ['¡Se fue sin las bolsas! La cooperativa te debe una.', 'El camino a Tranqueras queda abierto. Si ves más de esos, avisá.'],
@@ -260,12 +261,12 @@ export const EVENTS = {
     thanks: ['La parrilla de la Patria Gaucha vuelve a abrir. Gracias, {player}.', 'Tomá esta MT: es la receta de mi abuelo, el fuego justo para cada corte.'],
   },
   aduana: {
-    flag: 'aduana_clear', name: 'Inspector Bianchi', mt: 'mt_punio_gaucho', held: 'alpargatas', prize: 3000,
+    flag: 'aduana_clear', name: 'Inspector Bianchi', owner: 'Administrador Núñez', mt: 'mt_punio_gaucho', held: 'alpargatas', prize: 3000,
     team: [['yarara', 44], ['vespertino', 44], ['pombero', 45], ['caudillo', 46]],
-    intro: ['La aduana ahora es del Equipo PP. Todo lo que cruza la frontera pasa por nosotros.', 'Documentos, por favor. Y un combate.'],
+    intro: ['La aduana ahora es del Equipo PP. Lo que cruza la frontera pasa por mis escáneres, y mis escáneres solo dejan pasar lo nuestro.', 'Las máquinas de niebla viajan en cajones de fruta, con planilla de «material de estudio». Nadie las abre.', 'Documentos, por favor. Y un combate.'],
     lose: 'Sin sello no se pasa… y yo perdí el mío.',
-    after: ['Está bien, nos vamos. Que la aduana vuelva a ser pública.'],
-    thanks: ['La aduana de Rivera vuelve a funcionar. Gracias, {player}.', 'Tomá esta MT. La usan los pesadores de la frontera: puro puño y poco papel.'],
+    after: ['Está bien, nos vamos. Que la aduana vuelva a ser pública.', 'Igual los camiones ya cruzaron. Lo que falta, lo trae el puerto.'],
+    thanks: ['La aduana de Rivera vuelve a funcionar. Gracias, {player}. Desde hoy cada cajón se abre, diga lo que diga la planilla.', 'Tomá esta MT. La usan los pesadores de la frontera: puro puño y poco papel.'],
   },
   radio: {
     flag: 'radio_clear', name: 'Locutora Cáceres', mt: 'mt_psiquico', held: 'bombilla_plata', prize: 3300,
@@ -498,7 +499,7 @@ export const SCRIPTS = {
     api.setFlag('ev_garua_intro');
     await api.npcWalkIn('obrero_fab', 6, 3, 10);
     api.npcFaceNpc('obrero_fab', 'garua');
-    await api.say(['¡Jefa! No contestan ni la torre de Rivera ni la Quebrada.', 'Dicen que anda un entrenador apagándolo todo, de a una.'], { name: 'Operario' });
+    await api.say(['¡Jefa! No contestan ni la torre de Artigas ni la Quebrada.', 'Dicen que anda un entrenador apagándolo todo, de a una.'], { name: 'Operario' });
     api.npcFacePlayer('garua');
     await api.say('Ya lo sé. Mirá detrás tuyo.', { name: 'Garúa' });
     api.npcFacePlayer('obrero_fab');
@@ -1013,7 +1014,7 @@ export const SCRIPTS = {
     const res = await api.battle({ id: 'rival_rivera', name: '{rival}', cls: 'Rival', look: 'rival', team, prize: 2000, intro: null, lose: 'Los datos no decían esto.', after: null, ai: 'smart' }, { canLose: true });
     api.setFlag('rival7');
     if (res !== 'win') { api.healParty({ silent: true }); await api.say(['Te lo dije. Ya curé a tus criaturas: no me sirve ganarte con ventaja.'], { name: '{rival}' }); }
-    await api.say(['Está bien. Decís que en Rivera hay una torre que tapa la ciudad de niebla.', 'Si es cierto, alguien usa mis mediciones para algo que no me contó. Voy a verla con mis propios ojos.', 'Y si no es cierto, me debés una disculpa.'], { name: '{rival}' });
+    await api.say(['Está bien. Decís que en Artigas había una torre que tapaba la frontera de niebla, y que la apagaste vos.', 'Si es cierto, alguien usó mis mediciones para algo que no me contó. Voy a ver lo que quedó con mis propios ojos.', 'Y si no es cierto, me debés una disculpa.'], { name: '{rival}' });
     await api.npcWalkOff('rival_rivera');
   },
 
@@ -1142,13 +1143,13 @@ export const SCRIPTS = {
   },
 
   async bruma2(api) {
-    await api.say(['Volvimos a vernos.', 'Después del Anglo juré que no me ganarías otra vez.', 'Esta torre emite la niebla que cubre Rivera. Mientras esté encendida, nadie ve lo que hacemos.'], { name: 'Bruma' });
-    const res = await api.battle({ id: 'bruma2', name: 'Bruma', cls: 'Admin. PP', look: 'bruma', ai: 'smart', team: bossAt('rivera', [['yarara', 42], ['vespertino', 43], ['viudanegra', 43], ['zarigueya', 44], ['zorromonte', 44]]), prize: 5000, lose: 'No… la niebla…', items: ['dulce_de_leche'] });
+    await api.say(['Volvimos a vernos.', 'Después del Anglo juré que no me ganarías otra vez.', 'Esta torre emite la niebla que tapa Artigas y el río Cuareim. Mientras esté encendida, nadie ve lo que cruza la frontera.'], { name: 'Bruma' });
+    const res = await api.battle({ id: 'bruma2', name: 'Bruma', cls: 'Admin. PP', look: 'bruma', ai: 'smart', team: bossAt('artigas', [['yarara', 42], ['vespertino', 43], ['viudanegra', 43], ['zarigueya', 44], ['zorromonte', 44]]), prize: 5000, lose: 'No… la niebla…', items: ['dulce_de_leche'] });
     if (res !== 'win') return;
     api.setFlag('torre_clear');
     await api.flash();
     api.sfx('evolve');
-    await api.say(['La baliza del transmisor parpadea… y se apaga.', 'La niebla de Rivera sube y desaparece.']); // seen in the world itself: only winning the Liga gets a full-screen scene
+    await api.say(['La baliza del transmisor parpadea… y se apaga.', 'Por la ventana, la niebla de Artigas sube y se deshace sobre el Cuareim.']); // seen in the world itself: only winning the Liga gets a full-screen scene
     await api.say(['Perdí… otra vez.', 'Dr. Díaz no se va a quedar en el norte. Dicen que prepara algo grande en Montevideo.', 'Hacé lo que quieras. Brumario espera en la Quebrada de los Cuervos.'], { name: 'Bruma' });
     await api.give('pan_casero', 1);
     await api.npcLeave('bruma2');
@@ -1163,11 +1164,11 @@ export const SCRIPTS = {
     api.sfx('levelup');
     await api.cinematic('represa_on');
     await api.say(['Las compuertas de la represa se abren.', 'En la ciudad, las luces se prenden una por una.']);
-    await api.say(['Perdí. Pero esto es solo una pieza: Dr. Díaz tiene otra torre en Rivera, y mucho más que eso.', 'Yo vuelvo a mi fábrica de Minas. Si querés alcanzarme, tendrás que llegar hasta allá.'], { name: 'Garúa' });
+    await api.say(['Perdí. Pero esto es solo una pieza: Dr. Díaz tiene otra torre en Artigas, y mucho más que eso.', 'Yo vuelvo a mi fábrica de Minas. Si querés alcanzarme, tendrás que llegar hasta allá.'], { name: 'Garúa' });
     await api.give('pan_casero', 1);
     await fogChoice(api, 'fog2', 'Ingeniero', ['Un ingeniero de la Represa se acerca.', 'Estas turbinas también alimentan la red de niebla de media región. Si la cortamos, hay pueblos que pierden la protección contra el granizo.']);
     await api.npcLeave('garua2');
-    await api.say(['Tu celular vibra. Es un mensaje del Maestro Tabárez:', '"Me avisaron que volvió la luz en Salto, {player}. Gracias por cuidar la represa. Seguí hacia el norte: en Rivera hay una torre que no deja respirar la frontera."']);
+    await api.say(['Tu celular vibra. Es un mensaje del Maestro Tabárez:', '"Me avisaron que volvió la luz en Salto, {player}. Gracias por cuidar la represa. Seguí hacia el norte: en Artigas hay una torre que no deja respirar la frontera."']);
   },
 
   async bruma_anglo(api) {
@@ -1197,7 +1198,7 @@ export const SCRIPTS = {
   async sede_f1(api) {
     if (api.flag('ev_sede_1')) return;
     api.playerFaceNpc('sede_bruma');
-    await api.say(['Sabía que llegarías hasta acá. Te estuve esperando.', 'Ya no me importa la lámpara ni la torre de Rivera. Esta noche se termina todo.', 'El Dr. Díaz subió una máquina a la cúpula: la Máquina Pampero. Va a usar el eco del viento de tu compañero para llamar al Cardenal Azul.', 'Si el Cardenal vuelve y lo encierra, la niebla es nuestra para siempre. No voy a dejar que subas.'], { name: 'Bruma' });
+    await api.say(['Sabía que llegarías hasta acá. Te estuve esperando.', 'Ya no me importa la lámpara ni la torre de Artigas. Esta noche se termina todo.', 'El Dr. Díaz subió una máquina a la cúpula: la Máquina Pampero. Va a usar el eco del viento de tu compañero para llamar al Cardenal Azul.', 'Si el Cardenal vuelve y lo encierra, la niebla es nuestra para siempre. No voy a dejar que subas.'], { name: 'Bruma' });
     const res = await api.battle({ id: 'bruma3', name: 'Bruma', cls: 'Admin. PP', look: 'bruma', ai: 'smart', team: bossAt('montevideo', [['yarara', 46], ['vespertino', 47], ['viudanegra', 48], ['zarigueya', 48], ['buho', 49]], -2), prize: 6000, lose: 'No… otra vez…', items: ['dulce_de_leche'] });
     if (res !== 'win') return;
     api.setFlag('ev_sede_1');

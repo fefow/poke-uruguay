@@ -952,3 +952,120 @@ def('ԯ', (c) => {
   put(c.parts, sph(0.035, 6, 4), cx + 0.22, 0.42, zf + 0.09, 0xe0b040, 0);
   put(c.parts, box(0.7, 0.016, 0.3), cx, 0.008, zf + 0.17, 0xa8303a, 0.02); // felpudo rojo
 });
+
+// ---------------------------------------------------------------- Aduana de Rivera
+const ADU_GRAY = 0x9aa2ac, ADU_DARK = 0x3a4048, ADU_BLUE = 0x2a5a9a;
+// Pórtico escáner de un carril: dos columnas, el dintel y la luz (roja: suena la alarma al pasar hacia adentro).
+def('ႠႡ', (c) => {
+  const on = c.ch(c.x, c.y) === 'Ⴀ';
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  for (const s of [-1, 1]) {
+    put(c.parts, box(0.14, 1.0, 0.34), cx + s * 0.42, 0.5, cz, ADU_GRAY, 0.03, s);
+    put(c.parts, box(0.04, 0.8, 0.3), cx + s * 0.35, 0.5, cz, 0x5a626c, 0.02, s);
+  }
+  put(c.parts, box(0.98, 0.16, 0.36), cx, 1.06, cz, ADU_DARK, 0.03, c.x);
+  put(c.glow, box(0.3, 0.07, 0.04), cx, 1.06, cz + 0.19, on ? 0xff3a2a : 0x3ae07a, 0);
+  put(c.parts, box(0.8, 0.012, 0.12), cx, 0.006, cz + 0.42, 0xf2c02a, 0); // línea de espera
+});
+// Máquina de rayos X: el cuerpo con el túnel, las cortinas, la cinta que sale y el monitor.
+def('Ⴂ', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  put(c.parts, box(0.9, 0.7, 0.7), cx, 0.45, cz - 0.05, 0xc8ccd4, 0.03, c.x);
+  put(c.parts, box(0.6, 0.36, 0.02), cx, 0.42, cz + 0.31, 0x14141a, 0);
+  for (let i = 0; i < 4; i++) put(c.parts, box(0.12, 0.32, 0.01), cx - 0.21 + i * 0.14, 0.42, cz + 0.325, 0x3a3a44, 0.02, i);
+  put(c.parts, box(0.9, 0.08, 0.3), cx, 0.28, cz + 0.42, 0x3a3e48, 0.02); // cinta (quieta)
+  put(c.parts, box(0.3, 0.24, 0.06), cx + 0.25, 0.95, cz - 0.1, ADU_DARK, 0.02);
+  put(c.glow, box(0.24, 0.16, 0.01), cx + 0.25, 0.95, cz - 0.065, 0x4a8ad8, 0);
+});
+// Postes con cinta de la fila: postes cromados en las puntas y la cinta roja colgando entre ellos.
+def('Ⴃ', (c) => {
+  const { x0, x1, w, e, cx, len } = span(c, 'Ⴃ', 0.12);
+  const cz = c.y + 0.5;
+  for (const [px_, on] of [[x0, !w], [x1, !e], [c.x + 0.5, true]] as const) {
+    if (!on) continue;
+    put(c.parts, cyl(0.025, 0.025, 0.58, 6), px_, 0.29, cz, 0xd8dce4, 0.02);
+    put(c.parts, cyl(0.1, 0.1, 0.03, 8), px_, 0.015, cz, 0x5a606c, 0.02);
+  }
+  put(c.parts, box(len, 0.04, 0.015), cx, 0.52, cz, 0xc8302a, 0.02, c.x);
+});
+// Panel de monitoreo: escritorio con dos pantallas (rojas con el escáner prendido, verdes apagado) y la perilla.
+def('ႤႥ', (c) => {
+  const on = c.ch(c.x, c.y) === 'Ⴅ';
+  const cx = c.x + 0.5, cz = c.y + 0.45;
+  put(c.parts, box(0.92, 0.5, 0.6), cx, 0.25, cz, 0x4a5260, 0.03, c.x);
+  put(c.parts, box(0.94, 0.04, 0.62), cx, 0.52, cz, 0x6a7480, 0.02);
+  for (const s of [-1, 1]) {
+    put(c.parts, box(0.36, 0.28, 0.05), cx + s * 0.22, 0.74, cz - 0.12, ADU_DARK, 0.02, s);
+    put(c.glow, box(0.3, 0.22, 0.01), cx + s * 0.22, 0.74, cz - 0.09, on ? 0x3ae07a : 0xff3a2a, 0);
+  }
+  put(c.glow, cyl(0.05, 0.05, 0.03, 8), cx + 0.3, 0.55, cz + 0.18, on ? 0x3ae07a : 0xff3a2a, 0);
+});
+// Cabina de control: mostrador de madera, franja azul y el vidrio arriba (en fila, se unen).
+def('Ⴆ', (c) => {
+  const { cx, len } = span(c, 'Ⴆ', 0.04);
+  const cz = c.y + 0.5;
+  put(c.parts, box(len, 0.5, 0.5), cx, 0.25, cz, 0xa8784e, 0.04, c.x);
+  put(c.parts, box(len, 0.06, 0.52), cx, 0.5, cz, ADU_BLUE, 0.02);
+  put(c.parts, box(len, 0.4, 0.03), cx, 0.74, cz - 0.1, 0xb8e2f6, 0.02, c.y);
+  put(c.parts, box(len, 0.03, 0.06), cx, 0.95, cz - 0.1, 0x5a626c, 0.02);
+  put(c.parts, box(0.08, 0.06, 0.08), cx - 0.2, 0.56, cz + 0.1, 0xc83a3a, 0); // sello
+});
+// Estante de decomisos: estructura metálica con cajas, botellas y una cubierta.
+def('Ⴇ', (c) => {
+  const { cx, len, x0, x1, w, e } = span(c, 'Ⴇ', 0.05);
+  const cz = c.y + 0.5;
+  for (const [lx, on] of [[x0 + 0.03, !w], [x1 - 0.03, !e]] as const) if (on) for (const lz of [cz - 0.28, cz + 0.28]) put(c.parts, box(0.04, 1.1, 0.04), lx, 0.55, lz, ADU_DARK, 0.02);
+  for (const y of [0.08, 0.5, 0.92]) put(c.parts, box(len, 0.04, 0.6), cx, y, cz, 0x6a7078, 0.03, c.x);
+  put(c.parts, box(0.34, 0.3, 0.4), c.x + 0.3, 0.25, cz, 0xc8904a, 0.05, c.y);
+  put(c.parts, cyl(0.16, 0.16, 0.12, 10).rotateX(Math.PI / 2), c.x + 0.72, 0.27, cz, 0x1e1e24, 0.03);
+  for (let i = 0; i < 3; i++) put(c.parts, cyl(0.035, 0.035, 0.24, 6), c.x + 0.25 + i * 0.12, 0.64, cz, 0x3a8a4a, 0.04, i);
+  put(c.parts, box(0.3, 0.2, 0.3), c.x + 0.72, 0.62, cz, 0xe8e0c8, 0.03);
+});
+// Pallet de decomisos: tarima, cajas envueltas en film y la cinta roja.
+def('Ⴈ', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5, ry = (rnd(c.x, c.y) - 0.5) * 0.2;
+  put(c.parts, box(0.86, 0.1, 0.8), cx, 0.05, cz, 0x8a5a2e, 0.05, c.x, ry);
+  put(c.parts, box(0.8, 0.56, 0.74), cx, 0.38, cz, 0xc8904a, 0.06, c.y, ry);
+  put(c.parts, box(0.82, 0.08, 0.76), cx, 0.42, cz, 0xc8302a, 0.02, 0, ry);
+  put(c.parts, box(0.81, 0.02, 0.75), cx, 0.67, cz, 0xe8eef4, 0.02, 1, ry);
+});
+
+// ---------------------------------------------------------------- Torre de Niebla
+const FOG_WHITE = 0xe8eef4, TW_STEEL = 0x6a707c, PP_VIOLET = 0x5a3e8a;
+// Difusor: caño que sale del piso, la boquilla en T y la válvula; soplando, las bocanadas de niebla encima.
+def('ႪႫ', (c) => {
+  const on = c.ch(c.x, c.y) === 'Ⴊ';
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  put(c.parts, cyl(0.11, 0.13, 0.62, 8), cx, 0.31, cz, 0x8a929c, 0.03, c.x);
+  put(c.parts, cyl(0.07, 0.07, 0.6, 8).rotateZ(Math.PI / 2), cx, 0.66, cz, TW_STEEL, 0.03);
+  for (const s of [-1, 1]) put(c.parts, cyl(0.1, 0.06, 0.1, 8).rotateZ(Math.PI / 2), cx + s * 0.32, 0.66, cz, 0x4a5260, 0.02, s);
+  put(c.parts, new THREE.TorusGeometry(0.11, 0.025, 5, 10), cx, 0.38, cz + 0.16, on ? 0xe83a2a : 0x3ac86a, 0.02);
+  if (on) for (let i = 0; i < 4; i++) put(c.parts, sph(0.16 + rnd(c.x, c.y, i) * 0.1, 7, 5), cx + (rnd(c.x, c.y, i + 5) - 0.5) * 0.7, 0.85 + i * 0.16, cz + (rnd(c.x, c.y, i + 9) - 0.5) * 0.4, FOG_WHITE, 0.04, i);
+});
+// Cortina de niebla espesa: un banco de bocanadas blancas que llena el casillero hasta arriba.
+def('Ⴌ', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  for (let i = 0; i < 7; i++) {
+    const r = 0.26 + rnd(c.x, c.y, i) * 0.16;
+    put(c.parts, sph(r, 7, 5), cx + (rnd(c.x, c.y, i + 3) - 0.5) * 0.6, 0.2 + i * 0.17, cz + (rnd(c.x, c.y, i + 7) - 0.5) * 0.5, i % 2 ? FOG_WHITE : 0xd4d9e1, 0.05, i);
+  }
+});
+// Tanque de niebla: cilindro alto con zunchos, la franja violeta del PP y el manómetro.
+def('Ⴍ', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  put(c.parts, cyl(0.38, 0.38, 1.15, 12), cx, 0.6, cz, 0x8a96a4, 0.03, c.x);
+  put(c.parts, sph(0.38, 12, 6).scale(1, 0.4, 1), cx, 1.18, cz, 0x9aa6b4, 0.03);
+  put(c.parts, cyl(0.39, 0.39, 0.12, 12), cx, 0.85, cz, PP_VIOLET, 0.02);
+  for (const y of [0.25, 0.55]) put(c.parts, cyl(0.39, 0.39, 0.03, 12), cx, y, cz, 0x4a5260, 0.02);
+  put(c.parts, cyl(0.08, 0.08, 0.03, 10).rotateX(Math.PI / 2), cx, 0.45, cz + 0.39, 0xf4f4f0, 0);
+});
+// Núcleo del transmisor: gabinete con bobinas de cobre, cables y la baliza arriba (roja mientras emite).
+def('ႯႰ', (c) => {
+  const on = c.ch(c.x, c.y) === 'Ⴏ';
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  put(c.parts, box(0.84, 0.9, 0.7), cx, 0.45, cz, 0x2a2e38, 0.03, c.x);
+  for (let i = 0; i < 4; i++) put(c.parts, new THREE.TorusGeometry(0.2, 0.035, 5, 12).rotateX(Math.PI / 2), cx, 0.98 + i * 0.09, cz, 0xc88a3a, 0.03, i);
+  put(c.parts, cyl(0.03, 0.03, 0.7, 5), cx, 1.3, cz, 0x8a929c, 0.02);
+  put(on ? c.glow : c.parts, sph(0.08), cx, 1.68, cz, on ? 0xff3a2a : 0x5a5e66, 0);
+  put(c.parts, box(0.86, 0.05, 0.72), cx, 0.06, cz, PP_VIOLET, 0.02);
+});
