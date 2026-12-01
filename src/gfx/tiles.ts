@@ -89,6 +89,23 @@ export const TILE_INFO = {
   'Ⴇ': { name: 'estante de decomisos', solid: true },
   'Ⴈ': { name: 'pallet de decomisos', solid: true },
   'Ⴉ': { name: 'pared con el escudo de la aduana', solid: true },
+  // Mi Zoo (Rivera): la entrada del parque (quincho de paja, troncos, cartel, ventanilla) y la boletería por dentro (tema zoo)
+  'Ꭰ': { name: 'techo zoo de paja', solid: true },
+  'Ꭱ': { name: 'techo zoo con emblema', solid: true },
+  'Ꭲ': { name: 'fachada zoo de troncos', solid: true },
+  'Ꭳ': { name: 'fachada zoo con cartel (izquierda)', solid: true },
+  'Ꭴ': { name: 'fachada zoo con cartel (centro)', solid: true },
+  'Ꭵ': { name: 'fachada zoo con cartel (derecha)', solid: true },
+  'Ꭶ': { name: 'fachada zoo con mural', solid: true },
+  'Ꭷ': { name: 'fachada zoo con ventanilla de boletería', solid: true },
+  'Ꭸ': { name: 'muro con el mapa del parque (izquierda)', solid: true },
+  'Ꭹ': { name: 'muro con el mapa del parque (derecha)', solid: true },
+  'Ꭺ': { name: 'muro con afiche de fauna', solid: true },
+  'Ꭻ': { name: 'muro con portón al parque', solid: true },
+  'Ꭼ': { name: 'molinete', solid: true },
+  'Ꭽ': { name: 'barra de los molinetes', solid: true },
+  'Ꭾ': { name: 'ventanilla de la boletería', solid: true },
+  'Ꭿ': { name: 'exhibidor de folletos', solid: true },
   // Torre de Niebla (tema torre): difusores, cortina de niebla, tanques, caños y el núcleo del transmisor
   'Ⴊ': { name: 'difusor de niebla (soplando)', solid: true, anim: true },
   'Ⴋ': { name: 'difusor de niebla (cerrado)', solid: true },
@@ -2652,6 +2669,151 @@ DRAW['ϭ'] = (g, r) => {
     px(g, 1, 1, '#f4f4f0', 6, 4); for (let y = 1; y < 5; y += 2) px(g, 1, y, '#4a8ad8', 6, 1); px(g, 1, 1, '#f4f4f0', 2, 2); px(g, 1, 1, '#f2c02a', 1, 1);
     px(g, 9, 1, '#2a9a4a', 6, 4); px(g, 11, 2, '#f2c02a', 2, 2); px(g, 12, 2, '#2a5a9a', 1, 1);
     px(g, 5, 5, OUTLINE, 6, 6); px(g, 6, 6, '#2a5a9a', 4, 4); px(g, 7, 7, '#f2c02a', 2, 2);
+  };
+}
+
+// Mi Zoo (Rivera). Afuera, la entrada del parque: quincho de paja con el emblema del ñandú, paredes de troncos con
+// enredadera, el cartel «MI ZOO» de madera pintada, un mural de fauna y la ventanilla de la boletería. Adentro (tema
+// «zoo»): piso de baldosas de barro, paredes de madera con zócalo verde, el mapa del parque, afiches, el portón que da
+// al parque, los molinetes con su barra, la ventanilla de venta de entradas y el exhibidor de folletos.
+{
+  const STRAW = ['#f8dc84', '#e0b04a', '#b8862e', '#7a5418'];
+  const thatch = (g) => {
+    const [li, ba, mi, dk] = STRAW;
+    px(g, 0, 0, ba, T, T);
+    for (let y = 0; y < T; y += 4) {
+      px(g, 0, y + 3, dk, T, 1);
+      for (let x = (y / 4) % 2 ? 1 : 3; x < T; x += 4) { px(g, x, y, li, 1, 2); px(g, x + 1, y + 1, mi, 1, 2); }
+    }
+    px(g, 0, 0, li, T, 1);
+  };
+  const logs = (g) => {
+    px(g, 0, 0, '#8a5630', T, T);
+    for (let y = 0; y < T; y += 4) { px(g, 0, y, '#b07846', T, 1); px(g, 0, y + 3, '#5a361c', T, 1); px(g, (y * 5) % 13, y + 1, '#6a4024', 2, 1); }
+  };
+  const ivy = (g, x0: number) => { for (const [x, y] of [[0, 1], [1, 3], [0, 5], [2, 6], [1, 8]]) { px(g, x0 + x, y, '#2f8a3a', 2, 2); px(g, x0 + x, y, '#5ac85a', 1, 1); } };
+  DRAW['Ꭰ'] = thatch;
+  // Emblema: un escudo redondo de madera con la cabeza del ñandú.
+  DRAW['Ꭱ'] = (g) => {
+    thatch(g);
+    blob(g, 8, 8, 7.4, 7.4, OUTLINE); blob(g, 8, 8, 6.3, 6.3, '#2f7a3a'); blob(g, 8, 8, 5, 5, '#f4ecd0');
+    px(g, 7, 4, '#6a5a4a', 2, 7); px(g, 8, 3, '#6a5a4a', 3, 2); px(g, 11, 4, '#e8a02a', 2, 1); px(g, 9, 3, '#111', 1, 1);
+    px(g, 5, 10, '#6a5a4a', 6, 2); px(g, 6, 12, '#3a3028', 1, 1); px(g, 9, 12, '#3a3028', 1, 1);
+  };
+  DRAW['Ꭲ'] = (g) => { logs(g); ivy(g, 1); ivy(g, 12); px(g, 0, 12, STONE, T, 4); px(g, 0, 12, STONE_LI, T, 1); px(g, 0, 15, STONE_DK, T, 1); };
+  // Cartel «MI ZOO» en tres piezas: tabla verde con letras amarillas y un borde de troncos.
+  const FONT: Record<string, string[]> = {
+    M: ['1.1', '111', '111', '1.1', '1.1'], I: ['111', '.1.', '.1.', '.1.', '111'], Z: ['111', '..1', '.1.', '1..', '111'], O: ['111', '1.1', '1.1', '1.1', '111'],
+  };
+  const sign = (part: number) => (g) => {
+    logs(g);
+    g.save(); g.translate(-part * T, 0);
+    px(g, 1, 2, OUTLINE, 46, 11); px(g, 2, 3, '#2f7a3a', 44, 9); px(g, 2, 3, '#4a9a4a', 44, 1); px(g, 2, 11, '#1f5a28', 44, 1);
+    let x = 6;
+    for (const ch of 'MI ZOO') {
+      if (ch === ' ') { x += 3; continue; }
+      FONT[ch].forEach((row, y) => [...row].forEach((b, dx) => { if (b === '1') { px(g, x + dx * 2, 5 + y, '#1f4a1c', 2, 1); px(g, x + dx * 2, 4 + y, '#ffd84a', 2, 1); } }));
+      x += 7;
+    }
+    g.restore();
+    px(g, 0, 13, STONE, T, 3); px(g, 0, 13, STONE_LI, T, 1); px(g, 0, 15, STONE_DK, T, 1);
+  };
+  DRAW['Ꭳ'] = sign(0); DRAW['Ꭴ'] = sign(1); DRAW['Ꭵ'] = sign(2);
+  // Mural: un carpincho y unas hojas pintados sobre los troncos.
+  DRAW['Ꭶ'] = (g) => {
+    logs(g);
+    px(g, 1, 1, '#f4ecd0', 14, 10); px(g, 1, 1, '#ffffff', 14, 1);
+    blob(g, 4, 3, 2, 1.5, '#5ac85a'); blob(g, 12, 2.5, 2, 1.5, '#3a9a44'); px(g, 1, 9, '#7ac860', 14, 2);
+    blob(g, 8, 7, 4.2, 2.6, '#8a5a30'); px(g, 11, 5, '#8a5a30', 3, 3); px(g, 13, 5, '#111', 1, 1); px(g, 5, 9, '#5a3a1c', 1, 2); px(g, 10, 9, '#5a3a1c', 1, 2);
+    px(g, 0, 11, '#5a361c', T, 1);
+    px(g, 0, 12, STONE, T, 4); px(g, 0, 12, STONE_LI, T, 1); px(g, 0, 15, STONE_DK, T, 1);
+  };
+  // Ventanilla de la boletería: marco verde, vidrio con la rejilla para hablar, el repisa de madera y el cartelito.
+  DRAW['Ꭷ'] = (g) => {
+    logs(g);
+    px(g, 2, 0, OUTLINE, 12, 3); px(g, 3, 1, '#ffd84a', 10, 1); px(g, 5, 1, '#2f7a3a', 1, 1); px(g, 7, 1, '#2f7a3a', 2, 1); px(g, 10, 1, '#2f7a3a', 1, 1);
+    px(g, 2, 3, OUTLINE, 12, 9); px(g, 3, 4, '#2f7a3a', 10, 7); px(g, 4, 5, '#a8d8f0', 8, 5); px(g, 4, 5, '#e0f4ff', 8, 1);
+    blob(g, 8, 8, 1.6, 1.6, '#5a6a78'); px(g, 7, 8, '#a8b4c0', 2, 1);
+    px(g, 1, 11, '#c8966a', 14, 2); px(g, 1, 11, '#e0b480', 14, 1);
+    px(g, 0, 13, STONE, T, 3); px(g, 0, 13, STONE_LI, T, 1); px(g, 0, 15, STONE_DK, T, 1);
+  };
+
+  // --- adentro
+  const floor = (g, r?) => {
+    px(g, 0, 0, '#d89a6a', T, T);
+    px(g, 0, 7, '#b8784a', T, 1); px(g, 0, 15, '#b8784a', T, 1); px(g, 7, 0, '#b8784a', 1, 7); px(g, 15, 8, '#b8784a', 1, 7);
+    px(g, 1, 1, '#e8b080', 5, 1); px(g, 9, 9, '#e8b080', 5, 1);
+    if (r) for (let i = 0; i < 3; i++) px(g, r.int(0, 15), r.int(0, 15), '#c8885a', 1, 1);
+  };
+  const wall = (g) => {
+    px(g, 0, 0, '#b07846', T, 11);
+    for (let x = 0; x < T; x += 4) { px(g, x, 0, '#c8905a', 1, 11); px(g, x + 3, 0, '#8a5630', 1, 11); }
+    px(g, 0, 0, '#d8a870', T, 1);
+    px(g, 0, 11, '#2f7a3a', T, 4); px(g, 0, 11, '#4a9a4a', T, 1); px(g, 0, 15, '#1f4a24', T, 1);
+  };
+  const Z: any = (THEMES as any).zoo = roomTheme({}, (g) => floor(g), wall);
+  Z.i = floor; Z.Y = floor; Z.x = wall;
+  Z.X = (g) => { wall(g); px(g, 2, 1, '#5a361c', 12, 9); px(g, 3, 2, '#9ad0ec', 10, 7); px(g, 3, 2, '#d4eefa', 10, 1); blob(g, 5, 7, 2.2, 1.4, '#5ac85a'); blob(g, 11, 6.5, 2.4, 1.8, '#3a9a44'); px(g, 8, 2, '#5a361c', 1, 7); };
+  // sendero de pasto sintético que lleva a los molinetes
+  Z.A = (g) => { floor(g); px(g, 0, 0, '#4a9a4a', T, T); for (let i = 0; i < 12; i++) px(g, (i * 7) % 16, (i * 5) % 16, i % 2 ? '#6ac060' : '#3a8a3a', 1, 2); };
+  Z.m = (g) => { floor(g); px(g, 1, 3, '#1f4a24', 14, 10); px(g, 2, 4, '#2f7a3a', 12, 8); px(g, 6, 6, '#f4ecd0', 4, 4); px(g, 7, 7, '#8a5a30', 2, 2); };
+  // Mapa del parque en dos piezas: los cuatro sectores con su color y el «usted está aquí».
+  const map = (part: number) => (g) => {
+    wall(g);
+    g.save(); g.translate(-part * T, 0);
+    px(g, 2, 1, OUTLINE, 28, 11); px(g, 3, 2, '#f4ecd0', 26, 9);
+    px(g, 4, 3, '#2f7a3a', 11, 3); px(g, 17, 3, '#a89a8a', 11, 3); px(g, 4, 7, '#d8c060', 11, 3); px(g, 17, 7, '#5aa8d8', 11, 3);
+    for (const [x, y] of [[6, 4], [9, 3], [12, 5]]) px(g, x, y, '#1f5a28', 2, 1);
+    for (const [x, y] of [[19, 4], [23, 3], [26, 5]]) px(g, x, y, '#7a6a5a', 2, 1);
+    px(g, 20, 8, '#3a7ab0', 5, 1); px(g, 7, 8, '#b89a30', 4, 1);
+    px(g, 15, 2, '#e8d8b0', 2, 9); px(g, 15, 9, '#e0263a', 2, 2);
+    g.restore();
+  };
+  DRAW['Ꭸ'] = map(0); DRAW['Ꭹ'] = map(1);
+  // Afiche de fauna: un yacaré sobre fondo celeste.
+  DRAW['Ꭺ'] = (g) => {
+    wall(g);
+    px(g, 3, 1, OUTLINE, 10, 10); px(g, 4, 2, '#8ac8e8', 8, 8); px(g, 4, 7, '#3a8a4a', 8, 3);
+    px(g, 5, 5, '#5a7a3a', 6, 2); px(g, 10, 5, '#5a7a3a', 2, 1); px(g, 6, 4, '#4a6a2a', 1, 1); px(g, 8, 4, '#4a6a2a', 1, 1); px(g, 10, 4, '#ffd84a', 1, 1);
+  };
+  // Portón al parque: reja verde con el pasto y los árboles del otro lado.
+  DRAW['Ꭻ'] = (g) => {
+    px(g, 0, 0, '#8ac8e8', T, 6); px(g, 0, 6, '#4a9a4a', T, 9); blob(g, 4, 5, 4, 3, '#2f7a3a'); blob(g, 12, 4, 4, 3.5, '#3a8a3a');
+    px(g, 0, 0, '#1f4a24', T, 2);
+    for (let x = 1; x < T; x += 3) px(g, x, 2, '#1f4a24', 1, 13);
+    px(g, 0, 8, '#1f4a24', T, 1); px(g, 0, 15, '#1f4a24', T, 1);
+  };
+  // Molinete: poste de acero con los tres brazos y la lucecita verde.
+  DRAW['Ꭼ'] = (g) => {
+    floorUnder(g);
+    px(g, 3, 14, SHADOW, 10, 2);
+    px(g, 5, 3, OUTLINE, 6, 12); px(g, 6, 4, '#c8d0d8', 4, 10); px(g, 6, 4, '#eef2f6', 1, 10);
+    px(g, 1, 7, OUTLINE, 14, 3); px(g, 2, 8, '#8a96a4', 12, 1);
+    px(g, 7, 1, OUTLINE, 2, 3); px(g, 7, 2, '#3ae07a', 2, 1);
+  };
+  // Barra de los molinetes: baranda de caño que corta el paso (se une con la vecina).
+  DRAW['Ꭽ'] = (g) => {
+    floorUnder(g);
+    px(g, 0, 13, SHADOW, T, 2);
+    px(g, 0, 5, OUTLINE, T, 3); px(g, 0, 6, '#c8d0d8', T, 1);
+    px(g, 0, 10, OUTLINE, T, 2); px(g, 0, 10, '#a8b0bc', T, 1);
+    px(g, 7, 5, OUTLINE, 2, 10); px(g, 7, 6, '#eef2f6', 1, 8);
+  };
+  // Ventanilla de la boletería por dentro: mostrador de madera con el vidrio, la caja y los talonarios de entradas.
+  DRAW['Ꭾ'] = (g) => {
+    floorUnder(g);
+    px(g, 0, 1, OUTLINE, T, 14); px(g, 0, 2, '#a8d8f0', T, 5); px(g, 0, 2, '#e0f4ff', T, 1); px(g, 3, 3, '#ffffff', 1, 3);
+    px(g, 0, 7, '#2f7a3a', T, 2); px(g, 0, 9, '#a8784e', T, 5); px(g, 0, 9, '#c8966a', T, 1);
+    px(g, 2, 10, '#f4ecd0', 3, 2); px(g, 3, 10, '#e0263a', 1, 2); px(g, 10, 10, '#3a3e48', 4, 3); px(g, 11, 10, '#7ab8e0', 2, 1);
+    px(g, 0, 15, '#00000040', T, 1);
+  };
+  // Exhibidor de folletos: estante con folletos de colores.
+  DRAW['Ꭿ'] = (g) => {
+    floorUnder(g);
+    px(g, 3, 15, SHADOW, 10, 1);
+    px(g, 2, 1, OUTLINE, 12, 14); px(g, 3, 2, '#8a5630', 10, 12);
+    const cols = ['#e0263a', '#3a9a44', '#3f86e0', '#f2c02a', '#e88a2a', '#8a5ac8'];
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 2; k++) { const c = cols[r * 2 + k]; px(g, 4 + k * 4, 3 + r * 4, c, 3, 3); px(g, 4 + k * 4, 3 + r * 4, '#ffffff', 3, 1); }
   };
 }
 

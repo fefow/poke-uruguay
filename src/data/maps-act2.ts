@@ -54,7 +54,7 @@ const R30 = route({ seed: 'ruta30', w: 30, h: 14, axis: 'h', from: 6, to: 7, gra
 const RIV = city({
   seed: 'rivera', sa: 6, sb: 15,
   a: [['houseB', 2, 'casa_riv'], ['lucha', 8, 'gym_riv'], ['poli', 17, 'poli_riv'], ['shop', 23, 'shop_riv']],
-  b: [['aduana', 4, 'aduana_riv'], ['houseG', 9, 'safari_gate'], ['houseO', 17, 'casa_riv2']],
+  b: [['aduana', 4, 'aduana_riv'], ['zoo', 9, 'safari_gate'], ['houseO', 17, 'casa_riv2']],
   vroads: [14], decor: { '#': 8, q: 4, f: 10 },
   signs: [[26, 7], [14, 18]],
   exits: { w: 6 },
@@ -101,49 +101,7 @@ const FRB = city({
 const sign = (texts) => (r) => texts.slice(0, r.signs.length);
 
 export const ACT2_OUTDOOR: Record<string, MapDef> = {
-  // Mi Zoo (Rivera): paid time inside a big park full of wild creatures.
-  safari: {
-    name: 'Mi Zoo', music: 'route', bg: 'field', safari: true, fullWild: true,
-    tiles: [
-    '##########################',
-    '#,,,,,,,,,,,==,,,,,,,,,,,#',
-    '#,,,,,,,,,ff==ff,,,,,,,,,#',
-    '#,,,,~~~~,,,==,,,~~~~,,,,#',
-    '#,,,,~~~~,,,==,,,~~~~,,,,#',
-    '#,,,,~~~~,,,==,,,~~~~,,,,#',
-    '#,,,,,,,,,,,==,,,~~~~,,,,#',
-    '#,,#,,,,,,,,==,,,,,,,,#,,#',
-    '#,,#,,#,,,,,==,,,,,#,,#,,#',
-    '#,,,,,,,,,,,==,,,,,,,,,,,#',
-    '#========================#',
-    '#........................#',
-    '#,,,,,,,,,,,==,,,,,,,,,,,#',
-    '#,,,,,,,,#,,==,#,,,,,,,,,#',
-    '#,,,~~~~~#,,==,#,,~~~~,,,#',
-    '#,,,~~~~~,,,==,,,,~~~~,,,#',
-    '#,,,~~~~~,,,==,,,,~~~~,,,#',
-    '#,,,,,,,,,,....,,,~~~~,,,#',
-    '#,,,,,,,,,,.==.,,,,,,,,,,#',
-    '##########################',
-    ],
-    signs: [],
-    enc: {
-      rate: 0.22,
-      list: [
-        ...wildList(['normal', 'volador'], 40, 45, 4, 'sf1'),
-        ...wildList(['planta', 'bicho'], 40, 45, 4, 'sf2'),
-        ...wildList(['agua', 'tierra'], 40, 45, 4, 'sf3'),
-        ...wildList(['electrico', 'roca'], 40, 45, 3, 'sf4'),
-        ...wildList(['veneno', 'psiquico'], 40, 45, 3, 'sf5'),
-        ...wildList(['fuego', 'lucha', 'siniestro'], 40, 45, 3, 'sf6'),
-      ].map(([k, a, b]) => [k, a, b, 6]),
-    },
-    fish: fishList(40, 44, 'sf'),
-    npcs: [
-      { x: 12, y: 18, look: 'cop', dir: 'up', script: 'safari_exit' },
-      { ...npc(14, 17, 'oldman', ['Esto es un parque, no un campo de batalla: acá se viene a ver y a atrapar criaturas.', 'Fijate el tiempo que contrataste. Cuando suena la campana, los guardias te acompañan a la salida.'], { dir: 'left' }) },
-    ],
-  },
+  // Mi Zoo (Rivera): the park lives in safari.ts (four sectors, each with its own creatures).
   // Capture contest park (Canelones): timed visit like the Safari, balls given at the start, judged afterwards.
   parque_concurso: {
     name: 'Parque de Canelones', music: 'route', bg: 'field', safari: true, contest: true, fullWild: true,
@@ -667,7 +625,7 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
   // cabins, dining room + kitchen, the hold, the upper deck (where the rival waits) and the captain's cabin.
   ...FERRY,
 
-  safari_gate: house('Mi Zoo: boletería', { x: 6, y: 3, look: 'clerk', dir: 'left', script: 'safari_clerk' }, npc(3, 2, 'cop', ['El parque tiene seguridad propia. Quien se pasa del tiempo contratado es acompañado a la salida.'], { dir: 'down' })),
+  // Mi Zoo: boletería → safari.ts (SAFARI_GATE_MAP)
 
   // --- Observatorio del Cerro (Piriápolis): old Proyecto Pampero lab, three floors; Almada guards the logbook
   obs_1: room(FLOOR_UP, {

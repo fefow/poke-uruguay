@@ -729,3 +729,12 @@ export function nightTalk(text: string | string[], x = 0, y = 0): string[] {
 
 /** A single line as it should be said at night outdoors. */
 export const nightLine = (line: string) => NIGHT_SWAP[line] ?? line;
+
+// Mi Zoo (Rivera, safari.ts): the park keeps its sector hints after dark.
+Object.assign(NIGHT_TALK, {
+  'Desde este cruce salen los cuatro sectores del parque. Cada uno tiene su paisaje y sus criaturas.': ['De noche hago la última ronda. Desde este cruce salen los cuatro sectores: Monte nativo, Serranía, Pampa y Bañado.', 'En el pastizal de cada sector aparecen sus criaturas. Las de agua solo están en las lagunas del Bañado.'],
+  'Estoy contando gatos monteses. De día duermen en los claros del monte.': ['Ahora salen los gatos monteses de los claros del monte. Estoy contándolos con la linterna.', 'De noche se ven más las aves nocturnas. Fijate en los ojos que brillan.'],
+  'Entre las piedras de la serranía viven los lagartos. Salen a tomar sol en los pastizales.': ['Entre las piedras de la serranía viven los lagartos. De noche se esconden y salen los alacranes.', 'Cuidado con las tunas: pinchan, y a oscuras no se ven.'],
+  '¡Vi un ñandú corriendo por la pampa! Corre más rápido que un caballo.': ['Hoy vi un ñandú corriendo por la pampa. Corre más rápido que un caballo.', 'Los horneros hacen el nido en los postes. Ahora están todos durmiendo adentro.'],
+  'En las lagunas del bañado hay yacarés, mbiguáes, pejerreyes y dorados. Con la caña o en canoa los vas a encontrar.': ['De noche pican mejor. En las lagunas del bañado hay yacarés, mbiguáes, pejerreyes y dorados: con la caña o en canoa los vas a encontrar.', 'En el pastizal de la orilla andan los chajáes y las garzas.'],
+});

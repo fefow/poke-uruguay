@@ -66,9 +66,25 @@ function byClock(list: any[], night: number) {
   return list.map(([sp, lo, hi, w]) => [sp, lo, hi, (w ?? 1) * (SPECIES[sp].types.some((t) => NIGHT_TYPES.includes(t)) ? 1 + 2 * night : SPECIES[sp].types.some((t) => DAY_TYPES.includes(t)) ? 1 - 0.5 * night : 1)]);
 }
 
-export function encounterList(m, biome: Biome, night = 0) {
+/**
+ * Parks split into zones (Mi Zoo): each zone is a rectangle with its own name and its own creatures. The entries of the
+ * map's wild list carry the zone id as a fifth field ([species, lo, hi, weight, zone]); water creatures are shared by
+ * every pond of the park and live only in the water.
+ */
+export function parkZone(m, x: number, y: number): { id: string; name: string } | null {
+  return (m.parkZones ?? []).find((z) => x >= z.x && x < z.x + z.w && y >= z.y && y < z.y + z.h) ?? null;
+}
+const parkWater = (m) => ((m.enc?.list ?? []) as any[]).filter(([sp]) => SPECIES[sp].types.includes('agua'));
+
+export function encounterList(m, biome: Biome, night = 0, x?: number, y?: number) {
   const isWater = (sp) => SPECIES[sp].types.includes('agua');
   const all: any[] = m.enc?.list ?? [];
+  if (m.parkZones && x != null && y != null) {
+    if (biome === 'water') return parkWater(m);
+    const z = parkZone(m, x, y);
+    const own = all.filter((e) => e[4] === z?.id && !isWater(e[0]));
+    if (own.length) return byClock(own, night);
+  }
   if (biome === 'water') return waterTable(m, 2);
   const dry = all.filter(([sp]) => !isWater(sp));
   if (biome === 'sand') return byClock(zoneList(m, 'sand', SAND_TYPES), night);
@@ -109,6 +125,7 @@ function bandOf(m): [number, number] {
  * eight water creatures; 3 Súper Caña: the same, with the rarer ones about twice as likely and one level higher.
  */
 export function waterTable(m, rod: number): any[] {
+  if (m.parkZones && parkWater(m).length) return parkWater(m); // a park's ponds: its own water creatures, whatever the rod
   const key = `${m.id ?? ''}|${rod >= 3 ? 3 : rod === 1 ? 1 : 2}`;
   const hit = tables.get(key);
   if (hit) return hit;

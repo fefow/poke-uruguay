@@ -1069,3 +1069,43 @@ def('ႯႰ', (c) => {
   put(on ? c.glow : c.parts, sph(0.08), cx, 1.68, cz, on ? 0xff3a2a : 0x5a5e66, 0);
   put(c.parts, box(0.86, 0.05, 0.72), cx, 0.06, cz, PP_VIOLET, 0.02);
 });
+
+// ---------------------------------------------------------------- Mi Zoo (boletería)
+const ZOO_STEEL = 0xc8d0d8, ZOO_GREEN = 0x2f7a3a;
+// Molinete: poste de acero, el cabezal con la luz verde y los tres brazos (uno cruzando el paso).
+def('Ꭼ', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  put(c.parts, cyl(0.12, 0.14, 0.8, 8), cx, 0.4, cz, ZOO_STEEL, 0.03, c.x);
+  put(c.parts, box(0.3, 0.14, 0.3), cx, 0.86, cz, 0x5a626c, 0.03);
+  put(c.glow, box(0.1, 0.04, 0.02), cx, 0.9, cz + 0.16, 0x3ae07a, 0);
+  for (let k = 0; k < 3; k++) {
+    const a = (k * Math.PI * 2) / 3;
+    const arm = cyl(0.025, 0.025, 0.42, 6).rotateZ(Math.PI / 2).rotateY(a);
+    put(c.parts, arm, cx + Math.cos(a) * 0.21, 0.66, cz - Math.sin(a) * 0.21, 0xeef2f6, 0.02, k);
+  }
+});
+// Barra de los molinetes: dos caños horizontales con postes (en fila, se unen con la vecina y con el molinete).
+def('Ꭽ', (c) => {
+  const { x0, x1, w, e, cx, len } = span(c, 'ᎭᎬ', 0.05);
+  const cz = c.y + 0.5;
+  for (const [lx, on] of [[x0 + 0.04, !w], [x1 - 0.04, !e], [c.x + 0.5, true]] as const) if (on) put(c.parts, cyl(0.03, 0.03, 0.75, 6), lx, 0.375, cz, ZOO_STEEL, 0.02);
+  for (const y of [0.72, 0.42]) put(c.parts, box(len, 0.05, 0.05), cx, y, cz, ZOO_STEEL, 0.02, c.x);
+});
+// Ventanilla de la boletería: mostrador de madera con franja verde, vidrio arriba con la rejilla, y la caja.
+def('Ꭾ', (c) => {
+  const { cx, len } = span(c, 'Ꭾ', 0.02);
+  const cz = c.y + 0.5;
+  put(c.parts, box(len, 0.55, 0.6), cx, 0.275, cz, 0xa8784e, 0.04, c.x);
+  put(c.parts, box(len, 0.06, 0.62), cx, 0.55, cz, ZOO_GREEN, 0.02);
+  put(c.parts, box(len, 0.5, 0.03), cx, 0.85, cz - 0.05, 0xb8e2f6, 0.02, c.y);
+  put(c.parts, box(len, 0.04, 0.08), cx, 1.12, cz - 0.05, ZOO_GREEN, 0.02);
+  put(c.parts, cyl(0.06, 0.06, 0.02, 8).rotateX(Math.PI / 2), c.x + 0.5, 0.78, cz - 0.03, 0x5a6a78, 0);
+  put(c.parts, box(0.18, 0.1, 0.14), c.x + 0.7, 0.63, cz - 0.15, 0x3a3e48, 0.02);
+});
+// Exhibidor de folletos: mueble de madera con tres estantes inclinados de folletos de colores.
+def('Ꭿ', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  put(c.parts, box(0.72, 1.0, 0.3), cx, 0.5, cz - 0.1, 0x8a5630, 0.04, c.x);
+  const cols = [0xe0263a, 0x3a9a44, 0x3f86e0, 0xf2c02a, 0xe88a2a, 0x8a5ac8];
+  for (let r = 0; r < 3; r++) for (let k = 0; k < 2; k++) put(c.parts, box(0.24, 0.2, 0.02).rotateX(-0.25), cx - 0.16 + k * 0.32, 0.3 + r * 0.3, cz + 0.07, cols[r * 2 + k], 0.02, r * 2 + k);
+});

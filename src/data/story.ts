@@ -1,5 +1,6 @@
 // Story scripts. Each receives the script API (see game/script-api.js) and the
 // NPC that triggered it. Text uses Rioplatense Spanish ("vos"), in a sober tone aimed at adults.
+import { SAFARI_START } from './safari.ts';
 import { SPECIES } from './species.ts';
 import { EVENT_SCRIPTS, riddleFor } from './events.ts';
 import { FAVOR_SCRIPTS } from './favors.ts';
@@ -1060,24 +1061,27 @@ export const SCRIPTS = {
   },
 
   async safari_clerk(api) {
-    await api.say(['Bienvenido a Mi Zoo. Es un parque con criaturas de todo el país, sueltas y a la vista.', 'Se paga por tiempo de visita. Pasado ese tiempo suena una campana y los guardias te acompañan a la salida.', 'Un minuto antes te vamos a avisar. No se devuelve el dinero si salís antes.'], { name: 'Boletería' });
+    const who = { name: 'Boletero' };
+    await api.say(['Bienvenido a Mi Zoo, el parque de fauna del Uruguay. Adentro hay cuatro sectores: Monte nativo, Serranía, Pampa y Bañado, cada uno con sus criaturas.', 'La entrada se paga por tiempo de visita. Pasado ese tiempo suena una campana y los guardaparques te acompañan a la salida.', 'Un minuto antes te vamos a avisar. No se devuelve el dinero si salís antes.'], who);
     const opts = [['Visita corta · 5 minutos · $500', 5, 500], ['Visita media · 10 minutos · $900', 10, 900], ['Visita larga · 15 minutos · $1300', 15, 1300]];
     const r = await api.choose([...opts.map((o) => ({ label: o[0] })), 'No, gracias'], { cancel: true });
-    if (r < 0 || r >= opts.length) return api.say('Cuando quieras, acá estamos.', { name: 'Boletería' });
+    if (r < 0 || r >= opts.length) return api.say('Cuando quieras, acá estamos.', who);
     const [, min, price] = opts[r];
-    if (!api.pay(price)) return api.say('No te alcanza el dinero para esa entrada.', { name: 'Boletería' });
+    if (!api.pay(price)) return api.say('No te alcanza el dinero para esa entrada.', who);
     api.safariStart(min);
     api.sfx('confirm');
-    await api.say([`Pagaste $${price}. Tenés ${min} minutos desde que cruces la puerta.`, 'Te damos 30 Safari Balls y 15 Galletas de Campaña. Con la galleta, la criatura se encariña y es más fácil de atrapar. Todo se devuelve al salir.', 'Que disfrutes la visita.'], { name: 'Boletería' });
-    await api.warp('safari', 12, 17, 'up');
+    await api.say([`Pagaste $${price}. Tenés ${min} minutos desde que pases el molinete.`, 'Te damos 30 Safari Balls y 15 Galletas de Campaña. Con la galleta, la criatura se encariña y es más fácil de atrapar. Todo se devuelve al salir.', 'Adentro la mochila solo te deja usar eso: lo demás queda guardado hasta que salgas.'], who);
+    await api.say('Mostrale la entrada a la guardaparque y pasá por el molinete. Que disfrutes la visita.', who);
+    api.sfx('select');
+    await api.warp('safari', SAFARI_START.x, SAFARI_START.y, 'up');
   },
 
   async safari_exit(api) {
     const left = api.safariLeft();
     const mins = Math.ceil(left / 60000);
-    if (!(await api.ask(`Te quedan unos ${mins} minuto${mins === 1 ? '' : 's'} de visita. ¿Querés salir ahora?`, { name: 'Guardia' }))) return;
+    if (!(await api.ask(`Te quedan unos ${mins} minuto${mins === 1 ? '' : 's'} de visita. ¿Querés salir ahora?`, { name: 'Guardaparque' }))) return;
     api.safariLeave();
-    await api.say('Gracias por la visita. Te acompaño a la salida.', { name: 'Guardia' });
+    await api.say('Gracias por la visita. Te acompaño a la salida. Las Safari Balls y las galletas que te quedaron vuelven a la boletería.', { name: 'Guardaparque' });
     await api.warp(api.safariGate.map, api.safariGate.x, api.safariGate.y, 'down');
   },
 

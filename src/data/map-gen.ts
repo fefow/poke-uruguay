@@ -44,6 +44,8 @@ const BLOCKS = {
   fabrica: ['WWWWWWW', 'WWWWWWW', 'WWWDWWW'],
   // Salto: un tramo de la represa (coronamiento, compuertas con el agua cayendo) con la boca de la galería de acceso
   represa: ['օօօօօօօ', 'ֆրֆDֆրֆ'],
+  // Mi Zoo (Rivera): quincho de paja con el emblema, el cartel «MI ZOO», un mural y las dos ventanillas de la boletería
+  zoo: ['ᎠᎠᎡᎠᎠ', 'ᎢᎣᎤᎥᎢ', 'ᎦᎧDᎧᎦ'],
   agua: ['GGGGGGG', 'GGGaGGG', 'hhhDhhh'],
   roca: ['VVVVVVV', 'VVVeVVV', 'yyyDyyy'],
 };
@@ -56,7 +58,7 @@ function put(g, x, y, pattern) {
   pattern.forEach((line, dy) => [...line].forEach((c, dx) => { if (g[y + dy]?.[x + dx] !== undefined) g[y + dy][x + dx] = c; }));
 }
 
-const SOLID_DECO = new Set('#qpRFSHwrugovWCQIUtDlLMzZօֆրցѪѫѭѬѮѱѴѵҀҁ҂ҐґҒғҔҕҖҗҘҙҚқҜҝҞҟҠҡҢңӐӑӒӓӔӕӗ'.split(''));
+const SOLID_DECO = new Set('#qpRFSHwrugovWCQIUtDlLMzZօֆրցѪѫѭѬѮѱѴѵҀҁ҂ҐґҒғҔҕҖҗҘҙҚқҜҝҞҟҠҡҢңӐӑӒӓӔӕӗᎠᎡᎢᎣᎤᎥᎦᎧ'.split(''));
 
 /**
  * City: border of trees, street A (row `sa`) with a row of buildings above it, optional street B

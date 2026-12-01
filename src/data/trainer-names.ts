@@ -49,7 +49,7 @@ const TAKEN = new Set(['Facundo', 'Facu', 'Tomás', 'Federico', 'Teófilo', 'Obd
   'Marta', 'Candelaria', 'Mariela', 'Zoraida', 'Estela', 'Dolores', 'Horacio']);
 
 /** Looks drawn as women (long hair in the character templates; the tourist is a girl in a pink swim ring; the explorer wears a green bush hat). Every other look is drawn as a man. */
-export const FEMALE_LOOKS = new Set(['girl', 'maestra', 'campesina', 'artesana', 'abuela', 'turista', 'exploradora']);
+export const FEMALE_LOOKS = new Set(['girl', 'maestra', 'campesina', 'artesana', 'abuela', 'turista', 'exploradora', 'guardaparque']);
 const OLD_LOOKS = new Set(['oldman', 'abuela', 'almacenero']);
 const HONOR_LOOKS = new Set(['gaucho', 'campesina', 'artesana', 'pescador', 'sailor', 'camionero', 'cartero', 'cocinero']);
 const OLD_CLASS = /veterano|baqueano|caballero|señora|señor|pulper|almacener|paisan|colono|capitán|capitana|astrónomo|ganadero|productor/i;
