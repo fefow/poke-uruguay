@@ -128,8 +128,8 @@ export const LOOKS = {
   nurse: { h: '#f2a0b8', H: '#ffffff', s: '#f2c8a0', S: '#d8a880', c: '#ffffff', C: '#f2a0b8', p: '#f2a0b8', b: '#ffffff', long: true },
   // Shopkeeper in every shop: white shirt and a green apron (PixelLab sprite in sprite-originals.js; this is the fallback).
   vendedor: { h: '#4a3020', H: '#4a3020', s: '#e8b890', S: '#c89870', c: '#f2f2ec', C: '#3a7a4a', p: '#3a3a42', b: '#1a1a1a' },
-  // Mi Zoo (Rivera): boletero de camisa caqui y gorra verde; guardaparque con uniforme oliva y sombrero de ala ancha (PixelLab).
-  boletero: { h: '#1a1a1a', H: '#2f6a32', s: '#e8b890', S: '#c89870', c: '#d8c89a', C: '#2f6a32', p: '#2f5a2a', b: '#4a2a1a' },
+  // Mi Zoo (Rivera), estilo chibi de PixelLab: boletero con gorra naranja, polo amarillo y short verde; guardaparque con uniforme oliva y sombrero de ala ancha.
+  boletero: { h: '#1a1a1a', H: '#e8761a', s: '#f2c8a0', S: '#d8a880', c: '#f2d21a', C: '#2f7a32', p: '#2f6a2a', b: '#5a3020' },
   guardaparque: { h: '#6a4024', H: '#c8a870', s: '#f2c8a0', S: '#d8a880', c: '#6a7a3a', C: '#4a5a2a', p: '#b8a070', b: '#4a2a1a', long: true },
   clerk: { h: '#3a2a1a', H: '#4a9a4a', s: '#e8b890', S: '#c89870', c: '#4a9a4a', C: '#2a6a2a', p: '#3a3a3a', b: '#1a1a1a' },
   gaucho: { h: '#1a1a1a', H: '#1a1a1a', s: '#c8946a', S: '#a8744a', c: '#a83a2a', C: '#6a2a1a', p: '#e8e0d0', b: '#3a2a1a' },
