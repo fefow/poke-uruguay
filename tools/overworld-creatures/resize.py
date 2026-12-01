@@ -16,7 +16,7 @@ OUT = os.path.join(HERE, '..', '..', 'src', 'gfx', 'overworld-creatures-data.ts'
 SCALE = {
     'criollo': 0.7, 'alazan': 0.7, 'corcel': 0.7,
     'toro': 0.66, 'novillo': 0.66, 'ternero': 0.66,
-    'nandulin': 0.6, 'venadito': 0.55, 'garza': 0.55,
+    'nandulin': 0.6, 'venadito': 0.55, 'garza': 0.55, 'flamenco': 0.6,
     'carpincho': 0.6, 'lobito': 0.6, 'pamperon': 0.65,
     'oveja': 0.62, 'carnero': 0.62, 'mulitin': 0.55, 'tuco': 0.65,
     'gatomontes': 0.6, 'pibe': 0.6,

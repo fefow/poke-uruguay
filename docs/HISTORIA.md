@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-11-30 (v282)
+> Última actualización: 2026-11-30 (v283)
 >
 > Entrenadores: cada entrenador usa en batalla un retrato grande dibujado a partir de su sprite del mapa, y su nombre, título y sprite corresponden a la misma persona (mujer con nombre y título de mujer, hombre con nombre y título de hombre; Don/Doña solo para gente mayor o de campo).
 
@@ -117,7 +117,7 @@ Cada gimnasio tiene su propio camino hasta el líder. El estado del mecanismo vi
 | Mercedes, Correo | Cintas transportadoras (única vez que se usan). |
 | Fray Bentos, Centro Toxicológico | Cajas de teletransporte de reactivos. |
 | Salto, Quiroga (Psíquico) | Carros de libros que se empujan (nunca se tiran) y tapan cada hueco entre pasillos. |
-| Rivera, Defensa (Lucha) | Dos puestos de guardia: la barrera sube cuando el guardia pierde. |
+| Rivera, Defensa (Lucha) | Cuartel dividido en patio central, dos alas de entrenamiento (capoeira al oeste y karate al este) y dos garitas al norte; cuatro puestos de control mueven las barreras en pares y encienden las dos balizas que destraban la barrera del despacho de Mariela. |
 | Tacuarembó, MGAP (Planta) | Una pared de enredaderas secas se abre con el riego: tres llaves de paso lejanas entre sí. |
 | Treinta y Tres, Lavalleja (Roca) | Bloques de granito que se empujan al río: hacen falta tres seguidos para cruzar. |
 | Maldonado, OSE (Agua) | Tres compuertas en la pasarela del tanque; cuatro válvulas mueven las compuertas de a pares (los costados están cerrados por canales). |

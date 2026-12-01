@@ -538,6 +538,23 @@ def('ԝ', (c) => {
   put(c.parts, box(0.07, 0.07, 0.07), cx + (alongX ? 0.36 : 0), 0.5, cz + (alongX ? 0 : 0.36), 0xf2c02a, 0); // el candado del alambre
 });
 def('ϼ', (c) => {
+  if (c.theme === 'gym_lucha') {
+    // trinchera de bolsas de arena del Cuartel de la Frontera
+    const cx = c.x + 0.5, cz = c.y + 0.5;
+    const bag = (x: number, y: number, z: number, ry: number, col: number, s: number) => {
+      const g = box(0.42, 0.2, 0.26);
+      put(c.parts, g, x, y + 0.1, z, col, 0.06, s, ry);
+      put(c.parts, box(0.34, 0.05, 0.2), x, y + 0.21, z, col, 0.05, s + 5, ry);
+    };
+    bag(cx - 0.22, 0, cz + 0.16, 0.08, 0xc8b078, 1);
+    bag(cx + 0.22, 0, cz + 0.14, -0.06, 0xb89e66, 2);
+    bag(cx - 0.2, 0, cz - 0.16, -0.05, 0xb0965e, 3);
+    bag(cx + 0.22, 0, cz - 0.15, 0.07, 0xc2aa72, 4);
+    bag(cx, 0.22, cz + 0.08, 0.04, 0xd4be86, 5);
+    bag(cx + 0.04, 0.22, cz - 0.16, -0.06, 0xc0a66e, 6);
+    bag(cx - 0.02, 0.43, cz - 0.02, 0.02, 0xd8c48c, 7);
+    return;
+  }
   if (c.theme !== 'gym_tierra') return false;
   const cx = c.x + 0.5, cz = c.y + 0.5;
   const sack = (x: number, y: number, z: number, ry: number, col: number, band: number, s: number) => {
@@ -550,6 +567,40 @@ def('ϼ', (c) => {
   sack(cx, 0.26, cz + 0.02, 0.05, 0xf0e6cc, 0x3f8a34, 3);
   put(c.parts, box(0.36, 0.2, 0.24), cx + 0.02, 0.1, cz - 0.24, 0xd8c8a0, 0.06, 4);
 });
+// Barrera de puesto de frontera (gimnasio de Rivera): poste oscuro con baliza amarilla y brazo a franjas rojas y blancas.
+def('Ԙ', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  const ns = c.ch(c.x, c.y - 1) === 'Ԙ' || c.ch(c.x, c.y + 1) === 'Ԙ';
+  const ew = c.ch(c.x - 1, c.y) === 'Ԙ' || c.ch(c.x + 1, c.y) === 'Ԙ';
+  const alongZ = ns && !ew;
+  const rot = alongZ ? Math.PI / 2 : 0;
+  // poste en el extremo izquierdo (o norte) de la barrera
+  const head = alongZ ? c.ch(c.x, c.y - 1) !== 'Ԙ' : c.ch(c.x - 1, c.y) !== 'Ԙ';
+  if (head) {
+    const px = alongZ ? cx : c.x + 0.12, pz = alongZ ? c.y + 0.12 : cz;
+    put(c.parts, box(0.18, 0.72, 0.18), px, 0.36, pz, 0x2c323c, 0.04, 1);
+    put(c.parts, box(0.22, 0.08, 0.22), px, 0.04, pz, 0x4a5260, 0.03, 2);
+    c.glow.push(paint(at(box(0.12, 0.1, 0.12), px, 0.77, pz), C(0xf2c02a), 0));
+  }
+  // brazo horizontal a franjas rojas y blancas
+  for (let i = 0; i < 4; i++) {
+    const off = -0.375 + i * 0.25;
+    const bx = alongZ ? cx : cx + off, bz = alongZ ? cz + off : cz;
+    put(c.parts, box(0.25, 0.11, 0.08), bx, 0.54, bz, i % 2 === 0 ? 0xf4f4f0 : 0xd83a3a, 0.02, i, rot);
+  }
+});
+// Consola de puesto de control en el Cuartel de la Frontera: pedestal metálico con baliza roja/verde.
+for (const [ch, on] of [['ԑ', false], ['Ԓ', true]] as const) {
+  def(ch, (c) => {
+    if (c.theme !== 'gym_lucha') return false;
+    const cx = c.x + 0.5, cz = c.y + 0.5;
+    put(c.parts, box(0.56, 0.08, 0.48), cx, 0.04, cz, 0x3a424c, 0.03, 1);
+    put(c.parts, box(0.34, 0.56, 0.32), cx, 0.36, cz, 0x4e5a4e, 0.04, 2);
+    const top = box(0.46, 0.18, 0.38); top.rotateX(0.22);
+    put(c.parts, top, cx, 0.68, cz + 0.02, 0x2c3438, 0.03, 3);
+    c.glow.push(paint(at(box(0.28, 0.08, 0.14), cx, 0.78, cz - 0.04), C(on ? 0x5ae08a : 0xe84a3a), 0));
+  });
+}
 
 // ---------------------------------------------------------------- Frigorífico del Anglo
 // En el frigorífico la N es mueble de la planta: en fila, una estantería de cámara (parantes azules, largueros naranja,

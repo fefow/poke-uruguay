@@ -5,7 +5,7 @@
 // El canvas 2D queda encima, transparente, para la lluvia, la niebla y los efectos de pantalla.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { T, TILE_INFO, THEMES, tileCanvas, topCanvas, tileWithoutGround, groundFor, WALL_CAPS, elevAt, cliffAt, themeOf, tollBoardCanvas, TOLL_BOARD_H } from './tiles.ts';
+import { T, TILE_INFO, THEMES, tileCanvas, topCanvas, tileWithoutGround, groundFor, WALL_CAPS, elevAt, dropSides, cliffAt, themeOf, tollBoardCanvas, TOLL_BOARD_H } from './tiles.ts';
 import { TOLL_FLOOR, TOLL_ROOF, TOLL_H, TOLL_V, TOLL_BOARD, tollZone } from '../data/toll-chars.ts';
 import { PROPS_3D, type PropCtx } from './props-3d.ts';
 import { FURN_3D } from './furniture-3d.ts';
@@ -889,29 +889,58 @@ function build(v: WorldView) {
     const base = m.indoor ? 'i' : '.';
     return avgColor(`g|${theme}|${base}`, tileCanvas(base, 0, theme, false));
   };
+  // Cara de elevación en 3D: en vez de tapar los 4 lados con el sprite de borde 'K', se conserva el suelo natural
+  // (pasto/tierra/arena) en los bordes norte y laterales, y solo la caída sur lleva un talud limpio bajo labio de pasto.
+  const elevFace = (base: HTMLCanvasElement, d: number): HTMLCanvasElement => {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = T;
+    const g = cv.getContext('2d')!;
+    g.drawImage(base, 0, 0);
+    if (d & 4) {
+      // talud sur: el pasto/suelo asoma arriba (5 px) y debajo baja una barranca limpia de tierra y piedra
+      g.fillStyle = 'rgba(255,244,210,0.32)'; g.fillRect(0, 4, T, 1);
+      g.fillStyle = '#4e3522'; g.fillRect(0, 5, T, 1);
+      g.fillStyle = '#7e5c3e'; g.fillRect(0, 6, T, T - 6);
+      g.fillStyle = '#98724e'; g.fillRect(0, 7, T, 2); g.fillRect(0, 11, T, 1);
+      g.fillStyle = '#62452c'; g.fillRect(0, 10, T, 1); g.fillRect(0, 14, T, 2);
+      g.fillStyle = '#563b24';
+      for (let x = 2; x < T; x += 6) g.fillRect(x, 8, 1, 2);
+      for (let x = 5; x < T; x += 6) g.fillRect(x, 12, 1, 2);
+    }
+    if (d & 8) { g.fillStyle = 'rgba(46,32,20,0.34)'; g.fillRect(0, 0, 2, T); g.fillStyle = 'rgba(255,244,210,0.18)'; g.fillRect(2, 0, 1, T); }
+    if (d & 2) { g.fillStyle = 'rgba(38,26,16,0.38)'; g.fillRect(T - 2, 0, 2, T); g.fillStyle = 'rgba(255,244,210,0.16)'; g.fillRect(T - 3, 0, 1, T); }
+    return cv;
+  };
   // el dibujo 2D del suelo de cada casillero (bajo un objeto, el suelo que lo rodea)
   const groundTile = (x: number, y: number): [string, () => HTMLCanvasElement] => {
     const c = tiles[y][x];
     const k = kindOf(c);
     if (TOLL_PAVED.has(c)) return [`g|toll|${c}`, () => tileCanvas(c, 0, null, false)]; // el piso del peaje (carriles, islas)
     if (k === 'water') return ['g|~', () => tileCanvas('~', 0, null, false)];
-    if (!m.indoor && cliffAt(m, tiles, x, y)) return ['g|K', () => tileCanvas('K', 0, null, false)]; // a cliff face
     const under = groundFor(tiles, x, y, m.ground, theme);
-    if ((k === 'ground' || k === 'grass' || k === 'flowers' || k === 'door' || k === 'ledge') && !has3D(c)) {
-      // afuera, los bordes de camino, arena y pastizal son piezas propias (ver edges.ts)
-      if (!m.indoor) { const th = themeOf(m, c); return [`g|${th}|${pieceKey(tiles, x, y, th)}|${under}|${m.ground ?? ''}`, () => cellCanvas(tiles, x, y, 0, th, under, m.ground ?? null)]; }
-      return [`g|${theme}|${c}|${under}`, () => tileCanvas(c, 0, theme, under)];
-    }
-    if (typeof under === 'string' && under !== '~') return [`g|${theme}|${under}`, () => tileCanvas(under, 0, theme, false)];
-    for (const [dx, dy] of [[0, 1], [-1, 0], [1, 0], [0, -1], [1, 1], [-1, 1]]) {
-      const n = ch(x + dx, y + dy);
-      if (n != null && plainGround(n)) {
-        const u2 = groundFor(tiles, x + dx, y + dy, m.ground, theme);
-        return [`g|${theme}|${n}|${u2}`, () => tileCanvas(n, 0, theme, u2)];
+    const natural = (): [string, () => HTMLCanvasElement] => {
+      if ((k === 'ground' || k === 'grass' || k === 'flowers' || k === 'door' || k === 'ledge') && !has3D(c)) {
+        // afuera, los bordes de camino, arena y pastizal son piezas propias (ver edges.ts)
+        if (!m.indoor) { const th = themeOf(m, c); return [`g|${th}|${pieceKey(tiles, x, y, th)}|${under}|${m.ground ?? ''}`, () => cellCanvas(tiles, x, y, 0, th, under, m.ground ?? null)]; }
+        return [`g|${theme}|${c}|${under}`, () => tileCanvas(c, 0, theme, under)];
       }
+      if (typeof under === 'string' && under !== '~') return [`g|${theme}|${under}`, () => tileCanvas(under, 0, theme, false)];
+      for (const [dx, dy] of [[0, 1], [-1, 0], [1, 0], [0, -1], [1, 1], [-1, 1]]) {
+        const n = ch(x + dx, y + dy);
+        if (n != null && plainGround(n)) {
+          const u2 = groundFor(tiles, x + dx, y + dy, m.ground, theme);
+          return [`g|${theme}|${n}|${u2}`, () => tileCanvas(n, 0, theme, u2)];
+        }
+      }
+      const base = m.indoor ? 'i' : '.';
+      return [`g|${theme}|${base}`, () => tileCanvas(base, 0, theme, false)];
+    };
+    const [nk, nc] = natural();
+    if (!m.indoor && cliffAt(m, tiles, x, y)) {
+      const d = dropSides(m, x, y) & (2 | 4 | 8);
+      if (d) return [`${nk}|el${d}`, () => elevFace(nc(), d)];
     }
-    const base = m.indoor ? 'i' : '.';
-    return [`g|${theme}|${base}`, () => tileCanvas(base, 0, theme, false)];
+    return [nk, nc];
   };
   {
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -921,7 +950,8 @@ function build(v: WorldView) {
       const [u0, v0, u1, v1] = r;
       const A = [x, h00, y], B = [x + 1, h10, y], C = [x, h01, y + 1], D = [x + 1, h11, y + 1];
       const uA = [u0, v1], uB = [u1, v1], uC = [u0, v0], uD = [u1, v0];
-      const k1 = 1 + (rnd(x, y, 1) - 0.5) * 0.06, k2 = 1 + (rnd(x, y, 2) - 0.5) * 0.06;
+      const slopeShade = !m.indoor && cliffAt(m, tiles, x, y) ? 0.91 : 1;
+      const k1 = (1 + (rnd(x, y, 1) - 0.5) * 0.06) * slopeShade, k2 = (1 + (rnd(x, y, 2) - 0.5) * 0.06) * slopeShade;
       if ((x + y) % 2) { tg.tri([A, C, B], [uA, uC, uB], k1); tg.tri([B, C, D], [uB, uC, uD], k2); }
       else { tg.tri([A, C, D], [uA, uC, uD], k1); tg.tri([A, D, B], [uA, uD, uB], k2); }
     }

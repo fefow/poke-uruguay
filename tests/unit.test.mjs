@@ -1433,3 +1433,53 @@ test('towns: city sets pave the streets, doors and plazas stay reachable', async
   assert.equal(st.plaza, 1);
   assert.ok(m.tiles.some((r) => r.includes('Γ')));
 });
+
+test('rutas con manifestación o paso bloqueado no se pueden rodear sin resolver el mecanismo', async () => {
+  const { OUTDOOR } = await import('../src/data/maps.ts');
+  const { TILE_INFO, cliffAt } = await import('../src/gfx/tiles.ts');
+  const solid = (c) => c === undefined || !!TILE_INFO[c]?.solid;
+  const walkFrom = (m, starts, blocked) => {
+    const w = m.tiles[0].length, h = m.tiles.length;
+    const seen = new Set(), q = [];
+    for (const [sx, sy] of starts) { const k = `${sx},${sy}`; if (!blocked.has(k)) { seen.add(k); q.push([sx, sy]); } }
+    for (let i = 0; i < q.length; i++) {
+      const [x, y] = q[i];
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+        const k = `${nx},${ny}`;
+        if (seen.has(k) || blocked.has(k)) continue;
+        const ch = m.tiles[ny][nx];
+        if (solid(ch) || ch === '~' || ch === 'λ' || cliffAt(m, m.tiles, nx, ny)) continue;
+        seen.add(k); q.push([nx, ny]);
+      }
+    }
+    return seen;
+  };
+  let checked = 0;
+  for (const [id, m] of Object.entries(OUTDOOR)) {
+    if (!(id.startsWith('r_') || id.startsWith('ruta'))) continue;
+    const gates = (m.npcs ?? []).filter((n) => n.blocker && n.id && String(n.id).startsWith('rf_gt_'));
+    if (!gates.length) continue;
+    const w = m.tiles[0].length, h = m.tiles.length;
+    const sides = Object.keys(m.exits ?? {}).filter((s) => m.exits[s]);
+    if (sides.length < 2) continue;
+    const sideCells = (side) => {
+      const out = [];
+      if (side === 'w') for (let y = 0; y < h; y++) if (!solid(m.tiles[y][0])) out.push([0, y]);
+      if (side === 'e') for (let y = 0; y < h; y++) if (!solid(m.tiles[y][w - 1])) out.push([w - 1, y]);
+      if (side === 'n') for (let x = 0; x < w; x++) if (!solid(m.tiles[0][x])) out.push([x, 0]);
+      if (side === 's') for (let x = 0; x < w; x++) if (!solid(m.tiles[h - 1][x])) out.push([x, h - 1]);
+      return out;
+    };
+    const a = sideCells(sides[0]), b = sideCells(sides[1]);
+    if (!a.length || !b.length) continue;
+    const blocked = new Set(gates.map((g) => `${g.x},${g.y}`));
+    const reachBlocked = walkFrom(m, a, blocked);
+    assert.ok(!b.some(([x, y]) => reachBlocked.has(`${x},${y}`)), `${id}: la manifestación/balsa cierra el paso sin huecos para rodearla`);
+    const reachOpen = walkFrom(m, a, new Set());
+    assert.ok(b.some(([x, y]) => reachOpen.has(`${x},${y}`)), `${id}: al despejarse el paso se cruza de punta a punta`);
+    checked++;
+  }
+  assert.ok(checked >= 4, `se verificaron ${checked} rutas con palancas/manifestación`);
+});

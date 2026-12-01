@@ -1,6 +1,6 @@
 // Mecanismos de los gimnasios. Cada gimnasio tiene un recorrido propio hasta el líder:
 //  - compuertas y válvulas (OSE, ANCAP), tablero de luces (UTE), carros y bloques que se empujan (Quiroga, Lavalleja),
-//    barreras que suben al vencer al guardia (Defensa), riego que seca las enredaderas (MGAP) y obstáculos que cambian
+//    puestos de control y barreras cruzadas por sectores (Defensa), riego que seca las enredaderas (MGAP) y obstáculos que cambian
 //    cada tantos pasos (INAVI con enjambres, Boiso con hélices), y parcelas que se aran enteras de una sola pasada para
 //    que se abra su tranquera (Colonización).
 // El estado de un gimnasio vive solo mientras se está adentro: al salir y volver a entrar todo vuelve a empezar, así que

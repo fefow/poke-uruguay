@@ -622,8 +622,9 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
     npc(6, 10, 'oldman', ['Gimnasio de Tacuarembó. El líder usa criaturas de tipo Planta.', 'Fuego, Volador y Bicho tienen ventaja.'], { dir: 'down' }),
   ]),
   gym_riv: gym('Cuartel de la frontera (Rivera)', 'gym_lucha', 'leader_defensa', 'defensa', [
-    tr({ x: 8, y: 6 }, 'boy', 'g6_a', 'Thiago', 'Capoeirista', ['lucha'], [40, 41], ['Ginga y golpe, esa es la clave.', 'Caí.', 'La ministra de Defensa entrena todas las mañanas.'], { dir: 'left' }),
-    tr({ x: 3, y: 9 }, 'girl', 'g6_b', 'Paula', 'Karateka', ['lucha', 'normal'], [41, 42], ['Un cinturón negro no se regala.', 'Respeto.', 'La ministra Mariela es la mejor de la frontera.'], { dir: 'right' }),
+    tr({ x: 8, y: 6 }, 'boy', 'g6_a', 'Thiago', 'Capoeirista', ['lucha'], [40, 41], ['Ginga y golpe, esa es la clave en el ala oeste.', 'Caí.', 'La consola de acá abre la garita del norte y el paso al ala este. Conviene revisar la garita antes de cruzar.'], { dir: 'left', sight: 4 }),
+    tr({ x: 3, y: 9 }, 'girl', 'g6_b', 'Paula', 'Karateka', ['lucha', 'normal'], [41, 42], ['Un cinturón negro no se regala. ¡Probá la guardia del ala este!', 'Respeto.', 'El puesto de este lado levanta la barrera central, pero vuelve a cerrar la garita oeste.'], { dir: 'right', sight: 4 }),
+    tr({ x: 5, y: 5 }, 'cop', 'g6_c', 'Sargento Bruno', 'Instructor', ['lucha', 'acero'], [41, 42], ['Llegaste hasta la línea de formación. Nadie entra al despacho de la ministra sin medirse primero.', 'Firme y parejo.', 'Si las dos balizas están prendidas, la barrera de Mariela ya quedó arriba.'], { dir: 'right', sight: 4 }),
     npc(6, 10, 'oldman', ['Gimnasio de Rivera. La líder usa criaturas de tipo Lucha.', 'Las de tipo Psíquico y Volador la complican.'], { dir: 'down' }),
   ]),
   gym_sal: gym('Casa de Quiroga (Salto)', 'gym_psiquico', 'leader_quiroga', 'quiroga', [

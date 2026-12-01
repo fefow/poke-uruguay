@@ -181,18 +181,71 @@ function quirogaPlan(): GymPlan {
 }
 
 
-/** Defensa (Rivera, lucha): an army training course; sandbags and dummies scattered over a long parade ground. */
+/**
+ * Defensa (Rivera, lucha): Cuartel de la frontera. Un patio central de formación flanqueado por dos alas tácticas
+ * (patio de capoeira al oeste, dojo de karate al este) y dos garitas al norte. Cuatro puestos de control mueven
+ * las barreras entre sectores en pares y encienden las dos balizas que destraban la barrera del despacho de Mariela.
+ */
 function defensaPlan(): GymPlan {
   const { g, rect, office, mat, out } = blank();
-  office(); rect(1, 6, 26, 17, 'Y'); rect(10, 18, 17, 18, 'Y');
-  // two guard posts cut the parade ground: sandbag walls with a boom barrier that rises when the guard loses
-  for (const y of [8, 12]) { rect(1, y, 26, y, 'ϼ'); rect(12, y, 15, y, 'Ԙ'); }
-  for (const [x, y] of [[4, 14], [8, 16], [20, 15], [23, 14], [5, 10], [22, 10], [8, 6], [19, 7], [3, 7]]) g[y][x] = 'ϼ';
-  for (let x = 2; x < 26; x += 3) g[5][x] = 'ϻ';
+  office();
+  rect(1, 6, 26, 17, 'Y');
+  rect(10, 18, 17, 18, 'Y');
+  // patio central adoquinado y tapetes de entrenamiento en ambas alas y garitas
+  rect(12, 6, 15, 17, 'Ϲ');
+  rect(3, 13, 6, 16, 'Ϲ'); rect(21, 13, 24, 16, 'Ϲ');
+  rect(3, 7, 6, 9, 'Ϲ'); rect(21, 7, 24, 9, 'Ϲ');
+  // muros reforzados que separan el patio central de las alas oeste y este
+  rect(9, 6, 9, 17, 'x'); rect(18, 6, 18, 17, 'x');
+  g[15][9] = 'Y'; g[16][9] = 'Y';     // paso libre al ala oeste (patio de capoeira)
+  g[15][18] = 'Ԙ'; g[16][18] = 'Ԙ';   // acceso al ala este (barrera B_SE)
+  // divisoria horizontal entre patios de entrenamiento y garitas del norte
+  rect(1, 11, 8, 11, 'x'); rect(19, 11, 26, 11, 'x');
+  g[11][10] = 'ϼ'; g[11][11] = 'ϼ'; g[11][16] = 'ϼ'; g[11][17] = 'ϼ';
+  // trincheras de bolsas de arena en los recorridos tácticos y flancos del patio central
+  for (const [x, y] of [
+    [3, 15], [4, 15], [7, 13], [7, 14], [1, 17], [8, 17],           // ala suroeste (capoeira)
+    [4, 9], [5, 9], [7, 7], [1, 10], [8, 10],                       // garita noroeste
+    [23, 15], [24, 15], [20, 13], [20, 14], [19, 17], [26, 17],     // ala sureste (karate)
+    [22, 9], [23, 9], [20, 7], [19, 10], [26, 10],                  // garita noreste
+    [10, 13], [17, 13], [10, 7], [17, 7],                           // parapetos del patio central
+  ]) g[y][x] = 'ϼ';
+  for (const x of [2, 5, 8, 19, 22, 25]) g[5][x] = 'ϻ';
   mat();
-  const gate = (id, y, k) => ({ id, tiles: [12, 13, 14, 15].map((x) => [x, y] as [number, number]), closed: 'Ԙ', open: 'Y', beaten: [k] });
-  const puzzle: Puzzle = { gates: [gate('P1', 12, 0), gate('P2', 8, 1)], levers: [], goal: [13, 5], hint: ['Cada puesto tiene su barrera y su guardia. La barrera sube cuando el guardia pierde.'] };
-  return { tiles: out(), leader: { x: 13, y: 2 }, trainers: [{ x: 10, y: 14, dir: 'right' }, { x: 17, y: 10, dir: 'left' }], guide: { x: 4, y: 17 }, puzzle };
+  const puzzle: Puzzle = {
+    gates: [
+      { id: 'B_SE', tiles: [[18, 15], [18, 16]], closed: 'Ԙ', open: 'Y' },
+      { id: 'B_NW', tiles: [[4, 11], [5, 11]], closed: 'Ԙ', open: 'Y' },
+      { id: 'B_NE', tiles: [[22, 11], [23, 11]], closed: 'Ԙ', open: 'Y' },
+      { id: 'B_MID', tiles: [12, 13, 14, 15].map((x) => [x, 11] as [number, number]), closed: 'Ԙ', open: 'Ϲ' },
+      { id: 'L1', tiles: [[11, 5]], closed: 'ԓ', open: 'Ԕ' },
+      { id: 'L2', tiles: [[16, 5]], closed: 'ԓ', open: 'Ԕ' },
+      { id: 'B_CMD', tiles: [12, 13, 14, 15].map((x) => [x, 5] as [number, number]), closed: 'Ԙ', open: 'Y', allGates: ['L1', 'L2'] },
+    ],
+    levers: [
+      { id: 'c1', x: 2, y: 13, flips: ['B_SE', 'B_NW'] },
+      { id: 'c2', x: 2, y: 7, flips: ['B_NE', 'L1'] },
+      { id: 'c3', x: 25, y: 13, flips: ['B_MID', 'B_NW'] },
+      { id: 'c4', x: 25, y: 7, flips: ['L2'] },
+    ],
+    goal: [13, 5],
+    use: ['Activaste el puesto de control. Se oyen moverse las barreras del cuartel.', 'Desactivaste el puesto de control. Las barreras cambian de lugar.'],
+    hint: [
+      'El cuartel se recorre por sectores: cada puesto de control mueve más de una barrera y las garitas del norte arman las balizas.',
+      'La barrera del despacho de Mariela recién sube cuando las dos balizas de la pared están encendidas.',
+    ],
+  };
+  return {
+    tiles: out(),
+    leader: { x: 13, y: 2 },
+    trainers: [
+      { x: 6, y: 15, dir: 'left' },
+      { x: 21, y: 15, dir: 'right' },
+      { x: 11, y: 8, dir: 'right' },
+    ],
+    guide: { x: 11, y: 17 },
+    puzzle,
+  };
 }
 
 

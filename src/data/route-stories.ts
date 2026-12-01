@@ -111,10 +111,17 @@ export const ROUTE_STORIES = {
   },
 };
 
+/** True when the route travels east-west (cut runs north-south along a column), false when north-south. */
+function isHorizontal(m) {
+  const ex = m.exits ?? {};
+  const ew = !!(ex.w && ex.e), ns = !!(ex.n && ex.s);
+  return ew !== ns ? ew : m.tiles[0].length >= m.tiles.length;
+}
+
 /** Narrowest cross-section of the trail (fewest walkable tiles) away from the map edges and from every object. */
 function narrowestCut(m, busy, from = 0.3, to = 0.7, maxCells = 4) {
   const h = m.tiles.length, w = m.tiles[0].length;
-  const long = w >= h;
+  const long = isHorizontal(m);
   const span = long ? w : h, cross = long ? h : w;
   let best = null;
   for (let a = Math.floor(span * from); a <= Math.floor(span * to); a++) {
@@ -213,7 +220,7 @@ export function addRouteStory(m, id) {
   if (cut) {
     const [who, look, text] = st.gate;
     // whichever end the player enters from, only the trainers on that side must be beaten (never ones behind the gate)
-    const long = m.tiles[0].length >= m.tiles.length;
+    const long = isHorizontal(m);
     const at = (n) => (long ? n.x : n.y);
     const edge = long ? cut[0][0] : cut[0][1];
     const lo = trainers.filter((n) => at(n) < edge).map((n) => n.trainer.id);
@@ -248,7 +255,7 @@ export function addRouteStory(m, id) {
     const herd = ['oveja', 'ternero', 'criollo', 'toro', 'carnero'];
     const seed = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 5);
     const kind = herd[seed % herd.length];
-    const long = m.tiles[0].length >= m.tiles.length;
+    const long = isHorizontal(m);
     const line = long ? rcut[0][0] : rcut[0][1];
     const onEntrySide = (x, y) => (entry === 'lo' ? (long ? x : y) < line : (long ? x : y) > line);
     rcut.forEach(([x, y]) => {
@@ -417,7 +424,7 @@ export function addLeverGate(m, id, busy) {
   if (Math.max(w, h) < 60) return;
   const cut = narrowestCut(m, busy, 0.5, 0.92, 12);
   if (!cut) return;
-  const long = w >= h;
+  const long = isHorizontal(m);
   const gateAt = long ? cut[0][0] : cut[0][1];
   const order = ORDERS[[...id].reduce((a, c) => (a * 17 + c.charCodeAt(0)) >>> 0, 3) % ORDERS.length];
   const taken = new Set<string>(busy);

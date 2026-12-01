@@ -3189,19 +3189,19 @@ export function drawElevation(g, m, tiles, x0: number, y0: number, x1: number, y
     const ch = tiles[y]?.[x];
     if (!d || STEP_TILES.has(ch) || (TILE_INFO[ch]?.solid && !TILE_INFO[ch]?.over)) continue;
     const r = new Rng(x * 7919 + y * 104729);
-    if (d & 4) { // south face: rock courses under a strip of the ground above
-      P(sx, sy + 4, '#8a5e3a', T, T - 4);
-      for (let yy = sy + 5; yy < sy + T - 2; yy += 4) {
-        P(sx, yy, '#b07a4c', T, 1); P(sx, yy + 3, '#6a4428', T, 1);
-        for (let xx = sx + ((yy >> 2) % 2 ? 2 : 6); xx < sx + T; xx += 8) P(xx, yy + 1, '#5a3a22', 1, 2);
+    if (d & 4) { // south face: understated earth-and-rock embankment under a grass overhang
+      P(sx, sy + 5, '#7e5c3e', T, T - 5);
+      for (let yy = sy + 6; yy < sy + T - 2; yy += 4) {
+        P(sx, yy, '#9a724e', T, 1); P(sx, yy + 3, '#62452c', T, 1);
+        for (let xx = sx + ((yy >> 2) % 2 ? 2 : 6); xx < sx + T; xx += 8) P(xx, yy + 1, '#543822', 1, 2);
       }
-      for (let i = 0; i < 3; i++) P(sx + r.int(1, 13), sy + r.int(6, 12), '#c8925c', 2, 1);
-      P(sx, sy + 3, '#e8c890', T, 1); P(sx, sy + 4, '#4a2e1a', T, 1); // lit lip and its shadow
+      for (let i = 0; i < 2; i++) P(sx + r.int(1, 13), sy + r.int(7, 12), '#b4885c', 2, 1);
+      P(sx, sy + 4, 'rgba(255,244,210,0.45)', T, 1); P(sx, sy + 5, '#4a2e1a', T, 1); // soft lit lip and edge shadow
       P(sx, sy + T - 2, '#4a2e1a', T, 2);
     }
-    if (d & 8) { P(sx, sy, '#8a5e3a', 3, T); P(sx + 3, sy, '#e8c890', 1, T); P(sx, sy, '#5a3a22', 1, T); }
-    if (d & 2) { P(sx + T - 3, sy, '#6a4428', 3, T); P(sx + T - 4, sy, '#e8c890', 1, T); P(sx + T - 1, sy, '#4a2e1a', 1, T); }
-    if (d & 1) { P(sx, sy, '#6a4428', T, 2); P(sx, sy + 2, '#e8c890', T, 1); }
+    if (d & 8) { P(sx, sy, 'rgba(54,36,20,0.42)', 2, T); P(sx + 2, sy, 'rgba(255,244,210,0.28)', 1, T); }
+    if (d & 2) { P(sx + T - 2, sy, 'rgba(42,28,16,0.46)', 2, T); P(sx + T - 3, sy, 'rgba(255,244,210,0.24)', 1, T); }
+    if (d & 1) { P(sx, sy, 'rgba(42,28,16,0.32)', T, 1); P(sx, sy + 1, 'rgba(255,244,210,0.22)', T, 1); }
   }
 }
 // ---- toll plaza ("peaje", see data/toll.ts), seen from above ----

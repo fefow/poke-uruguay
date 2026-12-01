@@ -305,7 +305,7 @@ export function terraceMap(m) {
  */
 export function plateauMap(m, seed) {
   const h = m.tiles.length, w = m.tiles[0].length;
-  const want = Math.min(4, Math.floor((w * h) / 500));
+  const want = Math.min(2, Math.floor((w * h) / 850));
   if (!want) return 0;
   const rand = rng(`meseta${seed}`);
   const rows = m.tiles.map((r) => [...r]);
@@ -317,7 +317,7 @@ export function plateauMap(m, seed) {
   let seen = reachFrom(rows, el);
   let made = 0;
   for (let k = 0; k < 900 && made < want; k++) {
-    const bw = 4 + Math.floor(rand() * 5), bh = 4 + Math.floor(rand() * 3);
+    const bw = 6 + Math.floor(rand() * 4), bh = 5 + Math.floor(rand() * 3);
     const x0 = 3 + Math.floor(rand() * Math.max(1, w - bw - 6)), y0 = 3 + Math.floor(rand() * Math.max(1, h - bh - 7));
     const lvl = el[y0][x0];
     let ok = true;
@@ -405,6 +405,17 @@ export function openMap(m, target = 0.6) {
       }
       for (const [x, y, id] of picks) {
         if (walk / total >= target) break;
+        // Re-check live neighbours so two cells opened in the same ring never breach a 2-tile wall between separate areas
+        let safe = true;
+        for (let dy = -1; dy <= 1 && safe; dy++) for (let dx = -1; dx <= 1 && safe; dx++) {
+          if (!dx && !dy) continue;
+          const nx = x + dx, ny = y + dy;
+          if (!solid(rows[ny][nx]) && (people.has(`${nx},${ny}`) || trig(nx, ny))) { safe = false; continue; }
+          const a = area[ny * w + nx];
+          if (!solid(rows[ny][nx]) && a < 0) safe = false;
+          else if (a >= 0 && a !== id) safe = false;
+        }
+        if (!safe) continue;
         rows[y][x] = '.';
         area[y * w + x] = id;
         walk++;
