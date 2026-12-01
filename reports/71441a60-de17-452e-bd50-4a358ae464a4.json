@@ -1,88 +1,21 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-12-01T17:04:11.046Z",
+  "exported": "2026-12-01T19:56:02.434Z",
   "build": "c3697a4cd7720827",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "artigas (36,16)",
+    "where": "safari (13,10)",
     "party": [
       "capitan nv38 0PS",
-      "tejufogon nv52 121PS",
+      "tejufogon nv52 101PS",
       "butiazal nv38 109PS",
-      "patriarca nv39 132PS"
+      "patriarca nv40 136PS"
     ],
     "badges": 4,
-    "playtime": 17077
+    "playtime": 17546
   },
   "entries": [
-    {
-      "t": "2026-11-30T14:02:37.332Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:28 \"No es muy eficaz…\" \"¡Luciérnaga rival usó Onda Trueno!\" anim statusAnim hud \"¡Tejufogón está paralizado!\"",
-      "where": "represa_1 (5,6)"
-    },
-    {
-      "t": "2026-11-30T14:02:40.713Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:28 \"No es muy eficaz…\" \"¡Luciérnaga rival usó Chispa!\" anim dmg0:8",
-      "where": "represa_1 (5,6)"
-    },
-    {
-      "t": "2026-11-30T14:02:43.691Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:1 \"No es muy eficaz…\" faint \"¡Luciérnaga rival se debilitó!\" exp foeNext",
-      "where": "represa_1 (5,6)"
-    },
-    {
-      "t": "2026-11-30T14:02:51.490Z",
-      "level": "info",
-      "msg": "Turno 4: move #1 | \"¡Tejufogón usó Fogón!\" anim dmg1:66 \"No es muy eficaz…\" dmg0:21 \"Tejufogón también se lastimó.\" \"¡Lobo Marino rival usó Hidropulso!\" anim dmg0:22 \"¡Es súper eficaz!\"",
-      "where": "represa_1 (5,6)"
-    },
-    {
-      "t": "2026-11-30T14:02:55.569Z",
-      "level": "info",
-      "msg": "Turno 5: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:18 \"No es muy eficaz…\" faint \"¡Lobo Marino rival se debilitó!\" exp end",
-      "where": "represa_1 (5,6)"
-    },
-    {
-      "t": "2026-11-30T14:02:59.977Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "represa_1 (5,6)"
-    },
-    {
-      "t": "2026-11-30T14:03:18.882Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
-      "where": "represa_1 (1,5)",
-      "count": 2
-    },
-    {
-      "t": "2026-11-30T14:03:20.296Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: yararita nv25, carabo nv26",
-      "where": "represa_1 (8,13)"
-    },
-    {
-      "t": "2026-11-30T14:03:24.007Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:54 \"No es muy eficaz…\" \"¡Yarará rival usó Mordisco!\" anim dmg0:6",
-      "where": "represa_1 (8,13)"
-    },
-    {
-      "t": "2026-11-30T14:03:26.527Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:2 \"No es muy eficaz…\" faint \"¡Yarará rival se debilitó!\" exp foeNext",
-      "where": "represa_1 (8,13)"
-    },
-    {
-      "t": "2026-11-30T14:03:34.369Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:76 faint \"¡Cárabo rival se debilitó!\" exp end",
-      "where": "represa_1 (8,13)"
-    },
     {
       "t": "2026-11-30T14:03:38.433Z",
       "level": "info",
@@ -2425,10 +2358,78 @@
       "where": "casa_artigas (4,7)"
     },
     {
-      "t": "2026-12-01T17:04:07.547Z",
+      "t": "2026-12-01T17:05:06.328Z",
       "level": "warn",
       "msg": "Autoguardado falló: se guardó hace un instante",
-      "where": "artigas (36,16)"
+      "where": "artigas (36,16)",
+      "count": 2
+    },
+    {
+      "t": "2026-12-01T17:22:46.125Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: no hay conexión con el servidor",
+      "where": "artigas (36,16)",
+      "count": 2
+    },
+    {
+      "t": "2026-12-01T19:52:08.593Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "title"
+    },
+    {
+      "t": "2026-12-01T19:53:01.275Z",
+      "level": "info",
+      "msg": "Entró a casa_riv",
+      "where": "rivera (10,34)"
+    },
+    {
+      "t": "2026-12-01T19:53:05.145Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "casa_riv (4,7)"
+    },
+    {
+      "t": "2026-12-01T19:53:27.167Z",
+      "level": "info",
+      "msg": "Entró a safari_gate",
+      "where": "rivera (54,8)"
+    },
+    {
+      "t": "2026-12-01T19:53:34.091Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "safari_gate (5,7)"
+    },
+    {
+      "t": "2026-12-01T19:53:34.792Z",
+      "level": "info",
+      "msg": "Entró a safari_gate",
+      "where": "rivera (54,8)"
+    },
+    {
+      "t": "2026-12-01T19:53:41.115Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "safari_gate (5,7)"
+    },
+    {
+      "t": "2026-12-01T19:54:23.241Z",
+      "level": "info",
+      "msg": "Entró a safari_gate",
+      "where": "rivera (54,8)"
+    },
+    {
+      "t": "2026-12-01T19:55:44.570Z",
+      "level": "info",
+      "msg": "Entró a safari",
+      "where": "safari_gate (7,3)"
+    },
+    {
+      "t": "2026-12-01T19:55:58.701Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: se guardó hace un instante",
+      "where": "safari (13,10)"
     }
   ]
 }
