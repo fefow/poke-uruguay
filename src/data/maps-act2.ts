@@ -54,7 +54,7 @@ const R30 = route({ seed: 'ruta30', w: 30, h: 14, axis: 'h', from: 6, to: 7, gra
 const RIV = city({
   seed: 'rivera', sa: 6, sb: 15,
   a: [['houseB', 2, 'casa_riv'], ['lucha', 8, 'gym_riv'], ['poli', 17, 'poli_riv'], ['shop', 23, 'shop_riv']],
-  b: [['aduana', 4, 'aduana_riv'], ['houseG', 9, 'safari_gate'], ['houseO', 17, 'casa_riv2'], ['torre', 23, 'torre_1']],
+  b: [['aduana', 4, 'aduana_riv'], ['houseG', 9, 'safari_gate'], ['houseO', 17, 'casa_riv2']],
   vroads: [14], decor: { '#': 8, q: 4, f: 10 },
   signs: [[26, 7], [14, 18]],
   exits: { w: 6 },
@@ -188,7 +188,7 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
     npcs: [
       tr(R5.spots[0], 'oldman', 'r5_a', 'Aureliano', 'Camionero', ['normal', 'tierra'], [35, 36], ['Llevo veinte años por esta ruta. Combatamos.', 'Frené a tiempo.', 'Más adelante hay un cruce con policía. No es normal.']),
       tr(R5.spots[1], 'girl', 'r5_b', 'Mirta', 'Estudiante', ['planta', 'bicho'], [35, 37], ['Voy a Tacuarembó a rendir un examen.', 'Qué mala suerte.', 'Dicen que en Tacuarembó el líder entrena entre los árboles.']),
-      grunt(R5.spots[2], 'r5_g1', [36, 37], 'Los de gris cortamos este camino.', 'Pasá, nomás.', 'La Torre de Niebla de Rivera ya está encendida. No van a llegar a tiempo.'),
+      grunt(R5.spots[2], 'r5_g1', [36, 37], 'Los de gris cortamos este camino.', 'Pasá, nomás.', 'La Torre de Niebla de Artigas ya está encendida. No van a llegar a tiempo.'),
       tr(R5.spots[4], 'boy', 'r5_c', 'Joaquín', 'Montañista', ['roca', 'volador'], [36, 37], ['¿Un combate? Dale.', 'Buen combate.', 'Descansá en la Policlínica de Tacuarembó antes de seguir.']),
       tr(R5.gateSpots[0], 'oldman', 'r5_gate', 'Hernán', 'Camionero', ['normal', 'tierra'], [37, 38], ['Mi camión se rompió justo acá. Y no te dejo pasar sin un combate.', 'Fue justo.', 'Cuando lo arreglen, seguí hacia Tacuarembó.'], { gate: true, sight: 3, dir: 'down' }),
       { ...npc(R5.walk[14].x, R5.walk[14].y, 'rival', [], { id: 'rival_r5', cond: (f) => !f.rival5, script: 'rival_r5', dir: 'up' }) },
@@ -247,7 +247,7 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
       grunt(R30.spots[2], 'r30_g1', [40, 41], 'Esta ruta es nuestra desde ahora.', 'Qué mala suerte.', 'Rivera ya es de la jefa Bruma.'),
       tr(R30.spots[3], 'gaucho', 'r30_c', 'Atilio', 'Peón', ['normal', 'lucha'], [40, 41], ['Para pasar tenés que ganarle al peón.', 'Buen combate, amigo.', 'En la frontera se habla mezclado: portuñol.']),
       tr(R30.gateSpots[0], 'cop', 'r30_aduana', 'Inspector Duarte', 'Aduana', ['normal', 'lucha'], [41, 42], ['Aduana de Rivera. Documentos, por favor. Y un combate de rutina.', 'Todo en orden. Pasá.', 'Del otro lado de la plaza ya es Brasil.'], { gate: true, sight: 3 }),
-      grunt(R30.spots[4], 'r30_g2', [41, 42], 'Dije que nadie pasa.', 'Está bien.', 'Pregunten en la plaza por la Torre.'),
+      grunt(R30.spots[4], 'r30_g2', [41, 42], 'Dije que nadie pasa.', 'Está bien.', 'Pregunten en la plaza por la Aduana.'),
     ],
     items: [{ ...R30.itemSpots[0], item: 'ultraesfera', id: 'r30_item1' }],
   },
@@ -257,7 +257,7 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
     doors: [...RIV.doors],
     signs: [
       'RIVERA\nLa ciudad que comparte calle con Brasil. La Plaza Internacional es una sola, con dos banderas.',
-      'TORRE DE NIEBLA\nEntrada prohibida. — Equipo PP.',
+      'RIVERA · BARRIO ESTE\nLa Aduana queda sobre la avenida. Del otro lado de la línea de mojones, Santana do Livramento.',
     ],
     exits: { w: { to: 'ruta30' } },
     enc: { rate: 0.1, list: wildList(['lucha', 'normal', 'bicho', 'planta'], 40, 42, 8, 'riv') },
@@ -265,8 +265,8 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
       wander(10, 9, 'girl', ['En Rivera cruzás la calle y estás en otro país.', 'Mi abuelo vendía en un lado y compraba en el otro.']),
       npc(6, 14, 'cop', ['La aduana fue tomada por gente de gris. Nadie puede cruzar a Brasil.', 'Si los desalojás, hay recompensa.'], { dir: 'up', cond: (f) => !f.aduana_clear }),
       npc(6, 14, 'cop', ['La aduana funciona otra vez. Gracias.'], { dir: 'up', cond: (f) => f.aduana_clear }),
-      npc(22, 9, 'oldman', ['La niebla de la Torre nos tiene sin sol desde hace días.', 'La policía no puede entrar. Alguien tiene que subir.'], { dir: 'left', cond: (f) => !f.torre_clear }),
-      npc(22, 9, 'oldman', ['El sol volvió a Rivera. Gracias.'], { dir: 'left', cond: (f) => f.torre_clear }),
+      npc(22, 9, 'oldman', ['Desde que los de gris tomaron la Aduana, los camiones pasan sin que nadie los revise.', 'Adentro pusieron a andar los escáneres a su gusto. Al que no es de ellos, la alarma lo manda de vuelta a la fila.'], { dir: 'left', cond: (f) => !f.aduana_clear }),
+      npc(22, 9, 'oldman', ['La Aduana volvió a revisar los camiones. Ya no cruza niebla en cajones.'], { dir: 'left', cond: (f) => f.aduana_clear }),
     ],
     items: [{ x: 24, y: 9, item: 'refuerzo_defensa', id: 'riv_item1' }],
   },
@@ -606,7 +606,7 @@ const eventRoom = (ev, name, prefix, levels, ownerLook) => {
 export const ACT2_INTERIOR: Record<string, MapDef> = {
   // --- Side missions: buildings taken over by the Equipo PP
   parrilla_tac: eventRoom('parrilla', 'Parrilla de la Patria Gaucha', 'pa', [[38, 39], [39, 40], [39, 40]], 'gaucho'),
-  aduana_riv: eventRoom('aduana', 'Aduana de Rivera', 'ad', [[43, 44], [43, 44], [44, 45]], 'cop'),
+  // (la Aduana de Rivera tiene plantas propias: aduana.ts)
   // (la Radio de Salto tiene plantas propias: radio.ts)
   refineria_dur: eventRoom('refineria', 'Depósito de la refinería', 're', [[47, 48], [48, 49], [48, 49]], 'clerk'),
 
@@ -726,33 +726,7 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
     npcs: [{ x: 5, y: 2, look: 'anima', dir: 'down', id: 'anima', cond: (f) => !f.anima_clear, script: 'anima' }],
   }),
 
-  // --- Torre de Niebla (Rivera): three floors, Bruma at the top
-  torre_1: room(FLOOR_UP, {
-    name: 'Torre de Niebla: planta baja', music: 'cave',
-    warps: [{ x: 11, y: 1, to: 'torre_2', tx: 5, ty: 7 }],
-    npcs: [
-      grunt({ x: 2, y: 4 }, 'tw_g1', [40, 41], 'Esta torre es del Equipo PP.', 'Qué mala suerte.', 'Subí, pero cuidado con arriba.', { dir: 'right', sight: 4 }),
-      grunt({ x: 8, y: 6 }, 'tw_g2', [41, 42], 'No podés subir.', 'Estoy acabado.', 'La niebla se genera arriba.', { dir: 'left', sight: 4 }),
-      grunt({ x: 6, y: 2 }, 'tw_g3', [41, 42], 'Alto.', 'Pasá, pasá.', 'Bruma te espera.', { dir: 'down', sight: 3 }),
-    ],
-    items: [{ x: 1, y: 7, item: 'mate_dulce', id: 'tw_item1' }],
-  }),
-  torre_2: room(FLOOR_MID, {
-    name: 'Torre de Niebla: transmisor', music: 'cave',
-    exitTo: { map: 'torre_1', x: 11, y: 2 },
-    warps: [{ x: 0, y: 1, to: 'torre_3', tx: 5, ty: 6 }, { x: 11, y: 1, to: 'torre_3', tx: 5, ty: 6 }],
-    npcs: [
-      grunt({ x: 3, y: 5 }, 'tw_g4', [42, 42], 'El transmisor no se toca.', 'No era tan difícil.', 'Es el corazón de la torre.', { dir: 'right', sight: 4 }),
-      grunt({ x: 8, y: 3 }, 'tw_g5', [42, 42], 'Un metro más y te hago volar.', 'Me ganaste.', 'Seguí hasta Bruma.', { dir: 'down', sight: 3 }),
-      tr({ x: 9, y: 5, dir: 'left' }, 'clerk', 'tw_t1', 'Dr. Salazar', 'Técnico PP', ['electrico', 'veneno'], [42, 43], ['Yo diseñé la red de niebla.', 'Mis cálculos fallaron.', 'Dr. Díaz nos dio los planos.'], { sight: 4 }),
-    ],
-    items: [{ x: 9, y: 6, item: 'alfajor_triple', id: 'tw_item2' }],
-  }),
-  torre_3: room(FLOOR_TOP, {
-    name: 'Torre de Niebla: cima', music: 'cave',
-    exitTo: { map: 'torre_2', x: 11, y: 2 },
-    npcs: [{ x: 5, y: 2, look: 'bruma', dir: 'down', id: 'bruma2', cond: (f) => !f.torre_clear, script: 'bruma2' }],
-  }),
+  // --- Torre de Niebla (Artigas): ver torre.ts (compresores, difusores, control del transmisor y cima)
 
   // --- Torre del puerto (Montevideo): sede final del Equipo PP, diseñada a medida (16x10 y cúpula de la Máquina Pampero).
   sede_1: room([

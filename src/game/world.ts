@@ -34,6 +34,7 @@ import { openPauseMenu, openShop, openPC, openParty } from './menus.ts';
 import { drawGroundBall, drawPickBall, itemIcon } from '../gfx/items.ts';
 import { EGG } from '../data/egg.ts';
 import { CRANE_DOCK, CRANE_EMPTY, CRANE_MOVING } from '../data/represa.ts';
+import { SCANNER_ON } from '../data/aduana.ts';
 import { canoeCanvas } from '../gfx/ui-icons.ts';
 import { fullText, sleepUntil, capital, weekday, dateText } from './calendar.ts';
 
@@ -243,7 +244,8 @@ export function loadMap(id, x, y, dir = 'down') {
   for (const e of (m as any).flagTiles ?? []) if (S.flags[e.flag]) W_.tiles[e.y] = W_.tiles[e.y].slice(0, e.x) + e.ch + W_.tiles[e.y].slice(e.x + 1);
   // Scenery that is only there for a while (e.g. the Fiesta de la Patria Gaucha): m.condTiles = [{ cond, x, y, ch }]
   for (const e of (m as any).condTiles ?? []) if (e.cond()) W_.tiles[e.y] = W_.tiles[e.y].slice(0, e.x) + e.ch + W_.tiles[e.y].slice(e.x + 1);
-  W_.gp = m.puzzle ? { on: new Set<string>(), steps: 0, plowed: new Set<string>() } : null;
+  // levers that stay put (pz.keep, e.g. the fog valves of the Torre de Niebla) are story flags named after the lever
+  W_.gp = m.puzzle ? { on: new Set<string>(m.puzzle.keep ? m.puzzle.levers.filter((l) => S.flags[l.id]).map((l) => l.id) : []), steps: 0, plowed: new Set<string>() } : null;
   W_.ride = null; // grúa puente: las plataformas vuelven a su lugar al entrar (ver craneRide)
   applyGp();
   if (changed) { W_.npcs = []; W_.lit = hasItem('farol') && !!flag(badgeOf('punta')); } // the Farol lights dark maps by itself
@@ -486,9 +488,40 @@ function hint(msg) {
   void runScript(() => say(msg));
 }
 
+/** Sala de difusores (Torre de Niebla): how many fog emitters still blow. 0 = the room is clear. */
+function fogLeft() {
+  const m = W_.map;
+  if (!m?.fogRoom || !m.puzzle || !W_.gp || (m.puzzle.openFlag && flag(m.puzzle.openFlag))) return 0;
+  return m.puzzle.levers.filter((l) => !W_.gp.on.has(l.id)).length;
+}
+/** How far the player sees in the fog room: [clear radius, fully fogged radius] in tiles, or null. */
+const FOG_ROOM_RING: Record<number, [number, number]> = { 3: [0.9, 3.2], 2: [1.5, 4.6], 1: [2.4, 7.2] };
+export const fogRoomRing = (): [number, number] | null => FOG_ROOM_RING[fogLeft()] ?? null;
+
+/** Aduana: walking into a lit scanner sounds the alarm, and the player goes back to the queue (leaving is never checked). */
+async function scannerAlarm(x: number) {
+  sfx('alarm');
+  W_.flash = 1; await wait(90); W_.flash = 0;
+  await say(['¡BIP, BIP, BIP! El pórtico del carril se pone en rojo y suena la alarma.', 'Las cabinas no dejan pasar a nadie con la alarma sonando. Hay que volver a la fila.']);
+  await fadeOut();
+  W_.player = { ...W_.player, x, y: W_.map.alarm.y, dir: 'up', moving: false, from: null };
+  await fadeIn();
+}
+
 /** A valve, breaker or tap in a gym: flips on and off; the gates it moves follow the rules in gym-puzzles.ts. */
 async function pullLever(l) {
   const on = W_.gp.on;
+  const pz = W_.map.puzzle;
+  if (pz.keep) {
+    // valves that stay shut (Torre de Niebla): one turn, for good
+    if (on.has(l.id)) return say(pz.use?.[1] ?? 'Ya está cerrada.');
+    on.add(l.id);
+    setFlag(l.id);
+    sfx('hiss');
+    applyGp();
+    const left = fogLeft();
+    return say([pz.use?.[0] ?? 'Cerraste la válvula.', left ? `El Medidor de Niebla marca menos. ${left === 1 ? 'Queda un difusor soplando' : `Quedan ${left} difusores soplando`} en la sala.` : 'El último difusor se apaga. La cortina de niebla de la escalera se deshace.']);
+  }
   const now = !on.has(l.id);
   if (now) on.add(l.id); else on.delete(l.id);
   sfx('door');
@@ -709,6 +742,7 @@ function onStep() {
   }
   const ch = tileAt(p.x, p.y);
   if (ch === CRANE_DOCK && p.from && W_.map.cranes && !onCranePath(p.from.x, p.from.y)) return void startRide(p.x, p.y);
+  if (ch === SCANNER_ON && W_.map.alarm && p.from && p.from.y > p.y) return void runScript(() => scannerAlarm(p.x));
   if (W_.map.indoor && ch === 'm' && p.dir === 'down' && p.from && tileAt(p.from.x, p.from.y) !== 'm') {
     return void runScript(() => (labGuard() ? SCRIPTS.lab_no_exit(api) : exitInterior()));
   }
@@ -779,7 +813,8 @@ function sees(n) {
   }
   if (!W_.map.indoor) return seesAround(n);
   const [dx, dy] = DIRS[n.face ?? n.dir]; // patrolling trainers watch the trail even while stepping sideways
-  for (let i = 1; i <= n.def.sight; i++) {
+  const fog = fogLeft(); // in the fog room nobody sees far: the thicker the fog, the shorter the look
+  for (let i = 1; i <= (fog ? Math.min(n.def.sight, 4 - fog) : n.def.sight); i++) {
     const x = n.x + dx * i;
     const y = n.y + dy * i;
     if (x === p.x && y === p.y) return true;
@@ -2155,6 +2190,16 @@ function drawWorld(g, t) {
       g.save(); g.scale(Z, Z); drawMachineGlows(g, t, cx, cy, machines); g.restore();
     }
   }
+  const ring = fogRoomRing();
+  if (ring) {
+    // Torre de Niebla: the blowing emitters fill the room; each one shut opens the view a little more
+    const px0 = (ppos.x - cx + T / 2) * Z, py0 = (ppos.y - cy + T / 2) * Z;
+    const gr = g.createRadialGradient(px0, py0, T * ring[0] * Z, px0, py0, T * ring[1] * Z);
+    gr.addColorStop(0, 'rgba(204,210,220,0.2)');
+    gr.addColorStop(1, 'rgba(204,210,220,0.96)');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    drawFog(g, t);
+  }
   if (m.dark && !W_.lit) {
     const px0 = (ppos.x - cx + T / 2) * Z, py0 = (ppos.y - cy + T / 2) * Z;
     const gr = g.createRadialGradient(px0, py0, T * 1.3 * Z, px0, py0, T * 3.8 * Z);
@@ -2185,10 +2230,11 @@ function drawWorld3DFrame(g, t) {
   // the same fog as the 2D map: a running PP machine is thickest, then the story fog, then the weather
   const fog = machines ? 'machine' : story ? 'story' : wx === 'fog' || (!m.dark && !m.indoor && plantRunning()) ? 'weather' : null;
   const userZ = Math.min(3, Math.max(1, Math.round(settings.mapZoom ?? 1)));
-  drawWorld3D({ map: m, tiles: W_.tiles, npcs: W_.npcs, items: W_.items, legend: W_.legend, player: W_.player, emote: W_.emote, lit: !!W_.lit, bike: !!W_.bike, flash: W_.flash, look: state().player.look || 'player_m', fishing: W_.fishing ?? null, fog, weather: wx as any, checkpoint: state().checkpoint?.map === m.id ? state().checkpoint : null, zoom: userZ, entityPos, tileAt }, t);
+  drawWorld3D({ map: m, tiles: W_.tiles, npcs: W_.npcs, items: W_.items, legend: W_.legend, player: W_.player, emote: W_.emote, lit: !!W_.lit, bike: !!W_.bike, flash: W_.flash, look: state().player.look || 'player_m', fishing: W_.fishing ?? null, fog, weather: wx as any, checkpoint: state().checkpoint?.map === m.id ? state().checkpoint : null, zoom: userZ, entityPos, tileAt, fogRing: fogRoomRing() }, t);
   g.clearRect(0, 0, W, H);
   // La lluvia se dibuja en 3D en espacio de mundo; el rayo sigue iluminando toda la pantalla
   if (wx === 'storm') lightning(g, t);
+  if (fogRoomRing()) { g.fillStyle = 'rgba(204,210,220,0.3)'; g.fillRect(0, 0, W, H); drawFog(g, t); }
   if (fog && !m.dark) {
     // a thin veil over everything (like the 2D one) and the drifting banks on top
     g.fillStyle = fog === 'machine' ? 'rgba(196,204,216,0.28)' : fog === 'weather' ? 'rgba(205,212,222,0.18)' : 'rgba(205,212,222,0.1)';

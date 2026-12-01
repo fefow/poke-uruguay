@@ -27,6 +27,7 @@ export type Puzzle = {
   use?: [string, string];               // mensaje al accionar una palanca (encendida, apagada)
   plots?: Plot[];                       // parcelas para arar (Colonización)
   openFlag?: string;                    // con esta flag de historia, todas las compuertas quedan abiertas (la radio liberada)
+  keep?: boolean;                       // las palancas no vuelven atrás y se guardan como flags de historia con su id (Torre de Niebla)
 };
 export type PuzzleState = { on: Set<string>; steps: number; beaten: (id: string) => boolean; plowed?: Set<string> };
 

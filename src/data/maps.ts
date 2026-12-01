@@ -814,6 +814,8 @@ const BASE_INTERIOR: Record<string, MapDef> = {
 
 import { ACT2_OUTDOOR, ACT2_INTERIOR } from './maps-act2.ts';
 import { RADIO } from './radio.ts';
+import { ADUANA } from './aduana.ts';
+import { TORRE } from './torre.ts';
 import { SPECIES, STARTERS } from './species.ts';
 import { MAP_BIOME, BIOMES } from './atlas.ts';
 import { ROUTE_OUTDOOR, ROUTE_INTERIOR, rewire } from './maps-route.ts';
@@ -846,7 +848,7 @@ import { scatterDecor } from './decor.ts';
 import { REPRESA_OUTDOOR, REPRESA_INTERIOR } from './represa.ts';
 
 export const OUTDOOR: Record<string, MapDef> = { ...BASE_OUTDOOR, ...ACT2_OUTDOOR, ...ROUTE_OUTDOOR, ...REPRESA_OUTDOOR };
-export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTERIOR, ...RADIO, ...ROUTE_INTERIOR, ...REPRESA_INTERIOR };
+export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTERIOR, ...RADIO, ...ADUANA, ...TORRE, ...ROUTE_INTERIOR, ...REPRESA_INTERIOR };
 rewire(OUTDOOR);
 export const MAPS: Record<string, MapDef> = { ...OUTDOOR, ...INTERIOR };
 import { addMaldonado } from './gorriti.ts';
@@ -930,7 +932,8 @@ const PLACES = {
   fraybentos: ['gym_frb', 'anglo_1', 'anglo_2', 'anglo_3', 'anglo_4', 'casa_frb_faro', 'ferry_1', 'ferry_2', 'ferry_c1', 'ferry_c2', 'ferry_c3', 'ferry_c4', 'ferry_c5', 'terminal_frb', 'ferry_3', 'ferry_cocina', 'ferry_bodega', 'ferry_deck', 'ferry_cap'],
   paysandu: [],
   salto: ['gym_sal', 'radio_sal', 'radio_sal2', 'radio_sal3', 'radio_sal4', 'represa_ext', 'represa_1', 'represa_2'],
-  rivera: ['gym_riv', 'aduana_riv', 'torre_1', 'torre_2', 'torre_3', 'safari'],
+  artigas: ['torre_1', 'torre_2', 'torre_3'],
+  rivera: ['gym_riv', 'aduana_riv', 'aduana_riv2', 'safari'],
   tacuarembo: ['gym_tac', 'parrilla_tac', 'ciclovia'],
   quebrada: ['gym_tyt', 'quebrada_cuervos'],
   paloma: ['cabo'],

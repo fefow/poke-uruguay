@@ -92,7 +92,7 @@ export const ROUTE_STORIES = {
   ruta30: {
     gate: ['Aduanero', 'cop', 'Hay un puesto de control más adelante. Hasta que los de la frontera caigan, no avanzo.'],
     quest: ['Cambista Osvaldo', 'oldman', 'Se me cayó un sobre de billetes viejos en el pasto. Un claro.', 'El sobre. No vale nada, pero tengo cariño. Tomá.', 'superesfera'],
-    fog: 'Máquina de niebla junto a una antena. Dice: "Torre de Rivera: repetir cada tres horas".',
+    fog: 'Máquina de niebla junto a una antena. Dice: "Torre de Artigas: repetir cada tres horas".',
   },
   ruta31: {
     gate: ['Operario de represa', 'cop', 'El puente de servicio está cerrado. Mis colegas lo abren si ganás.'],

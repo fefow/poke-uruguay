@@ -78,6 +78,25 @@ export const TILE_INFO = {
   'ԭ': { name: 'pared con paneles acústicos', solid: true },
   'Ԯ': { name: 'rack del transmisor', solid: true },
   'ԯ': { name: 'puerta de la dirección', solid: true },
+  // Aduana de Rivera (tema aduana): carriles con pórtico escáner, rayos X, fila, monitoreo, cabinas y depósito de decomisos
+  'Ⴀ': { name: 'pórtico escáner (encendido)' },
+  'Ⴁ': { name: 'pórtico escáner (apagado)' },
+  'Ⴂ': { name: 'máquina de rayos X', solid: true },
+  'Ⴃ': { name: 'postes con cinta de la fila', solid: true },
+  'Ⴄ': { name: 'panel de monitoreo (escáner encendido)', solid: true },
+  'Ⴅ': { name: 'panel de monitoreo (escáner apagado)', solid: true },
+  'Ⴆ': { name: 'cabina de control', solid: true },
+  'Ⴇ': { name: 'estante de decomisos', solid: true },
+  'Ⴈ': { name: 'pallet de decomisos', solid: true },
+  'Ⴉ': { name: 'pared con el escudo de la aduana', solid: true },
+  // Torre de Niebla (tema torre): difusores, cortina de niebla, tanques, caños y el núcleo del transmisor
+  'Ⴊ': { name: 'difusor de niebla (soplando)', solid: true, anim: true },
+  'Ⴋ': { name: 'difusor de niebla (cerrado)', solid: true },
+  'Ⴌ': { name: 'cortina de niebla espesa', solid: true, anim: true },
+  'Ⴍ': { name: 'tanque de niebla', solid: true },
+  'Ⴎ': { name: 'pared de caños', solid: true },
+  'Ⴏ': { name: 'núcleo del transmisor (baliza encendida)', solid: true },
+  'Ⴐ': { name: 'núcleo del transmisor (baliza apagada)', solid: true },
   ϭ: { name: 'salvavidas', solid: true },
   Ϣ: { name: 'flecha lanzadora' },
   Ϥ: { name: 'flecha lanzadora' },
@@ -2537,6 +2556,171 @@ DRAW['ϭ'] = (g, r) => {
     px(g, 5, 3, '#e0b040', 6, 2); px(g, 6, 3, '#fff0a0', 4, 1);
     px(g, 11, 9, '#e0b040', 2, 2); px(g, 11, 11, '#2a1c14', 1, 1);
   };
+}
+
+// Aduana de Rivera (tema «aduana»): piso de granito claro, paredes verde institucional con franja azul, y piezas propias:
+// los pórticos escáner de cada carril (luz roja: suena la alarma al pasar; verde: apagado), la máquina de rayos X del
+// equipaje, los postes con cinta de la fila, los paneles de monitoreo que prenden y apagan los escáneres, las cabinas
+// de control con vidrio, los estantes y pallets del depósito de decomisos, y la pared con el escudo.
+{
+  const floor = (g, r?) => {
+    px(g, 0, 0, '#d8d4cc', T, T);
+    for (let i = 0; i < 10; i++) px(g, r ? r.int(0, 15) : (i * 7) % 15, r ? r.int(0, 15) : (i * 11) % 15, i % 3 ? '#c4beb4' : '#ece8e0', 1, 1);
+    px(g, 0, 15, '#b8b2a8', T, 1); px(g, 15, 0, '#b8b2a8', 1, T);
+  };
+  const wall = (g) => {
+    px(g, 0, 0, '#cfe0d0', T, 11);
+    px(g, 0, 0, '#e8f2e8', T, 2); px(g, 0, 2, '#a8c0aa', T, 1);
+    px(g, 0, 6, '#2a5a9a', T, 2); px(g, 0, 6, '#4a7ac0', T, 1);
+    px(g, 0, 10, '#3e5a44', T, 1); px(g, 0, 11, '#6a8a70', T, 4); px(g, 0, 11, '#8aa890', T, 1); px(g, 0, 15, '#24382a', T, 1);
+  };
+  const A_: any = (THEMES as any).aduana = roomTheme({}, (g) => floor(g), wall);
+  A_.Y = floor; A_.i = floor; A_.x = wall;
+  A_.X = (g) => { wall(g); px(g, 2, 2, '#3e5a44', 12, 8); px(g, 3, 3, '#9ad0ec', 10, 6); px(g, 3, 3, '#d4eefa', 10, 1); px(g, 8, 3, '#3e5a44', 1, 6); px(g, 4, 6, '#c4e6f6', 2, 1); };
+  // franja de piso que marca el recorrido (amarilla y negra en el borde de cada carril)
+  A_.A = (g) => { floor(g); px(g, 0, 0, '#f2c02a', T, T); for (let x = -16; x < T; x += 6) for (let y = 0; y < T; y++) { const xx = x + y; if (xx >= 0 && xx < T) px(g, xx, y, '#2a2a32', 2, 1); } px(g, 0, 0, '#ffe070', T, 1); };
+  A_.m = (g) => { floor(g); px(g, 1, 3, '#24382a', 14, 10); px(g, 2, 4, '#3e5a44', 12, 8); for (let x = 3; x < 13; x += 2) px(g, x, 5, '#5a7a60', 1, 6); };
+  A_['Ӻ'] = (g) => { px(g, 0, 0, '#8a9488', T, T); for (let i = 0; i < 4; i++) { px(g, 1, 2 + i * 3, '#d8d4cc', 14, 2); px(g, 1, 4 + i * 3, '#6a7468', 14, 1); } px(g, 0, 0, '#24382a', 1, T); px(g, 15, 0, '#24382a', 1, T); px(g, 1, 0, '#f2c02a', 14, 1); };
+  // archivo de la jefatura: gabinetes metálicos de cuatro cajones con su tarjetero
+  A_.B = (g) => { floor(g); px(g, 1, 0, '#3a4a56', 14, 15); for (let y = 1; y < 14; y += 3) { px(g, 2, y, '#9aaab6', 5, 2); px(g, 9, y, '#9aaab6', 5, 2); px(g, 4, y + 1, '#2a3440', 1, 1); px(g, 11, y + 1, '#2a3440', 1, 1); px(g, 3, y, '#f4f4f0', 2, 1); px(g, 10, y, '#f4f4f0', 2, 1); } px(g, 1, 15, '#00000050', 14, 1); };
+  A_['ӹ'] = (g) => { floor(g); px(g, 0, 3, '#2a3440', T, 11); px(g, 0, 3, '#8a7050', T, 3); px(g, 1, 14, '#1a2028', 14, 2); px(g, 2, 4, '#f4f4f0', 4, 3); px(g, 3, 5, '#2a5a9a', 2, 1); px(g, 9, 3, '#23283c', 5, 3); px(g, 10, 4, '#7ab8e0', 3, 1); px(g, 7, 4, '#c83a3a', 1, 2); };
+
+  // Pórtico escáner de un carril, de frente: dos columnas grises, el dintel con la luz y la línea de espera en el piso.
+  const arch = (on: boolean) => (g) => {
+    floor(g);
+    px(g, 0, 13, '#f2c02a', T, 2); for (let x = 0; x < T; x += 4) px(g, x, 13, '#2a2a32', 2, 2);
+    for (const x of [0, 13]) { px(g, x, 2, OUTLINE, 3, 13); px(g, x + 1, 3, '#b8c0c8', 1, 11); px(g, x, 14, '#5a626c', 3, 2); }
+    px(g, 0, 0, OUTLINE, T, 4); px(g, 1, 1, '#8a96a4', 14, 2); px(g, 1, 1, '#c8d0d8', 14, 1);
+    px(g, 6, 1, on ? '#ff3a2a' : '#3ae07a', 4, 2); px(g, 7, 1, on ? '#ffc0b0' : '#c0ffd8', 2, 1);
+    if (on) { px(g, 3, 4, '#ff3a2a40', 10, 9); for (let y = 5; y < 13; y += 3) px(g, 3, y, '#ff6a5a90', 10, 1); }
+  };
+  DRAW['Ⴀ'] = arch(true); DRAW['Ⴁ'] = arch(false);
+  // Máquina de rayos X: el túnel con sus cortinas de goma, la cinta y el monitor arriba.
+  DRAW['Ⴂ'] = (g) => {
+    floor(g);
+    px(g, 0, 3, OUTLINE, T, 12); px(g, 1, 4, '#c8ccd4', 14, 10); px(g, 1, 4, '#e8ecf2', 14, 1);
+    px(g, 4, 6, '#14141a', 8, 6); for (let x = 5; x < 12; x += 2) px(g, x, 6, '#3a3a44', 1, 5);
+    px(g, 0, 12, '#3a3e48', T, 2); for (let x = 1; x < T; x += 3) px(g, x, 12, '#6a707c', 1, 1);
+    px(g, 10, 0, OUTLINE, 6, 4); px(g, 11, 1, '#4a8ad8', 4, 2); px(g, 12, 1, '#f2c02a', 1, 1); px(g, 2, 5, '#2a5a9a', 1, 1);
+  };
+  // Postes cromados con la cinta roja de la fila (se unen con el vecino).
+  DRAW['Ⴃ'] = (g) => {
+    floor(g);
+    for (const x of [1, 13]) { px(g, x, 4, OUTLINE, 2, 10); px(g, x, 5, '#d8dce4', 1, 8); px(g, x - 1, 13, '#5a606c', 4, 2); px(g, x, 3, '#8a929c', 2, 2); }
+    px(g, 0, 6, '#c8302a', T, 2); px(g, 3, 8, '#c8302a', 10, 1); px(g, 0, 6, '#e8604a', T, 1);
+    px(g, 0, 15, '#00000030', T, 1);
+  };
+  // Panel de monitoreo de un carril: dos pantallas que muestran el pórtico; la perilla dice si el escáner está prendido.
+  const panel = (on: boolean) => (g) => {
+    floor(g);
+    px(g, 0, 5, OUTLINE, T, 10); px(g, 1, 6, '#4a5260', 14, 7); px(g, 0, 5, '#6a7480', T, 1);
+    for (const x of [1, 9]) { px(g, x, 0, OUTLINE, 6, 6); px(g, x + 1, 1, '#1a2430', 4, 4); px(g, x + 2, 2, on ? '#3ae07a' : '#ff3a2a', 2, 2); }
+    px(g, 3, 8, '#1e2029', 10, 3); for (let x = 4; x < 12; x += 2) px(g, x, 9, x % 4 ? '#f2c02a' : '#7ab8e0', 1, 1);
+    px(g, 12, 11, on ? '#3ae07a' : '#ff3a2a', 2, 2); px(g, 1, 14, '#111218', 14, 1);
+  };
+  DRAW['Ⴄ'] = panel(false); DRAW['Ⴅ'] = panel(true);
+  // Cabina de control: mostrador de madera con el vidrio arriba, el sello y la ranura de los documentos.
+  DRAW['Ⴆ'] = (g) => {
+    floor(g);
+    px(g, 0, 1, OUTLINE, T, 14); px(g, 1, 2, '#a8d8f0', 14, 6); px(g, 1, 2, '#e0f4ff', 14, 1); px(g, 3, 3, '#ffffff', 1, 3); px(g, 0, 1, '#5a626c', 1, 8); px(g, 15, 1, '#5a626c', 1, 8);
+    px(g, 0, 8, '#2a5a9a', T, 2); px(g, 5, 8, '#14141a', 6, 1);
+    px(g, 1, 10, '#a8784e', 14, 4); px(g, 1, 10, '#c8966a', 14, 1); px(g, 3, 11, '#c83a3a', 2, 2); px(g, 3, 10, '#6a4426', 2, 1);
+    px(g, 0, 15, '#00000050', T, 1);
+  };
+  // Estante del depósito: cajas selladas, botellas, una cubierta y bolsas, con su etiqueta de decomiso.
+  DRAW['Ⴇ'] = (g) => {
+    floor(g);
+    px(g, 0, 0, '#3a4048', T, 15); px(g, 1, 1, '#6a7078', 14, 13);
+    px(g, 0, 7, '#3a4048', T, 1); px(g, 0, 14, '#3a4048', T, 1);
+    px(g, 1, 2, '#c8904a', 5, 5); px(g, 1, 2, '#e0a868', 5, 1); px(g, 2, 4, '#c8302a', 3, 1);
+    for (const x of [8, 10, 12]) { px(g, x, 3, '#3a8a4a', 1, 4); px(g, x, 2, '#2a2a32', 1, 1); }
+    blob(g, 4.5, 11, 3, 2.6, '#1e1e24'); blob(g, 4.5, 11, 1.4, 1.1, '#5a5a64');
+    px(g, 9, 9, '#e8e0c8', 5, 5); px(g, 9, 9, '#f4f0e0', 5, 1); px(g, 10, 11, '#c8302a', 3, 1);
+    px(g, 0, 15, '#00000050', T, 1);
+  };
+  // Pallet con cajas envueltas en film y la cinta roja de «decomiso».
+  DRAW['Ⴈ'] = (g) => {
+    floor(g);
+    px(g, 1, 13, '#8a5a2e', 14, 2); for (const x of [2, 7, 12]) px(g, x, 14, '#5a3a1c', 2, 1);
+    px(g, 1, 2, OUTLINE, 14, 11); px(g, 2, 3, '#c8904a', 6, 4); px(g, 8, 3, '#d8a060', 6, 4); px(g, 2, 7, '#d8a060', 6, 5); px(g, 8, 7, '#c8904a', 6, 5);
+    px(g, 2, 3, '#ffffff40', 12, 9); px(g, 3, 4, '#ffffff90', 1, 6);
+    px(g, 1, 6, '#c8302a', 14, 2); px(g, 4, 6, '#ffffff', 1, 1); px(g, 7, 6, '#ffffff', 2, 1); px(g, 11, 6, '#ffffff', 1, 1);
+  };
+  // Pared con el escudo de la aduana y las dos banderas.
+  DRAW['Ⴉ'] = (g) => {
+    wall(g);
+    px(g, 1, 1, '#f4f4f0', 6, 4); for (let y = 1; y < 5; y += 2) px(g, 1, y, '#4a8ad8', 6, 1); px(g, 1, 1, '#f4f4f0', 2, 2); px(g, 1, 1, '#f2c02a', 1, 1);
+    px(g, 9, 1, '#2a9a4a', 6, 4); px(g, 11, 2, '#f2c02a', 2, 2); px(g, 12, 2, '#2a5a9a', 1, 1);
+    px(g, 5, 5, OUTLINE, 6, 6); px(g, 6, 6, '#2a5a9a', 4, 4); px(g, 7, 7, '#f2c02a', 2, 2);
+  };
+}
+
+// Torre de Niebla (tema «torre»): piso de rejilla de acero, paredes de hormigón manchadas por la niebla, y piezas propias:
+// los difusores (soplando con la válvula roja, cerrados con la verde), la cortina de niebla espesa que tapa el paso,
+// los tanques de niebla, la pared de caños y el núcleo del transmisor con su baliza.
+{
+  const floor = (g, r?) => {
+    px(g, 0, 0, '#4a525e', T, T);
+    for (let y = 0; y < T; y += 4) for (let x = (y >> 2) % 2 ? 2 : 0; x < T; x += 4) { px(g, x, y, '#5e6874', 2, 1); px(g, x + 1, y + 1, '#3a4048', 1, 1); }
+    px(g, 0, 15, '#2e343c', T, 1); px(g, 15, 0, '#2e343c', 1, T);
+  };
+  const wall = (g) => {
+    px(g, 0, 0, '#8a8e96', T, 12);
+    for (const [x, y] of [[2, 3], [9, 5], [5, 8], [12, 2]]) px(g, x, y, '#7a7e86', 3, 1);
+    px(g, 0, 0, '#a8acb4', T, 1); px(g, 0, 3, '#c8ccd4a0', T, 2); px(g, 3, 5, '#d8dce490', 6, 1);
+    px(g, 0, 12, '#5a3e8a', T, 1); px(g, 0, 13, '#4a4e56', T, 2); px(g, 0, 15, '#22262c', T, 1);
+  };
+  const W_: any = (THEMES as any).torre = roomTheme({}, (g) => floor(g), wall);
+  W_.Y = floor; W_.i = floor; W_.x = wall;
+  W_.X = (g) => { wall(g); px(g, 2, 2, '#2e343c', 12, 9); px(g, 3, 3, '#c8d0dc', 10, 7); px(g, 3, 3, '#eef2f8', 10, 2); px(g, 5, 6, '#f4f6fa', 6, 2); px(g, 8, 3, '#2e343c', 1, 7); };
+  W_.A = (g) => { px(g, 0, 0, '#5a3e8a', T, T); px(g, 1, 0, '#8a6ac8', 1, T); px(g, 14, 0, '#8a6ac8', 1, T); px(g, 5, 7, '#7a5ab0', 6, 1); };
+  W_.m = (g) => { floor(g); px(g, 1, 3, '#22262c', 14, 10); px(g, 2, 4, '#3a3e46', 12, 8); for (let x = 3; x < 13; x += 2) px(g, x, 5, '#22262c', 1, 6); };
+  W_['Ӻ'] = (g) => { px(g, 0, 0, '#3a4048', T, T); for (let i = 0; i < 4; i++) { px(g, 1, 2 + i * 3, '#8a929c', 14, 2); px(g, 1, 4 + i * 3, '#2e343c', 14, 1); } px(g, 0, 0, '#f2c02a', 1, T); px(g, 15, 0, '#f2c02a', 1, T); };
+  W_['ӹ'] = (g) => { floor(g); px(g, 0, 3, '#22262c', T, 11); px(g, 0, 3, '#6a5a8a', T, 3); px(g, 1, 14, '#14161a', 14, 2); px(g, 2, 4, '#f4f4f0', 4, 3); px(g, 9, 3, '#14141a', 5, 3); px(g, 10, 4, '#8a6ac8', 3, 1); };
+  W_['Ӹ'] = (g) => { floor(g); px(g, 1, 1, '#2e343c', 14, 14); px(g, 2, 2, '#6a707c', 12, 11); px(g, 2, 2, '#9aa2ac', 12, 1); for (let y = 5; y < 11; y += 2) px(g, 3, y, '#3e4450', 10, 1); px(g, 11, 3, '#c86af2', 2, 1); px(g, 3, 11, '#e8f4fc', 3, 2); px(g, 6, 11, '#d8e8f4', 5, 2); };
+  W_['Э'] = (g) => { floor(g); px(g, 2, 3, OUTLINE, 12, 12); px(g, 3, 4, '#a8784e', 10, 10); px(g, 3, 4, '#c8966a', 10, 1); px(g, 3, 8, '#6a4426', 10, 1); for (const [x, y] of [[5, 5], [9, 6], [7, 10]]) { px(g, x, y, '#a86ae0', 2, 2); px(g, x, y, '#e0c0ff', 1, 1); } };
+  W_['Ԯ'] = (g) => { floor(g); px(g, 2, 0, '#111218', 12, 15); px(g, 3, 1, '#2a2e38', 10, 13); for (let y = 2; y < 13; y += 3) { px(g, 3, y, '#4a5060', 10, 2); px(g, 4, y, y % 2 ? '#c86af2' : '#ffb040', 1, 1); px(g, 6, y, '#ff3a2a', 1, 1); px(g, 9, y, '#7ab8e0', 3, 1); } px(g, 2, 15, '#00000050', 12, 1); };
+
+  // Difusor de niebla: un caño que sube del piso, la boquilla y la válvula. Soplando, larga bocanadas que se mueven.
+  const emitter = (on: boolean) => (g, _r, f = 0) => {
+    floor(g);
+    px(g, 5, 9, OUTLINE, 6, 6); px(g, 6, 10, '#8a929c', 4, 5); px(g, 6, 10, '#b8c0c8', 1, 5);
+    px(g, 3, 6, OUTLINE, 10, 4); px(g, 4, 7, '#6a707c', 8, 2); px(g, 4, 7, '#9aa2ac', 8, 1);
+    blob(g, 12.5, 12, 2.2, 2.2, OUTLINE); blob(g, 12.5, 12, 1.5, 1.5, on ? '#e83a2a' : '#3ac86a'); px(g, 12, 11, '#ffffff', 1, 1);
+    if (on) {
+      const k = f % 4;
+      for (const [x, y, s] of [[4, 3, 2.6], [9, 2, 2.4], [6, 0, 2]] as [number, number, number][]) blob(g, x + ((k + x) % 3) - 1, y - (k % 2), s, s * 0.8, '#e8eef4e0');
+      px(g, 5, 5, '#f4f8fcc0', 6, 1);
+    } else { px(g, 6, 5, '#2e343c', 4, 1); }
+  };
+  DRAW['Ⴊ'] = emitter(true); DRAW['Ⴋ'] = emitter(false);
+  // Cortina de niebla: niebla espesa que no deja pasar. Se arremolina.
+  DRAW['Ⴌ'] = (g, _r, f = 0) => {
+    px(g, 0, 0, '#c4cad4', T, T);
+    for (let i = 0; i < 7; i++) blob(g, (i * 5 + f * 2) % 18 - 1, (i * 7) % 16, 4, 3, i % 2 ? '#e4e8ee' : '#d4d9e1');
+    px(g, 0, 0, '#f4f6fa80', T, 2); px(g, 0, 14, '#a8b0bc', T, 2);
+  };
+  // Tanque de niebla: cilindro con zunchos, la franja violeta del PP y un manómetro.
+  DRAW['Ⴍ'] = (g) => {
+    floor(g);
+    px(g, 2, 0, OUTLINE, 12, 16); px(g, 3, 1, '#8a96a4', 10, 14); px(g, 4, 1, '#b8c4d0', 2, 14); px(g, 11, 1, '#6a7480', 2, 14);
+    px(g, 3, 4, '#5a3e8a', 10, 2); px(g, 3, 11, '#4a5260', 10, 1);
+    blob(g, 8, 8.5, 2.2, 2.2, OUTLINE); blob(g, 8, 8.5, 1.5, 1.5, '#f4f4f0'); px(g, 8, 8, '#c8302a', 1, 1);
+  };
+  // Pared de caños: dos caños gruesos con bridas y una llave.
+  DRAW['Ⴎ'] = (g) => {
+    wall(g);
+    for (const y of [3, 8]) { px(g, 0, y, OUTLINE, T, 4); px(g, 0, y + 1, '#8a96a4', T, 2); px(g, 0, y + 1, '#b8c4d0', T, 1); for (const x of [4, 12]) px(g, x, y, '#5a626c', 2, 4); }
+    blob(g, 8, 5, 1.8, 1.8, '#c8302a'); px(g, 8, 5, '#ffffff', 1, 1);
+  };
+  // Núcleo del transmisor: gabinete con la bobina, cables y la baliza (encendida, roja; apagada, gris).
+  const core = (on: boolean) => (g) => {
+    floor(g);
+    px(g, 1, 3, OUTLINE, 14, 12); px(g, 2, 4, '#2a2e38', 12, 10); for (let y = 5; y < 13; y += 2) px(g, 4, y, '#c88a3a', 8, 1);
+    px(g, 6, 0, OUTLINE, 4, 4); px(g, 7, 1, on ? '#ff3a2a' : '#5a5e66', 2, 2); if (on) px(g, 7, 1, '#ffd0c8', 1, 1);
+    px(g, 2, 13, '#5a3e8a', 12, 1); px(g, 1, 15, '#00000050', 14, 1);
+  };
+  DRAW['Ⴏ'] = core(true); DRAW['Ⴐ'] = core(false);
 }
 
 // The Buquebus "China Zorrilla": a 12x3-tile ship (bow to the left) drawn once and sliced into tiles over animated water.

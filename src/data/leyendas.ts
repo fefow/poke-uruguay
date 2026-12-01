@@ -73,7 +73,7 @@ const NEWS: [string, string[]][] = [
   ['marta_help', ['Marta me mandó copia de los planos que le quisieron sacar en la cueva. Son máquinas de niebla, {player}.', 'Conozco la letra de los márgenes. Ojalá me equivoque.']],
   ['anglo_pp', ['Desde Fray Bentos duermo mal. Te debía esa verdad desde el primer día.', 'El Medidor de Niebla lo armamos Díaz y yo para estudiar el cielo. Ahora sirve para saber cuánto le falta a él para taparlo.']],
   ['represa_clear', ['Vi desde acá cómo volvía la luz al litoral. Fue la Represa, ¿no?', 'Garúa es ingeniera. Díaz siempre supo rodearse de gente capaz y convencerla de que hacía un bien.']],
-  ['torre_clear', ['Mariela me llamó desde Rivera: la Torre de Niebla está apagada y la frontera volvió a verse.', 'Bruma cree de verdad que cuida el clima. Díaz le dice a cada uno lo que quiere oír.']],
+  ['torre_clear', ['Me llamaron de la cooperativa de Artigas: la Torre de Niebla está apagada y el Cuareim volvió a verse.', 'Bruma cree de verdad que cuida el clima. Díaz le dice a cada uno lo que quiere oír.']],
   ['quebrada_clear', ['Veinte años esperé para verlo volar otra vez. Todavía me tiemblan las manos.', 'Guardá bien esa pluma. El Cardenal no se la deja a cualquiera.']],
   ['lamp_returned', ['El farero de Cabo Polonio me mandó saludos. Dice que la luz gira como antes y que los barcos volvieron a pasar cerca.']],
   ['obs_clear', ['Almada volvió. Trajo el registro del Observatorio y pidió trabajo, de lo que fuera.', 'Le dije que acá siempre hay viento para medir. Está ahí, con los instrumentos.']],
