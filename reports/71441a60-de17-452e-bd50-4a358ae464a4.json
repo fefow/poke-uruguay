@@ -1,11 +1,11 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-12-01T17:02:41.181Z",
+  "exported": "2026-12-01T17:04:11.046Z",
   "build": "c3697a4cd7720827",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "torre_1 (5,8)",
+    "where": "artigas (36,16)",
     "party": [
       "capitan nv38 0PS",
       "tejufogon nv52 121PS",
@@ -13,41 +13,9 @@
       "patriarca nv39 132PS"
     ],
     "badges": 4,
-    "playtime": 17015
+    "playtime": 17077
   },
   "entries": [
-    {
-      "t": "2026-11-30T03:14:41.638Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: Servidor de partidas: 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"too many saves\"}",
-      "where": "represa_1 (5,8)",
-      "count": 2
-    },
-    {
-      "t": "2026-11-30T03:16:13.814Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: NetworkError when attempting to fetch resource.",
-      "where": "represa_1 (5,8)",
-      "count": 2
-    },
-    {
-      "t": "2026-11-30T14:02:29.511Z",
-      "level": "info",
-      "msg": "Entró a represa_1",
-      "where": "title"
-    },
-    {
-      "t": "2026-11-30T14:02:30.894Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: el servidor todavía no reconoce esta versión del juego",
-      "where": "represa_1 (5,8)"
-    },
-    {
-      "t": "2026-11-30T14:02:34.358Z",
-      "level": "info",
-      "msg": "Batalla vs Ing. Ferrari: luciernito nv25, lobomarino nv26",
-      "where": "represa_1 (5,6)"
-    },
     {
       "t": "2026-11-30T14:02:37.332Z",
       "level": "info",
@@ -2431,6 +2399,36 @@
       "level": "warn",
       "msg": "Autoguardado falló: se guardó hace un instante",
       "where": "torre_1 (5,8)"
+    },
+    {
+      "t": "2026-12-01T17:02:55.211Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "torre_1 (5,8)"
+    },
+    {
+      "t": "2026-12-01T17:03:15.476Z",
+      "level": "info",
+      "msg": "Entró a artigas",
+      "where": "rivera (44,34)"
+    },
+    {
+      "t": "2026-12-01T17:03:44.489Z",
+      "level": "info",
+      "msg": "Entró a casa_artigas",
+      "where": "artigas (25,31)"
+    },
+    {
+      "t": "2026-12-01T17:03:46.270Z",
+      "level": "info",
+      "msg": "Entró a artigas",
+      "where": "casa_artigas (4,7)"
+    },
+    {
+      "t": "2026-12-01T17:04:07.547Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: se guardó hace un instante",
+      "where": "artigas (36,16)"
     }
   ]
 }
