@@ -2,7 +2,7 @@
 // save, shop and PC storage.
 import { natureOf, natureText } from '../data/natures.ts';
 import { h, clamp, formatTime, pad, wait } from '../core/util.ts';
-import { keyName } from '../core/input.ts';
+import { input, keyName } from '../core/input.ts';
 import { isTouch } from '../core/touchpad.ts';
 import { sfx, setVolumes, cry } from '../core/audio.ts';
 import { SPECIES, DEX_ORDER } from '../data/species.ts';
@@ -15,7 +15,8 @@ import { capital, weekday, dateText, timeText, dayNumber } from './calendar.ts';
 import { state, settings, saveSettings, addItem, removeItem, spend, earn, hasItem, badgeCount, PARTY_MAX, markCaught } from './state.ts';
 import { displayName, maxHp, calcStats, expForLevel, STAT_KEYS, STAT_NAMES, gainExp, canEvolve, tmCompatible, stoneEvolution } from './creature.ts';
 import { applyItem, STATUS_SHORT } from './battle-engine.ts';
-import { saveGame, listSaves } from '../save/index.ts';
+import { saveGame, listSaves, isCloud } from '../save/index.ts';
+import { currentUser } from '../save/auth.ts';
 import { MAPS } from '../data/maps.ts';
 import { OUTLINE, PLACES, ROUTES, LINKS, VIEW, BIOMES, DEPARTMENTS, PLACE_DEPT, project } from '../data/atlas.ts';
 import { charSprite } from '../gfx/characters.ts';
@@ -73,13 +74,70 @@ function suspend(el, fn) {
   return fn().finally(() => el.classList.remove('is-suspended'));
 }
 
+// ---------------------------------------------------------------- ACCOUNT / SESSION
+export type SessionExitKind = 'switch' | 'logout' | 'login' | 'saves';
+let sessionExitHandler: ((kind: SessionExitKind) => void) | null = null;
+export function setSessionExitHandler(fn: ((kind: SessionExitKind) => void) | null) {
+  sessionExitHandler = fn;
+}
+
+/** In-game account menu: switch account, sign out, or return to save slots without reloading. */
+export async function openAccountMenu(): Promise<boolean> {
+  const S = state();
+  const user = currentUser();
+  const cloud = isCloud();
+  const canLogin = SAVE_CONFIG.backend === 'supabase';
+  const title = cloud && user ? `Cuenta: ${user}` : 'Sin cuenta (este dispositivo)';
+  const opts: [string, SessionExitKind | null][] = [];
+  if (canLogin && cloud && user) {
+    opts.push(['Cambiar de cuenta', 'switch']);
+    opts.push(['Cerrar sesión', 'logout']);
+    opts.push(['Cambiar de partida', 'saves']);
+  } else if (canLogin) {
+    opts.push(['Iniciar sesión', 'login']);
+    opts.push(['Cambiar de partida', 'saves']);
+  } else {
+    opts.push(['Cambiar de partida', 'saves']);
+  }
+  opts.push(['Volver', null]);
+
+  const i = await choose(opts.map((o) => o[0]), { cls: 'menu-sub', title });
+  if (i < 0 || !opts[i][1]) return false;
+  const action = opts[i][1]!;
+  const prompts: Record<SessionExitKind, string> = {
+    switch: '¿Guardar la partida y cambiar de cuenta?',
+    logout: '¿Guardar la partida y cerrar sesión?',
+    login: '¿Guardar la partida e ir a iniciar sesión?',
+    saves: '¿Guardar la partida y volver a tus partidas?',
+  };
+  if (!(await ask(prompts[action]))) return false;
+
+  if (S?.slot) {
+    try {
+      S.saveCount++;
+      await saveGame(S.slot, S);
+      sfx('save');
+    } catch (err: any) {
+      S.saveCount--;
+      sfx('bump');
+      const msg = `No se pudo guardar${cloud ? ' online' : ''}: ${err.message}. ${err.backedUp ? 'Tu progreso quedó guardado en este dispositivo. ' : ''}¿Salir igual?`;
+      if (!(await ask(msg))) return false;
+    }
+  }
+  if (sessionExitHandler) {
+    const pop = input.push(() => {});
+    setTimeout(() => { pop(); sessionExitHandler?.(action); }, 0);
+  }
+  return true;
+}
+
 // ---------------------------------------------------------------- PAUSE
 export async function openPauseMenu() {
   const S = state();
   sfx('menu');
   let flight = null;
   while (true) {
-    const entries = [];
+    const entries: [string, (() => any) | null][] = [];
     if (S.flags.dex) entries.push(['PokeDex', openDex]);
     if (S.party.length) entries.push(['Equipo', () => openParty({ mode: 'field' })]);
     entries.push(['Mochila', () => openBag({ mode: 'field' })]);
@@ -88,10 +146,12 @@ export async function openPauseMenu() {
     entries.push([S.player.name, openCard]);
     entries.push(['Guardar', openSave]);
     entries.push(['Opciones', openOptions]);
+    if (sessionExitHandler) entries.push(['Cuenta', openAccountMenu]);
     entries.push(['Volver', null]);
     const i = await choose(entries.map((e) => e[0]), { cls: 'menu-pause', title: `${capital(weekday())} ${dateText()}` });
     if (i < 0 || !entries[i][1]) return;
-    await entries[i][1]();
+    const res = await entries[i][1]!();
+    if (res === true) return;
     if (flight) {
       const { flyTo } = await import('./world.ts');
       return flyTo(flight);
@@ -884,6 +944,7 @@ export function openOptions() {
       ...(has3D() ? [{ label: 'Vista del mapa', hint: '3D: el mundo en tres dimensiones. 2D: el mapa clásico en pixel art. También con la tecla V.', get: () => (view3DOn() ? '3D' : '2D'), step: () => { switchView(); } }] : []),
       { label: 'Monitor de rendimiento', hint: 'Muestra FPS, tiempo de cuadro y ping arriba a la izquierda. También con F3.', get: () => (settings.perf ? 'Sí' : 'No'), step: async () => { (await import('../core/perf.ts')).togglePerf(); } },
       { label: 'Controles', hint: 'Muestra las teclas del juego.', get: () => 'Ver', step: () => { openControls(); }, noArrows: true },
+      ...(state() && sessionExitHandler ? [{ label: 'Cuenta', hint: 'Cambiar de cuenta, cerrar sesión o volver a tus partidas.', get: () => currentUser() ?? 'Sin cuenta', step: async () => { if (await suspend(el, openAccountMenu)) close(true); }, noArrows: true }] : []),
     ];
     const items = rows.map((r) => h('li', {}, h('span', { text: r.label }), h('b', { text: '' })));
     const refresh = () => rows.forEach((r, i) => (items[i].querySelector('b').textContent = r.noArrows ? `▶ ${r.get()}` : `◀ ${r.get()} ▶`));

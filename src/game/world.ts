@@ -170,6 +170,7 @@ function solidAt(x, y, { ignorePlayer = false, self = null, player = false } = {
 
 function refreshEntities() {
   const m = W_.map;
+  if (!state() || !m) return;
   applyGp();
   W_.npcs = (m.npcs ?? []).map((def, i) => {
     const prev = W_.npcs.find((n) => n.def === def);
@@ -261,6 +262,26 @@ export function loadMap(id, x, y, dir = 'down') {
   // A note about what is going on in town right now (e.g. the day of the fiesta)
   const note = changed && !m.indoor ? (m as any).enterNote?.() : null;
   if (note) setTimeout(() => toast(note, 3500), 2200);
+}
+
+/** Clear transient overworld state when returning to the title / account screens. */
+export function resetWorld() {
+  clearTimeout(W_.bannerTimer);
+  uiRoot().querySelector('.map-banner')?.remove();
+  W_.map = null;
+  W_.tiles = [];
+  W_.npcs = [];
+  W_.items = [];
+  W_.legend = null;
+  W_.gp = null;
+  W_.ride = null;
+  W_.bike = false;
+  W_.lit = false;
+  W_.fishing = null;
+  W_.sendHome = false;
+  W_.emote = null;
+  W_.scriptRunning = false;
+  setAmbience({});
 }
 
 function showBanner(name) {

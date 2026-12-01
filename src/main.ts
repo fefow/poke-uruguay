@@ -13,12 +13,12 @@ import { initAudio, setVolumes, sfx } from './core/audio.ts';
 import { h, nextFrame, viewTransition, wait } from './core/util.ts';
 import { mountUI, say, closeDialog, fadeIn, fadeOut, uiRoot, toast } from './game/ui.ts';
 import { state, setState, newState, settings, badgeCount } from './game/state.ts';
-import { loadMap, updateWorld, worldState, runScript, poisonTick, api as scriptApi } from './game/world.ts';
+import { loadMap, resetWorld, updateWorld, worldState, runScript, poisonTick, api as scriptApi } from './game/world.ts';
 import { SCRIPTS } from './data/story.ts';
 import { startTitle, playCinematic, newGameIntro, credits, titleRenderer } from './game/scenes.ts';
 import * as menus from './game/menus.ts';
 import * as battle from './game/battle-scene.ts';
-import { openOptions, openMap, openBag, openParty, openDex, openFogMeter } from './game/menus.ts';
+import { openOptions, openMap, openBag, openParty, openDex, openFogMeter, setSessionExitHandler, type SessionExitKind } from './game/menus.ts';
 import { createCreature } from './game/creature.ts';
 import { mountHud, updateHud, flashSaved } from './game/hud.ts';
 import { mountSidebar, updateSidebar } from './game/sidebar.ts';
@@ -96,6 +96,7 @@ async function boot() {
   mountFitText();
   mountSidebar($('#stage'), { menu: null, bag: () => runScript(() => openBag({ mode: 'field' })), party: () => runScript(() => openParty({ mode: 'field' })), dex: () => runScript(() => openDex()), map: () => runScript(() => openMap()), options: () => runScript(() => openOptions()), fog: () => runScript(() => openFogMeter()) });
   mountHud({ screen: $('#screen'), game: () => mode === 'game', openSettings: () => runScript(() => openOptions()), openMap: () => runScript(() => openMap()) });
+  setSessionExitHandler((kind) => { void leaveGame(kind); });
   mountDebugPanel({ blockInput: () => input.push(() => {}), getBuild: getBuildHash });
   mountFullscreen();
   // Phones and tablets get an on-screen pad built like a handheld console (landscape); a hint asks to rotate in portrait.
@@ -189,8 +190,11 @@ async function titleScreen() {
   press.remove();
   ver.remove();
   sfx('confirm');
-  let notice = '';
-  if (SAVE_CONFIG.backend === 'supabase' && !currentUser()) notice = await accountMenu();
+  await titleLoop({ openAuth: SAVE_CONFIG.backend === 'supabase' && !currentUser() });
+}
+
+async function titleLoop({ notice = '', openAuth = false }: { notice?: string; openAuth?: boolean } = {}) {
+  if (openAuth && SAVE_CONFIG.backend === 'supabase') notice = await accountMenu(notice);
   while (true) {
     const act = await savesHub({
       slots: SAVE_CONFIG.slots,
@@ -215,6 +219,30 @@ async function titleScreen() {
     else if (act.type === 'credits') { await credits(); await fadeIn(300); startTitle(); }
     else if (act.type === 'load') { if (await continueGame(act.save)) return; }
     else if (act.type === 'new') { if (await startNewGame(act.slot)) return; }
+  }
+}
+
+async function leaveGame(kind: SessionExitKind) {
+  await fadeOut(250);
+  resetWorld();
+  setState(null);
+  lastSaved = '';
+  saveFailedAt = 0;
+  retryAt = 0;
+  mode = 'title';
+  startTitle();
+  await fadeIn(300);
+  if (kind === 'logout' || kind === 'switch') {
+    await signOut();
+    setSaveBackend('local');
+    await titleLoop({
+      notice: kind === 'switch' ? 'Entrá con otra cuenta.' : 'Cerraste sesión.',
+      openAuth: true,
+    });
+  } else if (kind === 'login') {
+    await titleLoop({ openAuth: true });
+  } else {
+    await titleLoop({ openAuth: false });
   }
 }
 
