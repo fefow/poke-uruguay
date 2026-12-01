@@ -1,376 +1,21 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-12-01T00:13:35.732Z",
+  "exported": "2026-12-01T17:02:41.181Z",
   "build": "c3697a4cd7720827",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
   "state": {
     "mode": "game",
-    "where": "rivera (16,10)",
+    "where": "torre_1 (5,8)",
     "party": [
-      "capitan nv38 76PS",
-      "tejufogon nv52 146PS",
+      "capitan nv38 0PS",
+      "tejufogon nv52 121PS",
       "butiazal nv38 109PS",
       "patriarca nv39 132PS"
     ],
     "badges": 4,
-    "playtime": 16748
+    "playtime": 17015
   },
   "entries": [
-    {
-      "t": "2026-11-30T03:04:15.046Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "casa_sal2 (4,7)"
-    },
-    {
-      "t": "2026-11-30T03:04:50.110Z",
-      "level": "info",
-      "msg": "Entró a ruta3",
-      "where": "salto (32,41)"
-    },
-    {
-      "t": "2026-11-30T03:04:59.188Z",
-      "level": "info",
-      "msg": "Entró a guichon",
-      "where": "ruta3 (9,47)"
-    },
-    {
-      "t": "2026-11-30T03:05:08.241Z",
-      "level": "info",
-      "msg": "Entró a ruta3",
-      "where": "guichon (14,0)"
-    },
-    {
-      "t": "2026-11-30T03:05:15.919Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "ruta3 (9,0)"
-    },
-    {
-      "t": "2026-11-30T03:05:22.042Z",
-      "level": "info",
-      "msg": "Entró a ruta3",
-      "where": "salto (32,41)"
-    },
-    {
-      "t": "2026-11-30T03:05:23.311Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "ruta3 (9,0)"
-    },
-    {
-      "t": "2026-11-30T03:05:29.332Z",
-      "level": "info",
-      "msg": "Entró a gym_sal",
-      "where": "salto (38,24)"
-    },
-    {
-      "t": "2026-11-30T03:05:35.145Z",
-      "level": "info",
-      "msg": "Batalla vs Ángel: tatadios nv23, fatuo nv26",
-      "where": "gym_sal (15,16)"
-    },
-    {
-      "t": "2026-11-30T03:05:40.617Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:58 faint \"¡Tata Dios rival se debilitó!\" exp foeNext",
-      "where": "gym_sal (15,16)"
-    },
-    {
-      "t": "2026-11-30T03:05:50.511Z",
-      "level": "info",
-      "msg": "Turno 2: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:26 \"No es muy eficaz…\" \"¡Zorro de Monte rival usó Premonición!\" anim dmg0:15",
-      "where": "gym_sal (15,16)"
-    },
-    {
-      "t": "2026-11-30T03:05:53.140Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Tejufogón usó Fogón!\" anim dmg1:49 dmg0:16 \"Tejufogón también se lastimó.\" faint \"¡Zorro de Monte rival se debilitó!\" exp end",
-      "where": "gym_sal (15,16)"
-    },
-    {
-      "t": "2026-11-30T03:05:57.217Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_sal (15,16)"
-    },
-    {
-      "t": "2026-11-30T03:06:28.990Z",
-      "level": "info",
-      "msg": "Batalla vs Alejandra: hornerazo nv26, carabo nv26",
-      "where": "gym_sal (13,10)"
-    },
-    {
-      "t": "2026-11-30T03:06:33.746Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:70 faint \"¡Hornoroca rival se debilitó!\" exp foeNext",
-      "where": "gym_sal (13,10)"
-    },
-    {
-      "t": "2026-11-30T03:06:39.485Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:69 \"¡Cárabo rival usó Mordisco!\" anim dmg0:10",
-      "where": "gym_sal (13,10)"
-    },
-    {
-      "t": "2026-11-30T03:06:41.636Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:5 faint \"¡Cárabo rival se debilitó!\" exp end",
-      "where": "gym_sal (13,10)"
-    },
-    {
-      "t": "2026-11-30T03:06:45.079Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_sal (13,10)"
-    },
-    {
-      "t": "2026-11-30T03:07:03.434Z",
-      "level": "info",
-      "msg": "Batalla vs Horacio Quiroga: franciscana nv24, venadito nv26, geoda nv27",
-      "where": "gym_sal (14,2)"
-    },
-    {
-      "t": "2026-11-30T03:07:11.826Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:39 \"No es muy eficaz…\" \"¡Franciscana rival usó Hipnosis!\" anim statusAnim hud \"¡Tejufogón está dormido!\"",
-      "where": "gym_sal (14,2)"
-    },
-    {
-      "t": "2026-11-30T03:07:15.371Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"Tejufogón está dormido.\" statusAnim \"¡Franciscana rival usó Cascada!\" anim dmg0:12 \"¡Es súper eficaz!\"",
-      "where": "gym_sal (14,2)"
-    },
-    {
-      "t": "2026-11-30T03:07:18.189Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Tejufogón se despertó!\" hud \"¡Tejufogón usó Patada Baja!\" anim dmg1:21 \"No es muy eficaz…\" faint \"¡Franciscana rival se debilitó!\" exp foeNext",
-      "where": "gym_sal (14,2)"
-    },
-    {
-      "t": "2026-11-30T03:07:26.120Z",
-      "level": "info",
-      "msg": "Turno 4: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:62 faint \"¡Venado rival se debilitó!\" exp foeNext",
-      "where": "gym_sal (14,2)"
-    },
-    {
-      "t": "2026-11-30T03:07:35.875Z",
-      "level": "info",
-      "msg": "Turno 5: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:67 \"¡Es súper eficaz!\" faint \"¡Ermitaño rival se debilitó!\" exp end",
-      "where": "gym_sal (14,2)"
-    },
-    {
-      "t": "2026-11-30T03:07:40.404Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_sal (14,2)"
-    },
-    {
-      "t": "2026-11-30T03:08:33.746Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "gym_sal (13,19)"
-    },
-    {
-      "t": "2026-11-30T03:08:36.866Z",
-      "level": "info",
-      "msg": "Entró a radio_sal",
-      "where": "salto (31,24)"
-    },
-    {
-      "t": "2026-11-30T03:08:38.519Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: viudanegra nv25, cururu nv26",
-      "where": "radio_sal (5,6)"
-    },
-    {
-      "t": "2026-11-30T03:08:42.436Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:78 faint \"¡Viuda Negra rival se debilitó!\" exp foeNext",
-      "where": "radio_sal (5,6)"
-    },
-    {
-      "t": "2026-11-30T03:08:48.449Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:83 faint \"¡Cururú rival se debilitó!\" exp end",
-      "where": "radio_sal (5,6)"
-    },
-    {
-      "t": "2026-11-30T03:08:53.208Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "radio_sal (5,6)"
-    },
-    {
-      "t": "2026-11-30T03:08:56.829Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: escolopendra nv25, carabo nv26",
-      "where": "radio_sal (5,4)"
-    },
-    {
-      "t": "2026-11-30T03:09:19.134Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:76 faint \"¡Escolopendra rival se debilitó!\" exp foeNext",
-      "where": "radio_sal (5,4)"
-    },
-    {
-      "t": "2026-11-30T03:09:26.558Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:73 faint \"¡Cárabo rival se debilitó!\" exp end",
-      "where": "radio_sal (5,4)"
-    },
-    {
-      "t": "2026-11-30T03:09:32.735Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "radio_sal (5,4)"
-    },
-    {
-      "t": "2026-11-30T03:09:36.346Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: murcielago nv26, cururu nv26",
-      "where": "radio_sal (9,4)"
-    },
-    {
-      "t": "2026-11-30T03:09:41.842Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:61 faint \"¡Murciélago rival se debilitó!\" exp foeNext",
-      "where": "radio_sal (9,4)"
-    },
-    {
-      "t": "2026-11-30T03:09:48.060Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Tejufogón usó Fogón!\" anim dmg1:83 dmg0:27 \"Tejufogón también se lastimó.\" faint \"¡Cururú rival se debilitó!\" exp end",
-      "where": "radio_sal (9,4)"
-    },
-    {
-      "t": "2026-11-30T03:09:52.364Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "radio_sal (9,4)"
-    },
-    {
-      "t": "2026-11-30T03:10:01.100Z",
-      "level": "info",
-      "msg": "Batalla vs Locutora Cáceres: murcielago nv24, pombero nv24, caudillo nv26, anguila nv27",
-      "where": "radio_sal (5,3)"
-    },
-    {
-      "t": "2026-11-30T03:10:04.683Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:32 \"No es muy eficaz…\" \"¡Murciélago rival usó Gas Venenoso!\" anim statusAnim hud \"¡Tejufogón está envenenado!\" statusAnim dmg0:17 \"Tejufogón sufre por el veneno.\"",
-      "where": "radio_sal (5,3)"
-    },
-    {
-      "t": "2026-11-30T03:10:11.337Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:27 faint \"¡Murciélago rival se debilitó!\" exp foeNext statusAnim dmg0:17 \"Tejufogón sufre por el veneno.\"",
-      "where": "radio_sal (5,3)"
-    },
-    {
-      "t": "2026-11-30T03:10:18.847Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:68 faint \"¡Urutaú rival se debilitó!\" exp foeNext statusAnim dmg0:17 \"Tejufogón sufre por el veneno.\"",
-      "where": "radio_sal (5,3)"
-    },
-    {
-      "t": "2026-11-30T03:10:25.788Z",
-      "level": "info",
-      "msg": "Turno 4: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:81 faint \"¡Lobo de Crin rival se debilitó!\" exp foeNext statusAnim dmg0:17 \"Tejufogón sufre por el veneno.\"",
-      "where": "radio_sal (5,3)"
-    },
-    {
-      "t": "2026-11-30T03:10:34.682Z",
-      "level": "info",
-      "msg": "Turno 5: move #1 | \"¡Tejufogón usó Fogón!\" anim dmg1:67 \"¡Golpe crítico!\" dmg0:22 \"Tejufogón también se lastimó.\" faint \"¡Anguila rival se debilitó!\" exp end",
-      "where": "radio_sal (5,3)"
-    },
-    {
-      "t": "2026-11-30T03:10:39.317Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "radio_sal (5,3)"
-    },
-    {
-      "t": "2026-11-30T03:13:10.601Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "radio_sal (6,8)"
-    },
-    {
-      "t": "2026-11-30T03:13:14.279Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: Servidor de partidas: 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"too many saves\"}",
-      "where": "salto (27,24)",
-      "count": 2
-    },
-    {
-      "t": "2026-11-30T03:13:34.735Z",
-      "level": "info",
-      "msg": "Entró a poli_sal",
-      "where": "salto (16,23)"
-    },
-    {
-      "t": "2026-11-30T03:13:38.369Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "poli_sal (5,7)"
-    },
-    {
-      "t": "2026-11-30T03:14:09.474Z",
-      "level": "info",
-      "msg": "Entró a casa_sal2",
-      "where": "salto (29,36)"
-    },
-    {
-      "t": "2026-11-30T03:14:13.989Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "casa_sal2 (5,7)"
-    },
-    {
-      "t": "2026-11-30T03:14:15.065Z",
-      "level": "info",
-      "msg": "Entró a casa_sal2",
-      "where": "salto (29,36)"
-    },
-    {
-      "t": "2026-11-30T03:14:19.852Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "casa_sal2 (5,7)"
-    },
-    {
-      "t": "2026-11-30T03:14:23.717Z",
-      "level": "info",
-      "msg": "Entró a represa_1",
-      "where": "salto (40,33)"
-    },
-    {
-      "t": "2026-11-30T03:14:27.893Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "represa_1 (5,8)"
-    },
-    {
-      "t": "2026-11-30T03:14:29.604Z",
-      "level": "info",
-      "msg": "Entró a represa_1",
-      "where": "salto (40,33)"
-    },
-    {
-      "t": "2026-11-30T03:14:30.239Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "represa_1 (5,8)"
-    },
-    {
-      "t": "2026-11-30T03:14:35.245Z",
-      "level": "info",
-      "msg": "Entró a represa_1",
-      "where": "salto (40,33)"
-    },
     {
       "t": "2026-11-30T03:14:41.638Z",
       "level": "warn",
@@ -2430,6 +2075,362 @@
       "level": "warn",
       "msg": "Autoguardado falló: se guardó hace un instante",
       "where": "rivera (16,10)"
+    },
+    {
+      "t": "2026-12-01T00:16:37.405Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: no hay conexión con el servidor",
+      "where": "rivera (31,34)"
+    },
+    {
+      "t": "2026-12-01T16:01:48.840Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "title",
+      "count": 2
+    },
+    {
+      "t": "2026-12-01T16:02:00.239Z",
+      "level": "info",
+      "msg": "Entró a torre_1",
+      "where": "rivera (44,34)"
+    },
+    {
+      "t": "2026-12-01T16:02:05.516Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "torre_1 (5,8)"
+    },
+    {
+      "t": "2026-12-01T16:02:19.660Z",
+      "level": "info",
+      "msg": "Entró a gym_riv",
+      "where": "rivera (16,8)"
+    },
+    {
+      "t": "2026-12-01T16:02:20.593Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "gym_riv (13,19)"
+    },
+    {
+      "t": "2026-12-01T16:02:22.227Z",
+      "level": "info",
+      "msg": "Entró a gym_riv",
+      "where": "rivera (16,8)"
+    },
+    {
+      "t": "2026-12-01T16:02:30.916Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "gym_riv (14,19)"
+    },
+    {
+      "t": "2026-12-01T16:02:37.356Z",
+      "level": "info",
+      "msg": "Entró a r_baltasar_rivera",
+      "where": "rivera (0,21)"
+    },
+    {
+      "t": "2026-12-01T16:02:43.078Z",
+      "level": "info",
+      "msg": "Batalla salvaje: luceron nv27",
+      "where": "r_baltasar_rivera (57,19)"
+    },
+    {
+      "t": "2026-12-01T16:02:49.862Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Puma usó Barrida!\" anim dmg1:17 \"¡Golpe crítico!\" \"No es muy eficaz…\" \"¡Lucerna salvaje usó Picadura!\" anim dmg0:8 \"¡Golpe crítico!\" \"No es muy eficaz…\"",
+      "where": "r_baltasar_rivera (57,19)"
+    },
+    {
+      "t": "2026-12-01T16:02:55.245Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:56 \"¡Lucerna salvaje usó Picadura!\" anim dmg0:5 \"No es muy eficaz…\"",
+      "where": "r_baltasar_rivera (57,19)"
+    },
+    {
+      "t": "2026-12-01T16:02:57.948Z",
+      "level": "info",
+      "msg": "Turno 3: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:3 faint \"¡Lucerna salvaje se debilitó!\" exp end",
+      "where": "r_baltasar_rivera (57,19)"
+    },
+    {
+      "t": "2026-12-01T16:03:01.600Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_baltasar_rivera (57,19)"
+    },
+    {
+      "t": "2026-12-01T16:03:05.536Z",
+      "level": "info",
+      "msg": "Batalla salvaje: luceron nv30",
+      "where": "r_baltasar_rivera (44,19)"
+    },
+    {
+      "t": "2026-12-01T16:03:08.441Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "r_baltasar_rivera (44,19)"
+    },
+    {
+      "t": "2026-12-01T16:03:08.912Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "r_baltasar_rivera (44,19)"
+    },
+    {
+      "t": "2026-12-01T16:03:09.497Z",
+      "level": "info",
+      "msg": "Batalla salvaje: pombero nv28",
+      "where": "r_baltasar_rivera (44,20)"
+    },
+    {
+      "t": "2026-12-01T16:03:12.463Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡No pudiste escapar!\" \"¡Urutaú salvaje usó Ataque Ala!\" anim dmg0:35 \"¡Es súper eficaz!\"",
+      "where": "r_baltasar_rivera (44,20)"
+    },
+    {
+      "t": "2026-12-01T16:03:14.885Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Urutaú salvaje usó Ataque Ala!\" anim dmg0:28 \"¡Es súper eficaz!\" faint \"¡Puma se debilitó!\" needSwitch",
+      "where": "r_baltasar_rivera (44,20)"
+    },
+    {
+      "t": "2026-12-01T16:03:20.679Z",
+      "level": "info",
+      "msg": "Turno 3: move #1 | \"¡Tejufogón usó Fogón!\" anim dmg1:76 dmg0:25 \"Tejufogón también se lastimó.\" faint \"¡Urutaú salvaje se debilitó!\" exp end",
+      "where": "r_baltasar_rivera (44,20)"
+    },
+    {
+      "t": "2026-12-01T16:03:24.847Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_baltasar_rivera (44,20)"
+    },
+    {
+      "t": "2026-12-01T16:03:54.150Z",
+      "level": "info",
+      "msg": "Batalla salvaje: pitogue nv28",
+      "where": "r_baltasar_rivera (59,18)"
+    },
+    {
+      "t": "2026-12-01T16:04:02.177Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:80 \"¡Es súper eficaz!\" faint \"¡Pitogué salvaje se debilitó!\" exp end",
+      "where": "r_baltasar_rivera (59,18)"
+    },
+    {
+      "t": "2026-12-01T16:04:06.905Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_baltasar_rivera (59,18)"
+    },
+    {
+      "t": "2026-12-01T16:04:18.892Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "r_baltasar_rivera (65,18)"
+    },
+    {
+      "t": "2026-12-01T16:05:04.244Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: no hay conexión con el servidor",
+      "where": "rivera (27,26)",
+      "count": 2
+    },
+    {
+      "t": "2026-12-01T16:44:00.271Z",
+      "level": "info",
+      "msg": "Entró a fraybentos",
+      "where": "title"
+    },
+    {
+      "t": "2026-12-01T16:44:04.029Z",
+      "level": "info",
+      "msg": "Entró a casa_frb_faro",
+      "where": "fraybentos (32,18)"
+    },
+    {
+      "t": "2026-12-01T16:44:05.200Z",
+      "level": "info",
+      "msg": "Entró a fraybentos",
+      "where": "casa_frb_faro (4,7)"
+    },
+    {
+      "t": "2026-12-01T16:44:08.429Z",
+      "level": "info",
+      "msg": "Entró a anglo_1",
+      "where": "fraybentos (36,14)"
+    },
+    {
+      "t": "2026-12-01T16:44:14.700Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: pollitera nv20, carabo nv21",
+      "where": "anglo_1 (8,10)"
+    },
+    {
+      "t": "2026-12-01T16:44:20.969Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:52 faint \"¡Araña Pollitera rival se debilitó!\" exp foeNext",
+      "where": "anglo_1 (8,10)"
+    },
+    {
+      "t": "2026-12-01T16:44:25.559Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:58 \"¡Cárabo rival usó Sombra Nocturna!\" anim dmg0:13",
+      "where": "anglo_1 (8,10)"
+    },
+    {
+      "t": "2026-12-01T16:44:28.937Z",
+      "level": "info",
+      "msg": "Turno 3: move #2 | \"¡Carpinchal usó Pistola Agua!\" \"¡Cárabo rival esquivó el ataque!\" \"¡Cárabo rival usó Sombra Nocturna!\" anim dmg0:13",
+      "where": "anglo_1 (8,10)"
+    },
+    {
+      "t": "2026-12-01T16:44:31.817Z",
+      "level": "info",
+      "msg": "Turno 4: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:4 faint \"¡Cárabo rival se debilitó!\" exp end",
+      "where": "anglo_1 (8,10)"
+    },
+    {
+      "t": "2026-12-01T16:44:34.426Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_1 (8,10)"
+    },
+    {
+      "t": "2026-12-01T16:44:44.731Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: yararita nv20, carabo nv21",
+      "where": "anglo_1 (12,6)"
+    },
+    {
+      "t": "2026-12-01T16:44:49.602Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:47 faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "anglo_1 (12,6)"
+    },
+    {
+      "t": "2026-12-01T16:44:54.810Z",
+      "level": "info",
+      "msg": "Turno 2: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:63 faint \"¡Cárabo rival se debilitó!\" exp end",
+      "where": "anglo_1 (12,6)"
+    },
+    {
+      "t": "2026-12-01T16:44:57.712Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_1 (12,6)"
+    },
+    {
+      "t": "2026-12-01T16:45:05.766Z",
+      "level": "info",
+      "msg": "Batalla vs Recluta PP: yararita nv21, cururu nv21",
+      "where": "anglo_1 (14,2)"
+    },
+    {
+      "t": "2026-12-01T16:45:10.214Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:50 \"¡Golpe crítico!\" faint \"¡Yarará rival se debilitó!\" exp foeNext",
+      "where": "anglo_1 (14,2)"
+    },
+    {
+      "t": "2026-12-01T16:45:17.182Z",
+      "level": "info",
+      "msg": "Turno 2: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:68 faint \"¡Cururú rival se debilitó!\" exp end",
+      "where": "anglo_1 (14,2)"
+    },
+    {
+      "t": "2026-12-01T16:45:25.599Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "anglo_1 (14,2)"
+    },
+    {
+      "t": "2026-12-01T16:45:32.760Z",
+      "level": "info",
+      "msg": "Entró a anglo_2",
+      "where": "anglo_1 (11,1)"
+    },
+    {
+      "t": "2026-12-01T16:45:45.609Z",
+      "level": "info",
+      "msg": "Entró a anglo_3",
+      "where": "anglo_2 (9,1)"
+    },
+    {
+      "t": "2026-12-01T16:45:51.094Z",
+      "level": "info",
+      "msg": "Entró a anglo_2",
+      "where": "anglo_3 (2,11)"
+    },
+    {
+      "t": "2026-12-01T16:58:03.796Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "title"
+    },
+    {
+      "t": "2026-12-01T17:01:47.318Z",
+      "level": "info",
+      "msg": "Entró a aduana_riv",
+      "where": "rivera (28,34)"
+    },
+    {
+      "t": "2026-12-01T17:01:49.158Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "aduana_riv (5,8)"
+    },
+    {
+      "t": "2026-12-01T17:01:54.665Z",
+      "level": "info",
+      "msg": "Entró a torre_1",
+      "where": "rivera (44,34)"
+    },
+    {
+      "t": "2026-12-01T17:01:56.030Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "torre_1 (5,8)"
+    },
+    {
+      "t": "2026-12-01T17:02:03.917Z",
+      "level": "info",
+      "msg": "Entró a aduana_riv",
+      "where": "rivera (28,34)"
+    },
+    {
+      "t": "2026-12-01T17:02:07.943Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "aduana_riv (5,8)"
+    },
+    {
+      "t": "2026-12-01T17:02:15.049Z",
+      "level": "info",
+      "msg": "Entró a aduana_riv",
+      "where": "rivera (28,34)"
+    },
+    {
+      "t": "2026-12-01T17:02:28.541Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "aduana_riv (5,8)"
+    },
+    {
+      "t": "2026-12-01T17:02:32.768Z",
+      "level": "info",
+      "msg": "Entró a torre_1",
+      "where": "rivera (44,34)"
+    },
+    {
+      "t": "2026-12-01T17:02:37.403Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: se guardó hace un instante",
+      "where": "torre_1 (5,8)"
     }
   ]
 }
