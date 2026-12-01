@@ -145,6 +145,12 @@ const bossAt = (stopId, team, plus = 0) => rescaleTeam(team, [gymAce(stopId) - 3
 const GYM_SIZE = [2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6];
 const GYM_PRIZE = [500, 800, 1200, 1800, 2400, 3000, 3600, 4400, 5200, 6000, 6800, 7500];
 const GYM_REWARD = [['mate', 1], ['superesfera', 2], ['mate', 2], ['superesfera', 2], ['mate_dulce', 1], ['superesfera', 3], ['ultraesfera', 2], ['mate_dulce', 2], ['ultraesfera', 3], ['ultraesfera', 4], ['mate_dulce', 3], ['pan_casero', 3]];
+const GYM_ITEMS = (idx: number) =>
+  idx < 2 ? ['mate', 'mate']
+  : idx < 4 ? ['mate', 'mate_dulce']
+  : idx < 8 ? ['mate_dulce', 'mate_dulce']
+  : idx < 10 ? ['mate_dulce', 'dulce_de_leche', 'dulce_de_leche']
+  : ['dulce_de_leche', 'dulce_de_leche', 'chivito'];
 for (const [key, L] of Object.entries(LEADERS)) {
   const idx = GYM_STOPS.findIndex((st) => st.gym === key);
   const stop = GYM_STOPS[idx];
@@ -153,6 +159,8 @@ for (const [key, L] of Object.entries(LEADERS)) {
   L.order = idx + 1;
   L.badge = badgeOf(stop.id);
   L.team = bossTeam(L.team, GYM_SIZE[idx], ace, types, `gym_${key}`);
+  L.items = GYM_ITEMS(idx);
+  (L as any).aceIvs = [15, 15, 15, 15, 15, 15];
   L.prize = GYM_PRIZE[idx];
   [L.reward, L.rewardQty] = GYM_REWARD[idx] as [any, any];
 }

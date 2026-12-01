@@ -448,7 +448,7 @@ export class BattleEngine {
     const f = this.f;
     const ai = this.trainer?.ai ?? (this.wild ? 'wild' : 'basic');
     const hpRatio = f.c.hp / maxHp(f.c);
-    if (ai === 'smart' && hpRatio < 0.25 && this.aiItems.length && !this.usedItemThisMon) {
+    if (ai === 'smart' && hpRatio < 0.38 && this.aiItems.length && !this.usedItemThisMon) {
       this.usedItemThisMon = true;
       return { type: 'item', item: this.aiItems.shift() };
     }
