@@ -297,15 +297,20 @@ function cryTones(key, size, faint) {
   }
 }
 
-// Low-HP alarm: the classic double beep that loops while the active creature is in the red.
+// Low-HP alarm: three tense warning pulses on entering red HP (resets once healed or switched).
 let lowTimer = null;
+let lowCount = 0;
 export function lowHpAlarm(on) {
-  if (on && !lowTimer) {
+  if (on && !lowTimer && lowCount === 0) {
+    lowCount = 1;
     sfx('lowhp');
-    lowTimer = setInterval(() => sfx('lowhp'), 520);
-  } else if (!on && lowTimer) {
-    clearInterval(lowTimer);
-    lowTimer = null;
+    lowTimer = setInterval(() => {
+      if (++lowCount > 3) { clearInterval(lowTimer); lowTimer = null; return; }
+      sfx('lowhp');
+    }, 560);
+  } else if (!on) {
+    if (lowTimer) { clearInterval(lowTimer); lowTimer = null; }
+    lowCount = 0;
   }
 }
 
@@ -313,7 +318,7 @@ export function lowHpAlarm(on) {
  * Music ducking: while a sound effect or cry plays the music drops to a fraction and comes back smoothly after it,
  * so music, effect and cry never pile up at full volume. Footsteps and tiny UI blips do not duck.
  */
-const NO_DUCK = /^(select|confirm|cancel|menu|bump|step_|grass|expTick|lowhp|run|dash|stat_)/;
+const NO_DUCK = /^(select|confirm|cancel|menu|bump|step_|grass|expTick|lowhp|run|dash|charge|orb|aura|poof|stat_)/;
 const DUCK_LEN: Record<string, number> = { faint: 0.8, heal: 0.8, evolve: 0.8, catch: 0.6, levelup: 0.45, encounter: 0.45, save: 0.35, fx_quake: 0.8, fx_wave: 0.7, fx_flame: 0.6, fx_shadow: 0.7, fx_swarm: 0.7, fx_rocks: 0.6, fx_bubbles: 0.6, st_slp: 0.75, st_brn: 0.45, boulder: 0.4 };
 function duck(len: number, depth = 0.4) {
   if (!ctx || !duckGain) return;
@@ -333,9 +338,8 @@ const BATTLE_SFX = /^(hit|super|weak|crit|faint|dash|charge|orb|aura|fx_|st_|cut
 const JINGLE_OK = /^(select|confirm|cancel|menu|bump)/;
 let nextSlot = 0;
 const SLOT = 0.28, MAX_WAIT = 1.4;
-// In fights only the essentials sound (hit, super/weak, crit, faint, throw/shake/catch, level up, evolve, encounter);
-// wind-ups, move effects, status and stat blips, exp ticks and poofs are silent.
-const FIGHT_SILENT = /^(charge|orb|aura|dash|fx_|st_|stat_|expTick|poof)/;
+// Only rapid per-frame exp ticks stay silent; move wind-ups, elemental FX, status and stat cues play on sfxBattle.
+const FIGHT_SILENT = /^expTick$/;
 export function sfx(name) {
   if (!ctx || !SFX[name] || FIGHT_SILENT.test(name)) return;
   if (jingleBusy() && !JINGLE_OK.test(name)) return;
@@ -463,6 +467,19 @@ export const TRACKS = {
     lead: 'A4 1 C5 1 E5 1 A5 1 G5 2 E5 2 F5 2 E5 2 D5 2 C5 2 D5 1 E5 1 F5 1 G5 1 A5 4 E5 4 A4 1 C5 1 E5 1 A5 1 B5 2 C6 2 B5 2 A5 2 G#5 2 E5 2 B4 2 D5 2 E5 8',
     bass: 'A2 1 A2 1 A3 1 A2 1 F2 1 F2 1 F3 1 F2 1 G2 1 G2 1 G3 1 G2 1 E2 1 E2 1 E3 1 E2 1',
     drums: 'k-sk-ks-k-sk-sss',
+  },
+  pp_boss: {
+    bpm: 168,
+    duty: 0.125,
+    lead: 'D5 1 F5 1 A5 1 D6 1 C#6 2 A5 2 A#5 2 G5 2 F5 2 E5 2 D5 2 C#5 2 D5 1 E5 1 F5 1 G5 1 A5 4 A#5 4 D5 1 F5 1 A5 1 D6 1 E6 2 F6 2 E6 2 D6 2 C#6 2 A5 2 A#5 2 G5 2 F5 2 E5 2 D5 8',
+    bass: 'D2 1 D3 1 D2 1 D3 1 D2 1 D3 1 D2 1 D3 1 A#1 1 A#2 1 A#1 1 A#2 1 G2 1 G3 1 A2 1 A3 1',
+    drums: 'k-hsk-skk-hsk-ss',
+  },
+  champion: {
+    bpm: 176,
+    lead: 'C5 2 G5 2 C6 4 B5 1 A5 1 G5 2 E5 4 F5 2 A5 2 D6 4 C6 1 B5 1 A5 2 G5 4 E5 1 G5 1 C6 2 D6 2 E6 2 F6 4 D6 2 B5 2 C6 2 G5 2 A5 2 F5 2 G5 2 B5 2 C6 4',
+    bass: 'C2 1 C3 1 G2 1 C3 1 C2 1 C3 1 E2 1 G2 1 F2 1 F3 1 C3 1 F3 1 G2 1 G3 1 B2 1 D3 1',
+    drums: 'k-skk-skk-skksss',
   },
   rival: {
     bpm: 150,

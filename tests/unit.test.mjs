@@ -1596,3 +1596,94 @@ test('Mi Zoo: cuatro sectores con criaturas propias; las de agua solo en las lag
   assert.ok(water.length >= 4 && water.every(([sp]) => SPECIES[sp].types.includes('agua')));
   assert.ok(m.tiles.join('').length > 60 * 40, 'el parque es grande');
 });
+
+test('guardado: repelentes súper y máximo conservan hasta 250 pasos', () => {
+  const s = goodSave();
+  s.repel = 250;
+  const r = validateSave(s);
+  assert.equal(r.ok, true, r.errors.join(', '));
+  assert.equal(r.data.repel, 250);
+});
+
+test('inmunidades de estado, prioridad de Premonición y rasgos criollos', async () => {
+  const { traitOf, traitIdOf } = await import('../src/data/traits.ts');
+  for (const k of Object.keys(SPECIES)) {
+    const tr = traitOf(k);
+    assert.ok(tr?.name && tr?.desc, `falta rasgo para ${k}`);
+  }
+  assert.equal(MOVES.premonicion.fx.prio, 1);
+  // Onda Trueno no afecta a Tierra; Tóxico no envenena a Acero
+  const elec = createCreature('luciernito', 25, { rng: new Rng(1), moves: ['onda_trueno'] });
+  const ground = createCreature('mulitin', 25, { rng: new Rng(2), moves: ['placaje'] });
+  const e1 = new BattleEngine({ party: [elec], foes: [ground], wild: true, seed: 7 });
+  e1.turn({ type: 'move', index: 0 });
+  assert.equal(ground.status, null, 'Tierra es inmune a Onda Trueno');
+
+  const aceroKey = Object.keys(SPECIES).find((k) => SPECIES[k].types.includes('acero'));
+  const poisoner = createCreature('yararita', 30, { rng: new Rng(3), moves: ['toxico'] });
+  const steel = createCreature(aceroKey, 30, { rng: new Rng(4), moves: ['placaje'] });
+  const e2 = new BattleEngine({ party: [poisoner], foes: [steel], wild: true, seed: 11 });
+  e2.turn({ type: 'move', index: 0 });
+  assert.equal(steel.status, null, 'Acero es inmune a Tóxico');
+
+  // Coraza evita el daño de retroceso propio
+  const armoredKey = Object.keys(SPECIES).find((k) => traitIdOf(k) === 'coraza');
+  const armored = createCreature(armoredKey, 30, { rng: new Rng(5), moves: ['derribo'] });
+  const dummy = createCreature('carpinchito', 30, { rng: new Rng(6), moves: ['grunido'] });
+  const startHp = armored.hp;
+  const e3 = new BattleEngine({ party: [armored], foes: [dummy], wild: true, seed: 3 });
+  e3.turn({ type: 'move', index: 0 });
+  assert.equal(armored.hp, startHp, 'Coraza anula el retroceso de Derribo');
+});
+
+test('clima oriental en combate: lluvia, niebla y viento pampero', () => {
+  const water = makeBattler(mon('carpinchito', 20, 1));
+  const target = makeBattler(mon('mulitin', 20, 2));
+  const clearDmg = computeDamage(water, target, MOVES.hidropulso, new Rng(5), { forceCrit: false, forceRoll: 1, weather: 'clear' }).dmg;
+  const rainDmg = computeDamage(water, target, MOVES.hidropulso, new Rng(5), { forceCrit: false, forceRoll: 1, weather: 'rain' }).dmg;
+  assert.ok(rainDmg > clearDmg, 'la lluvia potencia Agua');
+
+  // Viento Cortante despeja la niebla y activa el pampero
+  const flyer = createCreature('teruterito', 25, { rng: new Rng(8), moves: ['viento_cortante'] });
+  const foe = createCreature('carpinchito', 40, { rng: new Rng(9), moves: ['grunido'] });
+  const e = new BattleEngine({ party: [flyer], foes: [foe], wild: true, seed: 42, weather: 'fog' });
+  const ev = e.turn({ type: 'move', index: 0 });
+  assert.equal(e.weather, 'pampero');
+  assert.ok(ev.some((x) => x.t === 'weather' && x.weather === 'pampero'));
+});
+
+test('IA inteligente: elige mejor relevo, reserva al As y emite diálogos en combate', () => {
+  const playerFire = createCreature('tejuchispa', 30, { rng: new Rng(1), moves: ['parrillada'] });
+  const leadWeak = createCreature('ceibito', 5, { rng: new Rng(2), moves: ['placaje'] });
+  const grassMid = createCreature('ceibito', 20, { rng: new Rng(3), moves: ['latigo_cepa'] });
+  const waterCounter = createCreature('carpinchito', 20, { rng: new Rng(4), moves: ['hidropulso'] });
+  const aceLast = createCreature('carpinchon', 35, { rng: new Rng(5), moves: ['cascada'] });
+  const trainer = { id: 'leader_test', name: 'Lucía', ai: 'smart', aceIvs: [15, 15, 15, 15, 15, 15], aceLine: '¡Marea alta!', healLine: 'Agua limpia.', items: ['mate'] };
+  const e = new BattleEngine({ party: [playerFire], foes: [leadWeak, grassMid, waterCounter, aceLast], wild: false, trainer, seed: 10 });
+  const ev1 = e.turn({ type: 'move', index: 0 });
+  const nxt1 = ev1.find((x) => x.t === 'foeNext');
+  assert.equal(nxt1.index, 2, 'elige a la criatura de Agua antes que Planta y guarda el As para el final');
+
+  // Cuando solo queda el As, emite aceAura y bark
+  grassMid.hp = 0;
+  waterCounter.hp = 0;
+  const sent = e.sendFoe(3);
+  assert.ok(sent.some((x) => x.t === 'aceAura'));
+  assert.ok(sent.some((x) => x.t === 'bark' && x.text === '¡Marea alta!'));
+});
+
+test('rueda del mate: movimientos recordables siempre son legales en el guardado', async () => {
+  const { relearnableMoves } = await import('../src/game/creature.ts');
+  const s = goodSave();
+  const c = createCreature('ceibarbol', 42, { rng: new Rng(12) });
+  c.ot = s.player.id;
+  s.party = [c];
+  s.flags.starter_ceibito = true;
+  s.dex.seen.push('ceibarbol');
+  s.dex.caught.push('ceibarbol');
+  const pool = relearnableMoves(c);
+  assert.ok(pool.length >= 2, 'una evolución alta tiene ataques previos para recordar');
+  c.moves[0] = { id: pool[0], pp: MOVES[pool[0]].pp };
+  const r = validateSave(s);
+  assert.equal(r.ok, true, r.errors.join(', '));
+});

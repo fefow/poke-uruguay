@@ -47,7 +47,9 @@ export function rivalTeamFor(playerStarter, stage) {
 const rivalTeam = (api, stage) => rivalTeamFor(api.starterKey(), stage);
 
 const rival = (api, stage, prize, intro, lose, after) => ({
-  id: `rival_${stage}`, name: '{rival}', cls: 'Rival', look: 'rival', team: rivalTeam(api, stage), prize, intro, lose, after, ai: stage >= 2 ? 'smart' : 'basic',
+  id: `rival_${stage}`, name: '{rival}', cls: 'Rival', look: 'rival', team: rivalTeam(api, stage), prize, intro, lose, after,
+  ai: stage >= 2 ? 'smart' : 'basic',
+  ...(stage >= 2 ? { items: [stage >= 4 ? 'dulce_de_leche' : 'mate_dulce'], aceLine: '¡Todavía no terminó, {player}! ¡Mirá cuánto crecimos!' } : {}),
 });
 
 export const LEADERS = {
@@ -151,16 +153,36 @@ const GYM_ITEMS = (idx: number) =>
   : idx < 8 ? ['mate_dulce', 'mate_dulce']
   : idx < 10 ? ['mate_dulce', 'dulce_de_leche', 'dulce_de_leche']
   : ['dulce_de_leche', 'dulce_de_leche', 'chivito'];
+const LEADER_BARKS: Record<string, { ace: string; heal: string; rematch: string[] }> = {
+  inc: { ace: 'Esta tierra no cede ni un centímetro.', heal: 'Un buen surco se cuida a tiempo.', rematch: ['Volviste a Trinidad, {player}. Las parcelas dieron fruto y mi equipo también.', 'Veamos cuánto afirmaste el paso.'] },
+  correo: { ace: 'El último envío siempre llega a destino.', heal: 'Una pausa breve y seguimos reparto.', rematch: ['Qué alegría cruzarte de nuevo en Mercedes.', 'Mis criaturas recorrieron todo el país desde nuestro último duelo.'] },
+  anglo: { ace: 'Para esta dosis no alcanza cualquier antídoto.', heal: 'Apliquemos el reactivo justo.', rematch: ['Desde que limpiaste el Anglo se respira otro aire en Fray Bentos.', 'Pero mis muestras siguen siendo igual de peligrosas.'] },
+  quiroga: { ace: 'Llegamos al último párrafo del cuento.', heal: 'Todavía queda tinta en el tintero.', rematch: ['Sabía que ibas a volver a Salto; ya tenía escrita esta página.', 'Veamos cómo cierra esta segunda lectura.'] },
+  defensa: { ace: '¡Última línea de guardia, firme!', heal: 'Reagrupamos la formación.', rematch: ['La frontera sigue tranquila gracias a vos, {player}.', 'En el cuartel no dejamos de entrenar ni un solo día.'] },
+  mgap: { ace: 'El monte profundo guarda lo más bravo para el final.', heal: 'Un mate a tiempo levanta a cualquiera.', rematch: ['Pasá, {player}. El campo se recuperó desde que se fue la niebla.', 'Probemos fuerzas otra vez, sin guardarnos nada.'] },
+  lavalleja: { ace: '¡Libertad o muerte en cada golpe!', heal: 'Ni la piedra de las sierras se entrega sin pelear.', rematch: ['Las sierras de Treinta y Tres no olvidan un buen combate.', 'Mostrame la temple de tu equipo hoy.'] },
+  ose: { ace: 'Cuando sube el caudal, nada frena al agua.', heal: 'Agua limpia para volver al cauce.', rematch: ['Las bombas de Maldonado trabajan a pleno otra vez.', 'Veamos si resistís la marea alta.'] },
+  boiso: { ace: '¡Ahora sí: a cielo abierto y contra el viento!', heal: 'Ajusto el rumbo antes de volver a subir.', rematch: ['El pampero sopla limpio sobre Florida.', 'Subamos más alto que la última vez.'] },
+  ancap: { ace: '¡A máxima presión no queda quien aguante el calor!', heal: 'Avivemos la brasa un poco más.', rematch: ['La refinería de Durazno volvió a trabajar para la gente.', 'Preparate, que hoy el horno está al rojo vivo.'] },
+  inavi: { ace: 'Lo mejor de la vendimia se guarda al fondo de la cava.', heal: 'Cuidemos la cepa antes de seguir.', rematch: ['Los viñedos de Canelones brotaron con fuerza este año.', 'Veamos si tu equipo maduró igual.'] },
+  ute: { ace: '¡Toda la tensión de la red en un solo golpe!', heal: 'Restableciendo carga en la línea.', rematch: ['El Palacio de la Luz brilla sobre una capital despejada.', 'Probemos tu resistencia a máxima potencia.'] },
+};
 for (const [key, L] of Object.entries(LEADERS)) {
   const idx = GYM_STOPS.findIndex((st) => st.gym === key);
   const stop = GYM_STOPS[idx];
   const ace = gymAce(stop.id);
   const types = [...new Set([L.team[0], L.team[L.team.length - 1]].flatMap(([sp]) => SPECIES[sp].types))];
+  const barks = LEADER_BARKS[key];
   L.order = idx + 1;
   L.badge = badgeOf(stop.id);
   L.team = bossTeam(L.team, GYM_SIZE[idx], ace, types, `gym_${key}`);
   L.items = GYM_ITEMS(idx);
   (L as any).aceIvs = [15, 15, 15, 15, 15, 15];
+  if (barks) {
+    (L as any).aceLine = barks.ace;
+    (L as any).healLine = barks.heal;
+    (L as any).rematchIntro = barks.rematch;
+  }
   L.prize = GYM_PRIZE[idx];
   [L.reward, L.rewardQty] = GYM_REWARD[idx] as [any, any];
 }
@@ -184,6 +206,9 @@ for (const [key, line] of Object.entries(CONTRIB)) LEADERS[key].after.push(line)
 
 export const CHAMPION = (rematch) => ({
   id: rematch ? 'champion_rematch' : 'champion', name: 'Obdulio', cls: 'Campeón', look: 'champion', ai: 'smart', items: ['dulce_de_leche', 'dulce_de_leche', 'chivito'],
+  aceIvs: [15, 15, 15, 15, 15, 15],
+  aceLine: '¡En el Centenario no se entrega una pelota!',
+  healLine: 'Un partido largo se gana cuidando el aliento.',
   team: rescaleTeam([['capitan', 57], ['crinfuego', 57], ['albatros', 58], ['tucoterra', 58], ['yacaron', 58], ['aguaraflama', 60]], [gymAce('montevideo') + 5, gymAce('montevideo') + 8]).map(([sp, l]) => [sp, Math.min(95, l + (rematch ? 14 : 0))]),
   prize: rematch ? 24000 : 12000,
   intro: rematch
@@ -195,13 +220,13 @@ export const CHAMPION = (rematch) => ({
 
 // Alto Mando: four members fought in a row before the Champion.
 export const ELITES = [
-  { name: 'Estela', cls: 'Alto Mando', look: 'elite1', items: ['dulce_de_leche'], team: [['albatros', 53], ['monarca', 53], ['garzon', 53], ['carancho', 53], ['buho', 55]], prize: 7000,
+  { name: 'Estela', cls: 'Alto Mando', look: 'elite1', items: ['dulce_de_leche', 'dulce_de_leche'], aceIvs: [15, 15, 15, 15, 15, 15], aceLine: '¡El viento de altura no perdona un descuido!', team: [['albatros', 53], ['monarca', 53], ['garzon', 53], ['carancho', 53], ['buho', 55]], prize: 7000,
     intro: ['Soy Estela, del Alto Mando. Mi territorio es el aire.', 'Pocos llegan hasta acá. Veamos qué tan alto volás.'], lose: 'Volaste más alto que yo.', after: ['Seguí. La próxima sala es de tierra firme.'] },
-  { name: 'Teófilo', cls: 'Alto Mando', look: 'elite2', items: ['dulce_de_leche'], team: [['penasco', 58], ['gliptodonte', 58], ['tamandua', 59], ['tucoterra', 59], ['escuerzo', 61]], prize: 7500,
+  { name: 'Teófilo', cls: 'Alto Mando', look: 'elite2', items: ['dulce_de_leche', 'dulce_de_leche'], aceIvs: [15, 15, 15, 15, 15, 15], aceLine: '¡Contra el basalto vivo se rompen todas las lanzas!', team: [['penasco', 58], ['gliptodonte', 58], ['tamandua', 59], ['tucoterra', 59], ['escuerzo', 61]], prize: 7500,
     intro: ['Teófilo, del Alto Mando. Piedra y tierra: lo que no se mueve.', 'Para pasar tenés que quebrarme.'], lose: 'Me quebraste. Bien hecho.', after: ['Adelante. La que sigue no juega limpio.'] },
-  { name: 'Dolores', cls: 'Alto Mando', look: 'elite3', items: ['dulce_de_leche'], team: [['viudanegra', 59], ['escolopendra', 59], ['mantis', 60], ['zarigueya', 60], ['camoati', 61]], prize: 8000,
+  { name: 'Dolores', cls: 'Alto Mando', look: 'elite3', items: ['dulce_de_leche', 'dulce_de_leche'], aceIvs: [15, 15, 15, 15, 15, 15], aceLine: 'Guardé el aguijón más letal para el cierre.', team: [['viudanegra', 59], ['escolopendra', 59], ['mantis', 60], ['zarigueya', 60], ['camoati', 61]], prize: 8000,
     intro: ['Dolores, del Alto Mando. Veneno y alas de insecto.', 'Cuidá tu equipo: con un solo roce alcanza.'], lose: 'Inmune a mi veneno. Increíble.', after: ['Pasá. El último de nosotros te espera.'] },
-  { name: 'Federico', cls: 'Alto Mando', look: 'elite4', items: ['dulce_de_leche', 'chivito'], team: [['capitan', 55], ['toro', 55], ['venadalto', 56], ['coatimundi', 56], ['lobomarino', 56]], prize: 9000,
+  { name: 'Federico', cls: 'Alto Mando', look: 'elite4', items: ['dulce_de_leche', 'chivito'], aceIvs: [15, 15, 15, 15, 15, 15], aceLine: '¡Un último cruce antes de que pises la final!', team: [['capitan', 55], ['toro', 55], ['venadalto', 56], ['coatimundi', 56], ['lobomarino', 56]], prize: 9000,
     intro: ['Federico. Último del Alto Mando antes del Campeón.', 'Fuerza, garra y sin trampa. Que empiece el partido.'], lose: 'Entraste a la historia. Andá por el Campeón.', after: ['La cancha está lista. El Campeón y tu rival te esperan.'] },
 ];
 
@@ -744,7 +769,7 @@ export const SCRIPTS = {
         if (npc.leader === 'mgap' && metRamon(api)) await api.say('¡{player}! ¿Cómo has estado? Siempre es bueno verte por acá.', { name: L.name });
         return api.say(L.after, { name: L.name });
       }
-      await api.say(['Volviste. Estuve entrenando desde la última vez.', 'Esta vez no me contengo.'], { name: L.name });
+      await api.say((L as any).rematchIntro ?? ['Volviste. Estuve entrenando desde la última vez.', 'Esta vez no me contengo.'], { name: L.name });
       if (!(await api.ask('¿Aceptás la revancha?'))) return;
       const res = await api.battle({ ...L, intro: null, team: api.rematchTeam(L.team, tier), prize: Math.round(L.prize * (1 + tier * 0.8)) });
       if (res !== 'win') return;
@@ -1260,7 +1285,7 @@ export const SCRIPTS = {
     await api.npcApproach('rival_sede', 6);
     await api.say(['¡{player}! Subí detrás tuyo, por la escalera de atrás.', 'Todo lo que le mandé al PP lo usó para armar esa máquina. Yo no sabía para qué era.', 'Si hay alguien que puede pararlo sos vos. Yo me quedo atrás: esta pelea es tuya.'], { name: '{rival}' });
     await api.say(['Llegaste con las doce medallas. Se nota que no te asustan las torres.', 'Pero no vas a apagarme a mí.'], { name: 'Dr. Díaz' });
-    const res = await api.battle({ id: 'calima', name: 'Dr. Díaz', cls: 'Fundador PP', look: 'calima', ai: 'smart', team: bossAt('montevideo', [['vespertino', 51], ['viudanegra', 52], ['tormenton', 53], ['yarara', 53], ['buho', 53], ['yacaron', 54]], 1), prize: 9000, lose: 'No… mi proyecto…', items: ['dulce_de_leche', 'dulce_de_leche', 'chivito'] });
+    const res = await api.battle({ id: 'calima', name: 'Dr. Díaz', cls: 'Fundador PP', look: 'calima', ai: 'smart', aceIvs: [15, 15, 15, 15, 15, 15], aceLine: '¡El Proyecto Pampero no va a caer ante vos!', healLine: 'Veinte años de trabajo no se apagan con un rasguño.', team: bossAt('montevideo', [['vespertino', 51], ['viudanegra', 52], ['tormenton', 53], ['yarara', 53], ['buho', 53], ['yacaron', 54]], 1), prize: 9000, lose: 'No… mi proyecto…', items: ['dulce_de_leche', 'dulce_de_leche', 'chivito'] });
     if (res !== 'win') return;
     await api.flash();
     api.sfx('evolve');

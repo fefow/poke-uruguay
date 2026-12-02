@@ -208,7 +208,7 @@ export function validateSave(d: any) {
       stats: { playtime: st.playtime, steps: st.steps, battlesWon: st.battlesWon, moneyEarned: st.moneyEarned, moneySpent: st.moneySpent, caught: st.caught },
       lastHeal: { map: lh.map, x: lh.x | 0, y: lh.y | 0 },
       checkpoint: d.checkpoint && MAPS[d.checkpoint.map] && isInt(d.checkpoint.x, 0, MAPS[d.checkpoint.map].tiles[0].length - 1) && isInt(d.checkpoint.y, 0, MAPS[d.checkpoint.map].tiles.length - 1) ? { map: d.checkpoint.map, x: d.checkpoint.x, y: d.checkpoint.y } : null,
-      repel: isInt(d.repel, 0, 100) ? d.repel : 0,
+      repel: isInt(d.repel, 0, 250) ? d.repel : 0,
       safari: d.safari && Number.isFinite(d.safari.until) && d.safari.until <= Date.now() + 30 * 60000 ? { until: Math.floor(d.safari.until), ...(d.safari.contest ? { contest: true } : {}) } : null,
       contest: d.contest && Array.isArray(d.contest.uids) ? { uids: d.contest.uids.filter((u, k, a) => box.some((c) => c.uid === u) && a.indexOf(u) === k), ...(d.contest.fish ? { fish: true, until: Number.isFinite(d.contest.until) ? Math.floor(d.contest.until) : 0 } : {}) } : null,
       fiesta: d.fiesta && Number.isFinite(d.fiesta.t0) && d.fiesta.t0 >= 0 && d.fiesta.t0 <= st.playtime ? { t0: d.fiesta.t0 } : null,

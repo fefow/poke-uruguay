@@ -5,11 +5,21 @@ import { MOVES, STRUGGLE } from '../data/moves.ts';
 import { SPECIES } from '../data/species.ts';
 import { ITEMS } from '../data/items.ts';
 import { TYPES, effectiveness } from '../data/types.ts';
+import { traitIdOf, traitOf } from '../data/traits.ts';
 import { Rng } from '../core/rng.ts';
 import { catchValue, shakeChance } from './capture.ts';
 import { calcStats, displayName, maxHp, expYield } from './creature.ts';
 import { clamp } from '../core/util.ts';
 import type { Creature, Battler, TrainerDef } from '../types.ts';
+
+export type BattleWeather = 'clear' | 'rain' | 'storm' | 'fog' | 'pampero';
+export const WEATHER_LABELS: Record<BattleWeather, string> = {
+  clear: '',
+  rain: 'Lluvia',
+  storm: 'Sudestada',
+  fog: 'Niebla espesa',
+  pampero: 'Pampero',
+};
 
 const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'];
 const STATUS_NAMES = { brn: 'quemado', psn: 'envenenado', par: 'paralizado', slp: 'dormido' };
@@ -20,19 +30,20 @@ const stageMult = (s) => (s >= 0 ? (2 + s) / 2 : 2 / (2 - s));
 const accMult = (s) => (s >= 0 ? (3 + s) / 3 : 3 / (3 - s));
 
 export function makeBattler(c) {
-  return { c, stages: Object.fromEntries(STAGE_KEYS.map((k) => [k, 0])), sleep: 0 };
+  return { c, stages: Object.fromEntries(STAGE_KEYS.map((k) => [k, 0])), sleep: 0, flinched: false, trapped: 0 };
 }
 
-export function effStat(b, key) {
+export function effStat(b, key, weather: BattleWeather = 'clear') {
   let v = calcStats(b.c)[key] * stageMult(b.stages[key]);
   const held = b.c.held ? ITEMS[b.c.held]?.held : null;
   if (held?.stat === key) v *= held.mult;
   if (key === 'spe' && b.c.status === 'par') v *= 0.5;
+  if (key === 'spe' && weather === 'pampero' && traitIdOf(b.c.species) === 'pampero') v *= 1.15;
   return Math.max(1, Math.floor(v));
 }
 
 /** Core damage formula (exported for tests). */
-export function computeDamage(att, def, move, rng, { forceCrit = null, forceRoll = null } = {}) {
+export function computeDamage(att, def, move, rng, { forceCrit = null, forceRoll = null, weather = 'clear' as BattleWeather } = {}) {
   const sp = SPECIES[att.c.species];
   const dsp = SPECIES[def.c.species];
   const eff = effectiveness(move.type, dsp.types);
@@ -40,8 +51,8 @@ export function computeDamage(att, def, move, rng, { forceCrit = null, forceRoll
   const phys = move.cat === 'fis';
   const critChance = (move.fx.crit ? 1 / 8 : 1 / 16) * (att.focus ? 4 : 1);
   const crit = forceCrit ?? rng.chance(critChance);
-  let A = effStat(att, phys ? 'atk' : 'spa');
-  let D = effStat(def, phys ? 'def' : 'spd');
+  let A = effStat(att, phys ? 'atk' : 'spa', weather);
+  let D = effStat(def, phys ? 'def' : 'spd', weather);
   if (crit) {
     // Critical hits ignore the attacker's drops and defender's boosts.
     A = Math.max(A, calcStats(att.c)[phys ? 'atk' : 'spa']);
@@ -51,8 +62,25 @@ export function computeDamage(att, def, move, rng, { forceCrit = null, forceRoll
   const L = att.c.level;
   let base = Math.floor(Math.floor((Math.floor((2 * L) / 5 + 2) * move.power * A) / D) / 50) + 2;
   const stab = sp.types.includes(move.type) ? 1.5 : 1;
+  const attTrait = traitIdOf(att.c.species);
+  const defTrait = traitIdOf(def.c.species);
+  const lowHp = att.c.hp * 3 <= maxHp(att.c);
+  let mult = 1;
+  if (attTrait === 'garra_charrua' && lowHp) mult *= 1.25;
+  if (attTrait === 'fogon' && move.type === 'fuego' && lowHp) mult *= 1.25;
+  if (attTrait === 'pararrayos' && weather === 'storm' && move.type === 'electrico') mult *= 1.2;
+  if (defTrait === 'coraza' && crit) mult *= 0.75;
+  if (defTrait === 'raiz' && (move.type === 'agua' || move.type === 'tierra')) mult *= 0.85;
+  if (weather === 'rain' || weather === 'storm') {
+    if (move.type === 'agua') mult *= 1.2;
+    else if (move.type === 'fuego') mult *= 0.8;
+  } else if (weather === 'pampero' && move.type === 'volador') {
+    mult *= 1.2;
+  } else if (weather === 'fog' && (move.type === 'siniestro' || move.type === 'veneno')) {
+    mult *= 1.15;
+  }
   const roll = forceRoll ?? rng.int(85, 100) / 100;
-  const dmg = Math.max(1, Math.floor(base * stab * eff * (crit ? 1.5 : 1) * roll));
+  const dmg = Math.max(1, Math.floor(base * stab * eff * (crit ? 1.5 : 1) * mult * roll));
   return { dmg, eff, crit };
 }
 
@@ -75,7 +103,9 @@ export class BattleEngine {
   aiItems: string[];
   over: string | null;
   usedItemThisMon?: boolean;
-  constructor({ party, foes, wild = false, trainer = null, seed }: { party: Creature[]; foes: Creature[]; wild?: boolean; trainer?: TrainerDef | null; seed?: number }) {
+  weather: BattleWeather;
+  #saidHealBark = false;
+  constructor({ party, foes, wild = false, trainer = null, seed, weather = 'clear' }: { party: Creature[]; foes: Creature[]; wild?: boolean; trainer?: TrainerDef | null; seed?: number; weather?: BattleWeather }) {
     this.#rng = new Rng(seed);
     this.seed = this.#rng.seed;
     this.wild = wild;
@@ -92,6 +122,7 @@ export class BattleEngine {
     this.participants = new Set([party[first].uid]);
     this.aiItems = [...(trainer?.items ?? [])];
     this.over = null;
+    this.weather = weather;
   }
 
   get log() {
@@ -131,23 +162,26 @@ export class BattleEngine {
 
     const pMove = action.type === 'move' ? this.#pickMove(this.p, action.index) : null;
     const fMove = foeAct.type === 'move' ? this.#pickMove(this.f, foeAct.index) : null;
+    (this.p as any).flinched = false;
+    (this.f as any).flinched = false;
     const order = [];
     if (pMove && fMove) {
       const pp = pMove.move.fx.prio ?? 0;
       const fp = fMove.move.fx.prio ?? 0;
-      const ps = effStat(this.p, 'spe');
-      const fs = effStat(this.f, 'spe');
+      const ps = effStat(this.p, 'spe', this.weather);
+      const fs = effStat(this.f, 'spe', this.weather);
       const pFirst = pp !== fp ? pp > fp : ps !== fs ? ps > fs : this.#rng.chance(0.5);
       order.push(...(pFirst ? [[0, pMove], [1, fMove]] : [[1, fMove], [0, pMove]]));
     } else if (pMove) order.push([0, pMove]);
     else if (fMove) order.push([1, fMove]);
 
+    const firstSide = order.length > 1 ? order[0][0] : -1;
     for (const [side, m] of order) {
       const user = side === 0 ? this.p : this.f;
       if (user.c.hp <= 0) continue;
       const target = side === 0 ? this.f : this.p;
       if (target.c.hp <= 0) continue;
-      this.#execMove(side, m, ev);
+      this.#execMove(side, m, ev, side === firstSide);
       if (this.#checkFaints(ev)) break;
     }
     if (!this.over) this.#endOfTurn(ev);
@@ -161,10 +195,14 @@ export class BattleEngine {
     return { move: MOVES[slot.id] as any, slot };
   }
 
-  #execMove(side, { move, slot }, ev) {
+  #execMove(side, { move, slot }, ev, canFlinch = false) {
     const user = side === 0 ? this.p : this.f;
     const target = side === 0 ? this.f : this.p;
     const uName = this.name(side);
+    if ((user as any).flinched) {
+      ev.push({ t: 'text', msg: `¡${uName} retrocedió y no pudo atacar!` });
+      return;
+    }
     // Status that prevents acting
     if (user.c.status === 'slp') {
       if (user.sleep > 0) {
@@ -181,10 +219,17 @@ export class BattleEngine {
     }
     if (slot) slot.pp = Math.max(0, slot.pp - 1);
     ev.push({ t: 'text', msg: `¡${uName} usó ${move.name}!` });
+    const uTypes = SPECIES[user.c.species].types;
+    const uTrait = traitIdOf(user.c.species);
+    const stormSure = this.weather === 'storm' && move.type === 'electrico';
+    const fogPenalty = this.weather === 'fog' && !uTypes.includes('veneno') && !uTypes.includes('siniestro') && !uTypes.includes('psiquico') && uTrait !== 'pampero' && uTrait !== 'noctambulo';
     // Accuracy
-    if (!move.fx.never && (move.acc < 100 || user.stages.acc !== 0 || target.stages.eva !== 0)) {
+    if (!move.fx.never && !stormSure && (move.acc < 100 || user.stages.acc !== 0 || target.stages.eva !== 0 || fogPenalty)) {
       // evasion counts half and every attack gets a small bonus, so dodging is rarer
-      const p = Math.min(1, (move.acc / 100) * accMult(user.stages.acc - Math.trunc(target.stages.eva / 2)) + 0.05);
+      let baseAcc = (move.acc / 100) * accMult(user.stages.acc - Math.trunc(target.stages.eva / 2));
+      if (fogPenalty) baseAcc *= 0.9;
+      if (uTrait === 'noctambulo') baseAcc *= 1.1;
+      const p = Math.min(1, baseAcc + 0.05);
       if (!this.#rng.chance(p)) {
         ev.push({ t: 'text', msg: move.cat !== 'est' || target.stages.eva > 0 ? `¡${this.name(1 - side)} esquivó el ataque!` : '¡Pero falló!' });
         return;
@@ -192,11 +237,15 @@ export class BattleEngine {
     }
     const tName = this.name(1 - side);
     if (move.cat === 'est') {
+      if ((move.fx.status || move.fx.foe) && effectiveness(move.type, SPECIES[target.c.species].types) === 0) {
+        ev.push({ t: 'text', msg: `No afecta a ${tName}… ¡El ataque no tuvo ningún efecto!` });
+        return;
+      }
       ev.push({ t: 'anim', side, move: move.type, kind: 'status', name: move.name });
-      this.#applyEffects(side, move, ev, true);
+      this.#applyEffects(side, move, ev, true, false);
       return;
     }
-    const r = computeDamage(user, target, move, this.#rng);
+    const r = computeDamage(user, target, move, this.#rng, { weather: this.weather });
     if (r.eff === 0) {
       ev.push({ t: 'text', msg: `No afecta a ${tName}… ¡El ataque no tuvo ningún efecto!` });
       return;
@@ -209,23 +258,29 @@ export class BattleEngine {
     if (r.eff > 1) ev.push({ t: 'text', msg: '¡Es súper eficaz!' });
     else if (r.eff < 1) ev.push({ t: 'text', msg: 'No es muy eficaz…' });
     if (move.fx.drain && dealt > 0) {
-      const healed = Math.min(maxHp(user.c) - user.c.hp, Math.max(1, Math.floor(dealt * move.fx.drain)));
+      const drainMult = uTrait === 'raiz' ? move.fx.drain * 1.25 : move.fx.drain;
+      const healed = Math.min(maxHp(user.c) - user.c.hp, Math.max(1, Math.floor(dealt * drainMult)));
       if (healed > 0) {
         user.c.hp += healed;
         ev.push({ t: 'heal', side, hp: user.c.hp }, { t: 'text', msg: `¡${tName} perdió energía!` });
       }
     }
-    if (move.fx.recoil && dealt > 0) {
+    if (move.fx.recoil && dealt > 0 && uTrait !== 'coraza') {
       const rec = Math.min(user.c.hp, Math.max(1, Math.floor(dealt * move.fx.recoil)));
       user.c.hp -= rec;
       ev.push({ t: 'damage', side, amount: rec, eff: 1, hp: user.c.hp }, { t: 'text', msg: `${uName} también se lastimó.` });
     }
-    if (target.c.hp > 0 || move.fx.selfAlways) this.#applyEffects(side, move, ev, false);
+    if (move.fx.clearsFog && this.weather === 'fog') {
+      this.weather = 'pampero';
+      ev.push({ t: 'weather', weather: 'pampero' }, { t: 'text', msg: '¡El viento pampero despejó la niebla!' });
+    }
+    if (target.c.hp > 0 || move.fx.selfAlways) this.#applyEffects(side, move, ev, false, canFlinch);
   }
 
-  #applyEffects(side, move, ev, isStatusMove) {
+  #applyEffects(side, move, ev, isStatusMove, canFlinch = false) {
     const user = side === 0 ? this.p : this.f;
     const target = side === 0 ? this.f : this.p;
+    const uTrait = traitIdOf(user.c.species);
     const fx = move.fx;
     const chance = isStatusMove ? 1 : fx.chance ?? 1;
     let did = false;
@@ -237,18 +292,31 @@ export class BattleEngine {
       } else ev.push({ t: 'text', msg: '¡Sus PS ya están al máximo!' });
       did = true;
     }
-    if (fx.status && target.c.hp > 0 && this.#rng.chance(chance)) {
-      const ok = this.#inflict(1 - side, fx.status, ev);
-      if (!ok && isStatusMove) ev.push({ t: 'text', msg: '¡Pero no tuvo efecto!' });
-      did = true;
+    if (fx.status && target.c.hp > 0) {
+      let stChance = chance;
+      if (!isStatusMove && fx.status === 'brn' && uTrait === 'fogon') stChance = Math.min(1, stChance * 2);
+      if (!isStatusMove && fx.status === 'psn' && uTrait === 'ponzona') stChance = Math.min(1, stChance + 0.15);
+      if (this.#rng.chance(stChance)) {
+        const ok = this.#inflict(1 - side, fx.status, ev);
+        if (!ok && isStatusMove) ev.push({ t: 'text', msg: '¡Pero no tuvo efecto!' });
+        did = true;
+      }
     }
     if (fx.self && (isStatusMove || fx.selfAlways || this.#rng.chance(chance))) {
-      for (const [k, d] of Object.entries(fx.self)) this.#changeStage(side, k, d, ev);
+      for (const [k, d] of Object.entries(fx.self)) this.#changeStage(side, k, d, ev, true);
       did = true;
     }
     if (fx.foe && target.c.hp > 0 && this.#rng.chance(chance)) {
-      for (const [k, d] of Object.entries(fx.foe)) this.#changeStage(1 - side, k, d, ev);
+      for (const [k, d] of Object.entries(fx.foe)) this.#changeStage(1 - side, k, d, ev, false);
       did = true;
+    }
+    if (fx.trap && target.c.hp > 0 && !(target as any).trapped) {
+      (target as any).trapped = 4;
+      ev.push({ t: 'text', msg: `¡${this.name(1 - side)} no puede escapar!` });
+      did = true;
+    }
+    if (canFlinch && fx.flinch && target.c.hp > 0 && this.#rng.chance(fx.flinch)) {
+      (target as any).flinched = true;
     }
     if (isStatusMove && !did) ev.push({ t: 'text', msg: '¡Pero no pasó nada!' });
   }
@@ -256,15 +324,21 @@ export class BattleEngine {
   #inflict(side, status, ev) {
     const b = side === 0 ? this.p : this.f;
     if (b.c.status) return false;
-    if (SPECIES[b.c.species].types.includes(IMMUNE[status])) return false;
+    const tTypes = SPECIES[b.c.species].types;
+    if (tTypes.includes(IMMUNE[status])) return false;
+    if (status === 'psn' && tTypes.includes('acero')) return false;
     b.c.status = status;
     if (status === 'slp') b.sleep = this.#rng.int(1, 3);
     ev.push({ t: 'statusAnim', side, status }, { t: 'hud', php: this.p.c.hp, fhp: this.f.c.hp }, { t: 'text', msg: `¡${this.name(side)} está ${STATUS_NAMES[status]}!` });
     return true;
   }
 
-  #changeStage(side, key, delta, ev) {
+  #changeStage(side, key, delta, ev, selfCast = false) {
     const b = side === 0 ? this.p : this.f;
+    if (!selfCast && delta < 0 && key === 'spe' && traitIdOf(b.c.species) === 'campero') {
+      ev.push({ t: 'text', msg: `¡${traitOf(b.c.species).name} de ${this.name(side)} impide que baje su Velocidad!` });
+      return;
+    }
     const before = b.stages[key];
     b.stages[key] = clamp(before + delta, -6, 6);
     const names = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', acc: 'Precisión', eva: 'Evasión' };
@@ -281,6 +355,12 @@ export class BattleEngine {
     for (const side of [0, 1]) {
       const b = side === 0 ? this.p : this.f;
       if (b.c.hp <= 0) continue;
+      if ((b as any).trapped > 0) (b as any).trapped--;
+      if ((this.weather === 'rain' || this.weather === 'storm') && traitIdOf(b.c.species) === 'banado' && b.c.hp < maxHp(b.c)) {
+        const got = Math.min(maxHp(b.c) - b.c.hp, Math.max(1, Math.floor(maxHp(b.c) / 16)));
+        b.c.hp += got;
+        ev.push({ t: 'heal', side, hp: b.c.hp }, { t: 'text', msg: `${this.name(side)} recuperó salud con Piel de Bañado.` });
+      }
       const lo = b.c.held ? ITEMS[b.c.held]?.held?.leftovers : 0;
       if (lo && b.c.hp < maxHp(b.c)) {
         const got = Math.min(maxHp(b.c) - b.c.hp, Math.max(1, Math.floor(maxHp(b.c) * lo)));
@@ -304,7 +384,7 @@ export class BattleEngine {
       this.f.fainted = true;
       ev.push({ t: 'faint', side: 1 }, { t: 'text', msg: `¡${this.name(1)} se debilitó!` }, { t: 'exp', foe: this.f.c });
       stop = true;
-      const next = this.foes.findIndex((c) => c.hp > 0);
+      const next = this.#pickNextFoe();
       if (next < 0) {
         this.over = 'win';
         ev.push({ t: 'end', result: 'win' });
@@ -324,13 +404,43 @@ export class BattleEngine {
     return stop;
   }
 
+  /** Smart trainers send out their best matchup against the player's active creature, saving their Ace for last. */
+  #pickNextFoe() {
+    const alive = this.foes.map((c, i) => ({ c, i })).filter((x) => x.c.hp > 0);
+    if (!alive.length) return -1;
+    if ((this.trainer?.ai ?? 'basic') !== 'smart' || alive.length === 1) return alive[0].i;
+    const hasAce = !!this.trainer?.aceIvs && this.foes.length > 1;
+    const pool = hasAce && alive.length > 1 ? alive.filter((x) => x.i !== this.foes.length - 1) : alive;
+    const pTypes = SPECIES[this.p.c.species].types;
+    let best = pool[0];
+    let bestScore = -Infinity;
+    for (const cand of pool) {
+      const cTypes = SPECIES[cand.c.species].types;
+      const bestOff = Math.max(
+        1,
+        ...cand.c.moves.map((m) => {
+          const mv = MOVES[m.id];
+          return mv.cat === 'est' ? 0.8 : effectiveness(mv.type, pTypes) * (cTypes.includes(mv.type) ? 1.3 : 1);
+        }),
+      );
+      const worstDef = Math.max(1, ...pTypes.map((pt) => effectiveness(pt, cTypes)));
+      const score = bestOff * 2 - worstDef;
+      if (score > bestScore) { bestScore = score; best = cand; }
+    }
+    return best.i;
+  }
+
   /** Called by the scene after 'foeNext'. */
   sendFoe(index) {
     this.fIndex = index;
     this.f = makeBattler(this.foes[index]);
     this.usedItemThisMon = false;
     this.participants = new Set([this.p.c.uid]);
-    return [{ t: 'foeSent', index }, { t: 'text', msg: `¡${this.trainer?.name ?? 'El rival'} envió a ${displayName(this.f.c)}!` }];
+    const ev: any[] = [{ t: 'foeSent', index }, { t: 'text', msg: `¡${this.trainer?.name ?? 'El rival'} envió a ${displayName(this.f.c)}!` }];
+    const isLast = index === this.foes.length - 1 && this.foes.length > 1 && this.foes.filter((c) => c.hp > 0).length === 1;
+    if (isLast && this.trainer?.aceIvs) ev.push({ t: 'aceAura' });
+    if (isLast && this.trainer?.aceLine) ev.push({ t: 'bark', kind: 'ace', text: this.trainer.aceLine });
+    return ev;
   }
 
   /** Forced switch after a faint (does not use a turn). */
@@ -363,9 +473,13 @@ export class BattleEngine {
       ev.push({ t: 'text', msg: '¡No podés huir de un combate contra un entrenador!' });
       return false;
     }
+    if ((this.p as any).trapped > 0) {
+      ev.push({ t: 'text', msg: '¡No podés escapar mientras estés atrapado!' });
+      return false;
+    }
     this.runAttempts++;
-    const ps = effStat(this.p, 'spe');
-    const fs = effStat(this.f, 'spe');
+    const ps = effStat(this.p, 'spe', this.weather);
+    const fs = effStat(this.f, 'spe', this.weather);
     const p = clamp(0.5 + (ps - fs) / (2 * fs) + 0.15 * (this.runAttempts - 1), 0.25, 1);
     if (ps >= fs || this.#rng.chance(p)) {
       this.over = 'run';
@@ -409,8 +523,9 @@ export class BattleEngine {
       return true;
     }
     ev.push({ t: 'text', msg: ['¡Se escapó de la Pokeball!', '¡Casi! Faltó muy poco.', '¡Parecía capturado!', '¡Por un pelo!'][shakes] });
-    // A wild creature that breaks out may flee for good (not legendaries, not the Safari or the capture contest).
-    if (ball !== 'safari' && !SPECIES[c.species].legendary && !this.noFlee && this.#rng.chance([0.3, 0.25, 0.18, 0.12][shakes])) {
+    // A wild creature that breaks out may flee for good (never if asleep, trapped, legendary, Safari or contest).
+    const heldStill = c.status === 'slp' || ((this.f as any).trapped ?? 0) > 0;
+    if (ball !== 'safari' && !SPECIES[c.species].legendary && !this.noFlee && !heldStill && this.#rng.chance([0.18, 0.14, 0.08, 0.04][shakes])) {
       this.over = 'run';
       ev.push({ t: 'text', msg: `¡${displayName(c)} logró huir!` }, { t: 'end', result: 'run' });
       return true;
@@ -465,23 +580,47 @@ export class BattleEngine {
 
   #scoreMove(move, hpRatio) {
     const target = this.p;
+    const defTypes = SPECIES[target.c.species].types;
     if (move.cat !== 'est') {
-      const eff = effectiveness(move.type, SPECIES[target.c.species].types);
+      const eff = effectiveness(move.type, defTypes);
+      if (eff === 0) return 0;
       const stab = SPECIES[this.f.c.species].types.includes(move.type) ? 1.5 : 1;
       const phys = move.cat === 'fis';
-      const ratio = effStat(this.f, phys ? 'atk' : 'spa') / effStat(target, phys ? 'def' : 'spd');
-      return move.power * eff * stab * ratio * (move.acc / 100) * (move.fx.recoil ? 0.85 : 1);
+      const ratio = effStat(this.f, phys ? 'atk' : 'spa', this.weather) / effStat(target, phys ? 'def' : 'spd', this.weather);
+      let s = move.power * eff * stab * ratio * (move.acc / 100) * (move.fx.recoil ? 0.85 : 1);
+      if ((move.fx.prio ?? 0) > 0 && target.c.hp / maxHp(target.c) <= 0.3 && effStat(this.f, 'spe', this.weather) < effStat(target, 'spe', this.weather)) {
+        s *= 2.2;
+      }
+      if (move.fx.clearsFog && this.weather === 'fog' && !SPECIES[this.f.c.species].types.some((t) => t === 'veneno' || t === 'siniestro')) {
+        s *= 1.3;
+      }
+      return s;
     }
+    if ((move.fx.status || move.fx.foe) && effectiveness(move.type, defTypes) === 0) return 0;
     let s = 10;
     if (move.fx.heal) s = hpRatio < 0.45 ? 140 : 0;
-    if (move.fx.status) s = target.c.status ? 0 : 55;
-    if (move.fx.self) s = hpRatio > 0.6 && Object.keys(move.fx.self).every((k) => this.f.stages[k] < 2) ? 50 : 0;
-    if (move.fx.foe) s = Object.keys(move.fx.foe).every((k) => target.stages[k] > -2) ? 30 : 0;
+    if (move.fx.status) {
+      const st = move.fx.status;
+      const immune = defTypes.includes(IMMUNE[st]) || (st === 'psn' && defTypes.includes('acero'));
+      s = target.c.status || immune ? 0 : 65;
+    }
+    if (move.fx.self) {
+      const fresh = Object.keys(move.fx.self).every((k) => this.f.stages[k] === 0);
+      s = hpRatio > 0.72 && fresh ? 95 : hpRatio > 0.6 && Object.keys(move.fx.self).every((k) => this.f.stages[k] < 2) ? 50 : 0;
+    }
+    if (move.fx.foe) {
+      const blockedSpe = Object.keys(move.fx.foe).every((k) => k === 'spe') && traitIdOf(target.c.species) === 'campero';
+      s = !blockedSpe && Object.keys(move.fx.foe).every((k) => target.stages[k] > -2) ? 35 : 0;
+    }
     return s;
   }
 
   #aiUseItem(itemKey, ev) {
     const it = ITEMS[itemKey];
+    if (this.trainer?.healLine && !this.#saidHealBark) {
+      this.#saidHealBark = true;
+      ev.push({ t: 'bark', kind: 'heal', text: this.trainer.healLine });
+    }
     ev.push({ t: 'text', msg: `¡${this.trainer.name} usó ${it.name}!` });
     const res = applyItem(itemKey, this.f.c);
     ev.push({ t: 'heal', side: 1, hp: this.f.c.hp }, { t: 'hud', php: this.p.c.hp, fhp: this.f.c.hp });

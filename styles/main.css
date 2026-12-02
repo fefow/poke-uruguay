@@ -1508,3 +1508,30 @@ body.gb .bag-tabs span { cursor: pointer; pointer-events: auto; padding: 1.4cqi 
 /* phones: panels opened where the pad is hidden (title, login) get their own "Volver" in place of the X button */
 .panel-back { display: none; }
 body.gb.gb-off .panel-back { display: block; position: absolute; top: 1.2cqi; right: 1.2cqi; z-index: 2; font: inherit; font-size: 2.8cqi; padding: 0.8cqi 2.2cqi; border: 0.3cqi solid var(--celeste-deep); border-radius: 1cqi; background: oklch(0.97 0.015 235); color: var(--ink); cursor: pointer; }
+
+/* --- Tactical Battle HUD, Weather, Stages & Move Effectiveness --- */
+.bhud-subrow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7cqi; margin: 0.3cqi 0; }
+.bhud-stages { display: inline-flex; flex-wrap: wrap; gap: 0.5cqi; }
+.stage-chip {
+  font-family: var(--font-pixel); font-size: 1.55cqi; padding: 0.1cqi 0.7cqi; border-radius: 0.5cqi;
+  color: #fff; background: oklch(0.5 0.14 145); line-height: 1.25;
+}
+.stage-chip.is-down { background: oklch(0.52 0.16 25); }
+.bhud-ply.is-danger { box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 4px oklch(0.62 0.2 25); }
+.bhud-balls { top: 20.8cqi !important; left: 4.5cqi; right: auto !important; z-index: 2; }
+.bhud-balls i.is-status { background: linear-gradient(oklch(0.75 0.16 85) 50%, #fff 50%); }
+.bhud-weather {
+  position: absolute; top: 3cqi; right: 3cqi; padding: 0.5cqi 1.5cqi;
+  border-radius: 999px; border: 0.3cqi solid var(--ink); background: oklch(0.24 0.04 250 / 0.86);
+  color: #fff; font-family: var(--font-pixel); font-size: 1.8cqi; letter-spacing: 0.03em;
+}
+.bhud-weather[data-wx='fog'] { background: oklch(0.38 0.03 260 / 0.9); }
+.bhud-weather[data-wx='storm'] { background: oklch(0.32 0.11 265 / 0.92); color: oklch(0.92 0.14 95); }
+.bhud-weather[data-wx='pampero'] { background: oklch(0.44 0.1 230 / 0.9); }
+.mv-eff {
+  margin-left: auto; padding: 0.05cqi 0.7cqi; border-radius: 0.5cqi;
+  font-family: var(--font-pixel); font-size: 1.7cqi; line-height: 1.25;
+}
+.mv-eff.is-super { background: oklch(0.52 0.16 145); color: #fff; }
+.mv-eff.is-weak { background: oklch(0.72 0.06 255); color: #16141e; }
+.mv-eff.is-zero { background: oklch(0.32 0.02 260); color: #fff; }

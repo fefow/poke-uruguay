@@ -125,7 +125,7 @@ export function drawEffect(g: any, e: any) {
         g.strokeStyle = color; g.lineWidth = 2;
         g.beginPath(); g.moveTo(pts[3][0], pts[3][1]); g.lineTo(pts[3][0] + 18, pts[3][1] + 14); g.lineTo(pts[3][0] + 12, pts[3][1] + 26); g.stroke();
       }
-      if (p < 0.22) { g.globalAlpha = (1 - p / 0.22) * 0.55; g.fillStyle = '#ffffff'; g.fillRect(0, 0, 320, 180); }
+      if (p < 0.22) { g.globalAlpha = (1 - p / 0.22) * 0.55; g.fillStyle = '#ffffff'; g.fillRect(0, 0, g.canvas.width || 480, g.canvas.height || 270); }
       break;
     }
     case 'leaves': {

@@ -90,11 +90,11 @@ const BASE_ITEMS = {
   cabestro: { name: 'Cabestro', pocket: 'quest', price: 0, desc: 'El cabestro del potro moro del domador de Tacuarembó. Sin él no se deja tocar por nadie.' },
 };
 
-// Máquinas de movimientos (MT): se consumen al usarse. Una criatura puede aprender
+// Máquinas de movimientos (MT): reutilizables. Una criatura puede aprender
 // el movimiento si comparte tipo con él o si es de tipo Normal (ver tmCompatible).
 export const TM_MOVES = ['terremoto', 'psiquico', 'triturar', 'descarga', 'parrillada', 'cascada', 'bomba_lodo', 'tormenta_ceibo', 'avalancha', 'zumbido', 'punio_gaucho', 'vendaval', 'fogon', 'megaagotar', 'garra_charrua', 'premonicion', 'sombra_nocturna', 'excavar', 'derribo', 'pico_taladro'];
 for (const m of TM_MOVES) {
-  BASE_ITEMS[`mt_${m}`] = { name: `MT ${MOVES[m].name}`, pocket: 'tm', price: 3000, tm: m, desc: `Enseña ${MOVES[m].name} (${MOVES[m].power} de poder) a una criatura compatible. Se gasta al usarla.` };
+  BASE_ITEMS[`mt_${m}`] = { name: `MT ${MOVES[m].name}`, pocket: 'tm', price: 3000, tm: m, desc: `Enseña ${MOVES[m].name} (${MOVES[m].power} de poder) a una criatura compatible. Se puede usar cuantas veces quieras.` };
 }
 
 export const ITEMS: Record<string, Item> = deepFreeze(BASE_ITEMS);

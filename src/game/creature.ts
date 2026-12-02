@@ -71,6 +71,24 @@ export function legalMoves(speciesKey, level) {
   return set;
 }
 
+export function relearnableMoves(c: { species: string; level: number; moves: { id: string }[] }): string[] {
+  const known = new Set(c.moves.map((m) => m.id));
+  const chain: string[] = [c.species];
+  for (let cur = c.species; ;) {
+    const prev = Object.values(SPECIES).find((s) => s.evo?.to === cur);
+    if (!prev) break;
+    chain.unshift(prev.key);
+    cur = prev.key;
+  }
+  const out: string[] = [];
+  for (const key of chain) {
+    for (const [lv, mv] of SPECIES[key]?.learn ?? []) {
+      if (lv <= c.level && MOVES[mv] && !known.has(mv) && !out.includes(mv)) out.push(mv);
+    }
+  }
+  return out;
+}
+
 let uidCounter = 0;
 export function newUid() {
   return `${Date.now().toString(36)}${(uidCounter++).toString(36)}${Math.floor(worldRng.next() * 1e6).toString(36)}`;

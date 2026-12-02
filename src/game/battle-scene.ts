@@ -1,8 +1,8 @@
 // Battle presentation: canvas animation + DOM HUD/menus driving BattleEngine.
-import { BattleEngine, STATUS_SHORT } from './battle-engine.ts';
+import { BattleEngine, STATUS_SHORT, WEATHER_LABELS, type BattleWeather } from './battle-engine.ts';
 import { SPECIES } from '../data/species.ts';
 import { MOVES } from '../data/moves.ts';
-import { TYPES } from '../data/types.ts';
+import { TYPES, effectiveness } from '../data/types.ts';
 import { ITEMS } from '../data/items.ts';
 import { creatureSprite, SPRITE } from '../gfx/creatures.ts';
 import { charSprite } from '../gfx/characters.ts';
@@ -127,17 +127,60 @@ function drawBattle(g, t) {
   const in3D = is3D();
   if (in3D) { g.clearRect(0, 0, W, H); drawBattle3D(A.bg in BG ? A.bg : 'field', [s1, s2, g1, g2], t, A.shakeScreen ?? 0, !NO_TINT.has(A.bg)); }
   else drawBattleBackdrop(g, t, s1, s2, g1, g2);
-  const sx = A.shakeScreen ? Math.round(Math.sin(t / 20) * A.shakeScreen) : 0;
+  const sx = A.shakeScreen ? Math.round(Math.sin(t / 18) * A.shakeScreen) : 0;
+  const sy = A.shakeScreen ? Math.round(Math.cos(t / 14) * A.shakeScreen * 0.65) : 0;
+  if (hud?.layer) hud.layer.style.transform = sx || sy ? `translate(${sx}px, ${sy}px)` : '';
   g.save();
-  g.translate(sx, 0);
+  g.translate(sx, sy);
   // platforms (in 3D they are part of the scene)
   if (!in3D) drawPlatforms(g);
   drawBattleActors(g, t);
   g.restore();
+  drawBattleWeather(g, t);
   const tint = dayTint();
   if (tint && !NO_TINT.has(A.bg) && !in3D) { g.fillStyle = tint; g.fillRect(0, 0, W, H); }
   vignette(g, in3D ? 0.6 : 0.9);
   if (A.tint) { g.fillStyle = A.tint; g.fillRect(0, 0, W, H); }
+}
+
+function drawBattleWeather(g, t) {
+  const wx = engine?.weather;
+  if (!wx || wx === 'clear') return;
+  g.save();
+  if (wx === 'rain' || wx === 'storm') {
+    g.strokeStyle = wx === 'storm' ? 'rgba(200, 225, 255, 0.5)' : 'rgba(180, 215, 255, 0.38)';
+    g.lineWidth = 1;
+    g.beginPath();
+    for (let i = 0; i < (wx === 'storm' ? 46 : 28); i++) {
+      const x = ((i * 53 + t * 0.28) % (W + 40)) - 20;
+      const y = ((i * 37 + t * 0.55) % (H + 20)) - 10;
+      g.moveTo(x, y);
+      g.lineTo(x - 5, y + 12);
+    }
+    g.stroke();
+  } else if (wx === 'fog') {
+    for (let i = 0; i < 4; i++) {
+      const y = 36 + i * 44 + Math.sin(t / 900 + i) * 6;
+      const grd = g.createLinearGradient(0, y - 18, 0, y + 18);
+      grd.addColorStop(0, 'rgba(210, 220, 232, 0)');
+      grd.addColorStop(0.5, 'rgba(210, 220, 232, 0.24)');
+      grd.addColorStop(1, 'rgba(210, 220, 232, 0)');
+      g.fillStyle = grd;
+      g.fillRect(0, y - 18, W, 36);
+    }
+  } else if (wx === 'pampero') {
+    g.strokeStyle = 'rgba(235, 248, 255, 0.38)';
+    g.lineWidth = 1;
+    g.beginPath();
+    for (let i = 0; i < 16; i++) {
+      const x = ((i * 67 + t * 0.42) % (W + 60)) - 30;
+      const y = 22 + ((i * 43) % (H - 50)) + Math.sin(t / 240 + i) * 3;
+      g.moveTo(x, y);
+      g.lineTo(x + 22, y - 3);
+    }
+    g.stroke();
+  }
+  g.restore();
 }
 
 function drawBattleBackdrop(g, t, bs1, bs2, g1, g2) {
@@ -162,8 +205,8 @@ function drawBattleBackdrop(g, t, bs1, bs2, g1, g2) {
     g.fillStyle = s1; g.beginPath(); g.arc(W - 65, 25, 8, 0, 7); g.fill();
   }
   if (A.bg === 'beach') { g.fillStyle = '#3a8fd8'; g.fillRect(0, 96, W, 30); g.fillStyle = '#7ab8f0'; for (let x = (t / 40) % 24; x < W; x += 24) g.fillRect(x, 104, 10, 1); }
-  if (A.bg === 'city') { g.fillStyle = '#8a96aa'; for (const [x, w, hh] of [[0, 30, 50], [34, 22, 70], [60, 40, 40], [210, 24, 80], [238, 40, 55], [282, 38, 66]]) g.fillRect(x, 120 - hh, w, hh); }
-  if (A.bg === 'canyon') { g.fillStyle = '#8a6a4a'; g.beginPath(); g.moveTo(0, 120); g.lineTo(0, 40); g.lineTo(60, 70); g.lineTo(110, 30); g.lineTo(170, 80); g.lineTo(240, 20); g.lineTo(320, 60); g.lineTo(320, 120); g.fill(); }
+  if (A.bg === 'city') { g.fillStyle = '#8a96aa'; for (const [x, w, hh] of [[0, 30, 50], [34, 22, 70], [60, 40, 40], [210, 24, 80], [238, 40, 55], [282, 38, 66], [330, 34, 72], [372, 44, 48], [424, 56, 62]]) g.fillRect(x, 120 - hh, w, hh); }
+  if (A.bg === 'canyon') { g.fillStyle = '#8a6a4a'; g.beginPath(); g.moveTo(0, 120); g.lineTo(0, 40); g.lineTo(60, 70); g.lineTo(110, 30); g.lineTo(170, 80); g.lineTo(240, 20); g.lineTo(320, 60); g.lineTo(395, 28); g.lineTo(W, 56); g.lineTo(W, 120); g.fill(); }
   g.save(); g.translate((W - 320) / 2, 0); decorSky(g, t); g.restore();
   grd = g.createLinearGradient(0, 120, 0, H);
   grd.addColorStop(0, g1); grd.addColorStop(1, g2);
@@ -301,11 +344,13 @@ async function tween(rawMs, fn, ease = (p) => p) {
 
 // ---------------------------------------------------------------- HUD
 let hud;
+const STAGE_SHORT: Record<string, string> = { atk: 'Atq', def: 'Def', spa: 'AtE', spd: 'DfE', spe: 'Vel', acc: 'Pre', eva: 'Eva' };
+
 function buildHud() {
   const box = (side) => {
     const el = h('div', { class: `bhud bhud-${side}` },
       h('div', { class: 'bhud-row' }, h('span', { class: 'bhud-name' }), h('span', { class: 'bhud-status' }), h('span', { class: 'bhud-lv' })),
-      h('div', { class: 'bhud-types' }),
+      h('div', { class: 'bhud-subrow' }, h('div', { class: 'bhud-types' }), h('div', { class: 'bhud-stages' })),
       h('div', { class: 'hpbar' }, h('span', { class: 'hpbar-label', text: 'PS' }), h('div', { class: 'hpbar-track' }, h('div', { class: 'hpbar-fill' }))),
       side === 'ply' ? h('div', { class: 'bhud-hp' }) : null,
       side === 'ply' ? h('div', { class: 'expbar' }, h('div', { class: 'expbar-fill' })) : null,
@@ -316,9 +361,19 @@ function buildHud() {
   const foe = box('foe');
   const ply = box('ply');
   const balls = h('div', { class: 'bhud-balls' });
-  const layer = h('div', { class: 'battle-layer' }, foe, ply, balls);
+  const weather = h('div', { class: 'bhud-weather', hidden: true });
+  const layer = h('div', { class: 'battle-layer' }, foe, ply, balls, weather);
   uiRoot().append(layer);
-  hud = { layer, foe, ply, balls };
+  hud = { layer, foe, ply, balls, weather };
+}
+
+function setWeatherBadge() {
+  if (!hud?.weather) return;
+  const wx = engine?.weather ?? 'clear';
+  const label = WEATHER_LABELS[wx] ?? '';
+  hud.weather.hidden = !label;
+  hud.weather.textContent = label;
+  hud.weather.dataset.wx = wx;
 }
 
 function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
@@ -328,6 +383,14 @@ function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
   el.querySelector('.bhud-name').textContent = displayName(c);
   el.querySelector('.bhud-lv').textContent = `Nv${c.level}`;
   el.querySelector('.bhud-types').replaceChildren(...SPECIES[c.species].types.map((t) => h('span', { class: 'type-chip', style: { '--type': TYPES[t].color }, text: TYPES[t].name })));
+  const battler = which === 'ply' ? engine?.p : engine?.f;
+  const stgEl = el.querySelector('.bhud-stages');
+  if (stgEl && battler?.stages) {
+    const chips = Object.entries(battler.stages)
+      .filter(([, v]) => (v as number) !== 0)
+      .map(([k, v]) => h('span', { class: `stage-chip ${(v as number) > 0 ? 'is-up' : 'is-down'}`, text: `${STAGE_SHORT[k] ?? k}${(v as number) > 0 ? '+' : ''}${v}` }));
+    stgEl.replaceChildren(...chips);
+  }
   const st = el.querySelector('.bhud-status');
   st.textContent = c.status ? STATUS_SHORT[c.status] : '';
   st.dataset.status = c.status ?? '';
@@ -339,6 +402,7 @@ function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
   // would start from the previous creature's value (an empty bar that "fills" a moment after it came out).
   if (instant) void fill.offsetWidth;
   fill.dataset.level = ratio > 0.5 ? 'good' : ratio > 0.2 ? 'mid' : 'low';
+  if (which === 'ply') el.classList.toggle('is-danger', hp > 0 && ratio <= 0.2);
   const hpTxt = el.querySelector('.bhud-hp');
   if (hpTxt) hpTxt.textContent = `${Math.max(0, hp)}/${maxHp(c)}`;
   const exp = el.querySelector('.expbar-fill');
@@ -347,8 +411,9 @@ function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
     exp.classList.toggle('no-anim', instant);
     exp.style.setProperty('--exp', c.level >= 100 ? 1 : clamp((c.exp - lo) / (hi - lo), 0, 1));
   }
-  // The low-HP alarm loops while the player's active creature is in the red.
+  // Three warning pulses when the player's active creature enters red HP.
   if (which === 'ply') lowHpAlarm(hp > 0 && ratio <= 0.2);
+  if (which === 'foe' && engine && !engine.wild) setBalls(engine.foes, true);
   const caught = el.querySelector('.bhud-caught');
   if (caught) caught.hidden = !(engine?.wild && state().dex.caught.includes(c.species));
 }
@@ -378,28 +443,37 @@ export const inBattle = () => engine !== null;
  * opts: { foes:[creature], wild:bool, trainer, bg, canLose }
  * returns 'win' | 'lose' | 'run' | 'caught'
  */
-export async function runBattle({ foes, wild, trainer = null, bg = 'field', canLose = false, music = 'battle' }) {
+export async function runBattle({ foes, wild, trainer = null, bg = 'field', canLose = false, music = 'battle', weather = 'clear' as BattleWeather }) {
   const S = state();
   const prevRenderer = getRenderer();
   const prevMusic = currentTrack();
-  engine = new BattleEngine({ party: S.party, foes, wild, trainer });
+  engine = new BattleEngine({ party: S.party, foes, wild, trainer, weather });
   engine.noFlee = !!S.safari?.contest;
   logInfo(`Batalla ${wild ? 'salvaje' : `vs ${trainer?.name ?? 'entrenador'}`}: ${foes.map((f) => `${f.species} nv${f.level}`).join(', ')}`);
   Object.assign(A, { bg, foe: null, ply: null, foeX: 0, plyX: 0, foeY: 0, plyY: 0, foeSX: 1, foeSY: 1, foeRot: 0, foeGlow: 0, plySX: 1, plySY: 1, plyRot: 0, plyGlow: 0, proj: null, foeVis: true, plyVis: true, foeAlpha: 1, plyAlpha: 1, foeFlash: 0, plyFlash: 0, foeTrainer: null, trainerX: 0, ball: null, fx: null, shakeScreen: 0, tint: null, showPlayerTrainer: true, playerTrainerX: 0 });
   if (trainer) preloadPortrait(trainer.look ?? 'boy');
   preloadPortrait(S.player.look, true);
-  // Each kind of opponent has its own theme: wild creatures, trainers, the rival, and leaders or bosses.
+  // Each kind of opponent has its own theme: wild, trainers, rival, gym leaders, PP bosses, and Champion/Alto Mando.
   if (music === 'battle' && trainer) {
     const id = String(trainer.id ?? '');
-    music = isBoss(trainer) ? 'leader' : /^rival/.test(id) ? 'rival' : 'trainer';
+    const cls = String(trainer.cls ?? '');
+    music = /Campe|Alto Mando/.test(cls)
+      ? 'champion'
+      : /Admin\. PP|Comandante PP|Jefe PP|Fundador PP|Capataz PP/.test(cls)
+        ? 'pp_boss'
+        : isBoss(trainer)
+          ? 'leader'
+          : /^rival/.test(id)
+            ? 'rival'
+            : 'trainer';
   }
   playMusic(music);
-  // No rain in fights: the world weather stays outside, so silence the ambience until the world restores it.
   setAmbience({});
   sfx('encounter');
   await introFlash(!trainer ? 'wild' : isBoss(trainer) || /^rival/.test(String(trainer.id ?? '')) ? 'boss' : 'trainer');
   setRenderer(drawBattle);
   buildHud();
+  setWeatherBadge();
   hud.foe.hidden = hud.ply.hidden = true;
   const leveled = new Set();
 
@@ -417,19 +491,27 @@ export async function runBattle({ foes, wild, trainer = null, bg = 'field', canL
       A.foeTrainer = trainer.look ?? 'boy';
       A.trainerX = 300;
       setBalls(foes, true);
-      await tween(450, (p) => (A.trainerX = 300 * (1 - p)));
+      await tween(450, (p) => (A.trainerX = 300 * (1 - p)), easeOut);
       if (trainer.intro) await say(Array.isArray(trainer.intro) ? trainer.intro : [trainer.intro], { battle: true, name: trainer.name });
       await say(`¡${trainerTitle(trainer)} te desafía!`, { battle: true, auto: 1200 });
-      await tween(350, (p) => (A.trainerX = 300 * p));
+      await tween(350, (p) => (A.trainerX = 300 * p), easeIn);
       A.foeTrainer = null;
-      setBalls(foes, false);
       await sendOutFoe(foes[0]);
       await say(`¡${fmt(trainer.name)} envió a ${displayName(foes[0])}!`, { battle: true, auto: 1100 });
     }
-    await tween(300, (p) => (A.playerTrainerX = -160 * p));
+    await tween(300, (p) => (A.playerTrainerX = -160 * p), easeIn);
     A.showPlayerTrainer = false;
     await sendOutPlayer(engine.p.c);
     await say(`¡Adelante, ${displayName(engine.p.c)}!`, { battle: true, auto: 900 });
+    if (weather !== 'clear') {
+      const wxMsg = {
+        fog: 'Una niebla espesa cubre el campo de batalla.',
+        rain: 'Llueve sobre el campo de batalla.',
+        storm: '¡Una sudestada eléctrica sacude el cielo!',
+        pampero: '¡Sopla fuerte el viento pampero!',
+      }[weather];
+      if (wxMsg) await say(wxMsg, { battle: true, auto: 1000 });
+    }
     Object.assign(tuto, { on: !!trainer && !S.flags?.rival1 && String(trainer.id ?? '') === 'rival_0', menu: false, moves: false, after: false });
     if (tuto.on) await tutoIntro();
 
@@ -639,6 +721,7 @@ async function tutoAfterTurn() {
 }
 
 // ---------------------------------------------------------------- MENUS
+const lastMoveByUid = new Map<string | number, number>();
 let lastAction = 0;
 async function chooseAction() {
   const c = engine.p.c;
@@ -651,7 +734,7 @@ async function chooseAction() {
     untip = tutoTip(isTouch() ? 'Tocá «Luchar» para atacar.' : 'Elegí «Luchar» con las flechas y apretá Z para atacar.');
   }
   const first = untip ? [{ label: 'Luchar', cls: 'tuto-glow' }, 'Mochila', 'Equipo', 'Huir'] : ['Luchar', 'Mochila', 'Equipo', 'Huir'];
-  const pick = await choose(first, { cancel: false, cls: 'menu-battle', cols: 2, start: 0 });
+  const pick = await choose(first, { cancel: false, cls: 'menu-battle', cols: 2, start: untip ? 0 : lastAction });
   untip?.();
   lastAction = pick;
   if (pick === 0) {
@@ -675,6 +758,25 @@ async function chooseAction() {
   return { type: 'run' };
 }
 
+function effBadgeFor(d, foeSpecies: string | null) {
+  if (!foeSpecies || !SPECIES[foeSpecies]) return null;
+  const fTypes = SPECIES[foeSpecies].types;
+  if (d.cat === 'est') {
+    if ((d.fx?.status || d.fx?.foe) && effectiveness(d.type, fTypes) === 0) return { txt: '×0', cls: 'is-zero' };
+    if (d.fx?.status === 'psn' && (fTypes.includes('veneno') || fTypes.includes('acero'))) return { txt: '×0', cls: 'is-zero' };
+    if (d.fx?.status === 'brn' && fTypes.includes('fuego')) return { txt: '×0', cls: 'is-zero' };
+    if (d.fx?.status === 'par' && fTypes.includes('electrico')) return { txt: '×0', cls: 'is-zero' };
+    return null;
+  }
+  const eff = effectiveness(d.type, fTypes);
+  if (eff === 0) return { txt: '×0', cls: 'is-zero' };
+  if (eff >= 4) return { txt: '×4', cls: 'is-super' };
+  if (eff > 1) return { txt: '×2', cls: 'is-super' };
+  if (eff <= 0.25) return { txt: '×¼', cls: 'is-weak' };
+  if (eff < 1) return { txt: '×½', cls: 'is-weak' };
+  return null;
+}
+
 async function chooseMove(c, { forgetting = false, incoming = null }: { forgetting?: boolean; incoming?: string | null } = {}) {
   closeDialog();
   let neu = null;
@@ -691,21 +793,26 @@ async function chooseMove(c, { forgetting = false, incoming = null }: { forgetti
   const info = h('div', { class: 'move-info' });
   uiRoot().append(info);
   const CAT = { fis: 'Físico', esp: 'Especial', est: 'Estado' };
+  const foeSp = !forgetting && engine?.f?.c ? engine.f.c.species : null;
   const opts = c.moves.map((m) => {
     const d = MOVES[m.id];
+    const eb = effBadgeFor(d, foeSp);
     const content = h('div', { class: 'mv' },
       h('span', { class: 'mv-name', text: d.name }),
       h('span', { class: 'mv-sub' },
         h('i', { class: 'mv-dot', style: { '--type': TYPES[d.type].color } }),
-        h('span', { text: `PP ${m.pp}/${d.pp}` })));
+        h('span', { text: `PP ${m.pp}/${d.pp}` }),
+        eb ? h('b', { class: `mv-eff ${eb.cls}`, text: eb.txt }) : null));
     return { label: d.name, content, disabled: !forgetting && m.pp <= 0 && c.moves.some((x) => x.pp > 0) };
   });
   const show = (i) => {
     const d = MOVES[c.moves[i].id];
+    const eb = effBadgeFor(d, foeSp);
     info.replaceChildren(
       h('div', { class: 'mi-head' },
         h('span', { class: 'type-chip', style: { '--type': TYPES[d.type].color }, text: TYPES[d.type].name }),
-        h('span', { class: 'mi-cat', text: CAT[d.cat] })),
+        h('span', { class: 'mi-cat', text: CAT[d.cat] }),
+        eb ? h('b', { class: `mv-eff ${eb.cls}`, text: eb.txt }) : null),
       h('dl', { class: 'mi-stats' },
         h('dt', { text: 'Poder' }), h('dd', { text: d.cat === 'est' || !d.power ? '—' : String(d.power) }),
         h('dt', { text: 'Precisión' }), h('dd', { text: d.fx?.never ? '—' : String(d.acc) })),
@@ -719,10 +826,12 @@ async function chooseMove(c, { forgetting = false, incoming = null }: { forgetti
       ? 'Tocá un movimiento para ver su tipo y su poder, y tocalo otra vez para usarlo.'
       : 'Con las flechas ves el tipo y el poder de cada movimiento. Z lo usa y X vuelve atrás.');
   }
-  const r = await choose(opts, { cls: 'menu-moves', onMove: show, cols: 2, hint: isTouch() && !forgetting ? 'Tocá para ver · tocá otra vez para usar' : '' });
+  const startIdx = forgetting ? 0 : Math.min(c.moves.length - 1, lastMoveByUid.get(c.uid) ?? 0);
+  const r = await choose(opts, { cls: 'menu-moves', onMove: show, cols: 2, start: startIdx, hint: isTouch() && !forgetting ? 'Tocá para ver · tocá otra vez para usar' : '' });
   untip?.();
   info.remove();
   neu?.remove();
+  if (!forgetting && r >= 0) lastMoveByUid.set(c.uid, r);
   return r;
 }
 
@@ -742,14 +851,44 @@ async function play(events, leveled) {
         const side = e.side === 0 ? 'ply' : 'foe';
         sfx(e.crit ? 'crit' : e.eff > 1 ? 'super' : e.eff < 1 ? 'weak' : 'hit');
         A[e.side === 0 ? 'plyFlash' : 'foeFlash'] = 1;
+        const heavy = !!(e.crit || e.eff > 1 || e.hp === 0);
+        if (settings.anims && heavy && e.amount > 0) {
+          A.tint = e.crit ? 'rgba(255, 224, 120, 0.36)' : 'rgba(255, 255, 255, 0.26)';
+          await baseWait(60);
+          A.tint = null;
+        }
         if (settings.anims && e.amount > 0) burst(e.side, e.eff, e.crit, e.amount);
-        rumble(e.eff > 1 ? 260 : 140, e.eff > 1 ? 0.9 : 0.4, e.side === 0 ? 0.6 : 0.2);
-        hitReaction(side, e.side === 0 ? -1 : 1, e.eff);
+        rumble(heavy ? 280 : 140, heavy ? 0.92 : 0.4, e.side === 0 ? 0.65 : 0.25);
+        hitReaction(side, e.side === 0 ? -1 : 1, e.eff, e.crit, e.hp === 0);
         setHud(side, e.side === 0 ? engine.p.c : engine.f.c, { hp: e.hp });
-        await wait(520);
+        await wait(500);
         A.plyFlash = A.foeFlash = 0;
         break;
       }
+      case 'weather':
+        setWeatherBadge();
+        break;
+      case 'aceAura':
+        sfx('aura');
+        if (settings.anims) {
+          sparkle(1);
+          A.tint = 'rgba(255, 215, 90, 0.28)';
+          setTimeout(() => { A.tint = null; }, 170);
+        }
+        await wait(300);
+        break;
+      case 'bark':
+        if (engine?.trainer) {
+          const keepFoe = A.foeVis;
+          A.foeTrainer = engine.trainer.look ?? 'boy';
+          A.trainerX = 280;
+          await tween(220, (p) => (A.trainerX = 280 * (1 - p)), easeOut);
+          await say(fmt(e.text), { battle: true, name: engine.trainer.name, auto: 1700 });
+          await tween(190, (p) => (A.trainerX = 280 * p), easeIn);
+          A.foeTrainer = null;
+          A.foeVis = keepFoe;
+        }
+        break;
       case 'heal':
         sfx('heal');
         setHud(e.side === 0 ? 'ply' : 'foe', e.side === 0 ? engine.p.c : engine.f.c, { hp: e.hp });
@@ -761,6 +900,8 @@ async function play(events, leveled) {
         break;
       case 'stat':
         sfx(e.up ? 'stat_up' : 'stat_down');
+        setHud('ply', engine.p.c);
+        setHud('foe', engine.f.c);
         A.fx = { kind: 'status', color: e.up ? '#ff8a5a' : '#5a8aff', x: e.side === 0 ? 84 : 236, y: e.side === 0 ? 140 : 70, start: performance.now(), dur: 500 };
         await wait(450);
         A.fx = null;
@@ -895,14 +1036,15 @@ function drawBursts(g) {
   }
 }
 
-function hitReaction(sd, dir, eff) {
+function hitReaction(sd, dir, eff, crit = false, ko = false) {
   if (!settings.anims) return;
-  const push = eff > 1 ? 15 : eff < 1 ? 5 : 9;
+  const push = crit || eff > 1 ? 16 : eff < 1 ? 5 : 9;
   (async () => {
-    await tween(90, (p) => { A[`${sd}X`] = dir * push * p; A[`${sd}SX`] = 1 - 0.07 * p; A[`${sd}SY`] = 1 + 0.05 * p; }, easeOut);
-    await tween(260, (p) => { A[`${sd}X`] = dir * push * (1 - p); A[`${sd}SX`] = 0.93 + 0.07 * p; A[`${sd}SY`] = 1.05 - 0.05 * p; }, easeOut);
+    await tween(90, (p) => { A[`${sd}X`] = dir * push * p; A[`${sd}SX`] = 1 - 0.08 * p; A[`${sd}SY`] = 1 + 0.06 * p; }, easeOut);
+    await tween(260, (p) => { A[`${sd}X`] = dir * push * (1 - p); A[`${sd}SX`] = 0.92 + 0.08 * p; A[`${sd}SY`] = 1.06 - 0.06 * p; }, easeOut);
   })();
-  if (eff > 1) tween(420, (p) => (A.shakeScreen = 4 * (1 - p)));
+  const shake = crit ? 6.5 : ko ? 5.5 : eff > 1 ? 4.5 : 0;
+  if (shake > 0) tween(440, (p) => (A.shakeScreen = shake * (1 - p)));
 }
 
 async function attackAnim(side, type, kind, name = '') {
@@ -1061,7 +1203,7 @@ async function awardExp(foe, leveled) {
           expBar(c, lvl, expForLevel(lvl), true);
         }
         await say(`¡${displayName(c)} subió al nivel ${ev.level}!`, { battle: true });
-        await showStatGains(c, before);
+        if (shown) await showStatGains(c, before);
         Object.assign(before, calcStats(c));
       } else if (ev.type === 'learn') {
         await learnFlow(c, ev.move, { battle: true });
@@ -1077,10 +1219,11 @@ async function awardExp(foe, leveled) {
 
 async function showStatGains(c, before) {
   const now = calcStats(c);
-  const box = h('div', { class: 'stat-gain' }, STAT_KEYS.map((k) => h('div', { class: 'row' }, h('span', { text: STAT_NAMES[k] }), h('b', { text: `+${now[k] - before[k]}` }))));
+  const box = h('div', { class: 'stat-gain' }, STAT_KEYS.map((k) => {
+    const diff = now[k] - before[k];
+    return h('div', { class: 'row' }, h('span', { text: STAT_NAMES[k] }), h('b', { text: diff > 0 ? `${now[k]} (+${diff})` : String(now[k]) }));
+  }));
   uiRoot().append(box);
-  await input.waitForTap(['a', 'b']);
-  box.replaceChildren(...STAT_KEYS.map((k) => h('div', { class: 'row' }, h('span', { text: STAT_NAMES[k] }), h('b', { text: String(now[k]) }))));
   await input.waitForTap(['a', 'b']);
   box.remove();
 }

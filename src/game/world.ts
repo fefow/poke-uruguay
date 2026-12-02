@@ -28,8 +28,10 @@ import { say, ask, choose, fmt, fadeOut, fadeIn, uiRoot, closeDialog, toast, tex
 import { nightTalk, nightLine } from '../data/night-talk.ts';
 import { sortija, jineteada, slots } from './minigames.ts';
 import { state, flag, setFlag, addItem, hasItem, removeItem, markCaught, markSeen, loseMoney, spend, PARTY_MAX, badgeCount, settings } from './state.ts';
-import { createCreature, heal as healCreature, displayName, maxHp, gainExp, canEvolve } from './creature.ts';
-import { runBattle } from './battle-scene.ts';
+import { createCreature, heal as healCreature, displayName, maxHp, gainExp, canEvolve, relearnableMoves } from './creature.ts';
+import { natureOf, NATURES } from '../data/natures.ts';
+import { MOVES } from '../data/moves.ts';
+import { runBattle, learnFlow } from './battle-scene.ts';
 import { openPauseMenu, openShop, openPC, openParty } from './menus.ts';
 import { drawGroundBall, drawPickBall, itemIcon } from '../gfx/items.ts';
 import { EGG } from '../data/egg.ts';
@@ -347,6 +349,22 @@ export function outdoorNight(m = W_.map) {
   return !!m && !m.indoor && !isCave(m) && nightLevel() >= 1;
 }
 setLineFilter((line) => (outdoorNight() ? nightLine(line) : line));
+
+function battleWeather() {
+  const m = W_.map;
+  if (!m) return 'clear';
+  if (m.indoor || m.theme === 'cueva') {
+    if (m.id === 'gym_florida') return 'pampero';
+    if (/^(torre_|sede_|pp_|anglo_4)$/.test(m.id) || /^(torre_|sede_|pp_)/.test(m.id)) {
+      return flag('anglo_clear') ? 'clear' : 'fog';
+    }
+    return 'clear';
+  }
+  const wx = m.dark ? 'clear' : weatherAt(m.id, m.weather);
+  if (wx === 'rain' || wx === 'storm' || wx === 'fog') return wx;
+  if (m.id === 'quebrada_cuervos' && flag('quebrada_clear')) return 'pampero';
+  return 'clear';
+}
 
 /** What the player should hear around them, from the map's weather, biome and the in-game clock. */
 function updateAmbience() {
@@ -772,7 +790,18 @@ function onStep() {
   }
   if (S.repel > 0) {
     S.repel--;
-    if (S.repel === 0) runScript(() => say('El efecto del Repelente se terminó.'));
+    if (S.repel === 0) {
+      runScript(async () => {
+        await say('El efecto del Repelente se terminó.');
+        const nextRepel = ['repelente_max', 'repelente_super', 'repelente'].find((k) => hasItem(k));
+        if (nextRepel && (await ask(`¿Usar otro ${ITEMS[nextRepel].name}?`))) {
+          S.repel = ITEMS[nextRepel].repel!;
+          removeItem(nextRepel, 1);
+          sfx('confirm');
+          await say(`Usaste ${ITEMS[nextRepel].name}.`);
+        }
+      });
+    }
   }
   // Getting into or out of the canoe splashes.
   if (p.from && (ch === '~') !== (tileAt(p.from.x, p.from.y) === '~')) sfx('splash');
@@ -1154,7 +1183,7 @@ function interact() {
   // things on the wall or on a stand that can be read (m.reads: { 'x,y': text }), e.g. the Mi Zoo park map and brochures
   if (W_.map.reads?.[key]) return void runScript(() => say(W_.map.reads[key]));
   if (tileAt(p.x + dx, p.y + dy) === 'B') return void runScript(() => say(worldRng.pick(BOOKS)));
-  if (tileAt(p.x + dx, p.y + dy) === 'Щ') return void runScript(() => say(['Un mojón de la ruta, con el kilómetro pintado en rojo.', 'Quien pasa a su lado queda anotado en el punto de control: si las criaturas caen, se despierta acá con la salud completa.', 'No se puede curar a nadie en este lugar. Para eso hace falta una Policlínica.']));
+  if (tileAt(p.x + dx, p.y + dy) === 'Щ') return void runScript(() => milestoneRest());
   if (tileAt(p.x + dx, p.y + dy) === 'E') return void runScript(() => sleepInBed());
   if (tileAt(p.x + dx, p.y + dy) === 'P' && !n) return void runScript(() => openPC());
   if (tileAt(p.x + dx, p.y + dy) === '%') return void runScript(() => cutBush(p.x + dx, p.y + dy));
@@ -1171,6 +1200,62 @@ function interact() {
 }
 
 /** Beds at home and in Policlínicas let the player sleep until 8:00 the next morning (to reach a weekday event). */
+async function milestoneRest() {
+  const S = state();
+  await say(['Un mojón de la ruta, con el kilómetro pintado en rojo. El punto de control quedó anotado.', 'Al abrigo del mojón se puede armar la rueda del mate para descansar un rato con el equipo.']);
+  const mateKey = ['te_marcela', 'mate', 'mate_dulce'].find((k) => hasItem(k));
+  const canRecall = S.party.some((c) => relearnableMoves(c).length > 0);
+  const opts: string[] = [];
+  if (mateKey) opts.push(`Armar la rueda (usa 1 ${ITEMS[mateKey].name})`);
+  if (canRecall) opts.push('Recordar un movimiento');
+  opts.push('Seguir viaje');
+  if (opts.length === 1) {
+    await say('No llevás ningún Mate encima para cebar en este tramo.');
+    return;
+  }
+  const pick = await choose(opts, { cls: 'menu-sub' });
+  if (pick < 0 || opts[pick] === 'Seguir viaje') return;
+  if (opts[pick].startsWith('Armar la rueda') && mateKey) {
+    removeItem(mateKey, 1);
+    for (const c of S.party) {
+      if (c.hp > 0) c.hp = Math.min(maxHp(c), c.hp + Math.max(1, Math.ceil(maxHp(c) * 0.5)));
+      for (const m of c.moves) {
+        const cap = MOVES[m.id]?.pp ?? m.pp;
+        m.pp = Math.min(cap, m.pp + Math.max(1, Math.ceil(cap * 0.5)));
+      }
+    }
+    sfx('heal');
+    const lead = S.party.find((c) => c.hp > 0) ?? S.party[0];
+    if (lead) {
+      const nat = NATURES[natureOf(lead)];
+      const mood = nat.up === 'atk' || nat.up === 'spe'
+        ? `${displayName(lead)} vigila el horizonte con inquietud mientras pasa el mate.`
+        : nat.up === 'def' || nat.up === 'spd'
+          ? `${displayName(lead)} se echa tranquilo junto al termo, cuidando al resto del grupo.`
+          : `${displayName(lead)} se acerca curioso al vapor del agua caliente.`;
+      await say([mood, 'El equipo recuperó la mitad de sus PS y PP al costado de la ruta.']);
+    }
+    if (canRecall && (await ask('Mientras sigue la rueda, ¿querés que alguna criatura recuerde un viejo movimiento?'))) {
+      await relearnAtMilestone();
+    }
+    return;
+  }
+  if (opts[pick] === 'Recordar un movimiento') await relearnAtMilestone();
+}
+
+async function relearnAtMilestone() {
+  const S = state();
+  const compat = (c) => relearnableMoves(c).length ? { ok: true, label: 'Puede recordar' } : { ok: false, label: 'Al día' };
+  const idx = await openParty({ mode: 'item', title: '¿Quién recuerda?', compat });
+  if (idx == null || idx < 0) return;
+  const c = S.party[idx];
+  const pool = relearnableMoves(c);
+  if (!pool.length) return say(`${displayName(c)} no tiene movimientos anteriores para recordar.`);
+  const mvIdx = await choose(pool.map((m) => ({ label: MOVES[m].name, hint: `${MOVES[m].cat === 'est' ? 'Est.' : `Pot. ${MOVES[m].power}`} · PP ${MOVES[m].pp}` })), { cls: 'menu-shop', title: 'Recordar ataque' });
+  if (mvIdx < 0) return;
+  await learnFlow(c, pool[mvIdx]);
+}
+
 async function sleepInBed() {
   const own = W_.map.id === 'casa_jugador' || W_.map.theme === 'poli';
   if (!own) return say('Es la cama de otra persona. Mejor no tocarla.');
@@ -1305,7 +1390,7 @@ async function legendEncounter(L) {
   await say(L.text);
   sfx('encounter');
   const c = createCreature(L.species, L.level);
-  const res = await runBattle({ foes: [c], wild: true, bg: battleBg(), music: 'battle' });
+  const res = await runBattle({ foes: [c], wild: true, bg: battleBg(), music: 'battle', weather: L.species === 'pamperon' ? 'pampero' : battleWeather() });
   if (res === 'caught') setFlag(L.flag);
   else if (res === 'win') await say(`${SPECIES[L.species].name} desapareció… Quizás vuelva más tarde.`);
   if (res === 'lose') await blackout();
@@ -1422,7 +1507,7 @@ async function fish() {
 
 async function wildBattle(sp, lvl) {
   const c = createCreature(sp, lvl);
-  const res = await runBattle({ foes: [c], wild: true, bg: battleBg() });
+  const res = await runBattle({ foes: [c], wild: true, bg: battleBg(), weather: battleWeather() });
   if (res === 'lose') await blackout();
 }
 
@@ -1582,12 +1667,13 @@ export const api = {
     S.box.splice(S.box.indexOf(kept), 1);
     S.daycare = null;
     S.party.push(kept);
-    const { learnFlow } = await import('./battle-scene.ts');
+    const { learnFlow, evolutionScene } = await import('./battle-scene.ts');
     sfx('levelup');
     for (const ev of gainExp(kept, gained)) {
       if (ev.type === 'learn') await learnFlow(kept, ev.move);
     }
     await say(`¡${displayName(kept)} está en el nivel ${kept.level}!`);
+    if (canEvolve(kept)) await evolutionScene(kept);
   },
   /**
    * Criadero (Tacuarembó): up to three creatures stay here and gain experience with every step the player takes
@@ -1694,7 +1780,7 @@ export const api = {
   /** A wild creature met on purpose (a swarm in a story). Losing sends the party to rest as usual. Returns 'win', 'caught', 'run' or 'lose'. */
   async wildBattle(sp, lvl) {
     const c = createCreature(sp, lvl);
-    const res = await runBattle({ foes: [c], wild: true, bg: battleBg(), music: 'battle' });
+    const res = await runBattle({ foes: [c], wild: true, bg: battleBg(), music: 'battle', weather: battleWeather() });
     if (res === 'lose') await blackout();
     return res;
   },
@@ -1703,7 +1789,7 @@ export const api = {
       const isAce = trainer.aceIvs && i === trainer.team.length - 1;
       return createCreature(sp, lvl, isAce ? { ivs: trainer.aceIvs } : undefined);
     });
-    const res = await runBattle({ foes, wild: false, trainer, bg: battleBg(), canLose, music });
+    const res = await runBattle({ foes, wild: false, trainer, bg: battleBg(), canLose, music, weather: battleWeather() });
     if (res === 'lose') {
       if (canLose) { for (const c of state().party) healCreature(c); W_.sendHome = true; }
       else { await blackout(); }

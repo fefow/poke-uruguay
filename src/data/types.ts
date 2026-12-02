@@ -30,7 +30,7 @@ const CHART = deepFreeze({
   roca: { fuego: 2, volador: 2, bicho: 2, lucha: 0.5, tierra: 0.5, acero: 0.5 },
   volador: { planta: 2, bicho: 2, lucha: 2, electrico: 0.5, roca: 0.5, acero: 0.5 },
   bicho: { planta: 2, psiquico: 2, siniestro: 2, fuego: 0.5, volador: 0.5, lucha: 0.5, veneno: 0.5, acero: 0.5 },
-  veneno: { planta: 2, veneno: 0.5, tierra: 0.5, roca: 0.5, acero: 0 },
+  veneno: { planta: 2, bicho: 2, agua: 2, veneno: 0.5, tierra: 0.5, roca: 0.5, acero: 0 },
   siniestro: { psiquico: 2, siniestro: 0.5, lucha: 0.5 },
   psiquico: { lucha: 2, veneno: 2, psiquico: 0.5, acero: 0.5, siniestro: 0 },
   lucha: { normal: 2, roca: 2, siniestro: 2, acero: 2, volador: 0.5, psiquico: 0.5, bicho: 0.5, veneno: 0.5 },

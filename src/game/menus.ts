@@ -1,6 +1,7 @@
 // Panels: pause menu, party, summary, bag, PokeDex, trainer card, options,
 // save, shop and PC storage.
 import { natureOf, natureText } from '../data/natures.ts';
+import { traitOf } from '../data/traits.ts';
 import { h, clamp, formatTime, pad, wait } from '../core/util.ts';
 import { input, keyName } from '../core/input.ts';
 import { isTouch } from '../core/touchpad.ts';
@@ -142,6 +143,13 @@ export async function openPauseMenu() {
     if (S.party.length) entries.push(['Equipo', () => openParty({ mode: 'field' })]);
     entries.push(['Mochila', () => openBag({ mode: 'field' })]);
     if (hasItem('mapa_uruguay')) entries.push(['Mapa', openMap]);
+    if (hasItem('silbato')) entries.push(['Vuelo', async () => { flight = await pickFlight(); }]);
+    if (hasItem('bici')) entries.push(['Bicicleta', async () => {
+      const { toggleBike, worldState } = await import('./world.ts');
+      if (worldState.map?.indoor) { await say('Acá adentro no podés andar en bicicleta.'); return false; }
+      await say(toggleBike());
+      return true;
+    }]);
     if (isDev()) entries.push(['Desarrollo', async () => { const { openDevMenu } = await import('./devtools.ts'); flight = await openDevMenu(); }]);
     entries.push([S.player.name, openCard]);
     entries.push(['Guardar', openSave]);
@@ -263,11 +271,27 @@ export function openParty({ mode = 'field', active = -1, title, onUse, compat = 
         if (i === active) return say(`¡${displayName(c)} ya está en combate!`);
         return close(i);
       }
-      const opts = ['Datos', 'Mover', ...(c.held ? ['Quitar objeto'] : []), 'Cancelar'];
-      const r = await choose(opts, { cls: 'menu-sub' });
-      if (r === 0) await openSummary(i);
-      else if (r === 1) { swapFrom = i; build(); makeNav(i); }
-      else if (c.held && r === 2) {
+      const heldBag = Object.keys(S.bag).filter((k) => S.bag[k] > 0 && ITEMS[k]?.pocket === 'held');
+      const actions = ['Datos', 'Mover'];
+      if (heldBag.length) actions.push('Dar objeto');
+      if (c.held) actions.push('Quitar objeto');
+      actions.push('Cancelar');
+      const r = await choose(actions, { cls: 'menu-sub' });
+      const chosen = actions[r];
+      if (chosen === 'Datos') await openSummary(i);
+      else if (chosen === 'Mover') { swapFrom = i; build(); makeNav(i); }
+      else if (chosen === 'Dar objeto') {
+        const pick = await choose(heldBag.map((k) => ({ label: ITEMS[k].name, hint: `×${S.bag[k]}` })), { cls: 'menu-sub', title: 'Equipar' });
+        if (pick >= 0) {
+          const hk = heldBag[pick];
+          removeItem(hk, 1);
+          if (c.held) { addItem(c.held, 1); await say(`${displayName(c)} devolvió ${ITEMS[c.held].name} a la mochila.`); }
+          c.held = hk;
+          sfx('confirm');
+          await say(`${displayName(c)} lleva ${ITEMS[hk].name}.`);
+          build(); makeNav(i);
+        }
+      } else if (chosen === 'Quitar objeto' && c.held) {
         addItem(c.held, 1);
         await say(`${displayName(c)} devolvió ${ITEMS[c.held].name} a la mochila.`);
         c.held = null;
@@ -280,15 +304,16 @@ export function openParty({ mode = 'field', active = -1, title, onUse, compat = 
 }
 
 // ---------------------------------------------------------------- SUMMARY
-export function openSummary(index) {
+export function openSummary(index, list = state().party) {
   const S = state();
   let i = index;
   let cur = -1; // move-reorder cursor (-1 = off)
   let pick = -1; // move picked up to swap
   return panel('panel-summary', (el, close) => {
     const render = () => {
-      const c = S.party[i];
+      const c = list[i];
       const sp = SPECIES[c.species];
+      const tr = traitOf(c.species);
       const st = calcStats(c);
       const next = c.level >= 100 ? 0 : expForLevel(c.level + 1) - c.exp;
       el.replaceChildren(
@@ -298,6 +323,7 @@ export function openSummary(index) {
             h('img', { src: creatureIcon(c.species), alt: sp.name, width: 80, height: 80 }),
             h('div', { class: 'chips' }, sp.types.map(typeChip)),
             h('p', { class: 'small', text: `Especie: ${sp.name}` }),
+            h('p', { class: 'small', text: `Instinto: ${tr.name}`, title: tr.desc }),
             h('p', { class: 'small', text: `Naturaleza: ${natureText(natureOf(c))}` }),
             h('p', { class: 'small', text: `EO: ${c.ot ?? S.player.id}` }),
             h('p', { class: 'small', text: c.held ? `Objeto: ${ITEMS[c.held]?.name}` : 'Objeto: —' }),
@@ -324,7 +350,7 @@ export function openSummary(index) {
     };
     render();
     return (a) => {
-      const c = S.party[i];
+      const c = list[i];
       if (cur >= 0) {
         if (a === 'b' || a === 'start') { sfx('cancel'); if (pick >= 0) pick = -1; else cur = -1; render(); }
         else if (a === 'up' || a === 'down') { cur = (cur + (a === 'up' ? -1 : 1) + c.moves.length) % c.moves.length; sfx('select'); render(); }
@@ -337,7 +363,7 @@ export function openSummary(index) {
       }
       else if (a === 'a' && c.moves.length > 1) { sfx('select'); cur = 0; render(); }
       else if (a === 'b' || a === 'a' || a === 'start') { sfx('cancel'); close(); }
-      else if (a === 'up' || a === 'down') { i = (i + (a === 'up' ? -1 : 1) + S.party.length) % S.party.length; sfx('select'); render(); }
+      else if ((a === 'up' || a === 'down') && list.length > 1) { i = (i + (a === 'up' ? -1 : 1) + list.length) % list.length; sfx('select'); render(); }
     };
   });
 }
@@ -475,6 +501,12 @@ async function useInField(key) {
   if (key === 'mapa_uruguay') return openMap();
   if (key === EGG.item) return say(eggHint(EGG.steps - (S.stats.steps - (S.egg?.steps ?? S.stats.steps))));
   if (key === 'medidor_niebla') return openFogMeter();
+  if (key === 'silbato') {
+    const dest = await pickFlight();
+    if (!dest) return;
+    const { flyTo } = await import('./world.ts');
+    return flyTo(dest);
+  }
   if (key === 'bici') {
     const { toggleBike } = await import('./world.ts');
     return say(toggleBike());
@@ -522,8 +554,6 @@ async function useInField(key) {
   if (it.tm) {
     const { learnFlow } = await import('./battle-scene.ts');
     await learnFlow(c, it.tm);
-    // Solo se gasta si la criatura realmente aprendió el movimiento.
-    if (c.moves.some((m) => m.id === it.tm)) removeItem(key, 1);
     return;
   }
   if (it.stone) {
@@ -550,6 +580,48 @@ async function useInField(key) {
 }
 
 // ---------------------------------------------------------------- DEX
+let HABITAT_CACHE: Record<string, { land: string[]; fish: string[] }> | null = null;
+function habitatsOf(speciesKey: string) {
+  if (!HABITAT_CACHE) {
+    HABITAT_CACHE = {};
+    for (const m of Object.values(MAPS) as any[]) {
+      if (!m?.name) continue;
+      const label = String(m.name).replace(/\s*\([^)]*\)\s*/g, '').trim();
+      for (const e of m.enc?.list ?? []) {
+        const sp = e[0];
+        const bucket = (HABITAT_CACHE[sp] ??= { land: [], fish: [] });
+        if (!bucket.land.includes(label)) bucket.land.push(label);
+      }
+      for (const e of m.fish ?? []) {
+        const sp = e[0];
+        const bucket = (HABITAT_CACHE[sp] ??= { land: [], fish: [] });
+        if (!bucket.fish.includes(label)) bucket.fish.push(label);
+      }
+    }
+  }
+  const h0 = HABITAT_CACHE[speciesKey];
+  if (!h0) return SPECIES[speciesKey]?.legendary ? 'Avistamiento único (leyenda)' : 'Evolución o entrega especial';
+  const parts: string[] = [];
+  if (h0.land.length) parts.push(h0.land.slice(0, 3).join(', ') + (h0.land.length > 3 ? ` (+${h0.land.length - 3})` : ''));
+  if (h0.fish.length) parts.push(`Pesca: ${h0.fish.slice(0, 2).join(', ')}${h0.fish.length > 2 ? ` (+${h0.fish.length - 2})` : ''}`);
+  return parts.join(' · ');
+}
+
+function evoChainText(speciesKey: string) {
+  let root = speciesKey;
+  for (;;) {
+    const prev = Object.values(SPECIES).find((s) => s.evo?.to === root);
+    if (!prev) break;
+    root = prev.key;
+  }
+  const steps: string[] = [SPECIES[root].name];
+  for (let cur = SPECIES[root]; cur?.evo; cur = SPECIES[cur.evo.to]) {
+    const how = cur.evo.stone ? ITEMS[cur.evo.stone]?.name ?? 'Piedra' : `Nv${cur.evo.lvl}`;
+    steps.push(`${SPECIES[cur.evo.to].name} (${how})`);
+  }
+  return steps.length > 1 ? `Línea: ${steps.join(' → ')}` : null;
+}
+
 export function openDex() {
   const S = state();
   return panel('panel-dex', (el, close) => {
@@ -572,13 +644,21 @@ export function openDex() {
         return;
       }
       const isCaught = caught.has(k);
+      const tr = traitOf(k);
+      const chain = isCaught ? evoChainText(k) : null;
+      const learnTxt = isCaught && sp.learn?.length
+        ? `Ataques: ${sp.learn.slice(0, 6).map(([lv, mv]) => `Nv${lv} ${MOVES[mv]?.name ?? mv}`).join(' · ')}`
+        : null;
       left.replaceChildren(
         h('img', { class: 'dex-art', src: creatureIcon(k), alt: sp.name }),
         h('div', { class: 'dex-title', text: `#${pad(sp.id)} ${sp.name}` }),
         h('div', { class: 'chips' }, sp.types.map(typeChip)),
-        h('p', { class: 'dex-desc', text: isCaught ? sp.desc : 'Atrapala para saber más sobre esta criatura.' }),
+        h('p', { class: 'small', text: `Hábitat: ${habitatsOf(k)}` }),
+        h('p', { class: 'dex-desc', text: isCaught ? sp.desc : 'Atrapala para conocer su instinto, estadísticas y ataques.' }),
+        isCaught ? h('p', { class: 'small', text: `Instinto (${tr.name}): ${tr.desc}` }) : null,
         isCaught ? h('div', { class: 'base-stats' }, STAT_KEYS.map((st, j) => h('div', { class: 'row' }, h('span', { text: STAT_NAMES[st] }), h('i', { style: { '--v': sp.base[j] / 160 } }), h('b', { text: String(sp.base[j]) })))) : null,
-        sp.evo && isCaught ? h('p', { class: 'small', text: sp.evo.stone ? `Evoluciona con ${ITEMS[sp.evo.stone].name}.` : `Evoluciona en el nivel ${sp.evo.lvl}.` }) : null);
+        chain ? h('p', { class: 'small', text: chain }) : null,
+        learnTxt ? h('p', { class: 'small', text: learnTxt }) : null);
     };
     let nav = null;
     const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -1137,18 +1217,38 @@ export async function openPC() {
   const S = state();
   sfx('pc');
   await say('Encendiste la computadora. Se conectó a la Caja de Criaturas.', { keep: true });
+  const boxHint = (c) => {
+    const t = SPECIES[c.species].types.map((x) => TYPES[x].name).join('/');
+    return `Nv${c.level} · ${t}${c.held ? ` · ${ITEMS[c.held]?.name}` : ''}`;
+  };
   while (true) {
-    const r = await choose(['Retirar', 'Depositar', 'Apagar'], { cls: 'menu-sub' });
+    const r = await choose(['Caja de Criaturas', 'Depositar del equipo', 'Apagar'], { cls: 'menu-sub' });
     closeDialog();
     if (r === 0) {
       if (!S.box.length) { await say('La Caja está vacía.'); continue; }
-      if (S.party.length >= PARTY_MAX) { await say('Tu equipo está lleno.'); continue; }
-      const i = await choose(S.box.map((c) => ({ label: displayName(c), hint: `Nv${c.level}` })), { cls: 'menu-shop', title: 'Caja' });
+      const i = await choose(S.box.map((c) => ({ label: displayName(c), hint: boxHint(c) })), { cls: 'menu-shop', title: `Caja (${S.box.length})` });
       if (i < 0) continue;
-      const [c] = S.box.splice(i, 1);
-      S.party.push(c);
-      sfx('confirm');
-      await say(`Retiraste a ${displayName(c)}.`);
+      const chosen = S.box[i];
+      const full = S.party.length >= PARTY_MAX;
+      const act = await choose([full ? 'Intercambiar con equipo' : 'Retirar al equipo', 'Datos', 'Cancelar'], { cls: 'menu-sub' });
+      if (act === 1) {
+        await openSummary(i, S.box);
+      } else if (act === 0 && !full) {
+        S.box.splice(i, 1);
+        S.party.push(chosen);
+        sfx('confirm');
+        await say(`Retiraste a ${displayName(chosen)}.`);
+      } else if (act === 0 && full) {
+        const pi = await openParty({ mode: 'select', title: `Cambiar por ${displayName(chosen)}` });
+        if (pi < 0) continue;
+        const aliveLeft = S.party.some((pMon, j) => j !== pi && pMon.hp > 0) || chosen.hp > 0;
+        if (!aliveLeft) { await say('Necesitás al menos una criatura sana en el equipo.'); continue; }
+        const outgoing = S.party[pi];
+        S.party[pi] = chosen;
+        S.box[i] = outgoing;
+        sfx('confirm');
+        await say(`${displayName(chosen)} entró al equipo por ${displayName(outgoing)}.`);
+      }
     } else if (r === 1) {
       if (S.party.length <= 1) { await say('¡No podés quedarte sin criaturas!'); continue; }
       const i = await openParty({ mode: 'select', title: 'Depositar' });
