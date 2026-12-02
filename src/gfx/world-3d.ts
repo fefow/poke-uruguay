@@ -1530,9 +1530,12 @@ const isBld = (tiles, W: number, H: number, x: number, y: number): boolean => {
   if (x < 0 || y < 0 || x >= W || y >= H) return false;
   const k = kindOf(tiles[y][x]);
   if (k === 'roof' || k === 'wall') return true;
-  if (k === 'door') { const a = y > 0 ? kindOf(tiles[y - 1][x]) : null; return a === 'roof' || a === 'wall'; }
+  // la puerta y los pisos de la torre ('z', que suelto es una torre de piedra) son edificio si siguen una pared o techo de arriba
+  if (k === 'door' || STACKED_WALL.has(tiles[y][x])) return isBld(tiles, W, H, x, y - 1);
   return false;
 };
+/** Tiles que sueltos son un objeto, pero apilados bajo un techo son los pisos de un edificio alto. */
+const STACKED_WALL = new Set(['z']);
 /** La N es una maceta en la Policlínica (el tema solo le pone el color de la sala): se arma con el modelo 3D. En los gimnasios es otra cosa. */
 const sameInTheme = (theme: string | null, c: string) => SAME_IN_THEMES.has(c) || (c === 'N' && (theme === 'poli' || theme === 'barco'));
 /** Muro del fondo del frigorífico: dos caños aislados a lo largo, con abrazaderas y, de a ratos, una válvula o un termómetro. */
@@ -1619,15 +1622,20 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
   }
   const twin = (x: number, sg: Seg) => (x < 0 || x >= W ? null : colSegs[x].find((o) => o.y0 === sg.y0 && o.y1 === sg.y1) ?? null);
   // altura de caballete propia de una columna: sube con la profundidad, no más de 1,1 sobre la fachada
-  const ownRidge = (sg: Seg) => sg.F * FACADE_H + Math.min(1.1, Math.max(0.45, (sg.y1 + 1 - sg.y0) * 0.3));
-  // las columnas vecinas con el mismo frente y fondo son el mismo edificio y comparten el caballete
+  // Profundidad real: en el 2D las filas de fachada de más de una son altura, no fondo (la torre de cinco pisos
+  // ocupa cinco filas pero es una fila de techo). Así el edificio sube en vez de alargarse para atrás.
+  const roofRowsOf = (sg: Seg) => sg.y1 + 1 - sg.y0 - sg.F;
+  const ownRidge = (sg: Seg, depth: number) => sg.F * FACADE_H + Math.min(1.1, Math.max(0.45, depth * 0.3));
+  // las columnas vecinas con el mismo frente y fondo son el mismo edificio y comparten el caballete y el fondo
   const ridgeOf = new Map<Seg, number>();
+  const depthOf = new Map<Seg, number>();
   for (let x = 0; x < W; x++) for (const sg of colSegs[x]) {
     if (ridgeOf.has(sg)) continue;
     const run: Seg[] = [sg];
     for (let xx = x + 1, o = twin(xx, sg); o; xx++, o = twin(xx, sg)) run.push(o);
-    const r = Math.max(...run.map(ownRidge));
-    for (const o of run) ridgeOf.set(o, r);
+    const d = Math.min(sg.y1 + 1 - sg.y0, Math.max(2, Math.max(...run.map(roofRowsOf)) + 1));
+    const r = Math.max(...run.map((o) => ownRidge(o, d)));
+    for (const o of run) { ridgeOf.set(o, r); depthOf.set(o, d); }
   }
   const EAVE = 0.16; // alero: el techo sobresale de la fachada
   for (let x = 0; x < W; x++) for (const sg of colSegs[x]) {
@@ -1636,7 +1644,7 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
       LIFT = bLift;
       const R = y1 - y0 + 1 - F;
       for (let yy = y0; yy <= y1; yy++) used.add(yy * W + x);
-      const front = y1 + 1, back = y0;
+      const front = y1 + 1, back = front - depthOf.get(sg)!;
       const top = F * FACADE_H;
       const zm = (front + back) / 2;
       const ridge = Math.max(top + 0.3, ridgeOf.get(sg)!);
