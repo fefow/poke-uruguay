@@ -1420,7 +1420,7 @@ function problemsOf(id, W) {
   const hgt = rows.length, wid = rows[0].length;
   const out = [];
   const npcs = W.npcs.filter((n) => !n.removed), items = W.items.filter((i) => !i.removed);
-  for (const n of npcs) if (solidCell(W, n.x, n.y) && n.look !== 'ball' && n.look !== null) out.push({ x: n.x, y: n.y, msg: `${n.name ?? KIND_NAME[n.kind]} está parado sobre algo que no se pisa.` });
+  for (const n of npcs) if (n.look !== 'swimmer' && solidCell(W, n.x, n.y) && n.look !== 'ball' && n.look !== null) out.push({ x: n.x, y: n.y, msg: `${n.name ?? KIND_NAME[n.kind]} está parado sobre algo que no se pisa.` });
   for (const n of npcs) if (n.look === 'swimmer' && at(n.x, n.y) !== '~') out.push({ x: n.x, y: n.y, msg: `${n.name ?? KIND_NAME[n.kind]} es un nadador y está en tierra: tiene que estar sobre agua.` });
   for (const it of items) if (solidCell(W, it.x, it.y) && !it.hidden) out.push({ x: it.x, y: it.y, msg: `${ITEMS[it.item]?.name ?? it.item} está sobre algo que no se pisa.` });
   for (const d of W.doors) if (!MAPS[d.to]) out.push({ x: d.x, y: d.y, msg: `La puerta lleva a un mapa que no existe (${d.to}).` });
