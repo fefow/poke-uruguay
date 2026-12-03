@@ -3,48 +3,41 @@
 
 Sources: tools/leader-sprites/<look>/ as downloaded from PixelLab (rotations/<dir>.png and
 animations/walking/<dir>/frame_00N.png, 32x32 canvases, figure about 12x17 px).
-Each one becomes the 16 'char:<look>|<dir>|<frame>' entries of the game (16x24 px: a 16x17 body with
-room above for hats), as "original"
+Each one becomes the 16 'char:<look>|<dir>|<frame>' entries of the game, as "original"
 art: the game shows it, the sprite editor can retouch it and "Restaurar original" goes back to it.
 
 Frames: the game walks 1 (step) -> 3 (passing) -> 2 (other step) -> 0 (standing/passing).
 PixelLab's 4-frame walk is f0 step, f1 passing, f2 other step, f3 passing.
 West is east mirrored (PixelLab only drew south, east and north).
 
+Size: the same 16x17 box as every other NPC of the game (feet on the last row). PixelLab draws taller and
+thinner people (about 12x19 to 14x24 with hats), so npc_box.fit_set drops the rows that repeat their neighbour
+(the same rows in every frame of a direction, so the walk does not jitter) and widens front/back views narrower
+than 12 px by repeating the centre column. Nothing is scaled: every pixel kept is a pixel PixelLab drew.
+
 Run: python3 tools/leader-sprites/build.py
 """
 import json, os, re
 from PIL import Image
+from npc_box import fit_set
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ORIG = os.path.join(HERE, '..', '..', 'src', 'data', 'sprite-originals.js')
-W, H = 16, 24  # taller than the usual 16x17: hats, plumes and buns stick out above, feet stay on the last row
+W, H = 16, 17  # the box of every NPC of the game: feet on the last row
 ABC = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 GAME_FROM_PL = {0: 1, 1: 0, 2: 2, 3: 3}  # game frame -> PixelLab walk frame
 DIRS = {'down': 'south', 'up': 'north', 'right': 'east', 'left': 'east'}
 
 
-def fit(img, mirror):
-    """Crops the 32x32 PixelLab canvas to a 16x24 cell, feet on the last row, centred."""
+def clean(img, mirror):
+    """Opaque-or-empty pixels (pixel art has no half-transparent fringe), mirrored for west."""
     img = img.convert('RGBA')
-    # drop half-transparent fringe: pixel art is opaque or empty
     px = img.load()
     for y in range(img.height):
         for x in range(img.width):
             r, g, b, a = px[x, y]
             px[x, y] = (r, g, b, 255) if a >= 128 else (0, 0, 0, 0)
-    if mirror:
-        img = img.transpose(Image.FLIP_LEFT_RIGHT)
-    box = img.getbbox()
-    x0, y0, x1, y1 = box
-    cx = (x0 + x1) // 2
-    left = cx - W // 2
-    top = y1 - H
-    if x1 - x0 > W:
-        print('  warning: wider than 16 px, cropped', x1 - x0)
-    if y1 - y0 > H:
-        print('  warning: taller than %d px, top row(s) cropped' % H, y1 - y0)
-    return img.crop((left, top, left + W, top + H))
+    return img.transpose(Image.FLIP_LEFT_RIGHT) if mirror else img
 
 
 def encode(img):
@@ -70,16 +63,19 @@ def encode(img):
 
 
 def main():
-    looks = sorted(n for n in os.listdir(HERE) if os.path.isdir(os.path.join(HERE, n)))
+    looks = sorted(n for n in os.listdir(HERE) if os.path.isdir(os.path.join(HERE, n, 'rotations')))
     entries = {}
     for look in looks:
         src = os.path.join(HERE, look)
         for gdir, pdir in DIRS.items():
+            frames = []
             for gf, pf in GAME_FROM_PL.items():
                 path = os.path.join(src, 'animations', 'walking', pdir, f'frame_{pf:03d}.png')
                 if not os.path.exists(path):
                     path = os.path.join(src, 'rotations', f'{pdir}.png')
-                entries[f'char:{look}|{gdir}|{gf}'] = encode(fit(Image.open(path), gdir == 'left'))
+                frames.append(clean(Image.open(path), gdir == 'left'))
+            for gf, im in zip(GAME_FROM_PL, fit_set(frames, gdir in ('down', 'up'))):
+                entries[f'char:{look}|{gdir}|{gf}'] = encode(im)
         print(look)
     text = open(ORIG, encoding='utf-8').read()
     lines = text.split('\n')

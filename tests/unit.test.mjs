@@ -1706,6 +1706,20 @@ test('rueda del mate: movimientos recordables siempre son legales en el guardado
   assert.equal(r.ok, true, r.errors.join(', '));
 });
 
+test('npc sprites: every person fits the 16x17 box of the game, feet on the last row', async () => {
+  const { SPRITE_ORIGINALS } = await import('../src/data/sprite-originals.js');
+  const { SPRITE_OVERRIDES } = await import('../src/data/sprite-overrides.js');
+  const bad = [];
+  for (const [k, s] of [...Object.entries(SPRITE_ORIGINALS), ...Object.entries(SPRITE_OVERRIDES)]) {
+    if (!k.startsWith('char:') || !s.d) continue;
+    const c = s.c ?? 1, empty = '.'.repeat(c);
+    const filled = (y) => [...Array(s.w).keys()].some((x) => s.d[y].slice(x * c, x * c + c) !== empty);
+    if (s.w !== 16 || s.h !== 17) bad.push(`${k}: ${s.w}x${s.h}`);
+    else if (!filled(s.h - 1)) bad.push(`${k}: feet not on the last row`);
+  }
+  assert.deepEqual(bad, []);
+});
+
 test('lado de la puerta elegido en el editor manda sobre el sorteo, y probar usa borradores solo en modo desarrollo', async () => {
   const dv = await import('../src/data/door-variety.ts');
   const auto = dv.autoSide('casa_x');

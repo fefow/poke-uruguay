@@ -380,7 +380,30 @@ export function spot(m: any, at: Place): [number, number] | null {
     let n = -1;
     for (let y = 0; y < h && !target; y++) for (let x = 0; x < w; x++) if (tile(x, y) === 'D' && ++n === i) { target = [x + 2, y + 2]; break; }
   }
-  let best: [number, number] | null = null, bestScore = Infinity;
+  // a spot whose person would split the map in two (the only tile between a bridge and the road) is never used
+  const parts = (bx: number, by: number) => {
+    const seen = new Set<string>([`${bx},${by}`]);
+    let n = 0;
+    for (const k0 of dist.keys()) {
+      if (seen.has(k0)) continue;
+      n++;
+      seen.add(k0);
+      const st = [k0.split(',').map(Number)];
+      while (st.length) {
+        const [x, y] = st.pop()!;
+        for (const [dx, dy] of D4) {
+          const k = `${x + dx},${y + dy}`;
+          if (seen.has(k) || !dist.has(k)) continue;
+          seen.add(k);
+          st.push([x + dx, y + dy]);
+        }
+      }
+    }
+    return n;
+  };
+  const whole = parts(-1, -1);
+  const splits = (x: number, y: number) => parts(x, y) > whole;
+  const options: [number, number, number][] = [];
   for (const [k, d] of dist) {
     const [x, y] = k.split(',').map(Number);
     const c = tile(x, y);
@@ -390,9 +413,11 @@ export function spot(m: any, at: Place): [number, number] | null {
     let score = target ? Math.abs(x - target[0]) + Math.abs(y - target[1]) : Math.abs(d - far * (at.frac ?? 0.5));
     if (c === '=' || c === 'c') score += 2;
     if (at.grass && c !== ',') score += 6;
-    if (score < bestScore) { best = [x, y]; bestScore = score; }
+    options.push([score, x, y]);
   }
-  return best;
+  options.sort((a, b) => a[0] - b[0]);
+  const best = options.find(([, x, y]) => !splits(x, y));
+  return best ? [best[1], best[2]] : null;
 }
 
 /** Puts every person of every story on its map, and closes the gyms whose leader is away. */
