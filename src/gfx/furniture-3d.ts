@@ -684,9 +684,11 @@ def('ӻ', (c) => {
 });
 // Escalera del frigorífico: escalones de chapa que suben hacia el fondo, con la franja amarilla y las barandas.
 def('Ӻ', (c) => {
-  if (c.theme !== 'frigorifico' && c.theme !== 'radio' && c.theme !== 'represa') return false;
+  // la Aduana y la Torre de Niebla dibujan su propia escalera; los demás llevan la de madera con alfombra, como la radio
+  if (c.theme === 'aduana' || c.theme === 'torre') return false;
+  const wood = c.theme !== 'frigorifico' && c.theme !== 'represa';
   // en la radio, escalera de madera con alfombra roja y baranda de bronce
-  const radio = c.theme === 'radio';
+  const radio = wood;
   const cx = c.x + 0.5;
   for (let i = 0; i < 4; i++) {
     const h = 0.12 + i * 0.15, z1 = c.y + 1 - i * 0.22;

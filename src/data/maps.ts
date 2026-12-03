@@ -672,10 +672,11 @@ const BASE_INTERIOR: Record<string, MapDef> = {
     exitTo: { map: 'cabo', x: 9, y: 5 },
     npcs: [{ x: 5, y: 1, look: 'keeper', dir: 'down', script: 'keeper' }],
   }),
+  // la escalera de la fábrica sube por la derecha del medio; arriba se aparece junto a esa bajada
   pp_1: room([
-    'xxxxXxxxxXxx',
-    'iiiiiiiiiPAA',
-    'iNiiiiiiiiAi',
+    'xxxxXxxxӺXxx',
+    'iPiiiiiiAiii',
+    'iNiiiiiiAiNi',
     'iiiTTiiPiiii',
     'iiiiiiiiiiii',
     'iPiiiiiiiiNi',
@@ -685,12 +686,12 @@ const BASE_INTERIOR: Record<string, MapDef> = {
   ], {
     name: 'Fábrica abandonada',
     music: 'cave',
-    warps: [{ x: 11, y: 1, to: 'pp_2', tx: 5, ty: 6 }],
+    warps: [{ x: 8, y: 0, to: 'pp_2', tx: 8, ty: 6 }],
     npcs: [
       { x: 2, y: 4, look: 'grunt', dir: 'right', sight: 4, trainer: TR('pp_g1', 'Recluta PP', 'Equipo PP', [['yarara', 31], ['cuervon', 31]], 520, 'Esta fábrica es propiedad privada.', 'Qué mala suerte.', 'Garúa está arriba. No la subestimes.', 'grunt') },
       { x: 8, y: 6, look: 'grunt', dir: 'left', sight: 4, trainer: TR('pp_g2', 'Recluta PP', 'Equipo PP', [['zorromonte', 32], ['pombero', 32]], 540, 'Las máquinas no se tocan.', 'Las apagaste todas…', 'Subí por la escalera del fondo.', 'grunt') },
       { x: 6, y: 2, look: 'grunt', dir: 'down', sight: 3, trainer: TR('pp_g3', 'Recluta PP', 'Equipo PP', [['lobomarino', 33], ['yarara', 33]], 560, 'Alto. Nadie pasa de este piso.', 'Está bien, pasá.', 'Soy de los que quedaron después de Brumario.', 'grunt') },
-      { x: 10, y: 4, look: 'grunt', dir: 'left', sight: 3, trainer: TR('pp_g4', 'Recluta PP', 'Equipo PP', [['caudillo', 34], ['cuervon', 34]], 600, 'Me dieron la orden de vigilar la escalera.', 'Subí, nomás.', 'Garúa cree que puede controlar el clima del país.', 'grunt') },
+      { x: 10, y: 1, look: 'grunt', dir: 'left', sight: 3, trainer: TR('pp_g4', 'Recluta PP', 'Equipo PP', [['caudillo', 34], ['cuervon', 34]], 600, 'Me dieron la orden de vigilar la escalera.', 'Subí, nomás.', 'Garúa cree que puede controlar el clima del país.', 'grunt') },
     ],
   }),
   pp_2: room([
@@ -700,12 +701,12 @@ const BASE_INTERIOR: Record<string, MapDef> = {
     'iiiiiiiiiiii',
     'iiiiAAAAiiii',
     'iiiiAAAAiiii',
-    'iiiiiiiiiiii',
-    'iiiiimmiiiii',
+    'NiiiiiiiiiiN',
+    'iiiiiiiimmii',
   ], {
     name: 'Fábrica: sala de máquinas',
     music: 'cave',
-    exitTo: { map: 'pp_1', x: 11, y: 2 },
+    exitTo: { map: 'pp_1', x: 8, y: 1 },
     npcs: [
       { x: 5, y: 3, look: 'garua', dir: 'down', id: 'garua', cond: (f) => !f.pp_clear, script: 'garua' },
       { x: 3, y: 6, look: 'obrero', dir: 'up', id: 'obrero_fab', arrive: true },
@@ -844,6 +845,7 @@ import { addLeyendas } from './leyendas.ts';
 import { SHIP_W, SHIP_H, shipChar } from '../gfx/tiles.ts';
 import { WALL_CAPS, TILE_INFO } from '../gfx/tiles.ts';
 import { MAP_OVERRIDES } from './map-overrides.js';
+import { varyDoors } from './door-variety.ts';
 import { applyMapEdits, npcKeys } from './map-edits.ts';
 import { scatterDecor } from './decor.ts';
 import { REPRESA_OUTDOOR, REPRESA_INTERIOR } from './represa.ts';
@@ -1601,6 +1603,8 @@ scatterDecor(MAPS, (id) => id.startsWith('r_') || id.startsWith('ruta') || LOCAL
 
 // Houses get their furniture once every resident is in place (the player wakes up at 6,5 in their own house).
 furnishHouses(INTERIOR, { casa_jugador: [[6, 5]] });
+// Each house, almacén and Policlínica gets its door on a side of its own (outside and inside, same side): door-variety.ts.
+varyDoors(OUTDOOR, INTERIOR);
 
 for (const m of Object.values(OUTDOOR)) offCliffs(m);
 
@@ -1619,6 +1623,7 @@ export const MAP_ORIGINALS = Object.fromEntries(Object.entries(MAPS).map(([id, m
   }];
 }));
 applyMapEdits(MAPS, MAP_OVERRIDES);
+varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same result where it already ran)
 // Limpieza de tiles heredados en overrides e identidad uruguaya en ciudades con edición manual.
 (function polishOverriddenMaps() {
   const replaceChar = (id: string, from: string, to: string, limit = Infinity) => {

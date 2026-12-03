@@ -2285,6 +2285,13 @@ gymFamily(['&', '*', '+'], { type: 'siniestro', roof: '#2e2e42', roofLight: '#5a
   };
 }
 
+// Escalera de madera en la pared del fondo (edificios sin tema propio: fábrica, observatorio, torres): sube hacia el fondo.
+DRAW['Ӻ'] = (g) => {
+  px(g, 0, 0, '#5a3e28', T, T);
+  for (let i = 0; i < 4; i++) { px(g, 1, 2 + i * 3, '#c8a47a', 14, 2); px(g, 1, 2 + i * 3, '#e0c094', 14, 1); px(g, 1, 4 + i * 3, '#6a4a32', 14, 1); }
+  px(g, 0, 0, '#2a1c14', 1, T); px(g, 15, 0, '#2a1c14', 1, T); px(g, 1, 0, '#3a2818', 14, 1);
+};
+
 // Frigorífico Anglo: a cold-storage plant (pale tiled floor, riveted steel walls, meat hooks) crossed by conveyor belts.
 {
   const floor = (g) => { px(g, 0, 0, '#d4e0ea', T, T); px(g, 0, 15, '#aebfce', T, 1); px(g, 15, 0, '#aebfce', 1, T); px(g, 7, 0, '#c2d0dc', 1, T); px(g, 0, 7, '#c2d0dc', T, 1); px(g, 3, 3, '#e8f0f6', 2, 1); px(g, 10, 11, '#e8f0f6', 3, 1); };

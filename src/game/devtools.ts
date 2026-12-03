@@ -13,11 +13,12 @@ const NAME = (st) => `${st.kind === 'city' ? '' : '· '}${st.name}`;
 /** Where to put the player in a stop's map: below the Policlínica door, else below the shop door, else any road. */
 function spawnOf(id) {
   const m = OUTDOOR[id];
-  for (const pat of ['IIDII', 'ttDtt']) {
-    for (let y = 0; y < m.tiles.length; y++) {
-      const x = m.tiles[y].indexOf(pat);
-      if (x >= 0) return { id, name: m.name, x: x + 2, y: y + 1 };
-    }
+  // the doors are not always in the middle of the facade (door-variety.ts): look them up by where they lead
+  const pos = [];
+  m.tiles.forEach((r, y) => [...r].forEach((c, x) => { if (c === 'D') pos.push({ x, y }); }));
+  for (const re of [/^poli_/, /^shop_/]) {
+    const k = (m.doors ?? []).findIndex((d) => re.test(typeof d === 'string' ? d : d.to));
+    if (k >= 0 && pos[k]) return { id, name: m.name, x: pos[k].x, y: pos[k].y + 1 };
   }
   for (let y = 0; y < m.tiles.length; y++) {
     const x = [...m.tiles[y]].findIndex((c) => c === 'c' || c === '=');

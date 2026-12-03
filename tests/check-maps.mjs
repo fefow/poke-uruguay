@@ -33,7 +33,19 @@ for (const [id, m] of Object.entries(MAPS)) {
 }
 // Silbato del Hornero lands below each Policlínica door: it must be walkable.
 for (const [id, m] of Object.entries(OUTDOOR)) {
-  m.tiles.forEach((r, y) => { const x = r.indexOf('IIDII'); if (x >= 0 && SOLID.has(m.tiles[y + 1]?.[x + 2] ?? '#')) bad(`${id} fly point blocked`); });
+  const pos = []; m.tiles.forEach((r, y) => [...r].forEach((c, x) => { if (c === 'D') pos.push([x, y]); }));
+  (m.doors ?? []).forEach((d, k) => { const to = typeof d === 'string' ? d : d.to; if (/^poli_/.test(to) && pos[k] && SOLID.has(m.tiles[pos[k][1] + 1]?.[pos[k][0]] ?? '#')) bad(`${id} fly point blocked`); });
+}
+// door variety (door-variety.ts): houses, almacenes and Policlínicas must not all have the door in the middle again
+{
+  const sides = { L: 0, C: 0, R: 0 };
+  for (const [id, m] of Object.entries(INTERIOR)) {
+    if (!/^(casa_|shop_|poli_)/.test(id)) continue;
+    const w = m.tiles[0].length; const s = m.tiles.at(-1).indexOf('m');
+    if (s >= 0) sides[s + 1 < (w >> 1) ? 'L' : s > (w >> 1) - 1 ? 'R' : 'C']++;
+  }
+  const n = sides.L + sides.C + sides.R;
+  if (sides.L < n / 5 || sides.R < n / 5) bad(`door variety lost: ${JSON.stringify(sides)}`);
 }
 // warps must land on walkable tiles
 for (const [id, m] of Object.entries(MAPS)) for (const w of m.warps ?? []) { const t = MAPS[w.to]?.tiles[w.ty]?.[w.tx]; if (t == null || SOLID.has(t)) bad(`${id} warp lands on '${t}'`); }
