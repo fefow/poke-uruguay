@@ -1420,17 +1420,23 @@ function problemsOf(id, W) {
   const hgt = rows.length, wid = rows[0].length;
   const out = [];
   const npcs = W.npcs.filter((n) => !n.removed), items = W.items.filter((i) => !i.removed);
-  for (const n of npcs) if (solidCell(W, n.x, n.y) && n.look !== 'ball' && n.look !== null) out.push({ x: n.x, y: n.y, msg: `${n.name ?? KIND_NAME[n.kind]} está parado sobre algo que no se pisa.` });
+  for (const n of npcs) if (n.look !== 'swimmer' && solidCell(W, n.x, n.y) && n.look !== 'ball' && n.look !== null) out.push({ x: n.x, y: n.y, msg: `${n.name ?? KIND_NAME[n.kind]} está parado sobre algo que no se pisa.` });
   for (const n of npcs) if (n.look === 'swimmer' && at(n.x, n.y) !== '~') out.push({ x: n.x, y: n.y, msg: `${n.name ?? KIND_NAME[n.kind]} es un nadador y está en tierra: tiene que estar sobre agua.` });
   for (const it of items) if (solidCell(W, it.x, it.y) && !it.hidden) out.push({ x: it.x, y: it.y, msg: `${ITEMS[it.item]?.name ?? it.item} está sobre algo que no se pisa.` });
   for (const d of W.doors) if (!MAPS[d.to]) out.push({ x: d.x, y: d.y, msg: `La puerta lleva a un mapa que no existe (${d.to}).` });
+  // Un paso (warp) puede estar sobre una casilla sólida a propósito (puerta del faro, cajas del Centro Toxicológico, caseta del barco): no es error.
   for (const w of W.warps) {
-    if (solidCell(W, w.x, w.y)) out.push({ x: w.x, y: w.y, msg: `El paso hacia ${nameOf(w.to)} está sobre algo que no se pisa.` });
     if (!MAPS[w.to]) { out.push({ x: w.x, y: w.y, msg: `El paso lleva a un mapa que no existe (${w.to}).` }); continue; }
     const WT = w.to === id ? W : working(w.to);
     const land = WT.tiles[w.ty]?.[w.tx];
     if (land === undefined) out.push({ x: w.x, y: w.y, msg: `El paso hacia ${nameOf(w.to)} llega fuera del mapa (${w.tx},${w.ty}).` });
-    else if (solidCell(WT, w.tx, w.ty)) out.push({ x: w.x, y: w.y, msg: `El paso hacia ${nameOf(w.to)} llega a una casilla que no se pisa (${w.tx},${w.ty}).` });
+    else if (solidCell(WT, w.tx, w.ty)) {
+      // El juego agrega cosas después de los parches del editor (el muelle de Fray Bentos, por ejemplo): si el mapa final sí se pisa ahí
+      // y esa casilla no cambió desde lo guardado, no es error.
+      const fin = MAPS[w.to].tiles[w.ty]?.[w.tx];
+      const saved = w.to in drafts ? working(w.to, base[w.to])?.tiles[w.ty]?.[w.tx] : land;
+      if (!(fin !== undefined && !SOLID(fin) && saved === land)) out.push({ x: w.x, y: w.y, msg: `El paso hacia ${nameOf(w.to)} llega a una casilla que no se pisa (${w.tx},${w.ty}).` });
+    }
   }
   const pass = (x, y) => { const t = at(x, y); const c = W.coll?.[y]?.[x]; if (t !== undefined && c === 'x') return false; if (t !== undefined && c === 'o') return true; if (cliffAt(W, W.tiles, x, y)) return false; return t !== undefined && (!SOLID(t) || t === '%' || t === '~' || t === '\\'); };
   let starts = [];
@@ -1452,6 +1458,24 @@ function problemsOf(id, W) {
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nx = x + dx, ny = y + dy, k = `${nx},${ny}`;
         if (pass(nx, ny) && !seen.has(k)) { seen.add(k); q.push([nx, ny]); }
+      }
+    }
+    // Los pasos (cajas que teletransportan, escaleras) llevan a otra parte del mismo mapa: lo que queda del otro lado también se alcanza.
+    for (let again = true; again;) {
+      again = false;
+      for (const w of W.warps) {
+        if (w.to !== id || seen.has(`${w.tx},${w.ty}`) || !pass(w.tx, w.ty)) continue;
+        if (![[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has(`${w.x + dx},${w.y + dy}`))) continue;
+        again = true;
+        seen.add(`${w.tx},${w.ty}`);
+        const q2 = [[w.tx, w.ty]];
+        while (q2.length) {
+          const [x, y] = q2.pop();
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const nx = x + dx, ny = y + dy, k = `${nx},${ny}`;
+            if (pass(nx, ny) && !seen.has(k)) { seen.add(k); q2.push([nx, ny]); }
+          }
+        }
       }
     }
     const near = (x, y) => seen.has(`${x},${y}`) || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has(`${x + dx},${y + dy}`));
