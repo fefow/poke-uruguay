@@ -271,6 +271,27 @@ test('al cambiar de criatura, la que sale muestra sus PS de antes del ataque', (
   assert.ok(ev.indexOf(send) < ev.indexOf(dmg));
 });
 
+test('subir o bajar stats no adelanta la barra de PS: el evento lleva los PS de ese momento', () => {
+  let checked = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const party = [mon('tejuchispa', 30, seed)];
+    party[0].moves = [{ id: 'defensa_ferrea', pp: 15 }];
+    const foe = mon('ceibito', 12, seed + 1);
+    const e = new BattleEngine({ party, foes: [foe], wild: true, seed });
+    const start = party[0].hp;
+    const ev = e.turn({ type: 'move', index: 0 });
+    for (const x of ev) if (x.t === 'stat') assert.ok(Number.isInteger(x.php) && Number.isInteger(x.fhp), 'stat sin PS');
+    const stat = ev.find((x) => x.t === 'stat' && x.side === 0);
+    const hit = ev.find((x) => x.t === 'damage' && x.side === 0);
+    if (!stat || !hit || ev.indexOf(stat) > ev.indexOf(hit)) continue;
+    // the foe hits after the boost: the boost must still show the HP from before that hit
+    assert.equal(stat.php, start);
+    assert.ok(hit.hp < start);
+    checked++;
+  }
+  assert.ok(checked > 0, 'ningún turno con subida de stats antes del golpe rival');
+});
+
 test('sprite codec round-trips pixels, alpha and big palettes', async () => {
   const { encodeSprite, decodeSprite, overridesSource, parseOverridesSource } = await import('../src/gfx/sprite-codec.ts');
   const w = 12, h = 9;

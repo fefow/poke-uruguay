@@ -13,6 +13,7 @@ for (const [id, m] of Object.entries(MAPS)) {
   for (const n of m.npcs ?? []) {
     const t = at(n.x, n.y);
     if (t == null) bad(`${id} npc out of bounds ${n.x},${n.y}`);
+    else if (n.look === 'swimmer' && t !== '~') bad(`${id} swimmer on land '${t}' at ${n.x},${n.y}: swimmers only stand on water`);
     else if (SOLID.has(t) && !(t === '~' && n.look === 'swimmer') && !(t === 'λ' && n.blocker) && n.look !== 'ball' && n.look !== null) bad(`${id} npc on solid '${t}' at ${n.x},${n.y} (${n.look})`);
   }
   if (m.elev) for (const o of [...(m.npcs ?? []), ...(m.items ?? []).filter((i) => !i.hidden)]) if (collAt(m, o.x, o.y) === true && m.coll?.[o.y]?.[o.x] !== 'x') bad(`${id} person or item on a cliff at ${o.x},${o.y}`);

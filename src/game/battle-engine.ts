@@ -348,7 +348,9 @@ export class BattleEngine {
       return;
     }
     const big = Math.abs(delta) >= 2 ? ' mucho' : '';
-    ev.push({ t: 'stat', side, up: delta > 0 }, { t: 'text', msg: `¡${delta > 0 ? 'Subió' : 'Bajó'}${big} ${names[key] === 'Defensa' || names[key] === 'Velocidad' || names[key] === 'Precisión' || names[key] === 'Evasión' ? 'la' : 'el'} ${names[key]} de ${n}!` });
+    // php/fhp: HP as they are NOW. The whole turn is computed before it plays, so the scene must not read the
+    // creatures' HP when it redraws the stage chips (it would already include an attack that comes later).
+    ev.push({ t: 'stat', side, up: delta > 0, php: this.p.c.hp, fhp: this.f.c.hp }, { t: 'text', msg: `¡${delta > 0 ? 'Subió' : 'Bajó'}${big} ${names[key] === 'Defensa' || names[key] === 'Velocidad' || names[key] === 'Precisión' || names[key] === 'Evasión' ? 'la' : 'el'} ${names[key]} de ${n}!` });
   }
 
   #endOfTurn(ev) {
