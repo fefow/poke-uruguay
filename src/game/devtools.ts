@@ -128,3 +128,12 @@ export async function openDevMenu() {
     }
   }
 }
+
+/** «Probar en el juego» (editor de mapas): partida de prueba sin guardado, con la historia hecha hasta una ciudad (o toda). */
+export function probeState(stopId: string | null) {
+  const found = stopId ? STOPS.findIndex((st) => st.id === stopId) : -1;
+  const k = found >= 0 ? found : STOPS.length - 1;
+  progressTo(k);
+  buildTeam(found >= 0 ? stopBand(k)[1] : 50);
+  if (found < 0) for (const st of GYM_STOPS) state().flags[badgeOf(st.id)] = true;
+}

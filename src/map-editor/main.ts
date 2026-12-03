@@ -3,7 +3,9 @@
 // its generated maps (see data/map-edits.js). Work in progress is kept in this browser; "Guardar en el juego"
 // commits the file to GitHub (redeploys Pages).
 import { OUTDOOR, INTERIOR, MAPS, MAP_ORIGINALS } from '../data/maps.ts';
-import { CHAIN } from '../data/route.ts';
+import { CHAIN, STOPS } from '../data/route.ts';
+import { moveMat, moveFacadeDoor, autoSide, doorSide, sideOfMat, KEEP, type Side } from '../data/door-variety.ts';
+import { DRAFTS_KEY } from '../data/map-probe.ts';
 import { MAP_OVERRIDES } from '../data/map-overrides.js';
 import { fitsGrown, mapEditsSource, parseMapEditsSource } from '../data/map-edits.ts';
 import { ITEMS, isKeyItem } from '../data/items.ts';
@@ -21,7 +23,6 @@ import { rectBetween, rectCells, lineCells, brushCells, copyRegion, flipH, flipV
 const REPO = 'fefow/poke-uruguay';
 const FILE = 'src/data/map-overrides.js';
 const store = safeStorage();
-const DRAFTS_KEY = 'pokeuy:map-drafts';
 const MAX_UNDO = 120;
 const CLIP_KEY = 'pokeuy:map-clip';
 const RECENT_KEY = 'pokeuy:map-recent';
@@ -82,7 +83,7 @@ function working(id, patch?) {
     return { ...it, ...(q && !q.remove ? { x: q.x ?? it.x, y: q.y ?? it.y } : {}), removed: !!q?.remove };
   });
   for (const a of p.addItems ?? []) items.push({ ...a, added: true });
-  const W: any = { tiles, npcs, items, weather: p.weather ?? 'random', ground: p.ground ?? 'auto', shift };
+  const W: any = { tiles, npcs, items, weather: p.weather ?? 'random', ground: p.ground ?? 'auto', shift, doorSide: ['L', 'C', 'R'].includes(p.doorSide) ? p.doorSide : undefined };
   const hgt = tiles.length, wid = tiles[0].length;
   const fitsNow = (a) => Array.isArray(a) && a.length === hgt && a.every((r) => typeof r === 'string' && r.length === wid);
   W.top = fitsNow(p.top) ? layerGrid(p.top, wid, hgt) : layerGrid(o.top, wid, hgt, shift);
@@ -161,6 +162,7 @@ function diff(id, W) {
   }
   if (W.weather && W.weather !== 'random') p.weather = W.weather;
   if (W.ground && W.ground !== 'auto') p.ground = W.ground;
+  if (W.doorSide) p.doorSide = W.doorSide; // lado elegido para la puerta de este edificio (door-variety.ts)
   return Object.keys(p).length ? p : null;
 }
 
@@ -210,6 +212,7 @@ const isOutdoor = (id) => id in OUTDOOR;
 // ---------------------------------------------------------------- layout
 const root = document.getElementById('editor');
 const pending = h('span', { class: 'ed-pending' });
+const badge = h('button', { class: 'ed-btn ed-mini me-badge', type: 'button', title: 'Revisión en vivo de los mapas con cambios. Clic: lista de problemas', onclick: () => { liveNow(); reviewAll(); } });
 const statusEl = h('p', { class: 'me-status', role: 'status' });
 const btn = (text, onclick, extra = {}) => h('button', { class: 'ed-btn', type: 'button', text, onclick, ...extra });
 const undoBtn = btn('Deshacer', () => undo(), { title: 'Ctrl+Z' });
@@ -221,6 +224,7 @@ const head = h('header', { class: 'ed-head' },
   h('a', { class: 'ed-btn ed-mini', href: 'editor.html', text: 'Editor de sprites' }),
   h('a', { class: 'ed-btn ed-mini', href: 'texts.html', text: 'Editor de textos' }),
   pending,
+  badge,
   h('div', { class: 'ed-actions' }, btn('Atajos', () => toggleHelp(), { class: 'ed-btn ed-mini', title: 'Atajos de teclado (tecla ?)' }), undoBtn, redoBtn, resetBtn, btn('Descargar', () => download()), saveBtn));
 
 const search = h('input', { class: 'ed-input', type: 'search', placeholder: 'Buscar mapa…  (Ctrl+P)', oninput: () => { S.filter = search.value.toLowerCase(); renderMapList(); },
@@ -301,12 +305,106 @@ const addItemSel = h('select', { class: 'ed-input' }, ITEM_KEYS.map((k) => h('op
 const sizeInfo = h('p', { class: 'ed-hint' });
 const growIn = (def = 0) => h('input', { class: 'ed-input', type: 'number', min: '0', max: '120', value: String(def), style: { width: '100%' } });
 const GROW: [string, string, HTMLInputElement][] = [['left', 'Izq.', growIn()], ['top', 'Arriba', growIn()], ['right', 'Der.', growIn()], ['bottom', 'Abajo', growIn()]];
+// ---------------------------------------------------------------- probar en el juego
+const PROBE_STOP_KEY = 'pokeuy:map-probe-stop';
+const probeStopSel = h('select', { class: 'ed-input', title: 'Cuánta historia tiene hecha la partida de prueba', onchange: () => { try { store.setItem(PROBE_STOP_KEY, probeStopSel.value); } catch { /* storage blocked */ } } },
+  h('option', { value: '', text: 'Toda la historia hecha (12 medallas)' }),
+  ...STOPS.map((st) => h('option', { value: st.id, text: `Hecha hasta ${st.name}` })));
+try { probeStopSel.value = store.getItem(PROBE_STOP_KEY) ?? ''; } catch { /* storage blocked */ }
+/** Casilla donde empieza la prueba: lo elegido, si no la que está bajo el puntero, si no la entrada del mapa; siempre una que se pisa. */
+function probeCell(): { x: number; y: number } {
+  const W = S.W, wid = W.tiles[0].length, hgt = W.tiles.length;
+  const r = S.sel?.ref;
+  let want: { x: number; y: number } | null = r && Number.isInteger(r.x) && Number.isInteger(r.y) ? { x: r.x, y: r.y + (S.sel.type === 'door' ? 1 : 0) } : S.hover ?? null;
+  if (!want) {
+    const rows = W.tiles.map((row) => row.join(''));
+    const my = rows.findIndex((row) => row.includes('m'));
+    want = my >= 0 ? { x: rows[my].indexOf('m'), y: Math.max(0, my - 1) } : { x: wid >> 1, y: hgt >> 1 };
+  }
+  const taken = new Set(W.npcs.filter((n) => !n.removed && n.look !== null).map((n) => `${n.x},${n.y}`));
+  for (let d = 0; d < Math.max(wid, hgt); d++) {
+    for (let dy = -d; dy <= d; dy++) for (let dx = -d; dx <= d; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue;
+      const x = want.x + dx, y = want.y + dy;
+      if (x < 0 || y < 0 || x >= wid || y >= hgt || solidCell(W, x, y) || taken.has(`${x},${y}`)) continue;
+      return { x, y };
+    }
+  }
+  return want;
+}
+function probar() {
+  if (!isDev()) { status('Probar en el juego pide el modo desarrollo: desbloquealo con el token.', 'warn'); return; }
+  const c = probeCell();
+  const q = new URLSearchParams({ probar: S.id, x: String(c.x), y: String(c.y), t: String(Date.now()) });
+  if (probeStopSel.value) q.set('historia', probeStopSel.value);
+  const win = window.open(`index.html?${q}`, 'poke-uruguay-prueba');
+  status(win ? `Probando ${nameOf(S.id)} desde la casilla ${c.x},${c.y}, con tus cambios sin guardar.` : 'El navegador bloqueó la ventana nueva: permitila para este sitio.', win ? '' : 'warn');
+}
+const probeBox = h('div', {},
+  h('label', { class: 'me-field' }, 'Historia de la partida de prueba', probeStopSel),
+  btn('Probar este mapa en el juego', () => probar(), { class: 'ed-btn is-primary', title: 'Tecla T. Abre el juego en una pestaña con tus cambios sin guardar' }),
+  h('p', { class: 'ed-hint', text: 'Empieza en la casilla elegida (o bajo el puntero, o en la entrada). La partida de prueba no se guarda en ninguna ranura.' }));
+
+// ---------------------------------------------------------------- lado de la puerta de cada edificio
+const SIDE_NAME: Record<string, string> = { auto: 'Automático (por edificio)', L: 'Izquierda', C: 'Centro', R: 'Derecha' };
+const probeOf = (id: string, W: any) => {
+  const m: any = MAPS[id];
+  return { indoor: m.indoor, exitTo: m.exitTo, triggers: m.triggers, warps: W.warps, npcs: W.npcs.filter((n) => !n.removed), items: W.items.filter((i) => !i.removed), coll: W.coll, elev: W.elev, tiles: W.tiles.map((r) => r.join('')) };
+};
+const sideSelect = (value: string, onchange: (v: string) => void) => h('select', { class: 'ed-input', onchange: (ev) => onchange(ev.target.value) },
+  Object.entries(SIDE_NAME).map(([v, n]) => h('option', { value: v, text: n, selected: v === value })));
+/** ¿Este interior admite correr su puerta? (no los gimnasios, torres, pisos con escalera, etc.: door-variety.ts) */
+const canMoveDoor = (id: string, W: any) => !KEEP.test(id) && !(MAPS[id] as any)?.exitTo && moveMat(id, probeOf(id, W), 'C') !== null;
+const doorSideBox = h('div', {});
+const doorSideSection = h('section', { hidden: true }, h('h2', { text: 'Puerta del edificio' }), doorSideBox);
+function renderDoorSide() {
+  const id = S.id;
+  const show = !!(MAPS[id] as any)?.indoor && canMoveDoor(id, S.W);
+  doorSideSection.hidden = !show;
+  if (!show) return;
+  const mat = S.W.tiles.length - 1;
+  const x = S.W.tiles[mat].findIndex((c) => c === 'm');
+  doorSideBox.replaceChildren(
+    h('label', { class: 'me-field' }, 'Lado de la puerta (adentro y en la fachada)', sideSelect(S.W.doorSide ?? 'auto', (v) => setIndoorSide(v))),
+    h('p', { class: 'ed-hint', text: `Ahora el felpudo de salida está ${x >= 0 ? { L: 'a la izquierda', C: 'en el centro', R: 'a la derecha' }[sideOfMat(x, S.W.tiles[0].length)] : 'en otro lugar'}. Al cambiarlo, la puerta de afuera se corre al mismo lado cuando el juego carga.` }));
+}
+function setIndoorSide(v: string) {
+  const want: Side = v === 'auto' ? autoSide(S.id) : (v as Side);
+  const probe = probeOf(S.id, S.W);
+  const got = moveMat(S.id, probe, want);
+  if (got === null) { status('La puerta no se puede mover ahí: no hay lugar libre o taparía el camino.', 'warn'); renderDoorSide(); return; }
+  edit(() => { S.W.tiles = probe.tiles.map((r) => [...r]); S.W.doorSide = v === 'auto' ? undefined : v; });
+  status(got === want ? `Puerta ${SIDE_NAME[got].toLowerCase()}.` : `Quedó ${SIDE_NAME[got].toLowerCase()} porque ${SIDE_NAME[want].toLowerCase()} no tiene lugar libre.`, got === want ? '' : 'warn');
+}
+/** Desde una puerta de la fachada: corre la puerta de afuera y deja elegido el lado en el edificio al que lleva. */
+function setBuildingSide(door: any, v: string) {
+  const id = door.to;
+  const want: Side = v === 'auto' ? autoSide(id) : (v as Side);
+  const Wi = working(id);
+  const inner = probeOf(id, Wi);
+  const got = moveMat(id, inner, want);
+  if (got === null) { status('Ese edificio no admite cambiar la puerta de lugar.', 'warn'); renderInspector(); return; }
+  const outer = probeOf(S.id, S.W);
+  const before = outer.tiles[door.y];
+  moveFacadeDoor(outer, door.x, door.y, got);
+  const nx = [...outer.tiles[door.y]].findIndex((c, x) => c === 'D' && before[x] !== 'D');
+  edit(() => { S.W.tiles = outer.tiles.map((r) => [...r]); if (nx >= 0) door.x = nx; });
+  Wi.tiles = inner.tiles.map((r) => [...r]);
+  Wi.doorSide = v === 'auto' ? undefined : v;
+  const p = diff(id, Wi);
+  if (JSON.stringify(p) === JSON.stringify(base[id] ?? null)) delete drafts[id]; else drafts[id] = p;
+  persist(); syncPending(); renderMapList();
+  status(`Puerta ${SIDE_NAME[got].toLowerCase()} en ${nameOf(id)}${nx < 0 ? ' (la fachada no tiene lugar para correrla: solo cambió adentro)' : ''}.`, nx < 0 ? 'warn' : '');
+}
+
 const right = h('aside', { class: 'me-right' },
+  h('section', {}, h('h2', { text: 'Probar en el juego' }), probeBox),
   h('section', {}, h('h2', { text: 'Capa' }), layerBar, layerHint),
   h('section', {}, h('h2', { text: 'Piezas' }), h('a', { class: 'ed-btn ed-mini is-primary', href: 'editor.html#nueva-pieza', target: '_blank', rel: 'noopener', title: 'Abre el editor de sprites para crear y dibujar una pieza nueva; después de guardarla aparece acá', text: '＋ Nueva pieza' }), current, recentEl, tileSearch, palette),
   h('section', {}, h('h2', { text: 'Zona y portapapeles' }), areaBox),
   h('section', {}, h('h2', { text: 'Seleccionado' }), inspector),
   h('section', {}, h('h2', { text: 'Conexiones' }), linksEl),
+  doorSideSection,
   h('section', {}, h('h2', { text: 'Clima de la zona' }), weatherSel,
     h('p', { class: 'ed-hint', text: 'Aleatorio: despejado, lluvia, tormenta o niebla según el momento. En interiores no se nota.' })),
   h('section', {}, h('h2', { text: 'Fondo base del mapa' }), groundSel,
@@ -337,7 +435,7 @@ function renderMapList() {
     if (!shown.length) return [];
     return [h('li', { class: 'me-group', text: title }), ...shown.map((id) => h('li', {
       class: `me-map ${id === S.id ? 'is-active' : ''}`, onclick: () => openMap(id), title: id,
-    }, h('span', { text: nameOf(id) }), h('small', { text: id }), patchOf(id) ? h('i', { class: `me-dot ${id in drafts ? 'is-draft' : ''}`, title: id in drafts ? 'Cambios sin guardar' : 'Editado' }) : null))];
+    }, h('span', { text: nameOf(id) }), h('small', { text: id }), patchOf(id) ? h('i', { class: `me-dot ${id in drafts ? 'is-draft' : ''}`, title: id in drafts ? 'Cambios sin guardar' : 'Editado' }) : null, BAD.has(id) ? h('i', { class: 'me-dot is-bad', title: `${BAD.get(id)} problema${BAD.get(id) === 1 ? '' : 's'}: abrí el mapa para verlos` }) : null))];
   };
   mapList.replaceChildren(...group('Exteriores (en orden de la historia)', storyOrder().outdoor), ...group('Interiores (por ciudad, en orden de la historia)', storyOrder().indoor));
 }
@@ -451,6 +549,10 @@ function renderInspector() {
     } else {
       const to = mapSelect(r.to, (v) => edit(() => { r.to = v; if (sel.type === 'warp') { r.tx = Math.min(r.tx, MAPS[v].tiles[0].length - 1); r.ty = Math.min(r.ty, MAPS[v].tiles.length - 1); } }));
       rows.push(h('label', { class: 'me-field' }, sel.type === 'door' ? 'Lleva a' : 'Lleva a (otro piso o mapa)', to));
+      if (sel.type === 'door' && isOutdoor(S.id) && INTERIOR[r.to] && !KEEP.test(r.to) && canMoveDoor(r.to, working(r.to))) {
+        rows.push(h('label', { class: 'me-field' }, 'Lado de la puerta (afuera y adentro)', sideSelect(patchOf(r.to)?.doorSide ?? 'auto', (v) => setBuildingSide(r, v))));
+        rows.push(h('p', { class: 'ed-hint', text: 'Corre la puerta dentro de su fachada y el felpudo de la sala al mismo lado. Deshacer solo deshace la fachada: el cambio adentro se vuelve a elegir en ese mapa.' }));
+      }
       if (sel.type === 'door' && (r.req || r.deny)) rows.push(h('p', { class: 'ed-hint', text: `Esta puerta está cerrada por la historia${r.req ? ` (hasta: ${r.req})` : ''}: esa condición se conserva.` }));
       if (sel.type === 'warp') {
         const num = (k, max) => h('input', { class: 'ed-input', type: 'number', min: '0', max: String(max), value: String(r[k]), style: { width: '100%' }, onchange: (ev) => edit(() => { r[k] = Math.max(0, Math.min(max, Math.floor(+ev.target.value || 0))); }) });
@@ -620,7 +722,7 @@ function draw() {
 }
 
 // ---------------------------------------------------------------- editing
-const snap = () => JSON.stringify({ tiles: S.W.tiles, top: S.W.top, coll: S.W.coll, elev: S.W.elev, npcs: S.W.npcs, items: S.W.items, weather: S.W.weather, ground: S.W.ground, shift: S.W.shift, doors: S.W.doors, signs: S.W.signs, warps: S.W.warps });
+const snap = () => JSON.stringify({ tiles: S.W.tiles, top: S.W.top, coll: S.W.coll, elev: S.W.elev, npcs: S.W.npcs, items: S.W.items, weather: S.W.weather, ground: S.W.ground, doorSide: S.W.doorSide, shift: S.W.shift, doors: S.W.doors, signs: S.W.signs, warps: S.W.warps });
 function pushUndo() {
   S.undo.push(snap());
   if (S.undo.length > MAX_UNDO) S.undo.shift();
@@ -668,6 +770,8 @@ function changed() {
   syncReplaceFrom();
   renderArea();
   renderLinks();
+  renderDoorSide();
+  liveReview();
   undoBtn.disabled = !S.undo.length;
   redoBtn.disabled = !S.redo.length;
 }
@@ -946,6 +1050,7 @@ function setZoom(z, anchor?: { clientX: number; clientY: number }) {
 
 const HELP: [string, string][] = [
   ['B / L / R / G / M / I / V', 'Pincel, Línea, Rectángulo, Rellenar, Selección, Cuentagotas, Mover'],
+  ['T', 'Probar este mapa en el juego, con tus cambios sin guardar'],
   ['K', 'Cambiar de capa: Suelo, Encima, Colisión'],
   ['[ y ]', 'Achicar o agrandar el pincel'],
   ['J', 'Pincel inteligente: completa huecos y esquinas del agua, árboles, pastizal, camino y arena'],
@@ -1064,6 +1169,8 @@ canvas.addEventListener('pointermove', (ev) => {
     const shape = S.shape ? ` · ${rectBetween(S.shape.from, S.shape.to).w}×${rectBetween(S.shape.from, S.shape.to).h}` : '';
     hoverEl.textContent = `Casilla ${c.x},${c.y} · ${TILE_INFO[ch]?.name ?? ch} "${ch}"${solidCell(S.W, c.x, c.y) ? ' (no se pisa)' : ''}${S.W.top[c.y][c.x] !== ' ' ? ` · encima: ${TILE_INFO[S.W.top[c.y][c.x]]?.name ?? S.W.top[c.y][c.x]}` : ''}${S.W.coll[c.y][c.x] !== ' ' ? ` · colisión: ${S.W.coll[c.y][c.x] === 'x' ? 'bloqueado' : 'pasable'}` : ''}${elevAt(S.W, c.x, c.y) ? ` · altura ${elevAt(S.W, c.x, c.y)}${cliffAt(S.W, S.W.tiles, c.x, c.y) ? ' (acantilado)' : ''}` : ''}${door ? ` · lleva a ${nameOf(door)} (doble clic)` : ''}${e ? ` · ${e.type === 'npc' ? (e.ref.name ?? KIND_NAME[e.ref.kind]) : ITEMS[e.ref.item]?.name}` : ''}${shape}`;
   }
+  const pr = c && S.problems.find((q) => q.x === c.x && q.y === c.y);
+  if (pr) hoverEl.textContent += ` · ⚠ ${pr.msg}`;
   if (S.shape) { S.shape.to = cellClamped(ev); S.shape.border = ev.shiftKey; }
   if (S.painting && c && S.tool === 'paint') {
     const from = S.lastPaint ?? c;
@@ -1154,6 +1261,7 @@ addEventListener('keydown', (ev) => {
   const tool = { b: 'paint', l: 'line', r: 'rect', g: 'fill', m: 'select', i: 'pick', v: 'move' }[k];
   if (tool) setTool(tool);
   else if (k === 'k') { const ids = LAYERS.map(([id]) => id); setLayer(ids[(ids.indexOf(S.layer) + 1) % ids.length]); }
+  else if (k === 't' && !ev.ctrlKey && !ev.metaKey) probar();
   else if (k === 'h') { S.grid = !S.grid; gridChk.checked = S.grid; draw(); }
   else if (k === 'p') { S.showSolid = !S.showSolid; solidChk.checked = S.showSolid; draw(); }
   else if (k === 'j') { S.smart = !S.smart; smartChk.checked = S.smart; status(S.smart ? 'Pincel inteligente prendido.' : 'Pincel inteligente apagado.'); }
@@ -1241,6 +1349,30 @@ function reviewAll() {
     : h('p', { class: 'me-ok', text: `Los ${edited().length} mapas editados están en orden.` }));
 }
 
+/** Revisión en vivo: tras cada cambio, mapas editados (y los que llevan a ellos) con problemas; marca en la lista y en la cabecera. */
+const BAD = new Map<string, number>();
+let liveTimer: any = 0;
+function liveNow() {
+  clearTimeout(liveTimer);
+  const ids = new Set(edited());
+  for (const [mid, mm] of Object.entries(MAPS) as [string, any][]) {
+    if (ids.has(mid)) continue;
+    const goes = [...(mm.doors ?? []).map((d) => (typeof d === 'string' ? d : d?.to)), ...(mm.warps ?? []).map((w) => w.to)];
+    if (goes.some((to) => ids.has(to))) ids.add(mid);
+  }
+  BAD.clear();
+  for (const id of ids) {
+    if (!MAPS[id]) continue;
+    const n = (id === S.id ? S.problems : problemsOf(id, working(id))).length;
+    if (n) BAD.set(id, n);
+  }
+  const total = [...BAD.values()].reduce((a, b) => a + b, 0);
+  badge.textContent = BAD.size ? `⚠ ${total} problema${total === 1 ? '' : 's'} en ${BAD.size} mapa${BAD.size === 1 ? '' : 's'}` : '✔ Revisión en orden';
+  badge.classList.toggle('is-bad', !!BAD.size);
+  renderMapList();
+}
+function liveReview() { clearTimeout(liveTimer); liveTimer = setTimeout(liveNow, 250); }
+
 // ---------------------------------------------------------------- open a map
 function openMap(id, remember = false) {
   if (S.pasting) stopPaste();
@@ -1267,10 +1399,12 @@ function openMap(id, remember = false) {
   runChecks();
   renderEntities();
   renderInspector();
+  renderDoorSide();
   syncReplaceFrom();
   renderArea();
   renderLinks();
   draw();
+  liveReview();
   stage.scrollTo(0, 0);
   sizeInfo.textContent = `Ahora: ${S.W.tiles[0].length}×${S.W.tiles.length} casillas.`;
   status(`${nameOf(id)}: ${S.W.tiles[0].length}×${S.W.tiles.length} casillas.`);
