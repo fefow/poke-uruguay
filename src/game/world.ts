@@ -1425,15 +1425,22 @@ export function toggleBike() {
   return 'Te subiste a la bicicleta.';
 }
 
+/** The tile in front of the Policlínica door of an outdoor map (its door may be anywhere on the facade). */
+export function poliFront(m) {
+  const k = (m.doors ?? []).findIndex((d) => /^poli_/.test(typeof d === 'string' ? d : d.to));
+  if (k < 0) return null;
+  let n = 0;
+  for (let y = 0; y < m.tiles.length; y++) for (let x = 0; x < m.tiles[y].length; x++) if (m.tiles[y][x] === 'D' && n++ === k) return { x, y: y + 1 };
+  return null;
+}
+
 export function flyPoints() {
   linkWorld();
   const out = [];
   for (const [id, m] of Object.entries(OUTDOOR)) {
     if (!flag(`v_${id}`)) continue;
-    for (let y = 0; y < m.tiles.length; y++) {
-      const x = m.tiles[y].indexOf('IIDII');
-      if (x >= 0) { out.push({ id, name: m.name, x: x + 2, y: y + 1 }); break; }
-    }
+    const f = poliFront(m);
+    if (f) out.push({ id, name: m.name, ...f });
   }
   return out;
 }

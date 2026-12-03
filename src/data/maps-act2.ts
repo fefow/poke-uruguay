@@ -508,39 +508,19 @@ const JEFE = (() => {
 })();
 
 
-// dungeon floors (shared 12-wide plans)
-const FLOOR_UP = [
-  'xxxxXxxxxXxx',
-  'iiiiiiiiiPAA',
-  'iNiiiiiiiiAi',
-  'iiiTTiiPiiii',
-  'iiiiiiiiiiii',
-  'iPiiiiiiiiNi',
-  'iiiTTiiiiiii',
-  'iiiiiiiiiiii',
-  'iiiiimmiiiii',
-];
-const FLOOR_MID = [
-  'xxxxXxxxxXxx',
-  'AAiiiiiiiiAA',
-  'AiiNiiiiPiiA',
-  'iiiiTTiiiiii',
-  'iPiiiiiiiiPi',
-  'iiiiiTTiiiii',
-  'iNiiiiiiiiNi',
-  'iiiiiiiiiiii',
-  'iiiiimmiiiii',
-];
-const FLOOR_TOP = [
-  'xxxxXxxxxXxx',
-  'iiiiiiiiiiii',
-  'iPPiiiiiiPPi',
-  'iiiiiiiiiiii',
-  'iiiiAAAAiiii',
-  'iiiiAAAAiiii',
-  'iiiiiiiiiiii',
-  'iiiiimmiiiii',
-];
+// Pisos de los edificios de varias plantas. Cada edificio tiene su propio recorrido: la escalera que sube ('Ӻ', en la
+// pared del fondo) y el felpudo por el que se entra o se baja cambian de lugar de un piso a otro y de un edificio a otro,
+// y al subir se aparece junto a la bajada del piso de arriba (no siempre arriba a la derecha y abajo al centro).
+// Observatorio del Cerro (Piriápolis): se entra por la derecha, la escalera sube por el medio; arriba sube por la izquierda.
+const OBS_1 = ['xxXxxӺxxxXxx', 'iiiiiAiiiPPi', 'iNiiiAiiiiiN', 'iiiTTiiiPiii', 'iiiiiiiiiiii', 'iPiiiiiiiiNi', 'iiiTTiiiiiii', 'iiiiiiiiiiii', 'iiiiiiiimmii'];
+const OBS_2 = ['xӺxxXxxxxXxx', 'iAiiiiiiPPii', 'iAiNiiiiiiiN', 'iiiiTTiiiiii', 'iPiiiiiiiiPi', 'iiiiiiTTiiii', 'NiiiiiiiiiiN', 'iiiiiiiiiiii', 'iiiiimmiiiii'];
+const OBS_3 = ['xxxxXxxxxXxx', 'iiiiiiiiiiii', 'iPPiiiiiiPPi', 'iiiiiiiiiiii', 'iiiiAAAAiiii', 'iiiiAAAAiiii', 'iiiiiiiiiiNi', 'immiiiiiiiii'];
+// Torre de las Ánimas (Melo): se entra por la izquierda y la escalera está a la derecha del medio; arriba, a la izquierda.
+const ANIMA_1 = ['xxXxxxxӺxXxx', 'iPiiiiiAiiii', 'iNiiiiiAiiiN', 'iiiTTiiiiPii', 'iiiiiiiiiiii', 'iiiiiiiiiiNi', 'iiiTTiiiiiii', 'iiiiiiiiiiii', 'immiiiiiiiii'];
+const ANIMA_2 = ['xxxӺXxxxxXxx', 'PPiAiiiiiiPP', 'iiiAiNiiiiii', 'iiiiiiTTiiii', 'iPiiiiiiiiPi', 'iiiiiiiiiiii', 'iNiiTTiiiiNi', 'iiiiiiiiiiii', 'iiiiiiimmiii'];
+const ANIMA_3 = ['xxxxXxxxxXxx', 'iiiiiiiiiiii', 'iPPiiiiiiPPi', 'iiiiiiiiiiii', 'iiiiAAAAiiii', 'iiiiAAAAiiii', 'NiiiiiiiiiiN', 'iiimmiiiiiii'];
+// Edificio tomado por el PP (una sola planta): el capataz espera en el medio; la puerta la ubica door-variety.ts.
+const EVENT_ROOM = ['xxxxXxxxxXxx', 'iiiiiiiiiPii', 'iNiiiiiiiiiN', 'iiiTTiiPiiii', 'iiiiiiiiiiii', 'iPiiiiiiiiNi', 'iiiTTiiiiiii', 'iiiiiiiiiiii', 'iiiiimmiiiii'];
 
 /**
  * A building taken over by the Equipo PP (see EVENTS in story.js): the recruits (gate trainers) vanish when
@@ -551,7 +531,7 @@ const eventRoom = (ev, name, prefix, levels, ownerLook) => {
   const done = (f) => ids.every((id) => f[`tr_${id}`]);
   const talk = [['No se puede pasar.', 'Qué mala suerte.', 'Hay más adentro.'], ['Este lugar es nuestro.', 'Perdí.', 'El capataz está al fondo.'], ['Dejá de meterte.', 'No lo esperaba.', 'Seguí, que el capataz te espera.']];
   const spots = [{ x: 2, y: 4, dir: 'right' }, { x: 8, y: 6, dir: 'left' }, { x: 9, y: 3, dir: 'down' }];
-  return room(FLOOR_UP, {
+  return room(EVENT_ROOM, {
     name, music: 'cave',
     npcs: [
       ...ids.map((id, i) => grunt(spots[i], id, levels[i], ...(talk[i] as [any, any, any]), { dir: spots[i].dir, sight: 4, gate: true })),
@@ -628,9 +608,9 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
   // Mi Zoo: boletería → safari.ts (SAFARI_GATE_MAP)
 
   // --- Observatorio del Cerro (Piriápolis): old Proyecto Pampero lab, three floors; Almada guards the logbook
-  obs_1: room(FLOOR_UP, {
+  obs_1: room(OBS_1, {
     name: 'Observatorio del Cerro: planta baja', music: 'cave',
-    warps: [{ x: 11, y: 1, to: 'obs_2', tx: 5, ty: 7 }],
+    warps: [{ x: 5, y: 0, to: 'obs_2', tx: 5, ty: 7 }],
     npcs: [
       tr({ x: 2, y: 4 }, 'grunt', 'ob_a', 'Recluta Neblina', 'Equipo PP', ['siniestro', 'veneno'], [33, 34], ['Este lugar lleva años cerrado. Nadie debería estar acá.', 'No se vio nada.', 'Los pasillos se vuelven fríos más arriba.'], { dir: 'right', sight: 4 }),
       tr({ x: 8, y: 6 }, 'oldman', 'ob_b', 'Sereno Facundo', 'Sereno', ['psiquico', 'siniestro'], [34, 35], ['Dicen que las luces del cerro se prenden solas de noche.', 'No me asusta perder, me asustan las luces.', 'Arriba están los instrumentos viejos.'], { dir: 'left', sight: 4 }),
@@ -638,19 +618,19 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
     ],
     items: [{ x: 1, y: 7, item: 'mate_dulce', id: 'ob_item1' }],
   }),
-  obs_2: room(FLOOR_MID, {
+  obs_2: room(OBS_2, {
     name: 'Observatorio del Cerro: sala de instrumentos', music: 'cave',
-    exitTo: { map: 'obs_1', x: 11, y: 2 },
-    warps: [{ x: 0, y: 1, to: 'obs_3', tx: 5, ty: 6 }, { x: 11, y: 1, to: 'obs_3', tx: 5, ty: 6 }],
+    exitTo: { map: 'obs_1', x: 5, y: 1 },
+    warps: [{ x: 1, y: 0, to: 'obs_3', tx: 1, ty: 6 }],
     npcs: [
       tr({ x: 3, y: 5 }, 'clerk', 'ob_c', 'Técnica Moreira', 'Técnica PP', ['psiquico', 'veneno'], [35, 36], ['Estos instrumentos midieron el viento del Río de la Plata durante décadas.', 'Se desajustó todo.', 'Los registros originales están arriba.'], { dir: 'right', sight: 4 }),
       tr({ x: 8, y: 3 }, 'grunt', 'ob_d', 'Recluta Bruma Baja', 'Equipo PP', ['siniestro', 'psiquico'], [35, 36], ['Esto fue un laboratorio serio, antes de que lo usáramos nosotros.', 'Ahora sí me asusté.', 'El que manda acá arriba es Almada.'], { dir: 'down', sight: 3 }),
       npc(9, 5, 'biologo', ['Una placa dice: "Proyecto Pampero, estudio del clima rioplatense. Dir. Tabárez y Dr. Díaz".', 'Había dos nombres. Alguien raspó uno de los dos.'], { dir: 'left' }),
     ],
   }),
-  obs_3: room(FLOOR_TOP, {
+  obs_3: room(OBS_3, {
     name: 'Observatorio del Cerro: cúpula', music: 'cave',
-    exitTo: { map: 'obs_2', x: 11, y: 2 },
+    exitTo: { map: 'obs_2', x: 1, y: 1 },
     npcs: [
       { x: 5, y: 2, look: 'biologo', dir: 'down', id: 'almada', cond: (f) => !f.obs_clear, script: 'almada' },
       { x: 6, y: 2, look: 'calima', dir: 'down', id: 'calima_obs', cond: (f) => !f.obs_clear, script: 'almada' },
@@ -658,29 +638,29 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
   }),
 
   // --- Torre de las Ánimas (Melo): the old watchtower of the Cabildo, three floors of Siniestro trainers; the Ánima of the Sereno rests at the top
-  anima_1: room(FLOOR_UP, {
+  anima_1: room(ANIMA_1, {
     name: 'Torre de las Ánimas: planta baja', music: 'cave',
-    warps: [{ x: 11, y: 1, to: 'anima_2', tx: 5, ty: 7 }],
+    warps: [{ x: 7, y: 0, to: 'anima_2', tx: 7, ty: 7 }],
     npcs: [
       tr({ x: 2, y: 4 }, 'oldman', 'an_a', 'Sereno Ramiro', 'Sereno', ['siniestro'], [26, 27], ['Hace cuarenta años que cuido esta torre de noche.', 'Hasta el cuidador pierde alguna vez.', 'Arriba las luces se mueven solas.'], { dir: 'right', sight: 4 }),
       tr({ x: 8, y: 6 }, 'girl', 'an_b', 'Lorena', 'Curiosa', ['siniestro', 'veneno'], [26, 27], ['Subí a ver las luces y me quedé.', 'Qué susto.', 'El piso de arriba es más frío.'], { dir: 'left', sight: 4 }),
       npc(6, 2, 'boy', ['La torre era el vigía del Cabildo. De noche se ven luces en las ventanas.', 'Dicen que son las ánimas del pueblo: las Luces Malas de Cerro Largo.'], { dir: 'down' }),
     ],
-    items: [{ x: 1, y: 7, item: 'mate_dulce', id: 'an_item1' }],
+    items: [{ x: 10, y: 7, item: 'mate_dulce', id: 'an_item1' }],
   }),
-  anima_2: room(FLOOR_MID, {
+  anima_2: room(ANIMA_2, {
     name: 'Torre de las Ánimas: sala del vigía', music: 'cave',
-    exitTo: { map: 'anima_1', x: 11, y: 2 },
-    warps: [{ x: 0, y: 1, to: 'anima_3', tx: 5, ty: 6 }, { x: 11, y: 1, to: 'anima_3', tx: 5, ty: 6 }],
+    exitTo: { map: 'anima_1', x: 7, y: 1 },
+    warps: [{ x: 3, y: 0, to: 'anima_3', tx: 3, ty: 6 }],
     npcs: [
       tr({ x: 3, y: 5 }, 'clerk', 'an_c', 'Escribano Olivera', 'Archivista', ['siniestro', 'psiquico'], [27, 28], ['Acá guardaban las actas del Cabildo.', 'Se borró la tinta.', 'Más arriba hay algo que no es del pueblo.'], { dir: 'right', sight: 4 }),
       grunt({ x: 8, y: 3 }, 'an_g1', [27, 28], 'Esta torre nos sirve para esconder una pieza de la máquina de niebla.', 'Nadie me avisó que subía alguien.', 'El Ánima no nos deja subir. Pero vos vas a intentar, ¿no?', { dir: 'down', sight: 3 }),
       npc(9, 5, 'oldman', ['Cuando era chico, mi abuelo subía a prender el farol del vigía.', 'Una noche el farol no se prendió. Desde entonces las luces andan por su cuenta.'], { dir: 'left' }),
     ],
   }),
-  anima_3: room(FLOOR_TOP, {
+  anima_3: room(ANIMA_3, {
     name: 'Torre de las Ánimas: cúpula', music: 'cave',
-    exitTo: { map: 'anima_2', x: 11, y: 2 },
+    exitTo: { map: 'anima_2', x: 3, y: 1 },
     npcs: [{ x: 5, y: 2, look: 'anima', dir: 'down', id: 'anima', cond: (f) => !f.anima_clear, script: 'anima' }],
   }),
 
@@ -688,9 +668,9 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
 
   // --- Torre del puerto (Montevideo): sede final del Equipo PP, diseñada a medida (16x10 y cúpula de la Máquina Pampero).
   sede_1: room([
-    'xxxxXxxxxxxXxxxx',
-    'iPiiiiiiiiiPPPAA',
-    'iNiiTTTTiiiiiiAi',
+    'xxӺxXxxxxxxXxxxx',
+    'iiAiiiiiiiiPPPiP',
+    'iNAiiiiiTTTTiiNi',
     'iiiiiiiiiiiiiiii',
     'iiPPiiAAAAiiPPii',
     'iiiiiiAAAAiiiiii',
@@ -700,32 +680,32 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
     'xxxxxxxmmxxxxxxx',
   ], {
     name: 'Torre del puerto: planta baja', music: 'cave',
-    warps: [{ x: 15, y: 1, to: 'sede_2', tx: 7, ty: 8 }],
+    warps: [{ x: 2, y: 0, to: 'sede_2', tx: 2, ty: 8 }],
     triggers: [{ x: 0, y: 1, w: 16, h: 1, script: 'sede_f1', cond: (f) => !f.ev_sede_1 }],
     npcs: [
       grunt({ x: 3, y: 5 }, 'sd_g1', [SEDE_LV - 4, SEDE_LV - 3], 'La torre es nuestra. Sofía nos cortó la red de UTE, pero los generadores aguantan.', 'Qué mala suerte.', 'Arriba trabajan con la última carga de combustible.', { dir: 'right', sight: 4 }),
       grunt({ x: 12, y: 5 }, 'sd_g2', [SEDE_LV - 4, SEDE_LV - 2], 'Mariela trabó los camiones en Rivera y Candelaria nos cerró la refinería. Igual no nos frenan.', 'Estoy acabado.', 'Bruma te espera en la escalera.', { dir: 'left', sight: 4 }),
       grunt({ x: 7, y: 3 }, 'sd_g3', [SEDE_LV - 3, SEDE_LV - 2], 'Esta es la última planta baja que vas a pisar.', 'Pasá, pasá.', 'Cada piso tiene a uno de los jefes.', { dir: 'down', sight: 3 }),
-      { x: 13, y: 2, look: 'bruma', dir: 'down', id: 'sede_bruma', cond: (f) => !f.ev_sede_1, script: 'sede_f1' },
+      { x: 4, y: 2, look: 'bruma', dir: 'left', id: 'sede_bruma', cond: (f) => !f.ev_sede_1, script: 'sede_f1' },
       npc(2, 8, 'biologo', ['La torre del puerto era un faro del siglo pasado.', 'Los de gris la tomaron hace meses y subieron la Máquina Pampero a la cúpula.'], { dir: 'right' }),
     ],
     items: [{ x: 1, y: 8, item: 'ultraesfera', id: 'sd_item1' }],
   }),
   sede_2: room([
-    'xxxxXxxxxxxXxxxx',
-    'AAiPPPiiiiPPPiAA',
-    'iAiiiiiiiiiiiiAi',
+    'xxxxXxxxӺxxXxxxx',
+    'AAiPPPiiAiPPPiAA',
+    'iAiiiiiiAiiiiiAi',
     'iiiPPiAAAAiPPiii',
     'iiiiiiAAAAiiiiii',
     'iPiiTTAAAAiiTTPi',
     'iiiiiiAAAAiiiiii',
     'iNiiiiAAAAiiiiNi',
     'iiiiiiAAAAiiiiii',
-    'xxxxxxxmmxxxxxxx',
+    'xxmmxxxxxxxxxxxx',
   ], {
     name: 'Torre del puerto: sala de máquinas', music: 'cave',
-    exitTo: { map: 'sede_1', x: 14, y: 2 },
-    warps: [{ x: 0, y: 1, to: 'sede_3', tx: 7, ty: 8 }, { x: 15, y: 1, to: 'sede_3', tx: 7, ty: 8 }],
+    exitTo: { map: 'sede_1', x: 2, y: 1 },
+    warps: [{ x: 8, y: 0, to: 'sede_3', tx: 8, ty: 8 }],
     triggers: [{ x: 0, y: 1, w: 16, h: 1, script: 'sede_f2', cond: (f) => !f.ev_sede_2 }],
     npcs: [
       grunt({ x: 3, y: 6 }, 'sd_g4', [SEDE_LV - 3, SEDE_LV - 2], 'Las máquinas de niebla se prenden desde acá, con lo que quedó de combustible de Durazno.', 'No era tan difícil.', 'Brumario y Garúa guardan la escalera.', { dir: 'right', sight: 4 }),
@@ -749,7 +729,7 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
     'xxxxxxxmmxxxxxxx',
   ], {
     name: 'Torre del puerto: cúpula', music: 'cave',
-    exitTo: { map: 'sede_2', x: 14, y: 2 },
+    exitTo: { map: 'sede_2', x: 8, y: 1 },
     triggers: [{ x: 0, y: 4, w: 16, h: 1, script: 'calima', cond: (f) => !f.anglo_clear }],
     npcs: [
       { x: 7, y: 2, look: 'calima', dir: 'down', id: 'calima', cond: (f) => !f.anglo_clear, script: 'calima' },
