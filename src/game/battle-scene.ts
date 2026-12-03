@@ -129,7 +129,9 @@ function drawBattle(g, t) {
   else drawBattleBackdrop(g, t, s1, s2, g1, g2);
   const sx = A.shakeScreen ? Math.round(Math.sin(t / 18) * A.shakeScreen) : 0;
   const sy = A.shakeScreen ? Math.round(Math.cos(t / 14) * A.shakeScreen * 0.65) : 0;
-  if (hud?.layer) hud.layer.style.transform = sx || sy ? `translate(${sx}px, ${sy}px)` : '';
+  // Always a translate (never back to none): switching the transform on and off made phones rebuild the panel layer,
+  // and some left half of it unpainted (panels cut off or gone after several switches).
+  if (hud?.layer) { const tr = `translate3d(${sx}px, ${sy}px, 0)`; if (hud.layer.style.transform !== tr) hud.layer.style.transform = tr; }
   g.save();
   g.translate(sx, sy);
   // platforms (in 3D they are part of the scene)
@@ -394,6 +396,8 @@ function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
   const st = el.querySelector('.bhud-status');
   st.textContent = c.status ? STATUS_SHORT[c.status] : '';
   st.dataset.status = c.status ?? '';
+  el.dataset.uid = String(c.uid);
+  el.dataset.hp = String(hp);
   const ratio = hp / maxHp(c);
   const fill = el.querySelector('.hpbar-fill');
   fill.classList.toggle('no-anim', instant);
@@ -416,6 +420,20 @@ function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
   if (which === 'foe' && engine && !engine.wild) setBalls(engine.foes, true);
   const caught = el.querySelector('.bhud-caught');
   if (caught) caught.hidden = !(engine?.wild && state().dex.caught.includes(c.species));
+}
+
+/** Makes the browser paint the panels again from scratch (phones could keep a half-painted copy after switches). */
+function repaintHud() {
+  if (!hud?.layer) return;
+  hud.layer.classList.add('is-repaint');
+  void hud.layer.offsetWidth;
+  requestAnimationFrame(() => hud?.layer.classList.remove('is-repaint'));
+}
+
+/** HP the panel shows right now for this creature (falls back to its real HP when the panel shows another one). */
+function shownHp(which, c) {
+  const el = hud?.[which];
+  return el && el.dataset.uid === String(c.uid) && el.dataset.hp !== undefined ? Number(el.dataset.hp) : c.hp;
 }
 
 function setBalls(party, show) {
@@ -726,7 +744,10 @@ let lastAction = 0;
 async function chooseAction() {
   const c = engine.p.c;
   // Whatever happened before (switches, send-outs, queued animations), the prompt always shows the real HP of both sides.
-  if (!hud.ply.hidden || !hud.foe.hidden) { setHud('ply', engine.p.c, { instant: true }); setHud('foe', engine.f.c, { instant: true }); }
+  // Both creatures are always out at this point, so both panels show (a switch or faint must never leave one hidden).
+  setHud('ply', engine.p.c, { instant: true });
+  setHud('foe', engine.f.c, { instant: true });
+  repaintHud();
   await say(`¿Qué va a hacer ${displayName(c)}?`, { battle: true, keep: true });
   let untip = null;
   if (tuto.on && !tuto.menu) {
@@ -900,8 +921,9 @@ async function play(events, leveled) {
         break;
       case 'stat':
         sfx(e.up ? 'stat_up' : 'stat_down');
-        setHud('ply', engine.p.c);
-        setHud('foe', engine.f.c);
+        // Only the stage chips change: the bars keep the HP of this moment, not the end of the turn.
+        setHud('ply', engine.p.c, { hp: e.php ?? shownHp('ply', engine.p.c) });
+        setHud('foe', engine.f.c, { hp: e.fhp ?? shownHp('foe', engine.f.c) });
         A.fx = { kind: 'status', color: e.up ? '#ff8a5a' : '#5a8aff', x: e.side === 0 ? 84 : 236, y: e.side === 0 ? 140 : 70, start: performance.now(), dur: 500 };
         await wait(450);
         A.fx = null;
