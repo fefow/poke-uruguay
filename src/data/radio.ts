@@ -10,6 +10,7 @@
 // Al liberar la radio vuelven el director (que entrega la MT) y los trabajadores; los reclutas ya no están.
 import type { MapDef } from '../types.ts';
 import { room } from './map-kit.ts';
+import { mirrorRoom } from './mirror.ts';
 import { tr, grunt } from './maps-act2.ts';
 import { applyPuzzle, type Puzzle } from './gym-puzzles.ts';
 
@@ -23,7 +24,7 @@ const npc = (x: number, y: number, look: string, name: string, text: string[], d
 const G = (id: string, x: number, y: number, dir: string, lv: [number, number], intro: string, lose: string, after: string, sight = 4, extra: any = {}) =>
   ({ ...grunt({ x, y, dir }, id, lv, intro, lose, after, { dir, sight, gate: true, cond: PP }), ...extra });
 
-/** Planta baja: recepción (izquierda) y discoteca (derecha), unidas por una abertura en el tabique. */
+/** Planta baja: recepción (izquierda en el plano; el juego la espeja) y discoteca, unidas por una abertura en el tabique. */
 const BAJA = (() => {
   const g = grid(22, 12);
   fill(g, 1, 1, 20, 10, 'Y');
@@ -110,7 +111,8 @@ const DIRECCION = (() => {
 const LV: [number, number][] = [[45, 46], [45, 46], [45, 46], [46, 46], [46, 47], [46, 47], [46, 47], [47, 47]];
 
 export const RADIO: Record<string, MapDef> = {
-  radio_sal: room(BAJA, {
+  // la planta baja se espeja: la recepción queda a la derecha y la escalera arriba a la izquierda
+  radio_sal: mirrorRoom(room(BAJA, {
     name: 'Radio de Salto: recepción y discoteca', music: 'cave', theme: 'radio',
     warps: [{ x: 20, y: 0, to: 'radio_sal2', tx: 2, ty: 12 }],
     npcs: [
@@ -123,10 +125,10 @@ export const RADIO: Record<string, MapDef> = {
       npc(8, 9, 'oldman', 'Oyente', ['Hoy por fin pasaron mi tema. Y el pronóstico dijo sol. Como afuera.'], 'left'),
     ],
     items: [{ x: 20, y: 8, item: 'mate_dulce', id: 'rd_it1' }],
-  }),
+  })),
   radio_sal2: room(ESTUDIOS, {
     name: 'Radio de Salto: estudios', music: 'cave', theme: 'radio',
-    exitTo: { map: 'radio_sal', x: 20, y: 1 },
+    exitTo: { map: 'radio_sal', x: 1, y: 1 }, // planta baja espejada: la escalera está arriba a la izquierda
     warps: [{ x: 21, y: 0, to: 'radio_sal3', tx: 19, ty: 10 }],
     puzzle: RADIO_PUZZLE,
     npcs: [

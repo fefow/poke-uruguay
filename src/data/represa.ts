@@ -12,6 +12,7 @@
 // Leyenda de tiles: ver TILE_INFO en gfx/tiles.ts (bloque «Represa de Salto Grande»).
 import { tr, grunt } from './maps-act2.ts';
 import { room } from './map-kit.ts';
+import { mirrorRoom } from './mirror.ts';
 import { wildList, fishList } from './map-gen.ts';
 
 const grid = (w: number, h: number, c: string) => Array.from({ length: h }, () => Array(w).fill(c));
@@ -109,7 +110,10 @@ export const R1_CRANES: Crane[] = [
 ];
 /** Dónde espera cada plataforma al entrar: A y B del otro lado (hay que llamarlas), C y D listas. */
 const R1_START: (0 | 1)[] = [1, 1, 0, 1];
-export const R1_STAIRS = { x: 25, y: 1 };
+// La planta se arma con la escalera a la derecha y después se espeja (ver REPRESA_INTERIOR): la escalera queda arriba a la
+// izquierda, para que no todos los edificios suban por el mismo rincón. R1_STAIRS es dónde queda en el juego.
+const R1_STAIRS_PLAN = { x: 25, y: 1 };
+export const R1_STAIRS = { x: R1_W - 1 - R1_STAIRS_PLAN.x, y: R1_STAIRS_PLAN.y };
 function salaTurbinas() {
   const g = grid(R1_W, R1_H, 'x');
   fill(g, 1, 1, R1_W - 2, R1_H - 2, 'Y');
@@ -126,7 +130,7 @@ function salaTurbinas() {
     c.path.forEach(([x, y], k) => { if (k === 0 || k === c.path.length - 1) g[y][x] = (k === 0 ? 0 : 1) === R1_START[i] ? CRANE_DOCK : CRANE_EMPTY; });
     for (const [x, y] of c.panels) g[y][x] = CRANE_PANEL;
   });
-  g[R1_STAIRS.y][R1_STAIRS.x] = 'Ӻ';
+  g[R1_STAIRS_PLAN.y][R1_STAIRS_PLAN.x] = 'Ӻ';
   g[R1_H - 1][13] = 'm'; g[R1_H - 1][14] = 'm';
   return rows(g);
 }
@@ -147,10 +151,11 @@ function salaControl() {
 
 const LV = (a: number): [number, number] => [a, a + 1];
 export const REPRESA_INTERIOR: Record<string, any> = {
-  represa_1: room(salaTurbinas(), {
+  // espejada: se entra igual por el medio, pero la grúa cruza de derecha a izquierda y la escalera queda a la izquierda
+  represa_1: mirrorRoom(room(salaTurbinas(), {
     name: 'Represa: sala de turbinas', music: 'cave', theme: 'represa',
     exitTo: { map: 'represa_ext', x: EXT_PORTAL.x, y: EXT_PORTAL.y + 1 },
-    warps: [{ x: R1_STAIRS.x, y: R1_STAIRS.y, to: 'represa_2', tx: 2, ty: 10 }],
+    warps: [{ x: R1_STAIRS_PLAN.x, y: R1_STAIRS_PLAN.y, to: 'represa_2', tx: 2, ty: 10 }],
     cranes: R1_CRANES,
     npcs: [
       npc(24, 13, 'obrero', ['Nos encerraron acá abajo cuando entraron. La grúa puente corre por arriba del canal y de los fosos.', 'Con la botonera llamás la plataforma; te parás arriba y la grúa te cruza al otro lado.'], { dir: 'left', name: 'Operario de turno', cond: (f) => !f.represa_clear }),
@@ -161,7 +166,7 @@ export const REPRESA_INTERIOR: Record<string, any> = {
       grunt({ x: 22, y: 2 }, 'rp_g3', LV(46), 'La escalera de la sala de control la cuido yo.', 'Me ganaste.', 'Garúa no perdona a los que pierden.', { dir: 'right', sight: 3 }),
     ],
     items: [{ x: 1, y: 1, item: 'ultraesfera', id: 'rp_item1' }, { x: 19, y: 1, item: 'alfajor_triple', id: 'rp_item2' }],
-  }),
+  }), ['կհ', 'ձղ']),
   represa_2: room(salaControl(), {
     name: 'Represa: sala de control', music: 'cave', theme: 'represa',
     exitTo: { map: 'represa_1', x: R1_STAIRS.x, y: R1_STAIRS.y + 1 },

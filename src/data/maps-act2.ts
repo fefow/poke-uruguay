@@ -490,7 +490,7 @@ const OFICINAS = (() => {
   for (const [x, y] of [[1, 1], [1, 2], [7, 1], [11, 1], [13, 1], [17, 1], [19, 1], [22, 1], [6, 8], [11, 9], [13, 8], [18, 8], [20, 8]]) g[y][x] = 'N';
   for (const [x, y] of [[2, 1], [3, 1], [8, 1], [9, 1], [14, 1], [4, 9], [8, 9], [16, 8], [21, 10]]) g[y][x] = 'ӹ';
   fill(g, 2, 9, 3, 10, 'Y');
-  g[11][2] = 'm'; g[11][3] = 'm'; g[0][21] = 'Ӻ';
+  g[11][2] = 'm'; g[11][3] = 'm'; g[0][16] = 'Ӻ'; // la escalera sale de la tercera oficina, no del rincón
   return g.map((r) => r.join(''));
 })();
 /** Último piso: la sala de máquinas (derecha, donde se llega) y, pasando la puerta, la oficina de la jefa (izquierda). */
@@ -503,7 +503,7 @@ const JEFE = (() => {
   for (const [x, y] of [[13, 3], [15, 3], [19, 3], [21, 3], [13, 8], [14, 8], [21, 8], [22, 8], [16, 7], [18, 6]]) g[y][x] = 'Ӹ';
   for (let x = 3; x <= 7; x++) g[1][x] = 'ӹ';
   for (const [x, y] of [[1, 1], [10, 1], [1, 10], [10, 10]]) g[y][x] = 'N';
-  g[11][20] = 'm'; g[11][21] = 'm';
+  g[11][15] = 'm'; g[11][16] = 'm';
   return g.map((r) => r.join(''));
 })();
 
@@ -770,19 +770,19 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
   anglo_3: room(OFICINAS, {
     name: 'Frigorífico Anglo: oficinas', music: 'cave', theme: 'frigorifico',
     exitTo: { map: 'anglo_2', x: 9, y: 1 },
-    warps: [{ x: 21, y: 0, to: 'anglo_4', tx: 20, ty: 10 }],
+    warps: [{ x: 16, y: 0, to: 'anglo_4', tx: 16, ty: 10 }],
     npcs: [
       grunt({ x: 12, y: 6 }, 'an_g7', [49, 50], 'Las oficinas son del Equipo PP.', 'No puede ser.', 'La jefa está en el último piso.', { dir: 'left', sight: 4 }),
-      grunt({ x: 15, y: 2 }, 'an_g8', [49, 50], 'Un paso más y llamo a seguridad.', 'Llamé tarde.', 'La escalera al último piso está al fondo a la derecha.', { dir: 'down', sight: 3 }),
+      grunt({ x: 15, y: 2 }, 'an_g8', [49, 50], 'Un paso más y llamo a seguridad.', 'Llamé tarde.', 'La escalera al último piso sale de esta misma oficina.', { dir: 'down', sight: 3 }),
       tr({ x: 16, y: 9, dir: 'up' }, 'clerk', 'an_t1', 'Contador Ferrán', 'Contador PP', ['veneno', 'siniestro'], [49, 50], ['Cada planilla de la banda pasa por mi escritorio.', 'Me quedé sin balance.', 'Hay un operario encerrado en la tercera oficina. Ni el PP lo deja salir.'], { sight: 3 }),
-      grunt({ x: 20, y: 2 }, 'an_g9', [50, 50], 'La escalera es solo para personal.', 'Pasá.', 'Arriba están las máquinas de niebla.', { dir: 'down', sight: 1 }),
+      grunt({ x: 20, y: 2 }, 'an_g9', [50, 50], 'Esta oficina es solo para personal.', 'Pasá.', 'Arriba están las máquinas de niebla.', { dir: 'down', sight: 1 }),
       { x: 8, y: 2, look: 'obrero', dir: 'down', script: 'obrero_anglo', cond: (f) => !f.ferry_done },
     ],
     items: [{ x: 21, y: 9, item: 'ultraesfera', id: 'an_item3' }],
   }),
   anglo_4: room(JEFE, {
     name: 'Frigorífico Anglo: sala de máquinas y oficina de la jefa', music: 'cave', theme: 'frigorifico',
-    exitTo: { map: 'anglo_3', x: 21, y: 1 },
+    exitTo: { map: 'anglo_3', x: 16, y: 1 },
     triggers: [{ x: 1, y: 3, w: 8, h: 6, script: 'bruma_anglo', cond: (f) => !f.anglo_pp }],
     npcs: [
       tr({ x: 17, y: 5, dir: 'left' }, 'clerk', 'an_t2', 'Técnico Olmos', 'Técnico PP', ['veneno', 'acero'], [50, 51], ['Estas máquinas están prendidas día y noche.', 'Se me apagó el turno.', 'La niebla de toda Fray Bentos sale de acá. Al fondo está la oficina de la jefa.'], { sight: 3 }),
