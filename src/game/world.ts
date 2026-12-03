@@ -155,7 +155,7 @@ function applyGp() {
 
 let canoeGo = false; // true for the single step that boards the canoe
 let canoeStep: string | null = null; // direction to step onto the water once the question's script is over
-function solidAt(x, y, { ignorePlayer = false, self = null, player = false } = {}) {
+function solidAt(x, y, { ignorePlayer = false, self = null, player = false, walls = false } = {}) {
   const ch = tileAt(x, y);
   if (ch == null) return true;
   // With the canoe, the player can sail on water.
@@ -164,7 +164,8 @@ function solidAt(x, y, { ignorePlayer = false, self = null, player = false } = {
   const layer = collAt(W_.map, x, y); // the map's collision layer, when it says something, wins over the tile
   if (layer === true) return true;
   if (layer === null && TILE_INFO[ch]?.solid && !(player && ch === '~' && afloat && hasItem('canoa') && flag(badgeOf('rivera')))) return true;
-  if (W_.npcs.some((n) => n !== self && n.visible && n.x === x && n.y === y)) return true;
+  // walls: only the people placed to close a way (gates, blockers) count; the rest may move or leave
+  if (W_.npcs.some((n) => n !== self && n.visible && n.x === x && n.y === y && (!walls || n.def.gate || n.def.blocker))) return true;
   if (self && W_.map.stairs?.some((c) => c.x === x && c.y === y)) return true; // people walking about never take the stairs
   if (W_.items.some((it) => it.x === x && it.y === y)) return true;
   if (W_.legend && W_.legend.x === x && W_.legend.y === y) return true;
@@ -979,7 +980,11 @@ async function trainerSpotted(n) {
   playMusic(musicFor(W_.map.id, W_.map));
 }
 
-/** Cells the player can walk to from where they stand, with (bx, by) taken as blocked and `self` out of the way. */
+/**
+ * Cells the player can walk to from where they stand, with (bx, by) taken as blocked and `self` out of the way.
+ * Other people do not count (only gates and blockers do): someone else standing in the same pass, like a person
+ * waiting next to a bridge, must not hide that `self` blocks it too.
+ */
 function reachFromPlayer(bx: number, by: number, self) {
   const p = W_.player;
   const seen = new Set<string>([`${p.x},${p.y}`]);
@@ -988,7 +993,7 @@ function reachFromPlayer(bx: number, by: number, self) {
     const [cx, cy] = q[i];
     for (const [dx, dy] of Object.values(DIRS) as number[][]) {
       const nx = cx + dx, ny = cy + dy, k = `${nx},${ny}`;
-      if (seen.has(k) || (nx === bx && ny === by) || solidAt(nx, ny, { self, ignorePlayer: true, player: true })) continue;
+      if (seen.has(k) || (nx === bx && ny === by) || solidAt(nx, ny, { self, ignorePlayer: true, player: true, walls: true })) continue;
       seen.add(k);
       q.push([nx, ny]);
     }
@@ -1001,13 +1006,20 @@ function cutsPlayerOff(x: number, y: number, self, all = reachFromPlayer(-1, -1,
 }
 /**
  * Nobody may leave the player stuck: a trainer who walked up to the player and now stands in a narrow pass
- * (or anyone else whose spot cuts the way) walks to the nearest tile where it blocks nothing. Called by runScript.
+ * (a bridge, a one-tile corridor) goes back to its own spot, or, when that spot blocks too or cannot be reached,
+ * walks to the nearest tile where it blocks nothing. Called by runScript.
  */
 async function clearTheWay(n) {
   const mapId = W_.map.id;
   if (!n.visible || n.def.gate || n.def.blocker) return;
   const all = reachFromPlayer(-1, -1, n);
   if (!cutsPlayerOff(n.x, n.y, n, all)) return;
+  const home = `${n.def.x},${n.def.y}`;
+  if (!cutsPlayerOff(n.def.x, n.def.y, n, all) && !solidAt(n.def.x, n.def.y, { self: n }) && await walkNpcPath(n, new Set([home]))) {
+    n.dir = n.def.dir ?? 'down';
+    return;
+  }
+  if (W_.map.id !== mapId) return;
   const start = `${n.x},${n.y}`;
   const prev = new Map<string, string | null>([[start, null]]);
   const q: [number, number][] = [[n.x, n.y]];

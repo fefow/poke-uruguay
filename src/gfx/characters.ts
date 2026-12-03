@@ -429,9 +429,9 @@ function draw(g, rows, pal, ox, oy, flip) {
 }
 
 /**
- * Height of a look's sprites: 17, or CHAR_TALL for looks drawn taller (the gym leaders from PixelLab: hats, plumes
- * and buns stick out above the usual 16x17 body). Feet are always on the last row, so draw a tall one
- * `charSprite(...).height - 17` pixels higher.
+ * Height of a look's sprites: 17, or CHAR_TALL for looks drawn taller. Every person of the game is 16x17 today (the
+ * PixelLab ones are fitted to that box by tools/leader-sprites/npc_box.py, and a unit test checks it); a 16x24 sprite
+ * from the editor still works: feet are always on the last row, so draw a tall one `charSprite(...).height - 17` higher.
  */
 export const CHAR_TALL = 24;
 export function charHeight(look) {
