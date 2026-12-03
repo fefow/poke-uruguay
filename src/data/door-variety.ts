@@ -9,11 +9,18 @@
 // Es determinista e idempotente: se puede correr de nuevo (después de los parches del editor) y da lo mismo.
 import { TILE_INFO } from '../gfx/tiles.ts';
 
-type Side = 'L' | 'C' | 'R';
+export type Side = 'L' | 'C' | 'R';
 const hashOf = (s: string) => [...s].reduce((a, c) => (Math.imul(a, 31) + c.charCodeAt(0)) >>> 0, 7);
 // dos de cada cinco a la izquierda, dos a la derecha, uno queda en el centro
 const SIDES: Side[] = ['L', 'R', 'C', 'R', 'L'];
-export const doorSide = (id: string): Side => SIDES[hashOf(`${id}#puerta`) % SIDES.length];
+const CHOSEN: Record<string, Side> = {};
+/** Lados elegidos a mano en el editor (campo `doorSide` del parche de cada interior): mandan sobre el sorteo por id. */
+export function setDoorSides(edits: Record<string, any>) {
+  for (const k of Object.keys(CHOSEN)) delete CHOSEN[k];
+  for (const [id, p] of Object.entries(edits ?? {})) if (p?.doorSide === 'L' || p?.doorSide === 'C' || p?.doorSide === 'R') CHOSEN[id] = p.doorSide;
+}
+export const autoSide = (id: string): Side => SIDES[hashOf(`${id}#puerta`) % SIDES.length];
+export const doorSide = (id: string): Side => CHOSEN[id] ?? autoSide(id);
 
 const solid = (c: string | undefined) => c === undefined || !!TILE_INFO[c]?.solid;
 const walk = (c: string | undefined) => c !== undefined && (c === 'm' || !solid(c));
@@ -23,7 +30,7 @@ const walk = (c: string | undefined) => c !== undefined && (c === 'm' || !solid(
  * puzzles propios, el barco, la Liga, el laboratorio de Tabárez (la escena del primer compañero) y los que tienen el
  * felpudo en una pared propia.
  */
-const KEEP = /^(gym_|torre_|ferry_|anglo_|radio_|aduana_|represa_|sede_|liga_|shopping_|shop_mvd$|estadio$|safari|lab$|faro_)/;
+export const KEEP = /^(gym_|torre_|ferry_|anglo_|radio_|aduana_|represa_|sede_|liga_|shopping_|shop_mvd$|estadio$|safari|lab$|faro_)/;
 
 /** Columnas posibles del felpudo (dos casillas) para cada lado, en orden de preferencia. */
 function matStarts(w: number, side: Side, id: string): number[] {
@@ -81,7 +88,7 @@ export function moveMat(id: string, m: any, side: Side): Side | null {
   }
   return null;
 }
-const sideOfMat = (s: number, w: number): Side => (s + 1 < (w >> 1) ? 'L' : s > (w >> 1) - 1 ? 'R' : 'C');
+export const sideOfMat = (s: number, w: number): Side => (s + 1 < (w >> 1) ? 'L' : s > (w >> 1) - 1 ? 'R' : 'C');
 
 /** Piezas de fachada que pueden cambiar de lugar con la puerta: ventana de casa, fachada de Policlínica y de almacén. */
 const FACADE = new Set(['w', 'I', 't']);

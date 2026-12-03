@@ -6,7 +6,9 @@
 .me-maps .me-group:first-child { margin-top: 0; }
 .me-dot { position: absolute; right: 10px; top: 50%; translate: 0 -50%; width: 9px; height: 9px; border-radius: 50%; background: var(--ok);
   &.is-draft { background: var(--sun); box-shadow: 0 0 8px var(--sun); }
+  &.is-bad { right: 26px; background: var(--danger); box-shadow: 0 0 8px var(--danger); }
 }
+.me-badge { color: var(--ok); &.is-bad { color: var(--danger); border-color: var(--danger); } }
 
 .me-center { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; min-width: 0; min-height: 0; }
 .me-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center;

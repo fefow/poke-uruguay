@@ -1705,3 +1705,18 @@ test('rueda del mate: movimientos recordables siempre son legales en el guardado
   const r = validateSave(s);
   assert.equal(r.ok, true, r.errors.join(', '));
 });
+
+test('lado de la puerta elegido en el editor manda sobre el sorteo, y probar usa borradores solo en modo desarrollo', async () => {
+  const dv = await import('../src/data/door-variety.ts');
+  const auto = dv.autoSide('casa_x');
+  assert.equal(dv.doorSide('casa_x'), auto);
+  dv.setDoorSides({ casa_x: { doorSide: auto === 'L' ? 'R' : 'L' }, otra: { doorSide: 'zzz' } });
+  assert.notEqual(dv.doorSide('casa_x'), auto);
+  assert.equal(dv.doorSide('otra'), dv.autoSide('otra'));
+  dv.setDoorSides({});
+  assert.equal(dv.doorSide('casa_x'), auto);
+  const probe = await import('../src/data/map-probe.ts');
+  assert.equal(probe.PROBE, null); // sin navegador no hay prueba
+  const base = { a: { tiles: ['x'] } };
+  assert.equal(probe.effectiveOverrides(base), base);
+});
