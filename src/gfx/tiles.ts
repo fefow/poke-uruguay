@@ -114,6 +114,15 @@ export const TILE_INFO = {
   'Ⴎ': { name: 'pared de caños', solid: true },
   'Ⴏ': { name: 'núcleo del transmisor (baliza encendida)', solid: true },
   'Ⴐ': { name: 'núcleo del transmisor (baliza apagada)', solid: true },
+  // Escaleras de varios tramos (data/stairs.ts): se suben caminando; la boca de arriba y la bajada llevan al otro piso
+  'Ⴑ': { name: 'tramo de escalera (sube al norte)' },
+  'Ⴘ': { name: 'tramo de escalera (sube al sur)' },
+  'Ⴒ': { name: 'tramo de escalera (sube al este)' },
+  'Ⴓ': { name: 'tramo de escalera (sube al oeste)' },
+  'Ⴔ': { name: 'descanso de la escalera' },
+  'Ⴖ': { name: 'boca de la escalera (sube de piso)', solid: true },
+  'Ⴗ': { name: 'bajada de la escalera (baja de piso)' },
+  'Ⴕ': { name: 'borde del hueco de la escalera', solid: true },
   ϭ: { name: 'salvavidas', solid: true },
   Ϣ: { name: 'flecha lanzadora' },
   Ϥ: { name: 'flecha lanzadora' },
@@ -2883,6 +2892,46 @@ DRAW['ϭ'] = (g, r) => {
     px(g, 2, 13, '#5a3e8a', 12, 1); px(g, 1, 15, '#00000050', 14, 1);
   };
   DRAW['Ⴏ'] = core(true); DRAW['Ⴐ'] = core(false);
+
+  // Escaleras de la torre (ver data/stairs.ts): tramos de chapa con escalones que se aclaran hacia arriba, baranda negra
+  // con pasamanos amarillo a los costados; el descanso de chapa estriada; la boca de arriba (caja de hormigón con la
+  // puerta oscura y los últimos escalones que se pierden adentro) y la bajada del piso de arriba (el hueco con escalones
+  // que se hunden en la oscuridad), con su baranda.
+  const STEP = ['#4a525e', '#66707c', '#828c98', '#a0aab4'];
+  const flight = (dir: 'n' | 's' | 'e' | 'w') => (g) => {
+    const vert = dir === 'n' || dir === 's';
+    px(g, 0, 0, '#2e343c', T, T);
+    for (let i = 0; i < 4; i++) {
+      const k = dir === 'n' || dir === 'w' ? 3 - i : i; // el escalón más alto, el más claro
+      if (vert) { px(g, 2, i * 4, STEP[k], 12, 3); px(g, 2, i * 4 + (dir === 'n' ? 3 : 0), '#1e2228', 12, 1); px(g, 2, i * 4 + (dir === 'n' ? 0 : 2), '#f2c02a', 12, 1); }
+      else { px(g, i * 4, 2, STEP[k], 3, 12); px(g, i * 4 + (dir === 'w' ? 3 : 0), 2, '#1e2228', 1, 12); px(g, i * 4 + (dir === 'w' ? 0 : 2), 2, '#f2c02a', 1, 12); }
+    }
+    if (vert) for (const x of [0, 14]) { px(g, x, 0, '#14161a', 2, T); px(g, x, 0, '#f2c02a', 1, T); for (let y = 1; y < T; y += 5) px(g, x, y, '#3a4048', 2, 1); }
+    else for (const y of [0, 14]) { px(g, 0, y, '#14161a', T, 2); px(g, 0, y, '#f2c02a', T, 1); for (let x = 1; x < T; x += 5) px(g, x, y, '#3a4048', 1, 2); }
+  };
+  DRAW['Ⴑ'] = flight('n'); DRAW['Ⴘ'] = flight('s'); DRAW['Ⴒ'] = flight('e'); DRAW['Ⴓ'] = flight('w');
+  DRAW['Ⴔ'] = (g) => {
+    px(g, 0, 0, '#8a949e', T, T);
+    for (let y = 1; y < T; y += 4) for (let x = (y >> 2) % 2 ? 1 : 3; x < T; x += 4) { px(g, x, y, '#b4bec8', 2, 1); px(g, x + 1, y + 1, '#5e6874', 1, 1); }
+    px(g, 0, 0, '#f2c02a', T, 1); px(g, 0, 0, '#f2c02a', 1, T); px(g, 0, 15, '#3a4048', T, 1); px(g, 15, 0, '#3a4048', 1, T);
+  };
+  DRAW['Ⴖ'] = (g) => {
+    px(g, 0, 0, '#8a8e96', T, T); px(g, 0, 0, '#a8acb4', T, 1);
+    px(g, 2, 2, OUTLINE, 12, 14); px(g, 3, 3, '#0c0e12', 10, 13);
+    for (let i = 0; i < 3; i++) px(g, 3, 13 - i * 3, ['#6a7480', '#3e4650', '#22262c'][i], 10, 2);
+    px(g, 2, 1, '#f2c02a', 12, 1); px(g, 4, 4, '#5a3e8a', 8, 1);
+  };
+  DRAW['Ⴗ'] = (g) => {
+    floor(g);
+    px(g, 1, 1, OUTLINE, 14, 14);
+    for (let i = 0; i < 4; i++) px(g, 2, 2 + i * 3, ['#7a848e', '#545c66', '#363c44', '#1a1d22'][i], 12, 3);
+    px(g, 2, 2, '#f2c02a', 12, 1); px(g, 1, 14, '#0a0b0e', 14, 1);
+  };
+  DRAW['Ⴕ'] = (g) => {
+    floor(g);
+    for (const x of [2, 7, 12]) { px(g, x, 4, '#14161a', 2, 10); px(g, x, 13, '#00000050', 2, 1); }
+    px(g, 0, 3, '#14161a', T, 3); px(g, 0, 3, '#f2c02a', T, 1); px(g, 0, 9, '#3a4048', T, 1);
+  };
 }
 
 // The Buquebus "China Zorrilla": a 12x3-tile ship (bow to the left) drawn once and sliced into tiles over animated water.

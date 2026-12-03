@@ -1499,14 +1499,32 @@ test('Torre de Niebla: está en Artigas (no en Rivera), tiene cuatro plantas y l
   // la sala de difusores: sin cerrar los tres difusores la cortina tapa la escalera
   const m = MAPS.torre_2;
   const solid = (c) => !!TILE_INFO[c]?.solid;
-  const last = m.tiles.length - 1;
-  const sim = { tiles: m.tiles, blocked: new Set(), solid, puzzle: m.puzzle, start: [m.tiles[last].indexOf('m'), last - 1] };
+  const up = MAPS.torre_1.warps.find((w) => w.to === 'torre_2');
+  const sim = { tiles: m.tiles, blocked: new Set(), solid, puzzle: m.puzzle, start: [up.tx, up.ty] };
   const r = solveLevers(sim);
   assert.ok(r.solved && !r.softLock && r.steps >= 40, `se llega a la escalera (${r.steps} pasos)`);
   assert.ok(!solveLevers({ ...sim, puzzle: { ...m.puzzle, levers: m.puzzle.levers.slice(0, 2) } }).solved, 'con un difusor soplando la cortina sigue');
   assert.ok(m.fogRoom && m.puzzle.keep, 'las válvulas quedan cerradas (flags de historia)');
   // al volver de arriba se llega a la escalera de la sala, que da al nicho: con las válvulas guardadas la cortina ya no está
   assert.ok(m.puzzle.gates[0].allLevers.every((id) => m.puzzle.levers.some((l) => l.id === id)));
+  // liberada la torre, la cortina queda abierta aunque las válvulas no se carguen (antes volvía a cerrarse y encerraba)
+  const { applyPuzzle, openedPuzzle, OPEN_STATE } = await import('../src/data/gym-puzzles.ts');
+  const open = m.tiles.slice(); applyPuzzle(open, openedPuzzle(m.puzzle), OPEN_STATE);
+  for (const [x, y] of m.puzzle.gates[0].tiles) assert.notEqual(open[y][x], m.puzzle.gates[0].closed);
+  // entre pisos, escaleras de dos tramos con descanso (no puertas), cada una en otro lugar del piso
+  const { stairStepOk } = await import('../src/data/stairs.ts');
+  const tops = [];
+  for (const id of ['torre_1', 'torre_2']) {
+    const st = MAPS[id].stairs;
+    assert.ok(st.filter((c) => c.kind === 'landing').length >= 1 && new Set(st.filter((c) => c.kind === 'flight').map((c) => c.dir)).size >= 2, `${id}: dos tramos con descanso`);
+    assert.ok(!MAPS[id].tiles.join('').includes('Ӻ'), `${id}: sin la escalera-puerta de antes`);
+    const top = st.at(-1); tops.push(`${top.x < MAPS[id].tiles[0].length / 2 ? 'izq' : 'der'}${top.y < MAPS[id].tiles.length / 2 ? 'arriba' : 'abajo'}`);
+    // a la escalera no se sube por el costado: solo por el pie del primer tramo
+    const f = st[1]; const side = f.dir === 'n' || f.dir === 's' ? [f.x + 1, f.y] : [f.x, f.y + 1];
+    assert.ok(!stairStepOk(st, side[0], side[1], f.x, f.y), `${id}: no se entra por la baranda`);
+  }
+  assert.notEqual(tops[0], tops[1], 'las escaleras no están en el mismo rincón');
+  assert.ok(!MAPS.torre_3.stairs && MAPS.torre_3.warps.length === 1 && MAPS.torre_3.tiles.join('').includes('Ⴗ'), 'a la cima se llega por el hueco de la bajada');
   // Bruma espera en la cima y al vencerla la baliza se apaga
   const bruma = MAPS.torre_3.npcs.find((n) => n.script === 'bruma2');
   assert.ok(bruma.cond({}) && !bruma.cond({ torre_clear: true }));
