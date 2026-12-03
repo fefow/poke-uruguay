@@ -97,3 +97,9 @@
   & dt { text-align: right; }
   & dd { margin: 0; color: var(--muted); }
 }
+
+.me-3d { flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr auto auto; gap: 8px; }
+.me-3d[hidden] { display: none; }
+.me-3d-canvas { min-height: 0; position: relative; }
+.me-3d-pad { display: flex; gap: 6px; justify-content: center; }
+.me-3d-hint { margin: 0; text-align: center; }

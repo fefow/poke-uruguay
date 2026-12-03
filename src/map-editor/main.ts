@@ -4,6 +4,7 @@
 // commits the file to GitHub (redeploys Pages).
 import { OUTDOOR, INTERIOR, MAPS, MAP_ORIGINALS } from '../data/maps.ts';
 import { CHAIN, STOPS } from '../data/route.ts';
+import { mount3D, drawWorld3D, has3D } from '../gfx/world-3d.ts';
 import { moveMat, moveFacadeDoor, autoSide, doorSide, sideOfMat, KEEP, type Side } from '../data/door-variety.ts';
 import { DRAFTS_KEY } from '../data/map-probe.ts';
 import { MAP_OVERRIDES } from '../data/map-overrides.js';
@@ -268,6 +269,7 @@ const TOOLS = [
   ['pick', 'Cuentagotas', 'I', 'Toma la pieza de una casilla. También con clic derecho o Alt + clic.'],
   ['move', 'Mover / elegir', 'V', 'Elegí y arrastrá personas y objetos. Las flechas los corren una casilla.'],
 ];
+const view3dBtn = btn('Vista 3D', () => setView3D(!v3.on), { class: 'ed-btn ed-mini', title: 'Mira el mapa en 3D con tus cambios sin guardar (tecla 3)' });
 const toolbar = h('div', { class: 'me-toolbar' },
   TOOLS.map(([id, label, key, tip]) => (toolBtns[id] = h('button', { class: 'ed-btn ed-mini', type: 'button', title: tip, onclick: () => setTool(id) }, label, ' ', h('kbd', { text: key })))),
   h('span', { class: 'me-sep' }),
@@ -276,10 +278,59 @@ const toolbar = h('div', { class: 'me-toolbar' },
   h('label', { class: 'me-check', title: 'Marca en rojo lo que no se pisa (tecla P)' }, solidChk, ' Paso'),
   h('label', { class: 'me-check', title: 'Marca las casillas distintas al mapa original (tecla C)' }, changesChk, ' Cambios'),
   h('label', { class: 'me-check', title: 'Pincel inteligente (tecla J): al pintar agua, árboles, pastizal, camino o arena, completa los huecos de una casilla y une las esquinas sueltas para que cada borde tenga su pieza' }, smartChk, ' Inteligente'),
-  fitBtn, zoomSel);
+  view3dBtn, fitBtn, zoomSel);
 const stage = h('div', { class: 'me-stage' }, canvas);
+// ---------------------------------------------------------------- vista 3D del mapa (con los cambios sin guardar)
+const v3 = { on: false, mounted: false, ok: true, raf: 0, rev: 0, cam: { x: 0, y: 0 } };
+const v3host = h('div', { class: 'me-3d-canvas' });
+const v3hint = h('p', { class: 'ed-hint me-3d-hint', text: 'Flechas o WASD mueven la cámara (el muñeco marca dónde mira). Es solo para mirar: para editar volvé a la vista 2D (tecla 3).' });
+const v3pad = h('div', { class: 'me-3d-pad' },
+  ...[['◀', -1, 0], ['▲', 0, -1], ['▼', 0, 1], ['▶', 1, 0]].map(([t, dx, dy]) => h('button', { class: 'ed-btn ed-mini', type: 'button', text: t, onclick: () => moveCam(dx as number, dy as number) })));
+const panel3d = h('div', { class: 'me-3d', hidden: true }, v3host, v3pad, v3hint);
+function moveCam(dx: number, dy: number) {
+  const wid = S.W.tiles[0].length, hgt = S.W.tiles.length;
+  v3.cam = { x: Math.max(0, Math.min(wid - 1, v3.cam.x + dx)), y: Math.max(0, Math.min(hgt - 1, v3.cam.y + dy)) };
+}
+/** Lo mismo que arma el juego para dibujar el mundo, pero con el mapa de trabajo del editor. */
+function view3D() {
+  const W = S.W, rows = W.tiles.map((r) => r.join(''));
+  const m: any = { ...MAPS[S.id], id: `${S.id}#${v3.rev}`, w: rows[0].length, h: rows.length, tiles: rows, ground: W.ground === 'auto' ? undefined : W.ground,
+    top: blankLayer(W.top) ? undefined : W.top.map((r) => r.join('')), elev: blankLayer(W.elev) ? undefined : W.elev.map((r) => r.join('')) };
+  const npcs = W.npcs.filter((n) => !n.removed).map((n) => ({ def: { look: n.look, sign: null }, x: n.x, y: n.y, dir: n.dir ?? 'down', visible: true, moving: false, t: 0, dur: 1, from: null }));
+  const items = W.items.filter((i) => !i.removed).map((i) => ({ x: i.x, y: i.y, item: i.item, id: i.id, hidden: !!i.hidden }));
+  const player = { x: v3.cam.x, y: v3.cam.y, dir: 'down', moving: false, from: null, t: 0, dur: 1 };
+  const entityPos = (e) => ({ x: e.x * T, y: e.y * T });
+  const tileAt = (x, y) => (x < 0 || y < 0 || x >= m.w || y >= m.h ? null : rows[y][x]);
+  return { map: m, tiles: rows, npcs, items, legend: null, player, emote: null, lit: true, bike: false, flash: 0, look: 'player_m', fishing: null, fog: null, weather: 'clear' as const, checkpoint: null, zoom: 1, entityPos, tileAt };
+}
+function frame3D(t: number) {
+  if (!v3.on) return;
+  try { drawWorld3D(view3D() as any, t); } catch (e) { console.warn('Vista 3D', e); status('La vista 3D falló con este mapa: mirá la consola.', 'warn'); setView3D(false); return; }
+  v3.raf = requestAnimationFrame(frame3D);
+}
+function setView3D(on: boolean) {
+  if (on && !v3.mounted) {
+    v3.mounted = true;
+    v3.ok = mount3D(v3host);
+    const cv = v3host.querySelector('canvas') as HTMLCanvasElement | null;
+    if (cv) Object.assign(cv.style, { width: '100%', height: '100%', objectFit: 'contain', display: 'block', background: '#0b0f14', borderRadius: '12px' });
+  }
+  if (on && !v3.ok) { status('Este navegador no tiene WebGL: no hay vista 3D.', 'warn'); return; }
+  v3.on = on;
+  stage.hidden = on;
+  panel3d.hidden = !on;
+  view3dBtn.classList.toggle('is-primary', on);
+  cancelAnimationFrame(v3.raf);
+  if (on) {
+    const c = probeCell();
+    v3.cam = { x: c.x, y: c.y };
+    v3.rev++;
+    v3.raf = requestAnimationFrame(frame3D);
+    status('Vista 3D: así se ve el mapa con tus cambios sin guardar. Flechas para mover la cámara.', 'ok');
+  } else { draw(); status(`${nameOf(S.id)}: vista 2D.`); }
+}
 const helpEl = h('div', { class: 'me-help', hidden: true });
-const center = h('main', { class: 'me-center' }, toolbar, stage, hoverEl, statusEl, helpEl);
+const center = h('main', { class: 'me-center' }, toolbar, stage, panel3d, hoverEl, statusEl, helpEl);
 
 const tileSearch = h('input', { class: 'ed-input', type: 'search', placeholder: 'Buscar pieza…', oninput: () => { S.tileFilter = tileSearch.value.toLowerCase(); renderPalette(); } });
 const current = h('div', { class: 'me-current' });
@@ -754,6 +805,7 @@ function edit(fn) {
   changed();
 }
 function changed() {
+  v3.rev++;
   reconcile(S.W);
   sizeInfo.textContent = `Ahora: ${S.W.tiles[0].length}×${S.W.tiles.length} casillas.`;
   const p = diff(S.id, S.W);
@@ -1051,6 +1103,7 @@ function setZoom(z, anchor?: { clientX: number; clientY: number }) {
 const HELP: [string, string][] = [
   ['B / L / R / G / M / I / V', 'Pincel, Línea, Rectángulo, Rellenar, Selección, Cuentagotas, Mover'],
   ['T', 'Probar este mapa en el juego, con tus cambios sin guardar'],
+  ['3', 'Vista 3D del mapa con tus cambios (flechas mueven la cámara; 3 o Esc vuelve)'],
   ['K', 'Cambiar de capa: Suelo, Encima, Colisión'],
   ['[ y ]', 'Achicar o agrandar el pincel'],
   ['J', 'Pincel inteligente: completa huecos y esquinas del agua, árboles, pastizal, camino y arena'],
@@ -1242,6 +1295,14 @@ addEventListener('keydown', (ev) => {
   if (mod && k === 's') { ev.preventDefault(); if (!saveBtn.disabled) saveToGitHub(); return; }
   if (mod && k === 'p') { ev.preventDefault(); search.focus(); search.select(); return; }
   if (typing || !S.W) return;
+  if (k === '3' && !mod) { ev.preventDefault(); setView3D(!v3.on); return; }
+  if (v3.on) {
+    const d: Record<string, [number, number]> = { arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0], arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1] };
+    if (d[k] && !mod) ev.preventDefault();
+    if (d[k] && !mod) moveCam(...d[k]);
+    if (k === 'escape') setView3D(false);
+    return; // en la vista 3D no se edita
+  }
   if (mod && k === 'z') { ev.preventDefault(); ev.shiftKey ? redo() : undo(); return; }
   if (mod && k === 'y') { ev.preventDefault(); redo(); return; }
   if (mod && k === 'c') { ev.preventDefault(); copyArea(); return; }
