@@ -945,7 +945,7 @@ test('Frigorífico Anglo: cuatro pisos, la cámara de frío se resuelve y no dej
   const [gx, gy] = goal[0].split(',').map(Number);
   assert.ok([...iceReach(ice.tiles, people, { x: gx, y: gy }).keys()].some((k) => onStartPlatform(...k.split(',').map(Number))), 'se puede volver a la entrada');
   // cada piso: todo lo que hay en él se alcanza caminando desde donde se llega (el hielo cuenta como transitable salvo en la cámara, ya probada)
-  const arrive = { anglo_1: [11, 14], anglo_3: [2, 9], anglo_4: [20, 10] };
+  const arrive = { anglo_1: [11, 14], anglo_3: [2, 9], anglo_4: [16, 10] };
   for (const [id, [sx, sy]] of Object.entries(arrive)) {
     const m = MAPS[id];
     const blockers = new Set((m.npcs ?? []).filter((n) => !n.arrive).map((n) => `${n.x},${n.y}`));
@@ -1718,4 +1718,19 @@ test('npc sprites: every person fits the 16x17 box of the game, feet on the last
     else if (!filled(s.h - 1)) bad.push(`${k}: feet not on the last row`);
   }
   assert.deepEqual(bad, []);
+});
+
+test('lado de la puerta elegido en el editor manda sobre el sorteo, y probar usa borradores solo en modo desarrollo', async () => {
+  const dv = await import('../src/data/door-variety.ts');
+  const auto = dv.autoSide('casa_x');
+  assert.equal(dv.doorSide('casa_x'), auto);
+  dv.setDoorSides({ casa_x: { doorSide: auto === 'L' ? 'R' : 'L' }, otra: { doorSide: 'zzz' } });
+  assert.notEqual(dv.doorSide('casa_x'), auto);
+  assert.equal(dv.doorSide('otra'), dv.autoSide('otra'));
+  dv.setDoorSides({});
+  assert.equal(dv.doorSide('casa_x'), auto);
+  const probe = await import('../src/data/map-probe.ts');
+  assert.equal(probe.PROBE, null); // sin navegador no hay prueba
+  const base = { a: { tiles: ['x'] } };
+  assert.equal(probe.effectiveOverrides(base), base);
 });
