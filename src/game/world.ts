@@ -1,6 +1,7 @@
 // Overworld: map loading/linking, movement, NPCs, trainers, encounters,
 // rendering and the script API used by story scripts.
-import { applyPuzzle, plowStep } from '../data/gym-puzzles.ts';
+import { applyPuzzle, plowStep, openedPuzzle, OPEN_STATE } from '../data/gym-puzzles.ts';
+import { stairStepOk } from '../data/stairs.ts';
 import { MAPS, OUTDOOR, INTERIOR, refGymOrder } from '../data/maps.ts';
 import { SCRIPTS } from '../data/story.ts';
 import { SPECIES } from '../data/species.ts';
@@ -148,7 +149,7 @@ function battleBg() {
 function applyGp() {
   const pz = W_.map.puzzle;
   if (!pz || !W_.gp) return;
-  if (pz.openFlag && flag(pz.openFlag)) { applyPuzzle(W_.tiles, { ...pz, gates: pz.gates.map((g) => ({ ...g, init: 'open' as const })), levers: [] }, { on: new Set(), steps: 0, beaten: () => true }); return; }
+  if (pz.openFlag && flag(pz.openFlag)) { applyPuzzle(W_.tiles, openedPuzzle(pz), OPEN_STATE); return; }
   applyPuzzle(W_.tiles, pz, { on: W_.gp.on, steps: W_.gp.steps, beaten: (id) => !!flag(`tr_${id}`), plowed: W_.gp.plowed });
 }
 
@@ -164,6 +165,7 @@ function solidAt(x, y, { ignorePlayer = false, self = null, player = false } = {
   if (layer === true) return true;
   if (layer === null && TILE_INFO[ch]?.solid && !(player && ch === '~' && afloat && hasItem('canoa') && flag(badgeOf('rivera')))) return true;
   if (W_.npcs.some((n) => n !== self && n.visible && n.x === x && n.y === y)) return true;
+  if (self && W_.map.stairs?.some((c) => c.x === x && c.y === y)) return true; // people walking about never take the stairs
   if (W_.items.some((it) => it.x === x && it.y === y)) return true;
   if (W_.legend && W_.legend.x === x && W_.legend.y === y) return true;
   if (!ignorePlayer && W_.player.x === x && W_.player.y === y) return true;
@@ -480,6 +482,8 @@ function tryMove(d) {
     if (!req(ex.req)) return void runScript(async () => { await say(ex.deny ?? 'No podés pasar.'); });
     return void runScript(() => crossEdge(side, ex.to));
   }
+  // Stairs with flights (Torre de Niebla): only along the flights, in and out at the foot of the first one
+  if (!stairStepOk(m.stairs, p.x, p.y, nx, ny)) return bump();
   // Warps on solid tiles (e.g. lighthouse door)
   const warp = m.warps?.find((w) => w.x === nx && w.y === ny);
   if (warp) {

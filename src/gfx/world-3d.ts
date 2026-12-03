@@ -8,7 +8,8 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { T, TILE_INFO, THEMES, tileCanvas, topCanvas, tileWithoutGround, groundFor, WALL_CAPS, elevAt, dropSides, cliffAt, themeOf, tollBoardCanvas, TOLL_BOARD_H } from './tiles.ts';
 import { TOLL_FLOOR, TOLL_ROOF, TOLL_H, TOLL_V, TOLL_BOARD, tollZone } from '../data/toll-chars.ts';
 import { PROPS_3D, type PropCtx } from './props-3d.ts';
-import { FURN_3D } from './furniture-3d.ts';
+import { FURN_3D, buildStairs } from './furniture-3d.ts';
+import { stairLift } from '../data/stairs.ts';
 import { checkpointModel, animateCheckpoints, resetCheckpoints } from './checkpoint-3d.ts';
 import { SOIL, FURROW } from '../data/gym-puzzles.ts';
 import { cellCanvas, pieceKey } from './edges.ts';
@@ -964,7 +965,7 @@ function build(v: WorldView) {
     const fx = Math.max(0, Math.min(1, px - vx)), fz = Math.max(0, Math.min(1, pz - vz));
     const a = gh(vx, vz) * (1 - fx) + gh(vx + 1, vz) * fx, b = gh(vx, vz + 1) * (1 - fx) + gh(vx + 1, vz + 1) * fx;
     return Math.max(0, a * (1 - fz) + b * fz);
-  } : () => 0;
+  } : m.stairs?.length ? (px: number, pz: number) => stairLift(m.stairs, px, pz) : () => 0; // en la torre se sube por los tramos de escalera
   // Agua: una lámina que ondula, por encima del lecho.
   const waterGeo: THREE.BufferGeometry[] = [];
   // Edificios afuera: cada columna de techo + fachada se arma como una casa 3D con su propio pixel art
@@ -999,6 +1000,7 @@ function build(v: WorldView) {
     if (bld.has(y * W + x)) continue;
     const c: string = tiles[y][x];
     if (TOLL_FLOOR.has(c)) continue; // el peaje se arma aparte (buildToll)
+    if (m.stairs?.some((o) => o.x === x && o.y === y)) continue; // las escaleras de varios tramos se arman aparte (buildStairs)
     const k = kindOf(c);
     const cx = x + 0.5, cz = y + 0.5;
     const objKey = `o|${theme}|${c}`;
@@ -1185,6 +1187,7 @@ function build(v: WorldView) {
     }
   }
   LIFT = 0;
+  if (m.stairs?.length) buildStairs(parts, glow, m.stairs);
   const tollFade: THREE.BufferGeometry[] = [];
   if (m.toll && !m.indoor) buildToll(m, parts, glow, tollFade);
   // Fin del mapa: el terreno se corta en un barranco de tierra que baja al vacío, así se ve dónde termina.
