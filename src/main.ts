@@ -34,6 +34,7 @@ import { mountTouchPad } from './core/touchpad.ts';
 import { mountFullscreen } from './core/fullscreen.ts';
 import { mountPerf, perfTick } from './core/perf.ts';
 import { advanceClock } from './game/calendar.ts';
+import { PROBE } from './data/map-probe.ts';
 
 const $ = (s) => document.querySelector(s);
 let mode = 'loading';
@@ -169,6 +170,7 @@ async function boot() {
   await viewTransition(() => { $('#loader').hidden = true; });
   input.clear();
   mode = 'title';
+  if (PROBE && MAPS[PROBE.map]) { await startProbe(); return; } // «Probar en el juego» del editor de mapas
   await playCinematic(); // the intro opens the game (B skips it)
   input.clear();
   startTitle();
@@ -319,6 +321,23 @@ async function startNewGame(slot) {
   await say(['¡Hoy es el día! Vas a recibir tu primera criatura.', `Hablá con tu madre antes de salir. (${keyName('a')} para hablar · Enter para abrir el menú)`]);
   worldState.scriptRunning = false;
   return true;
+}
+
+/** Partida de prueba pedida por el editor de mapas (solo modo desarrollo): sin ranura, no se guarda nada. */
+async function startProbe() {
+  const { probeState } = await import('./game/devtools.ts');
+  const map = MAPS[PROBE!.map];
+  newState({ name: 'Jugador', look: 'player_m' });
+  probeState(PROBE!.stop);
+  const S = state();
+  const x = Math.min(PROBE!.x, map.tiles[0].length - 1), y = Math.min(PROBE!.y, map.tiles.length - 1);
+  S.pos = { map: PROBE!.map, x, y, dir: 'down' };
+  S.lastHeal = { map: PROBE!.map, x, y };
+  await fadeOut(100);
+  loadMap(PROBE!.map, x, y, 'down');
+  mode = 'game';
+  await fadeIn(300);
+  toast('Prueba del editor de mapas: esta partida no se guarda');
 }
 
 async function enterGame() {

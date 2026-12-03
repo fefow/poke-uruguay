@@ -845,7 +845,8 @@ import { addLeyendas } from './leyendas.ts';
 import { SHIP_W, SHIP_H, shipChar } from '../gfx/tiles.ts';
 import { WALL_CAPS, TILE_INFO } from '../gfx/tiles.ts';
 import { MAP_OVERRIDES } from './map-overrides.js';
-import { varyDoors } from './door-variety.ts';
+import { effectiveOverrides } from './map-probe.ts';
+import { varyDoors, setDoorSides } from './door-variety.ts';
 import { applyMapEdits, npcKeys } from './map-edits.ts';
 import { scatterDecor } from './decor.ts';
 import { REPRESA_OUTDOOR, REPRESA_INTERIOR } from './represa.ts';
@@ -1604,6 +1605,8 @@ scatterDecor(MAPS, (id) => id.startsWith('r_') || id.startsWith('ruta') || LOCAL
 // Houses get their furniture once every resident is in place (the player wakes up at 6,5 in their own house).
 furnishHouses(INTERIOR, { casa_jugador: [[6, 5]] });
 // Each house, almacén and Policlínica gets its door on a side of its own (outside and inside, same side): door-variety.ts.
+const EDITS = effectiveOverrides(MAP_OVERRIDES); // en «Probar en el juego» incluye los borradores del editor
+setDoorSides(EDITS); // el lado de la puerta elegido a mano en el editor
 varyDoors(OUTDOOR, INTERIOR);
 
 for (const m of Object.values(OUTDOOR)) offCliffs(m);
@@ -1622,7 +1625,7 @@ export const MAP_ORIGINALS = Object.fromEntries(Object.entries(MAPS).map(([id, m
     elev: m.elev ? [...m.elev] : undefined as string[] | undefined,
   }];
 }));
-applyMapEdits(MAPS, MAP_OVERRIDES);
+applyMapEdits(MAPS, EDITS);
 varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same result where it already ran)
 // Limpieza de tiles heredados en overrides e identidad uruguaya en ciudades con edición manual.
 (function polishOverriddenMaps() {
