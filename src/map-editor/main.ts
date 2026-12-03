@@ -18,13 +18,16 @@ import { charSprite, LOOKS } from '../gfx/characters.ts';
 import { drawItem } from '../gfx/items.ts';
 import { h, safeStorage } from '../core/util.ts';
 import { devToken, isDev, unlockDev, checkToken, lockDev } from '../core/devauth.ts';
-import { rectBetween, rectCells, lineCells, brushCells, copyRegion, flipH, flipV, rotate, pasteStamp, paintCells, replaceAll, changedCells, fitZoom, smartSmooth } from './ops.ts';
+import { captureStamp, applyStampExtras, transformStamp, parseLibrary, type Stamp, type Transform } from './stamps.ts';
+import { rectBetween, rectCells, lineCells, brushCells, copyRegion, pasteStamp, paintCells, replaceAll, changedCells, fitZoom, smartSmooth } from './ops.ts';
 
 const REPO = 'fefow/poke-uruguay';
 const FILE = 'src/data/map-overrides.js';
 const store = safeStorage();
 const MAX_UNDO = 120;
 const CLIP_KEY = 'pokeuy:map-clip';
+const CLIP_X_KEY = 'pokeuy:map-clip-x'; // lo que acompaña a las piezas copiadas: encima, colisión, puertas y carteles
+const STAMPS_KEY = 'pokeuy:map-stamps'; // biblioteca de sellos
 const RECENT_KEY = 'pokeuy:map-recent';
 const ZOOMS = [1, 2, 3, 4, 5, 6];
 const LOCKED = new Set<string>(); // nothing is locked: doors, signs and their data follow the tiles (see reconcile)
@@ -174,6 +177,8 @@ const S: any = {
   area: null, // selected rectangle { x, y, w, h } (tool Selección)
   shape: null, // { from: cell, to: cell } while dragging a line, rectangle or selection
   clip: loadJSON(CLIP_KEY, null), // copied tiles (string[][]), kept between maps and visits
+  clipX: loadJSON(CLIP_X_KEY, null) as Omit<Stamp, 'tiles'> | null, // extras of the copy (only when the Suelo layer was copied)
+  stamps: parseLibrary(loadJSON(STAMPS_KEY, [])) as Stamp[],
   pasting: false, // the clipboard follows the pointer until a click places it
   recent: loadJSON(RECENT_KEY, []) as string[],
   showSolid: false, showChanges: false, onlyEdited: false,
@@ -397,11 +402,14 @@ function setBuildingSide(door: any, v: string) {
   status(`Puerta ${SIDE_NAME[got].toLowerCase()} en ${nameOf(id)}${nx < 0 ? ' (la fachada no tiene lugar para correrla: solo cambió adentro)' : ''}.`, nx < 0 ? 'warn' : '');
 }
 
+const libName = h('input', { class: 'ed-input', type: 'text', placeholder: 'Nombre del sello (casa chica, peaje, torre…)', maxlength: '60' });
+const libBox = h('div', { class: 'me-library' });
 const right = h('aside', { class: 'me-right' },
   h('section', {}, h('h2', { text: 'Probar en el juego' }), probeBox),
   h('section', {}, h('h2', { text: 'Capa' }), layerBar, layerHint),
   h('section', {}, h('h2', { text: 'Piezas' }), h('a', { class: 'ed-btn ed-mini is-primary', href: 'editor.html#nueva-pieza', target: '_blank', rel: 'noopener', title: 'Abre el editor de sprites para crear y dibujar una pieza nueva; después de guardarla aparece acá', text: '＋ Nueva pieza' }), current, recentEl, tileSearch, palette),
   h('section', {}, h('h2', { text: 'Zona y portapapeles' }), areaBox),
+  h('section', {}, h('h2', { text: 'Biblioteca de sellos' }), libBox),
   h('section', {}, h('h2', { text: 'Seleccionado' }), inspector),
   h('section', {}, h('h2', { text: 'Conexiones' }), linksEl),
   doorSideSection,
@@ -927,12 +935,65 @@ function resetMap() {
   status('Mapa vuelto al original. Si lo guardás, el juego también vuelve al original.', 'ok');
 }
 
+// ---------------------------------------------------------------- biblioteca de sellos
+function saveLibrary() { saveJSON(STAMPS_KEY, S.stamps); }
+function stampThumb(st: Stamp) {
+  const c = h('canvas', { width: st.tiles[0].length * T, height: st.tiles.length * T, class: 'me-clip' });
+  const cg = c.getContext('2d');
+  st.tiles.forEach((r, y) => r.forEach((ch, x) => cg.drawImage(tileCanvas(ch, 0, null), x * T, y * T)));
+  return c;
+}
+function addStamp() {
+  if (!S.clip?.length) return status('Copiá primero una zona (Selección, Ctrl+C): eso es lo que se guarda.', 'warn');
+  const name = libName.value.trim();
+  if (!name) return status('Ponele un nombre al sello.', 'warn');
+  const st = { ...clipStamp(), name };
+  S.stamps = [...S.stamps.filter((o) => o.name !== name), st];
+  libName.value = '';
+  saveLibrary();
+  renderLibrary();
+  status(`Sello «${name}» guardado en la biblioteca.`, 'ok');
+}
+function useStamp(st: Stamp) {
+  setClip(st);
+  startPaste();
+}
+function exportLibrary() {
+  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(S.stamps)], { type: 'application/json' })), download: 'sellos-poke-uruguay.json' });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function importLibrary(file: File | undefined) {
+  if (!file) return;
+  file.text().then((t) => {
+    let list: Stamp[] = [];
+    try { list = parseLibrary(JSON.parse(t)); } catch { /* no es JSON */ }
+    if (!list.length) return status('Ese archivo no tiene sellos válidos.', 'warn');
+    S.stamps = [...S.stamps.filter((o) => !list.some((n) => n.name === o.name)), ...list];
+    saveLibrary();
+    renderLibrary();
+    status(`${list.length} sello${list.length === 1 ? '' : 's'} importado${list.length === 1 ? '' : 's'}.`, 'ok');
+  });
+}
+const importIn = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: () => { importLibrary(importIn.files?.[0]); importIn.value = ''; } });
+function renderLibrary() {
+  const items = S.stamps.map((st: Stamp, i: number) => h('li', { class: 'me-stamp' },
+    h('button', { class: 'ed-btn ed-mini', type: 'button', title: 'Elegirlo y pegarlo: clic donde va la esquina de arriba a la izquierda', onclick: () => useStamp(st) }, stampThumb(st)),
+    h('span', { text: `${st.name} · ${st.tiles[0].length}×${st.tiles.length}${st.doors?.length ? ` · ${st.doors.length}🚪` : ''}` }),
+    btn('✕', () => { S.stamps = S.stamps.filter((o: Stamp) => o !== st); saveLibrary(); renderLibrary(); }, { class: 'ed-btn ed-mini me-danger', title: 'Borrar de la biblioteca' })));
+  libBox.replaceChildren(
+    h('div', { class: 'me-row' }, libName, btn('Guardar copiado', () => addStamp(), { class: 'ed-btn ed-mini is-primary', title: 'Guarda lo último que copiaste con ese nombre' })),
+    items.length ? h('ul', { class: 'me-stamps' }, ...items) : h('p', { class: 'ed-hint', text: 'Todavía no hay sellos. Marcá un edificio o una sala con Selección, copiá (Ctrl+C) y guardalo acá con un nombre.' }),
+    h('div', { class: 'me-row' }, btn('Exportar', () => exportLibrary(), { class: 'ed-btn ed-mini', title: 'Descarga la biblioteca para compartirla o hacer copia' }), btn('Importar', () => importIn.click(), { class: 'ed-btn ed-mini' }), importIn),
+    h('p', { class: 'ed-hint', text: 'Un sello lleva suelo, Encima, colisión, puertas (con su destino) y carteles. Al pegarlo se puede espejar (X), dar vuelta (Y) o girar (R). La biblioteca queda en este navegador: exportala para tenerla en otro.' }));
+}
+
 // ---------------------------------------------------------------- zone, clipboard and stamps
 const areaName = (r) => `${r.w}×${r.h} desde ${r.x},${r.y}`;
 function copyArea(cut = false) {
   if (!S.area) return status('Marcá una zona con la herramienta Selección (M) primero.', 'warn');
-  S.clip = copyRegion(L(), S.area);
-  saveJSON(CLIP_KEY, S.clip);
+  if (S.layer === 'tiles') setClip(captureStamp(S.W, S.area));
+  else { S.clip = copyRegion(L(), S.area); S.clipX = null; saveJSON(CLIP_KEY, S.clip); saveJSON(CLIP_X_KEY, null); }
   if (cut) {
     const r = S.area;
     edit(() => paintCells(L(), rectCells({ x: r.x, y: r.y }, { x: r.x + r.w - 1, y: r.y + r.h - 1 }), S.tile, LOCKED));
@@ -960,10 +1021,18 @@ function stopPaste() {
   renderArea();
   draw();
 }
-function transformClip(fn, what) {
-  if (!S.clip) return;
-  S.clip = fn(S.clip);
+/** El portapapeles como sello (piezas + lo que las acompaña) y al revés. */
+const clipStamp = (): Stamp => ({ tiles: S.clip, ...(S.clipX ?? {}) });
+function setClip(st: Stamp) {
+  const { tiles, name, ...extra } = st;
+  S.clip = tiles;
+  S.clipX = Object.keys(extra).length ? extra : null;
   saveJSON(CLIP_KEY, S.clip);
+  saveJSON(CLIP_X_KEY, S.clipX);
+}
+function transformClip(kind: Transform, what) {
+  if (!S.clip) return;
+  setClip(transformStamp(clipStamp(), kind));
   status(`Portapapeles ${what}.`, 'ok');
   renderArea();
   draw();
@@ -992,10 +1061,12 @@ function renderArea() {
     rows.push(h('div', { class: 'me-clipbox' }, c, h('small', { text: `Copiado: ${S.clip[0].length}×${S.clip.length}` })));
     rows.push(h('div', { class: 'me-row me-wrap' },
       btn(S.pasting ? 'Cancelar pegado' : 'Pegar', () => (S.pasting ? stopPaste() : startPaste()), { class: `ed-btn ed-mini ${S.pasting ? '' : 'is-primary'}`, title: 'Ctrl+V' }),
-      btn('Espejar', () => transformClip(flipH, 'espejado'), { class: 'ed-btn ed-mini', title: 'X mientras pegás' }),
-      btn('Dar vuelta', () => transformClip(flipV, 'dado vuelta'), { class: 'ed-btn ed-mini', title: 'Y mientras pegás' }),
-      btn('Girar', () => transformClip(rotate, 'girado'), { class: 'ed-btn ed-mini', title: 'R mientras pegás' })));
-    rows.push(h('p', { class: 'ed-hint', text: 'Solo se copian piezas de suelo; puertas y carteles no se pegan ni se pisan.' }));
+      btn('Espejar', () => transformClip('flipH', 'espejado'), { class: 'ed-btn ed-mini', title: 'X mientras pegás' }),
+      btn('Dar vuelta', () => transformClip('flipV', 'dado vuelta'), { class: 'ed-btn ed-mini', title: 'Y mientras pegás' }),
+      btn('Girar', () => transformClip('rotate', 'girado'), { class: 'ed-btn ed-mini', title: 'R mientras pegás' })));
+    const x = S.clipX;
+    const extras = [x?.doors?.length && `${x.doors.length} puerta${x.doors.length === 1 ? '' : 's'}`, x?.signs?.length && `${x.signs.length} cartel${x.signs.length === 1 ? '' : 'es'}`, x?.top && 'capa Encima', x?.coll && 'colisión'].filter(Boolean);
+    rows.push(h('p', { class: 'ed-hint', text: `Con la capa Suelo se copia también lo que lo acompaña${extras.length ? `: ${extras.join(', ')}` : ' (puertas, carteles, Encima y colisión, si hay)'}.` }));
   }
   rows.push(h('div', { class: 'me-row' },
     btn('Reemplazar', () => replaceInMap(replaceFrom.value), { class: 'ed-btn ed-mini', title: 'Cambia todas las piezas del tipo elegido por la pieza actual' }),
@@ -1125,7 +1196,10 @@ canvas.addEventListener('pointerdown', (ev) => {
   if (S.pasting) {
     if (ev.button === 2) { stopPaste(); return; }
     let n = 0;
-    edit(() => { n = pasteStamp(L(), S.clip, c.x, c.y, LOCKED); });
+    edit(() => {
+      n = pasteStamp(L(), S.clip, c.x, c.y, LOCKED);
+      if (S.layer === 'tiles' && S.clipX) { reconcile(S.W); n += applyStampExtras(S.W, clipStamp(), c.x, c.y); } // puertas, carteles, encima y colisión del sello
+    });
     status(`Pegado (${n} casilla${n === 1 ? '' : 's'}). Seguí haciendo clic para pegar otra vez, o Esc para terminar.`, 'ok');
     return;
   }
@@ -1252,9 +1326,9 @@ addEventListener('keydown', (ev) => {
   if (ev.key === ' ') { ev.preventDefault(); S.spaceDown = true; stage.classList.add('can-pan'); return; }
   if (S.pasting) {
     if (k === 'escape') return stopPaste();
-    if (k === 'x') return transformClip(flipH, 'espejado');
-    if (k === 'y') return transformClip(flipV, 'dado vuelta');
-    if (k === 'r') return transformClip(rotate, 'girado');
+    if (k === 'x') return transformClip('flipH', 'espejado');
+    if (k === 'y') return transformClip('flipV', 'dado vuelta');
+    if (k === 'r') return transformClip('rotate', 'girado');
   }
   const arrows = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[k];
   if (arrows && S.sel) { ev.preventDefault(); nudge(arrows[0], arrows[1]); return; }
@@ -1494,6 +1568,7 @@ async function ghError(res) {
 function start() {
   lock.remove();
   setTool('paint');
+  renderLibrary();
   syncPending();
   let last = null;
   try { last = store.getItem('pokeuy:map-last'); } catch { /* storage blocked */ }

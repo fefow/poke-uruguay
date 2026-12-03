@@ -1720,3 +1720,24 @@ test('lado de la puerta elegido en el editor manda sobre el sorteo, y probar usa
   const base = { a: { tiles: ['x'] } };
   assert.equal(probe.effectiveOverrides(base), base);
 });
+
+test('sellos del editor: capturar, girar y espejar mueven puertas y carteles con las piezas', async () => {
+  const st = await import('../src/map-editor/stamps.ts');
+  const g = (rows) => rows.map((r) => [...r]);
+  const W = { tiles: g(['....', '.wDw', '....']), top: g(['    ', ' T  ', '    ']), coll: g(['    ', '    ', '    ']), doors: [{ x: 2, y: 1, to: 'casa_a', req: 'f' }], signs: [] };
+  const s = st.captureStamp(W, { x: 1, y: 1, w: 3, h: 1 });
+  assert.deepEqual(s.tiles, g(['wDw']));
+  assert.deepEqual(s.doors, [{ x: 1, y: 0, to: 'casa_a', req: 'f' }]);
+  assert.deepEqual(s.top, g(['T  ']));
+  const big = { tiles: g(['ab', 'cD']), doors: [{ x: 1, y: 1, to: 'x' }] };
+  assert.deepEqual(st.transformStamp(big, 'flipH').doors, [{ x: 0, y: 1, to: 'x' }]);
+  assert.deepEqual(st.transformStamp(big, 'flipV').doors, [{ x: 1, y: 0, to: 'x' }]);
+  const r = st.transformStamp(big, 'rotate');
+  assert.deepEqual(r.tiles, g(['ca', 'Db']));
+  assert.deepEqual(r.doors, [{ x: 0, y: 1, to: 'x' }]);
+  assert.equal(r.tiles[1][0], 'D');
+  const W2 = { top: g(['   ', '   ']), coll: g(['   ', '   ']), doors: [{ x: 2, y: 1, to: 'default' }], signs: [] };
+  assert.equal(st.applyStampExtras(W2, { tiles: g(['xx']), doors: [{ x: 0, y: 0, to: 'casa_a', deny: 'k' }] }, 2, 1), 1);
+  assert.deepEqual(W2.doors[0], { x: 2, y: 1, to: 'casa_a', deny: 'k' });
+  assert.equal(st.parseLibrary([{ name: 'a', tiles: [['.', '.']] }, { name: '', tiles: [['.']] }, { name: 'b', tiles: [['..']] }, 5]).length, 1);
+});
