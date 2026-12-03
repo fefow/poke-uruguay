@@ -10,6 +10,7 @@
 // Al liberar la aduana, los escáneres quedan apagados y vuelven los aduaneros y el administrador.
 import type { MapDef } from '../types.ts';
 import { room } from './map-kit.ts';
+import { mirrorRoom } from './mirror.ts';
 import { tr, grunt } from './maps-act2.ts';
 import { applyPuzzle, type Puzzle } from './gym-puzzles.ts';
 
@@ -81,7 +82,8 @@ const JEFATURA = (() => {
 const LV: [number, number][] = [[43, 44], [43, 44], [44, 44], [44, 45], [44, 45], [45, 45], [45, 46]];
 
 export const ADUANA: Record<string, MapDef> = {
-  aduana_riv: room(CONTROL, {
+  // la planta se dibuja con el depósito a la derecha y se espeja: en el juego el depósito y su escalera quedan a la izquierda
+  aduana_riv: mirrorRoom(room(CONTROL, {
     name: 'Aduana de Rivera: control de frontera', music: 'cave', theme: 'aduana',
     warps: [{ x: 21, y: 0, to: 'aduana_riv2', tx: 2, ty: 9 }],
     puzzle: ADUANA_PUZZLE,
@@ -100,10 +102,10 @@ export const ADUANA: Record<string, MapDef> = {
       npc(13, 6, 'cop', 'Aduanera Rodríguez', ['En el depósito había cajones de niebla con papeles de «material de estudio». Los vamos a devolver al juzgado.'], 'up'),
     ],
     items: [{ x: 22, y: 7, item: 'ultraesfera', id: 'ad_it1' }, { x: 14, y: 1, item: 'refuerzo_defensa', id: 'ad_it2' }],
-  }),
+  })),
   aduana_riv2: room(JEFATURA, {
     name: 'Aduana de Rivera: jefatura', music: 'cave', theme: 'aduana',
-    exitTo: { map: 'aduana_riv', x: 21, y: 1 },
+    exitTo: { map: 'aduana_riv', x: 2, y: 1 }, // al pie de la escalera del depósito (planta espejada)
     npcs: [
       G('ad_g5', 8, 8, 'left', LV[5], 'Esta planta es de la jefatura. Y la jefatura somos nosotros.', 'Expediente cerrado.', 'El último de nosotros cuida la puerta del despacho.'),
       G('ad_g6', 13, 7, 'down', LV[6], 'Soy el último que queda. Al despacho no entra nadie sin turno.', 'Te doy el turno.', 'El Inspector Bianchi te espera adentro.', 2),

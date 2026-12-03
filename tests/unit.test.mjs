@@ -945,7 +945,7 @@ test('Frigorífico Anglo: cuatro pisos, la cámara de frío se resuelve y no dej
   const [gx, gy] = goal[0].split(',').map(Number);
   assert.ok([...iceReach(ice.tiles, people, { x: gx, y: gy }).keys()].some((k) => onStartPlatform(...k.split(',').map(Number))), 'se puede volver a la entrada');
   // cada piso: todo lo que hay en él se alcanza caminando desde donde se llega (el hielo cuenta como transitable salvo en la cámara, ya probada)
-  const arrive = { anglo_1: [11, 14], anglo_3: [2, 9], anglo_4: [20, 10] };
+  const arrive = { anglo_1: [11, 14], anglo_3: [2, 9], anglo_4: [16, 10] };
   for (const [id, [sx, sy]] of Object.entries(arrive)) {
     const m = MAPS[id];
     const blockers = new Set((m.npcs ?? []).filter((n) => !n.arrive).map((n) => `${n.x},${n.y}`));
