@@ -1,6 +1,8 @@
 import { TILE_INFO, collAt } from '../src/gfx/tiles.ts';
 // Static checks on world data: row widths, NPC/item placement, doors, exits.
 import { MAPS, OUTDOOR, INTERIOR } from '../src/data/maps.ts';
+import { applyPuzzle, openedPuzzle, OPEN_STATE } from '../src/data/gym-puzzles.ts';
+import { stairStepOk, STAIR_CHARS } from '../src/data/stairs.ts';
 const SOLID = new Set(Object.entries(TILE_INFO).filter(([, v]) => v.solid).map(([k]) => k));
 let problems = 0;
 const bad = (m) => { problems++; console.log('✗', m); };
@@ -25,7 +27,7 @@ for (const [id, m] of Object.entries(MAPS)) {
     if (!edge.some((t) => !SOLID.has(t) || t === '%' || t === '~')) bad(`${id} exit ${side} has no walkable edge tile`);
   }
   for (const k of ['top', 'coll', 'elev']) if (m[k] && (m[k].length !== m.tiles.length || m[k].some((r) => r.length !== w))) bad(`${id} layer ${k} does not match the map size`);
-  if (m.indoor && !m.tiles.join('').includes('m')) bad(`${id} interior without mat`);
+  if (m.indoor && !m.tiles.join('').includes('m') && !(m.warps ?? []).length) bad(`${id} interior without mat`); // los pisos de arriba se dejan por la escalera
   const signs = m.tiles.join('').split('').filter((c) => c === 'S').length;
   if (!m.indoor && (m.signs?.length ?? 0) !== signs) bad(`${id} has ${signs} signs but ${m.signs?.length ?? 0} texts`);
 }
@@ -200,6 +202,48 @@ for (const f of sources) {
   for (const [, name] of src.matchAll(/cinematic\('([a-z_0-9]+)'\)/g)) if (!new RegExp(`\\b${name}:`).test(cine)) bad(`${f}: cinematic '${name}' is not defined`);
   for (const [, it] of src.matchAll(/api\.give\('([a-z_0-9]+)'/g)) if (!ITEMS[it]) bad(`${f}: api.give of unknown item '${it}'`);
   for (const [, sp] of src.matchAll(/giveCreature\('([a-z_0-9]+)'/g)) if (!SPECIES[sp]) bad(`${f}: giveCreature of unknown species '${sp}'`);
+}
+
+// Edificios del Equipo PP ya liberados (la torre, la radio, la aduana: puzzle con openFlag): con la flag puesta, desde
+// cada lugar por donde se llega (escaleras, puertas) tiene que poder salirse por todas las demás. La Torre de Niebla
+// dejaba encerrado al que bajaba de la cima: la cortina de niebla volvía a cerrarse sobre el pie de la escalera.
+{
+  const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const arrivals = {};
+  for (const [from, m] of Object.entries(MAPS)) {
+    for (const w of m.warps ?? []) (arrivals[w.to] ??= []).push([w.tx, w.ty, from]);
+    for (const d of m.doors ?? []) { const to = typeof d === 'string' ? d : d.to; const inner = MAPS[to]; if (inner?.indoor) for (const [x, y] of matsOf(inner)) (arrivals[to] ??= []).push([x, y, from]); }
+  }
+  function matsOf(m) { const r = []; m.tiles.forEach((row, y) => [...row].forEach((c, x) => c === 'm' && r.push([x, y]))); return r; }
+  for (const [id, m] of Object.entries(MAPS)) {
+    if (!m.puzzle?.openFlag) continue;
+    const tiles = m.tiles.slice();
+    for (const e of m.flagTiles ?? []) if (e.flag === m.puzzle.openFlag) tiles[e.y] = tiles[e.y].slice(0, e.x) + e.ch + tiles[e.y].slice(e.x + 1);
+    applyPuzzle(tiles, openedPuzzle(m.puzzle), OPEN_STATE);
+    const free = (x, y) => { const t = tiles[y]?.[x]; return t !== undefined && (t === 'm' || !SOLID.has(t)); };
+    const exits = [...matsOf(m), ...(m.warps ?? []).map((w) => [w.x, w.y])];
+    for (const [sx, sy, from] of arrivals[id] ?? []) {
+      const seen = new Set([`${sx},${sy}`]); const q = [[sx, sy]];
+      while (q.length) {
+        const [x, y] = q.pop();
+        for (const [dx, dy] of D4) {
+          const nx = x + dx, ny = y + dy, k = `${nx},${ny}`;
+          if (seen.has(k) || !stairStepOk(m.stairs, x, y, nx, ny)) continue;
+          seen.add(k);
+          // a warp (or a stair top) is reached by walking into it, even if it is a solid tile
+          if (free(nx, ny) && !(m.warps ?? []).some((w) => w.x === nx && w.y === ny)) q.push([nx, ny]);
+        }
+      }
+      for (const [ex, ey] of exits) if (!seen.has(`${ex},${ey}`) && !(ex === sx && ey === sy)) bad(`${id} (liberado): llegando desde ${from} a ${sx},${sy} no se puede ir hasta la salida ${ex},${ey}`);
+    }
+  }
+  // escaleras de varios tramos: tramos y descansos se pisan, la boca es el warp que sube
+  for (const [id, m] of Object.entries(MAPS)) for (const [i, c] of (m.stairs ?? []).entries()) {
+    const t = m.tiles[c.y]?.[c.x];
+    if (!STAIR_CHARS.has(t)) bad(`${id} escalera ${c.x},${c.y}: el tile '${t}' no es de escalera`);
+    if (c.kind === 'top' ? !(m.warps ?? []).some((w) => w.x === c.x && w.y === c.y) : SOLID.has(t)) bad(`${id} escalera ${c.x},${c.y} (${c.kind}) mal armada`);
+    if (i === 0) { const [dx, dy] = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }[c.dir]; const t0 = m.tiles[c.y - dy]?.[c.x - dx]; if (t0 === undefined || (SOLID.has(t0) && !m.puzzle)) bad(`${id} escalera sin pie libre en ${c.x - dx},${c.y - dy}`); }
+  }
 }
 console.log(problems ? `${problems} problem(s)` : 'maps OK');
 process.exit(problems ? 1 : 0);

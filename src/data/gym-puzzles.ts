@@ -58,6 +58,10 @@ export function gateOpen(p: Puzzle, g: Gate, st: PuzzleState): boolean {
   for (const l of p.levers) if (st.on.has(l.id) && l.flips.includes(g.id)) flips++;
   return (g.init === 'open') !== (flips % 2 === 1);
 }
+/** Con su flag de historia (la torre o la radio liberadas) todas las compuertas quedan abiertas, sea cual sea su regla:
+ *  antes la cortina de niebla (que se abre con las tres válvulas) volvía a cerrarse y encerraba al que bajaba de la cima. */
+export const openedPuzzle = (p: Puzzle): Puzzle => ({ ...p, gates: p.gates.map((g) => ({ id: g.id, tiles: g.tiles, closed: g.closed, open: g.open, init: 'open' as const })), levers: [] });
+export const OPEN_STATE: PuzzleState = { on: new Set(), steps: 0, beaten: () => true };
 export const leverChar = (on: boolean) => (on ? 'Ԓ' : 'ԑ');
 
 /** Writes the current state of gates and levers into `rows` (mutates them). Returns true if something changed. */

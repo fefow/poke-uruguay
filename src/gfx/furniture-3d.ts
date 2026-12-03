@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { paint, at, box, rnd } from './world-3d.ts';
 import { TILE_INFO } from './tiles.ts';
+import type { StairCell } from '../data/stairs.ts';
 
 export interface FurnCtx {
   parts: THREE.BufferGeometry[];
@@ -1110,4 +1111,79 @@ def('Ꭿ', (c) => {
   put(c.parts, box(0.72, 1.0, 0.3), cx, 0.5, cz - 0.1, 0x8a5630, 0.04, c.x);
   const cols = [0xe0263a, 0x3a9a44, 0x3f86e0, 0xf2c02a, 0xe88a2a, 0x8a5ac8];
   for (let r = 0; r < 3; r++) for (let k = 0; k < 2; k++) put(c.parts, box(0.24, 0.2, 0.02).rotateX(-0.25), cx - 0.16 + k * 0.32, 0.3 + r * 0.3, cz + 0.07, cols[r * 2 + k], 0.02, r * 2 + k);
+});
+
+// ---------------------------------------------------------------- escaleras de varios tramos (Torre de Niebla)
+// Cada tramo son cuatro escalones de chapa macizos hasta el piso, con la nariz amarilla, el lateral oscuro y la baranda
+// negra con pasamanos amarillo que sube con los escalones; el descanso es una plataforma de chapa estriada; arriba, la
+// boca: la caja de hormigón con la puerta oscura y la franja violeta del PP. En el piso de arriba, la baranda rodea el
+// hueco de la bajada.
+const STAIR_DIRS: Record<string, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
+export function buildStairs(parts: THREE.BufferGeometry[], glow: THREE.BufferGeometry[], cells: StairCell[]) {
+  const idx = (x: number, y: number) => cells.findIndex((c) => c.x === x && c.y === y);
+  /** Baranda sobre el borde del casillero que da hacia (sx, sy). Con un tramo, sube de c.h0 a c.h1 hacia donde sube él. */
+  const rail = (c: StairCell, sx: number, sy: number) => {
+    const ex = c.x + 0.5 + sx * 0.45, ez = c.y + 0.5 + sy * 0.45;
+    const alongX = sy !== 0; // el borde corre a lo largo de x
+    const [dx, dy] = STAIR_DIRS[c.dir];
+    const sgn = c.kind === 'flight' ? (alongX ? dx : dy) : 0; // +1: sube hacia +x / +z
+    const hAt = (u: number) => c.h0 + (sgn ? (u * sgn + 0.5) * (c.h1 - c.h0) : 0);
+    for (const u of [-0.42, 0, 0.42]) put(parts, box(0.05, 0.5, 0.05), ex + (alongX ? u : 0), hAt(u) + 0.25, ez + (alongX ? 0 : u), 0x14161a, 0.02, c.x + c.y);
+    const rise = sgn ? c.h1 - c.h0 : 0;
+    const bar = box(alongX ? Math.hypot(1, rise) : 0.06, 0.05, alongX ? 0.06 : Math.hypot(1, rise));
+    if (alongX) bar.rotateZ(Math.atan2(rise, 1) * sgn); else bar.rotateX(-Math.atan2(rise, 1) * sgn);
+    put(parts, bar, ex, (hAt(-0.5) + hAt(0.5)) / 2 + 0.5, ez, 0xf2c02a, 0.02, c.x);
+    // el lateral oscuro del tramo (o del descanso), del piso hasta los escalones
+    const lo = Math.min(hAt(-0.5), hAt(0.5));
+    if (lo > 0.01) put(parts, box(alongX ? 1 : 0.04, lo, alongX ? 0.04 : 1), ex, lo / 2, ez, 0x2e343c, 0.02);
+  };
+  cells.forEach((c, i) => {
+    const linked = (x: number, y: number) => { const j = idx(x, y); return j >= 0 && Math.abs(j - i) === 1; };
+    const [dx, dy] = STAIR_DIRS[c.dir];
+    if (c.kind === 'flight') {
+      for (let k = 0; k < 4; k++) {
+        const top = c.h0 + ((k + 1) / 4) * (c.h1 - c.h0);
+        const off = -0.5 + (k + 0.5) / 4; // del pie hacia arriba del tramo
+        const sx = c.x + 0.5 + dx * off, sz = c.y + 0.5 + dy * off;
+        const w = dx !== 0 ? 0.25 : 0.84, d = dy !== 0 ? 0.25 : 0.84;
+        put(parts, box(w, top, d), sx, top / 2, sz, k % 2 ? 0x8a949e : 0x9aa4ae, 0.02, c.x * 7 + k);
+        // la nariz amarilla, del lado del pie
+        put(parts, box(dx !== 0 ? 0.04 : 0.84, 0.02, dy !== 0 ? 0.04 : 0.84), sx - dx * 0.11, top + 0.006, sz - dy * 0.11, 0xf2c02a, 0);
+      }
+      for (const [sx, sy] of [[dy, dx], [-dy, -dx]] as [number, number][]) if (!linked(c.x + sx, c.y + sy)) rail(c, sx, sy);
+    } else if (c.kind === 'landing') {
+      put(parts, box(1, c.h0, 1), c.x + 0.5, c.h0 / 2, c.y + 0.5, 0x8a949e, 0.03, c.x + c.y);
+      put(parts, box(0.96, 0.02, 0.96), c.x + 0.5, c.h0 + 0.01, c.y + 0.5, 0xa0aab4, 0.02);
+      for (const [sx, sy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as [number, number][]) {
+        if (linked(c.x + sx, c.y + sy)) continue;
+        rail(c, sx, sy);
+      }
+    } else {
+      // la boca: plataforma, dos pilares de hormigón, dintel con la franja del PP y el vano oscuro que da hacia el tramo
+      const fx = -dx, fz = -dy; // hacia donde mira la puerta
+      const cx = c.x + 0.5, cz = c.y + 0.5, h = c.h0, H = h + 1.05;
+      put(parts, box(1, h, 1), cx, h / 2, cz, 0x6a707c, 0.03);
+      const side = (s: number) => [cx + (fz !== 0 ? s * 0.42 : 0), cz + (fx !== 0 ? s * 0.42 : 0)];
+      for (const s of [-1, 1]) { const [px, pz] = side(s); put(parts, box(fz !== 0 ? 0.16 : 1, H, fx !== 0 ? 0.16 : 1), px, H / 2, pz, 0x8a8e96, 0.04, s); }
+      put(parts, box(1, 0.28, 1), cx, H + 0.14, cz, 0x8a8e96, 0.03);
+      put(parts, box(fz !== 0 ? 0.7 : 0.04, 0.08, fx !== 0 ? 0.7 : 0.04), cx + fx * 0.5, H + 0.06, cz + fz * 0.5, 0x5a3e8a, 0);
+      put(parts, box(fz !== 0 ? 0.7 : 0.5, 1.0, fx !== 0 ? 0.7 : 0.5), cx - fx * 0.24, h + 0.5, cz - fz * 0.24, 0x0c0e12, 0);
+      // los dos últimos escalones que se pierden adentro, y la luz de salida arriba del vano
+      for (let k = 0; k < 2; k++) put(parts, box(fz !== 0 ? 0.68 : 0.2, 0.08 * (k + 1), fx !== 0 ? 0.68 : 0.2), cx + fx * (0.25 - k * 0.2), h + 0.04 * (k + 1), cz + fz * (0.25 - k * 0.2), k ? 0x3e4650 : 0x6a7480, 0);
+      put(glow, box(fz !== 0 ? 0.3 : 0.04, 0.08, fx !== 0 ? 0.3 : 0.04), cx + fx * 0.52, H - 0.12, cz + fz * 0.52, 0x3ac86a, 0);
+    }
+  });
+}
+
+// Baranda alrededor del hueco de la bajada: postes negros y pasamanos amarillo sobre el borde que da al hueco.
+def('Ⴕ', (c) => {
+  const hole = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([dx, dy]) => c.ch(c.x + dx, c.y + dy) === 'Ⴗ');
+  const [dx, dy] = hole ?? [0, 1];
+  const ex = c.x + 0.5 + dx * 0.44, ez = c.y + 0.5 + dy * 0.44;
+  const alongX = dy !== 0;
+  for (const t of [-0.4, 0, 0.4]) put(c.parts, box(0.06, 0.55, 0.06), ex + (alongX ? t : 0), 0.275, ez + (alongX ? 0 : t), 0x14161a, 0.02, c.x);
+  put(c.parts, box(alongX ? 1 : 0.07, 0.06, alongX ? 0.07 : 1), ex, 0.56, ez, 0xf2c02a, 0.02);
+  put(c.parts, box(alongX ? 1 : 0.04, 0.04, alongX ? 0.04 : 1), ex, 0.3, ez, 0x3a4048, 0);
+  // un murito de chapa a lo largo de la baranda, para que se lea como el borde del hueco
+  put(c.parts, box(alongX ? 1 : 0.1, 0.08, alongX ? 0.1 : 1), ex, 0.04, ez, 0xf2c02a, 0.02);
 });
