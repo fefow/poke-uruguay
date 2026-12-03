@@ -15,11 +15,11 @@ import { SOIL, FURROW } from '../data/gym-puzzles.ts';
 import { cellCanvas, pieceKey } from './edges.ts';
 import { charSprite, protestSprite } from './characters.ts';
 import { drawGroundBall } from './items.ts';
-import { canoeCanvas } from './ui-icons.ts';
 import { creatureSprite } from './creatures.ts';
 import { overworldCreature } from './overworld-creatures.ts';
 import { skyHour } from './screen.ts';
 import { updateFishing3D, type Fishing3D } from './fishing-3d.ts';
+import { updateCanoe3D } from './canoe-3d.ts';
 import { craneParts, cranePlatform } from './represa-3d.ts';
 import { CRANE_DOCK, CRANE_EMPTY, CRANE_MOVING } from '../data/represa.ts';
 
@@ -1893,7 +1893,7 @@ function ballCanvas() {
 }
 
 const boards = new Map<any, Board>();
-let canoeBoard: Board | null = null;
+let seatBoard: Board | null = null;
 let emoteSprite: THREE.Sprite | null = null;
 const dropBoard = (b: Board) => {
   scene.remove(b.root);
@@ -1927,6 +1927,23 @@ function poseOf(n: any, player: boolean, rowing: boolean) {
   if (player && n.moving) return n.t < n.dur / 2 ? (n.step % 2) + 1 : n.step % 2 ? 3 : 0;
   if (n.moving) return ((n.step ?? Math.floor(n.t / 100)) % 2) + 1;
   return 0;
+}
+
+const dirYaw = (d: string) => (d === 'up' ? Math.PI / 2 : d === 'left' ? Math.PI : d === 'down' ? -Math.PI / 2 : 0);
+/** El personaje sentado en la canoa: su sprite quieto sin las piernas (cadera para abajo queda dentro del casco). */
+const seatCache = new Map<HTMLCanvasElement, HTMLCanvasElement>();
+function seatedSprite(look: string, dir: string) {
+  const src = charSprite(look, dir, 0);
+  let c = seatCache.get(src);
+  if (!c) {
+    const rows = src.height - 5;
+    c = document.createElement('canvas');
+    c.width = src.width;
+    c.height = rows;
+    c.getContext('2d')!.drawImage(src, 0, 0, src.width, rows, 0, 0, src.width, rows);
+    seatCache.set(src, c);
+  }
+  return c;
 }
 
 // ---------------------------------------------------------------- cuadro
@@ -1983,7 +2000,16 @@ export function drawWorld3D(v: WorldView, t: number) {
   };
   const p = v.player;
   const ppos = v.entityPos(p);
-  const inCanoe = v.tileAt(p.x, p.y) === '~';
+  // Canoa: al embarcar aparece en el agua y el personaje salta adentro a mitad del paso; al bajar a tierra salta
+  // afuera y la canoa se hunde y se apaga en su lugar. Navegando, va con el personaje.
+  const fromWater = !!(p.moving && p.from) && v.tileAt(p.from.x, p.from.y) === '~';
+  const toWater = v.tileAt(p.x, p.y) === '~';
+  const stepK = p.moving && p.from ? Math.min(1, p.t / p.dur) : 1;
+  const boarding = !!(p.moving && p.from) && !fromWater && toWater;
+  const landing = !!(p.moving && p.from) && fromWater && !toWater;
+  const afloat = toWater || landing; // hay canoa en pantalla
+  const seated = boarding ? stepK >= 0.5 : landing ? stepK < 0.5 : toWater;
+  const inCanoe = seated;
   const pb = boardFor(p, 'player:' + v.look, () => board(charSprite(v.look, 'down', 0), 1, TILT_CHAR, 0.34));
   seen.add(p);
   setBoardCanvas(pb, charSprite(v.look, p.dir, poseOf(p, true, inCanoe)));
@@ -1991,15 +2017,26 @@ export function drawWorld3D(v: WorldView, t: number) {
   // salto de desnivel: el sprite sube y baja, la sombra queda en el suelo
   const hopK = p.moving && p.from && p.y - p.from.y === 2 ? Math.min(1, p.t / p.dur) : -1;
   if (hopK >= 0) pb.root.position.y += Math.sin(hopK * Math.PI) * 0.45;
-  if (inCanoe) {
-    const cv = canoeCanvas(p.dir);
-    if (!canoeBoard) { canoeBoard = board(cv, cv.width / T); scene.add(canoeBoard.root); }
-    setBoardCanvas(canoeBoard, cv);
-    canoeBoard.root.visible = true;
-    const bob = Math.sin(t / 400) * 0.03;
-    canoeBoard.root.position.set(pb.root.position.x, -0.12 + bob, pb.root.position.z + 0.05);
-    pb.root.position.y = 0.05 + bob;
-  } else if (canoeBoard) canoeBoard.root.visible = false;
+  let canoe: { x: number; z: number; dir: string; alpha: number; moving: boolean } | null = null;
+  if (afloat) {
+    const anchor = boarding ? { x: p.x, y: p.y } : landing ? p.from : null;
+    const cx = anchor ? anchor.x + 0.5 : ppos.x / T + 0.5, cz = anchor ? anchor.y + 0.5 : ppos.y / T + 0.5;
+    canoe = { x: cx, z: cz, dir: p.dir, alpha: boarding ? Math.min(1, stepK * 2.5) : landing ? 1 - stepK : 1, moving: !!p.moving && !boarding && !landing };
+  }
+  const seat = updateCanoe3D(scene, canoe, t);
+  if (canoe && seated) {
+    const cv = seatedSprite(v.look, p.dir);
+    if (!seatBoard) { seatBoard = board(cv, 1, TILT_CHAR); scene.add(seatBoard.root); }
+    setBoardCanvas(seatBoard, cv);
+    seatBoard.root.visible = true;
+    seatBoard.root.position.set(canoe.x + seat.sway * -0.15 * Math.sin(dirYaw(p.dir)), seat.seatY, canoe.z + 0.02);
+    pb.root.visible = false;
+  } else {
+    if (seatBoard) seatBoard.root.visible = false;
+    pb.root.visible = true;
+    // de la orilla a la canoa (o al revés): un saltito
+    if (boarding || landing) pb.root.position.y += Math.sin(stepK * Math.PI) * 0.22;
+  }
   // Bicicleta 3D bajo el jugador cuando anda en bici
   if (v.bike && !inCanoe) {
     const bg = getBikeGroup();
