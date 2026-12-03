@@ -945,7 +945,7 @@ test('Frigorífico Anglo: cuatro pisos, la cámara de frío se resuelve y no dej
   const [gx, gy] = goal[0].split(',').map(Number);
   assert.ok([...iceReach(ice.tiles, people, { x: gx, y: gy }).keys()].some((k) => onStartPlatform(...k.split(',').map(Number))), 'se puede volver a la entrada');
   // cada piso: todo lo que hay en él se alcanza caminando desde donde se llega (el hielo cuenta como transitable salvo en la cámara, ya probada)
-  const arrive = { anglo_1: [11, 14], anglo_3: [2, 9], anglo_4: [20, 10] };
+  const arrive = { anglo_1: [11, 14], anglo_3: [2, 9], anglo_4: [16, 10] };
   for (const [id, [sx, sy]] of Object.entries(arrive)) {
     const m = MAPS[id];
     const blockers = new Set((m.npcs ?? []).filter((n) => !n.arrive).map((n) => `${n.x},${n.y}`));
@@ -1719,4 +1719,25 @@ test('lado de la puerta elegido en el editor manda sobre el sorteo, y probar usa
   assert.equal(probe.PROBE, null); // sin navegador no hay prueba
   const base = { a: { tiles: ['x'] } };
   assert.equal(probe.effectiveOverrides(base), base);
+});
+
+test('sellos del editor: capturar, girar y espejar mueven puertas y carteles con las piezas', async () => {
+  const st = await import('../src/map-editor/stamps.ts');
+  const g = (rows) => rows.map((r) => [...r]);
+  const W = { tiles: g(['....', '.wDw', '....']), top: g(['    ', ' T  ', '    ']), coll: g(['    ', '    ', '    ']), doors: [{ x: 2, y: 1, to: 'casa_a', req: 'f' }], signs: [] };
+  const s = st.captureStamp(W, { x: 1, y: 1, w: 3, h: 1 });
+  assert.deepEqual(s.tiles, g(['wDw']));
+  assert.deepEqual(s.doors, [{ x: 1, y: 0, to: 'casa_a', req: 'f' }]);
+  assert.deepEqual(s.top, g(['T  ']));
+  const big = { tiles: g(['ab', 'cD']), doors: [{ x: 1, y: 1, to: 'x' }] };
+  assert.deepEqual(st.transformStamp(big, 'flipH').doors, [{ x: 0, y: 1, to: 'x' }]);
+  assert.deepEqual(st.transformStamp(big, 'flipV').doors, [{ x: 1, y: 0, to: 'x' }]);
+  const r = st.transformStamp(big, 'rotate');
+  assert.deepEqual(r.tiles, g(['ca', 'Db']));
+  assert.deepEqual(r.doors, [{ x: 0, y: 1, to: 'x' }]);
+  assert.equal(r.tiles[1][0], 'D');
+  const W2 = { top: g(['   ', '   ']), coll: g(['   ', '   ']), doors: [{ x: 2, y: 1, to: 'default' }], signs: [] };
+  assert.equal(st.applyStampExtras(W2, { tiles: g(['xx']), doors: [{ x: 0, y: 0, to: 'casa_a', deny: 'k' }] }, 2, 1), 1);
+  assert.deepEqual(W2.doors[0], { x: 2, y: 1, to: 'casa_a', deny: 'k' });
+  assert.equal(st.parseLibrary([{ name: 'a', tiles: [['.', '.']] }, { name: '', tiles: [['.']] }, { name: 'b', tiles: [['..']] }, 5]).length, 1);
 });
