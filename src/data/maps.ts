@@ -252,7 +252,6 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
       { x: 25, y: 10, look: 'boy', text: ['El gimnasio de acá es la planta potabilizadora de OSE. Su presidenta, Lucía, usa tipo Agua.', 'Planta y Eléctrico le hacen daño.'] },
     ],
     items: [{ x: 1, y: 13, item: 'alfajor', id: 'pde_item1' }],
-    legend: { x: 24, y: 12, species: 'ballenaplata', level: 55, flag: 'caught_ballenaplata', cond: (f) => f.champion, text: 'Un canto profundo sale del agua.' },
   },
 
   cabo: {
@@ -855,7 +854,7 @@ export const OUTDOOR: Record<string, MapDef> = { ...BASE_OUTDOOR, ...ACT2_OUTDOO
 export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTERIOR, ...RADIO, ...ADUANA, ...TORRE, ...SAFARI_GATE_MAP, ...ROUTE_INTERIOR, ...REPRESA_INTERIOR };
 rewire(OUTDOOR);
 export const MAPS: Record<string, MapDef> = { ...OUTDOOR, ...INTERIOR };
-import { addMaldonado, placeBallenaplata } from './gorriti.ts';
+import { addMaldonado, addGorritiNet } from './gorriti.ts';
 addMaldonado(OUTDOOR, MAPS);
 
 /**
@@ -1626,7 +1625,7 @@ export const MAP_ORIGINALS = Object.fromEntries(Object.entries(MAPS).map(([id, m
   }];
 }));
 applyMapEdits(MAPS, EDITS);
-placeBallenaplata(OUTDOOR); // la ballena flota en el canal, frente al puerto
+addGorritiNet(OUTDOOR); // la red del pescador en la costa este de Isla Gorriti
 varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same result where it already ran)
 // Limpieza de tiles heredados en overrides e identidad uruguaya en ciudades con edición manual.
 (function polishOverriddenMaps() {

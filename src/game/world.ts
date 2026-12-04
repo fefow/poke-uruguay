@@ -1593,6 +1593,10 @@ export const api = {
   choose: (o, opts) => choose(o, opts),
   flag,
   setFlag,
+  /** Re-applies the current map's story scenery (m.flagTiles) right away, e.g. a net pulled out of the water. */
+  applyFlagTiles() {
+    for (const e of (W_.map as any)?.flagTiles ?? []) if (flag(e.flag)) W_.tiles[e.y] = W_.tiles[e.y].slice(0, e.x) + e.ch + W_.tiles[e.y].slice(e.x + 1);
+  },
   hasItem,
   countItem: (k) => state().bag[k] ?? 0,
   badges: () => badgeCount(),

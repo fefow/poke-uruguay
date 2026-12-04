@@ -34,10 +34,15 @@ type Act = {
   grant?: [string, string];     // the prize: [item, flag that says it was received]
   then?: string[];              // said after giving or taking
   leave?: boolean;              // walks away when done
+  need?: string;                // only once this flag is set (e.g. the legend was caught); before that, the usual lines
+  lv?: number;                  // level of the fight or the trainer's top creature, instead of the map's band (post-game)
+  shoo?: [string, string[]];    // after the fight: another person of the story (by key) walks off, with what is said
 };
 type Person = {
   key: string; at: Place; look: string; name?: string; dir?: string; animal?: boolean;
   show?: [number, number?];     // visible while lo <= stage < hi
+  part?: string;                // hidden once this part of the story is done (someone who goes away for good)
+  closed?: string[];            // said while the story is not open yet (see Story.opens)
   lines: [number, string[]][];  // what they say from a stage on (the last one that applies)
   acts?: Act[];
 };
@@ -46,6 +51,7 @@ type Story = {
   owned?: (f: Record<string, boolean>) => boolean; // the prize is already the player's
   festival?: boolean;           // an optional town festival: its prize is ordinary items, it opens nothing
   gym?: { map: string; to: string; deny: string[] }; // a gym door that stays closed until the story ends
+  opens?: string;               // the story only starts once this flag is set (post-game stories: `champion`)
   people: Person[];
 };
 
@@ -286,6 +292,57 @@ export const MINI_STORIES: Story[] = [
       })),
     ],
   },
+  // ---------------------------------------------------------------- legends (post-game)
+  {
+    // Isla Gorriti: the marine biologist records the song of Ballenaplata, but this winter it does not come. Her hydrophone
+    // is under a sea lion at the marina of Punta del Este, and a fisherman's net is stuck on the island's rocks. With both
+    // sorted out she lowers the hydrophone, the song starts and the whale surfaces south of the island (only by canoe).
+    id: 'ballena', title: 'El canto de Gorriti', done: 4, parts: ['hidrofono', 'red'], opens: 'champion',
+    owned: (f) => !!f.caught_ballenaplata && !f.ev_ms_ballena_1, // caught before this story existed
+    people: [
+      {
+        key: 'biologa', at: { map: 'gorriti', near: [29, 44] }, look: 'exploradora', name: 'Bióloga Inés',
+        closed: ['Soy bióloga marina. Estudio a los lobos de la isla y grabo lo que suena bajo el agua.', 'Hay sonidos en esta bahía que todavía no sé explicar.'],
+        lines: [
+          [1, ['Sin el hidrófono no oigo nada, y con una red en el agua no se acerca. Hacen falta las dos cosas.']],
+          [3, ['El canto sigue. Viene del agua, del lado sur de la isla.']],
+          [4, ['Cada tanto el mar de la bahía se queda quieto. Ahora sé por qué, y ya no me da miedo.']],
+        ],
+        acts: [
+          { at: 0, say: ['Soy bióloga marina. Hace tres inviernos que grabo un canto que llega a la bahía por el sur de la isla. Dura horas, y mientras suena el mar se aquieta.', 'Este invierno no se oye nada. Mi hidrófono, el micrófono que va bajo el agua, se rompió y lo dejé en el taller del puerto de yates.', 'Y con la última tormenta una red de pesca quedó enganchada en las rocas del este de la isla. Las ballenas no se acercan a una costa con redes.'] },
+          {
+            at: 2, take: ['hidrofono'], say: ['El hidrófono, y la costa sin redes. Lo bajo al agua.'], sfx: 'select',
+            then: ['…', 'Escuchá. Un canto largo y grave, que hace vibrar hasta las piedras del Fortín.', 'Algo grande, del color de la plata, se acerca por el sur de la isla. Andá en canoa, despacio. Yo me quedo grabando.'],
+          },
+          {
+            at: 3, need: 'caught_ballenaplata', say: ['La grabación salió entera: el canto, el silencio, y después tu canoa.', 'Nunca pensé que alguien la iba a ver de cerca. Cuidala: el mar la va a extrañar.'],
+            then: ['Voy a seguir grabando. Ahora sé qué escuchar.'],
+          },
+        ],
+      },
+      {
+        key: 'tecnico', at: { map: 'punta', near: [25, 39] }, look: 'obrero', name: 'Técnico del puerto',
+        lines: [[0, ['Arreglo motores, radios y todo lo que se moje en este puerto.']], [2, ['Que la bióloga cuide ese aparato. Bajo el agua no hay taller.']]],
+        acts: [{
+          at: 1, part: 'hidrofono', say: ['¿Venís por el hidrófono de la bióloga? Está reparado, en la caja del muelle.', 'El problema es que un Lobo Fino se echó a dormir encima y no hay quien lo mueva. Si lo despertás vos, es tuyo.'],
+          fight: 'lobito', lv: 50, fled: ['El Lobo Fino vuelve a echarse sobre la caja.'],
+          shoo: ['lobo', ['El Lobo Fino se sacude, se tira al agua y se aleja nadando hacia las rocas.']], give: 'hidrofono',
+        }],
+      },
+      { key: 'lobo', at: { map: 'punta', near: [23, 39] }, look: 'animal:lobito', animal: true, part: 'hidrofono', lines: [[0, ['Un Lobo Fino duerme panza arriba sobre una caja de madera. La caja tiene una etiqueta del taller del puerto.']]] },
+      {
+        key: 'pescador', at: { map: 'gorriti', near: [53, 32] }, look: 'pescador', name: 'Pescador Rubén',
+        lines: [[0, ['Pesco en esta bahía desde gurí. La isla la conozco piedra por piedra.']], [2, ['Sin la red pesco con caña, como mi abuelo. Se saca menos, pero se saca.']]],
+        acts: [{
+          at: 1, part: 'red', say: ['¿La red de las rocas? Es mía. La tormenta la arrancó del bote y quedó enganchada ahí.', 'Para sacarla hay que meterse en el agua fría, y por un pedazo de nailon roto no me mojo. Si querés que la saque, ganame.'],
+          trainer: { name: 'Rubén', cls: 'Pescador', types: ['agua', 'normal'], n: 3, lose: 'Bien. Palabra es palabra.' }, lv: 52,
+          fled: ['La red se queda donde está. El agua está demasiado fría.'],
+          then: ['Rubén se mete al agua hasta la cintura, desengancha la red de las rocas y la arrastra hasta la arena.', 'Listo. La costa quedó limpia.'],
+        }],
+      },
+      { key: 'guardaparque', at: { map: 'gorriti', near: [36, 40] }, look: 'guardaparque', name: 'Guardaparque', lines: [[0, ['La isla es reserva. Acá los lobos marinos tienen prioridad, y las personas esperan.']], [1, ['La bióloga viene todos los inviernos. Este año está preocupada: dice que el mar está callado.', 'Su aparato lo arreglan en el puerto de Punta del Este. Rubén, el pescador, anda por la costa del este.']]] },
+    ],
+  },
 ];
 
 const stageFlag = (s: Story, n: number) => `ev_ms_${s.id}_${n}`;
@@ -305,7 +362,8 @@ export const MS_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> 
     const p = s.people.find((o) => o.key === npc.msKey)!;
     const st = stageOf(s, (k) => api.flag(k));
     const name = p.name ? { name: p.name } : {};
-    const act = (p.acts ?? []).find((a) => a.at === st && !(a.part && api.flag(partFlag(s, a.part))));
+    if (s.opens && !api.flag(s.opens)) { await api.say(p.closed ?? p.lines[0]?.[1] ?? [], name); return; }
+    const act = (p.acts ?? []).find((a) => a.at === st && !(a.part && api.flag(partFlag(s, a.part))) && (!a.need || api.flag(a.need)));
     if (!act) {
       const line = [...p.lines].reverse().find(([from]) => from <= st);
       if (line) await api.say(line[1], name);
@@ -313,17 +371,18 @@ export const MS_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> 
     }
     await api.say(act.say, name);
     if (act.fight) {
-      const [, hi] = mapBand(npc.map) ?? [20, 24];
+      const hi = act.lv ?? (mapBand(npc.map) ?? [20, 24])[1];
       const res = await api.wildBattle(act.fight, hi);
       if (res !== 'win' && res !== 'caught') { if (res !== 'lose' && act.fled) await api.say(act.fled); return; }
     }
     if (act.trainer) {
-      const [, hi] = mapBand(npc.map) ?? [20, 24];
+      const hi = act.lv ?? (mapBand(npc.map) ?? [20, 24])[1];
       const T = act.trainer;
       const team = teamOf(T.types, Array.from({ length: T.n }, (_, i) => hi - (T.n - 1 - i)), `ms_${s.id}_${p.key}`);
       const res = await api.battle({ id: `ms_${s.id}_${p.key}`, name: T.name, cls: T.cls, look: p.look, team, prize: hi * 40, intro: null, lose: T.lose, after: null, ai: 'basic' }, { canLose: true });
       if (res !== 'win') { api.healParty({ silent: true }); if (act.fled) await api.say(act.fled, name); return; }
     }
+    if (act.shoo) { await api.say(act.shoo[1]); await api.npcWalkOff(`ms_${s.id}_${act.shoo[0]}`); }
     for (const k of act.take ?? []) api.takeItem(k, 1);
     if (act.give) await api.give(act.give, 1);
     if (act.grant) { await api.give(act.grant[0], 1); api.setFlag(act.grant[1]); }
@@ -333,6 +392,7 @@ export const MS_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> 
       api.setFlag(partFlag(s, act.part));
       if ((s.parts ?? []).every((q) => api.flag(partFlag(s, q)))) api.setFlag(stageFlag(s, st + 1));
     } else api.setFlag(stageFlag(s, st + 1));
+    api.applyFlagTiles?.(); // scenery that changes with this step (a net pulled out of the water)
     if (act.then) await api.say(act.then, name);
     if (act.leave) await api.npcWalkOff(npc.id);
   },
@@ -360,6 +420,8 @@ export function spot(m: any, at: Place): [number, number] | null {
       for (const [x, y] of cells) if (!solid(tile(x, y))) seeds.push([x, y]);
     }
   }
+  // an island, reached only by water: every piece of open ground is a way in
+  if (!seeds.length) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (GROUND.has(tile(x, y))) seeds.push([x, y]);
   // walk the map from the way in
   const dist = new Map<string, number>();
   const q: [number, number][] = [];

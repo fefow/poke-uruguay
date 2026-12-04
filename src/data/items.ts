@@ -81,6 +81,7 @@ const BASE_ITEMS = {
   cabos: { name: 'Cabos de amarre', pocket: 'quest', price: 0, desc: 'Unos rollos de cabo nuevo del depósito del almacén de Mercedes, para amarrar un bote.' },
   cuaderno_quiroga: { name: 'Cuaderno empapado', pocket: 'quest', price: 0, desc: 'Un cuaderno lleno de letra apretada, con "H. Q." en la tapa. Se lo llevó el viento en la Ruta 3.' },
   brea: { name: 'Tarro de brea', pocket: 'quest', price: 0, desc: 'Brea caliente de un carpintero de ribera de Tranqueras. Sirve para tapar un casco rajado.' },
+  hidrofono: { name: 'Hidrófono', pocket: 'quest', price: 0, desc: 'Un micrófono que se baja al agua para oír lo que suena en el mar. Es de la bióloga de Isla Gorriti; lo repararon en el taller del puerto de yates.' },
   remos: { name: 'Remos', pocket: 'quest', price: 0, desc: 'Un par de remos con iniciales talladas en el mango. Los trajo la corriente hasta Belén.' },
   correa: { name: 'Correa de motor', pocket: 'quest', price: 0, desc: 'Una correa nueva del taller de la frontera, en Rivera. Es la medida de un camión.' },
   yerba_fiesta: { name: 'Bolsa de yerba', pocket: 'quest', price: 0, desc: 'La yerba de la Fiesta del Mate, secada con leña de monte en Rosario. La esperan en San José.' },
