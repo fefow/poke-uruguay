@@ -855,7 +855,7 @@ export const OUTDOOR: Record<string, MapDef> = { ...BASE_OUTDOOR, ...ACT2_OUTDOO
 export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTERIOR, ...RADIO, ...ADUANA, ...TORRE, ...SAFARI_GATE_MAP, ...ROUTE_INTERIOR, ...REPRESA_INTERIOR };
 rewire(OUTDOOR);
 export const MAPS: Record<string, MapDef> = { ...OUTDOOR, ...INTERIOR };
-import { addMaldonado } from './gorriti.ts';
+import { addMaldonado, placeBallenaplata } from './gorriti.ts';
 addMaldonado(OUTDOOR, MAPS);
 
 /**
@@ -1626,6 +1626,7 @@ export const MAP_ORIGINALS = Object.fromEntries(Object.entries(MAPS).map(([id, m
   }];
 }));
 applyMapEdits(MAPS, EDITS);
+placeBallenaplata(OUTDOOR); // la ballena flota en el canal, frente al puerto
 varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same result where it already ran)
 // Limpieza de tiles heredados en overrides e identidad uruguaya en ciudades con edición manual.
 (function polishOverriddenMaps() {

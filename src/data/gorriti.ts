@@ -242,3 +242,14 @@ export function addMaldonado(outdoor: Record<string, any>, all: Record<string, a
   sea.exits.n = { to: 'punta' };
   for (const [id, map] of [['gorriti_mar', sea], ['gorriti', isl]] as [string, any][]) { outdoor[id] = map; all[id] = map; }
 }
+
+/**
+ * Ballenaplata «solo se oye desde el agua»: after the editor's patches, the legend floats in the marked channel just off
+ * the port (the middle of the opening, a few rows above the south edge), so it is only reached by canoe.
+ */
+export function placeBallenaplata(outdoor: Record<string, any>) {
+  const m = outdoor.punta;
+  if (!m?.legend) return;
+  const H = m.tiles.length, mid = (SEA_GAP[0] + SEA_GAP[1]) >> 1;
+  for (let y = H - 7; y > 0; y--) if (m.tiles[y]?.[mid] === '~') { m.legend.x = mid; m.legend.y = y; return; }
+}

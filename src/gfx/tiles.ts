@@ -106,6 +106,13 @@ export const TILE_INFO = {
   'Ꭽ': { name: 'barra de los molinetes', solid: true },
   'Ꭾ': { name: 'ventanilla de la boletería', solid: true },
   'Ꭿ': { name: 'exhibidor de folletos', solid: true },
+  // Catedral de San Fernando (Maldonado), vista desde la plaza
+  'Ꮐ': { name: 'techo de la catedral con campanario', solid: true },
+  'Ꮑ': { name: 'techo de la catedral', solid: true },
+  'Ꮒ': { name: 'techo de la catedral con cúpula', solid: true },
+  'Ꮓ': { name: 'fachada de la catedral (campanario)', solid: true },
+  'Ꮔ': { name: 'fachada de la catedral', solid: true },
+  'Ꮕ': { name: 'fachada de la catedral con portón', solid: true },
   // Torre de Niebla (tema torre): difusores, cortina de niebla, tanques, caños y el núcleo del transmisor
   'Ⴊ': { name: 'difusor de niebla (soplando)', solid: true, anim: true },
   'Ⴋ': { name: 'difusor de niebla (cerrado)', solid: true },
@@ -2830,6 +2837,57 @@ DRAW['ϭ'] = (g, r) => {
     px(g, 2, 1, OUTLINE, 12, 14); px(g, 3, 2, '#8a5630', 10, 12);
     const cols = ['#e0263a', '#3a9a44', '#3f86e0', '#f2c02a', '#e88a2a', '#8a5ac8'];
     for (let r = 0; r < 3; r++) for (let k = 0; k < 2; k++) { const c = cols[r * 2 + k]; px(g, 4 + k * 4, 3 + r * 4, c, 3, 3); px(g, 4 + k * 4, 3 + r * 4, '#ffffff', 3, 1); }
+  };
+}
+
+// Catedral de San Fernando (Maldonado): fachada neoclásica blanca con pilastras, dos campanarios con cúpula y cruz, el
+// portón de madera bajo el frontón y, en el techo, la cúpula del crucero. No se entra: es parte del paisaje de la plaza.
+{
+  const CREAM = '#f4ecd8', CREAM_LI = '#fffaf0', CREAM_DK = '#cfc2a4', CREAM_SH = '#a89a7c';
+  const SLATE = ['#a8b4c4', '#7a8aa0', '#5a6a80', '#2e3a4c'];
+  const roof = (g) => { shingles(g, SLATE, 4); px(g, 0, 0, '#c8d2de', T, 1); };
+  const tower = (g) => {
+    px(g, 0, 0, CREAM, T, T); px(g, 0, 0, CREAM_LI, 2, T); px(g, 14, 0, CREAM_DK, 2, T);
+    px(g, 0, 7, CREAM_DK, T, 1); px(g, 0, 15, CREAM_SH, T, 1);
+  };
+  const cross = (g, x: number, y: number) => { px(g, x, y, '#c89a2a', 1, 4); px(g, x - 1, y + 1, '#c89a2a', 3, 1); px(g, x, y, '#ffe07a', 1, 1); };
+  // cúpula del campanario: tambor blanco y media naranja gris azulada con la cruz
+  DRAW['Ꮐ'] = (g) => {
+    roof(g);
+    px(g, 2, 9, OUTLINE, 12, 7); px(g, 3, 10, CREAM, 10, 6); px(g, 3, 10, CREAM_LI, 10, 1);
+    for (const x of [4, 8, 11]) px(g, x, 12, '#3a3428', 1, 3);
+    blob(g, 8, 9, 5.5, 5, OUTLINE); blob(g, 8, 9, 4.6, 4.2, SLATE[1]); blob(g, 7, 8, 3, 2.6, SLATE[0]); px(g, 3, 9, OUTLINE, 10, 1);
+    cross(g, 8, 1);
+  };
+  DRAW['Ꮑ'] = (g) => roof(g);
+  // techo con la cúpula del crucero (más grande, con linterna)
+  DRAW['Ꮒ'] = (g) => {
+    roof(g);
+    blob(g, 8, 10, 7, 6, OUTLINE); blob(g, 8, 10, 6, 5, SLATE[1]); blob(g, 6.5, 8.5, 3.6, 2.8, SLATE[0]);
+    for (const x of [4, 8, 12]) px(g, x, 6, SLATE[2], 1, 8);
+    px(g, 6, 2, OUTLINE, 4, 4); px(g, 7, 3, CREAM, 2, 3); cross(g, 8, 0);
+  };
+  // campanario: ventana en arco con la campana
+  DRAW['Ꮓ'] = (g) => {
+    tower(g);
+    px(g, 4, 1, OUTLINE, 8, 6); px(g, 5, 2, '#3a3428', 6, 5); px(g, 5, 1, OUTLINE, 6, 1); px(g, 4, 1, CREAM, 1, 1); px(g, 11, 1, CREAM, 1, 1);
+    blob(g, 8, 4.5, 1.6, 1.6, '#e0b040'); px(g, 7, 5, '#ffe07a', 1, 1);
+    px(g, 5, 9, OUTLINE, 6, 5); px(g, 6, 10, '#6a8ab0', 4, 4); px(g, 6, 10, '#a8c8e8', 4, 1);
+  };
+  // fachada: pilastras y ventanas altas
+  DRAW['Ꮔ'] = (g) => {
+    px(g, 0, 0, CREAM, T, T);
+    px(g, 0, 0, CREAM_DK, T, 2); px(g, 0, 0, CREAM_LI, T, 1);
+    px(g, 0, 2, CREAM_LI, 2, 12); px(g, 1, 2, CREAM_SH, 1, 12); px(g, 14, 2, CREAM_LI, 2, 12); px(g, 15, 2, CREAM_SH, 1, 12);
+    px(g, 5, 4, OUTLINE, 6, 8); px(g, 6, 5, '#6a8ab0', 4, 7); px(g, 6, 5, '#a8c8e8', 4, 1); px(g, 5, 4, CREAM, 1, 1); px(g, 10, 4, CREAM, 1, 1);
+    px(g, 0, 13, CREAM_DK, T, 3); px(g, 0, 15, CREAM_SH, T, 1);
+  };
+  // portón de madera con el frontón triangular
+  DRAW['Ꮕ'] = (g) => {
+    px(g, 0, 0, CREAM, T, T); px(g, 0, 0, CREAM_LI, T, 1);
+    for (let i = 0; i < 4; i++) px(g, 4 - i, 0 + i, CREAM_SH, 8 + i * 2, 1);
+    px(g, 3, 5, OUTLINE, 10, 11); px(g, 4, 6, '#7a4a24', 8, 10); px(g, 4, 6, '#9a6a3a', 8, 1); px(g, 7, 6, '#4a2a14', 2, 10);
+    px(g, 3, 5, CREAM, 1, 1); px(g, 12, 5, CREAM, 1, 1); px(g, 6, 11, '#e0b040', 1, 1); px(g, 9, 11, '#e0b040', 1, 1);
   };
 }
 
