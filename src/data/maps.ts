@@ -733,7 +733,7 @@ const BASE_INTERIOR: Record<string, MapDef> = {
   }),
   casa_min: room(HOUSE, {
     name: 'Casa en Minas',
-    npcs: [{ x: 6, y: 3, look: 'gaucho', dir: 'left', script: 'gift_min' }, { x: 3, y: 5, look: 'oldman', dir: 'right', script: 'gift_cana2' }],
+    npcs: [{ x: 6, y: 3, look: 'gaucho', dir: 'left', script: 'gift_min' }, { x: 3, y: 5, look: 'pescador', dir: 'right', script: 'gift_cana2' }],
   }),
   poli_mvd: poli('Policlínica de Montevideo'),
   poli_min: poli('Policlínica de Minas'),
@@ -1431,7 +1431,7 @@ for (const n of OUTDOOR.quebrada.npcs ?? []) {
   if (!n.blocker) continue;
   const ex = Object.values(OUTDOOR.quebrada.exits).find((e: any) => e.deny && n.text === e.deny || (Array.isArray(n.text) && e.deny && n.text.includes(e.deny[1]))) as any;
   if (!ex) continue;
-  Object.assign(n, { look: 'cop', name: 'Guardaparque', text: ex.deny });
+  Object.assign(n, { look: 'guardaparque', name: 'Guardaparque', text: ex.deny });
 }
 // The gossip that explains, a little at a time, why the roads are closed.
 addRumors(OUTDOOR);

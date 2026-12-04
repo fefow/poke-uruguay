@@ -406,7 +406,7 @@ export function addCityEvents(OUTDOOR: Record<string, any>) {
   put('sanjose', [{ x: 22, y: 14, look: 'gaucho', dir: 'left', name: 'Payador', script: 'ev_payada' }]);
   put('mercedes', [{ x: 18, y: 20, look: 'clerk', dir: 'down', name: 'Organizador del torneo', script: 'ev_torneo' }]);
   put('rocha', [
-    { x: 14, y: 14, look: 'sailor', dir: 'right', name: 'Pescador', script: 'ev_pista', clue: 1, text: ['Mi abuelo contaba que la caja del marinero estaba a la vista del faro, pero que nadie la vio nunca de día.'] },
+    { x: 14, y: 14, look: 'pescador', dir: 'right', name: 'Pescador', script: 'ev_pista', clue: 1, text: ['Mi abuelo contaba que la caja del marinero estaba a la vista del faro, pero que nadie la vio nunca de día.'] },
     { x: 24, y: 18, look: 'oldman', dir: 'left', name: 'Abuela del almacén', script: 'ev_pista', clue: 2, text: ['Tres palmeras había en la punta, decía mi madre. Hoy queda solo una, la más chica.'] },
     { x: 30, y: 12, look: 'nino', dir: 'down', name: 'Nene', script: 'ev_pista', clue: 3, text: ['A mediodía la sombra de la palmera señala hacia el mar. Mi tío dice que ahí hay que cavar.'] },
     { x: 20, y: 22, look: 'obrero', dir: 'down', name: 'Buscatesoros', script: 'ev_buscatesoros' },

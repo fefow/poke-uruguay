@@ -6,24 +6,16 @@ import { input } from '../core/input.ts';
 import { sfx } from '../core/audio.ts';
 import { settings, state } from './state.ts';
 import { charSprite } from '../gfx/characters.ts';
+import { faceLook } from '../data/faces.ts';
 import { isTouch } from '../core/touchpad.ts';
 
-// Speaker looks so each voice gets its own face and tint in the dialog box.
-const FACES = {
-  'Maestro Tabárez': 'prof', Madre: 'mom', Enfermera: 'nurse', Comerciante: 'clerk', Dueño: 'clerk', Vendedor: 'vendedor', Boletero: 'boletero', Guardaparque: 'guardaparque', Intendente: 'intendente', 'Director Etchebarne': 'director_radio', Policía: 'cop',
-  Marinero: 'sailor', Surfista: 'turista', Abuelo: 'oldman', Vecina: 'girl', Vecino: 'oldman', Hermana: 'girl',
-  Sofía: 'leader_ute', Lucía: 'leader_ose', 'Juan A. Lavalleja': 'leader_lavalleja', Candelaria: 'leader_ancap',
-  Elena: 'leader_inc', Marta: 'leader_correo', 'Juan M. Boiso Lanza': 'leader_boiso', Tomás: 'leader_inavi', Ramón: 'leader_mgap', Mariela: 'leader_defensa', 'Horacio Quiroga': 'leader_quiroga', Zoraida: 'leader_dark', Capitán: 'ferry_captain',
-  Biólogo: 'biologo', Almada: 'biologo', 'Recluta Olivera': 'grunt', Olivera: 'grunt', 'Ciclista veterano': 'ciclista', Farero: 'keeper', 'Dr. Díaz': 'calima', Bruma: 'bruma', Brumario: 'brumario',
-  Garúa: 'garua', Obdulio: 'champion', Estela: 'elite1', Teófilo: 'elite2', Dolores: 'elite3', Federico: 'elite4',
-};
 // Fixed tints for the main voices; any other speaker gets a stable hue from its name.
 const TINTS = { '{player}': 205, '{rival}': 25, 'Maestro Tabárez': 150, Madre: 340 };
 
 function speaker(name) {
   const s = state();
   const raw = name;
-  const look = raw === '{player}' ? s?.player.look : raw === '{rival}' ? 'rival' : FACES[raw];
+  const look = raw === '{player}' ? s?.player.look : raw === '{rival}' ? 'rival' : faceLook(raw);
   let hue = TINTS[raw];
   if (hue == null) { let n = 0; for (const ch of raw) n = (n * 31 + ch.charCodeAt(0)) % 360; hue = n; }
   return { look, hue };
