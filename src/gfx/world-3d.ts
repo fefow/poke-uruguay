@@ -1938,6 +1938,26 @@ function machineBoard(): Board {
   root.userData.led = led;
   return { root, mesh: null, mat: null, key: '', w: 1, h: 1 };
 }
+/** PP relay (repetidora): a tin box, a lattice mast with a dish and a blue light on top. */
+function relayBoard(): Board {
+  const root = new THREE.Group();
+  const body = new THREE.Mesh(box(0.7, 0.45, 0.5), machMat(0x3a3e4a));
+  body.position.set(0, 0.225, 0);
+  body.castShadow = true;
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.07, 1.6, 4), machMat(0x8a90a0));
+  mast.position.set(0, 1.25, 0);
+  mast.castShadow = true;
+  const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.05, 0.08, 8), machMat(0xb8c0cc));
+  dish.rotation.z = Math.PI / 2.4;
+  dish.position.set(0.16, 1.4, 0);
+  const plate = new THREE.Mesh(box(0.2, 0.12, 0.04), machMat(0xc8b84a, true));
+  plate.position.set(-0.12, 0.25, 0.26);
+  const led = new THREE.Mesh(box(0.12, 0.12, 0.12), machMat(0x6ac8ff, true));
+  led.position.set(0, 2.1, 0);
+  root.add(body, mast, dish, plate, led);
+  root.userData.led = led;
+  return { root, mesh: null, mat: null, key: '', w: 1, h: 1 };
+}
 let ballCv: HTMLCanvasElement | null = null;
 function ballCanvas() {
   if (!ballCv) {
@@ -2126,6 +2146,12 @@ export function drawWorld3D(v: WorldView, t: number) {
       const b = boardFor(n, 'machine', machineBoard);
       b.root.position.set(n.x + 0.5, liftAt(n.x + 0.5, n.y + 0.5), n.y + 0.5);
       (b.root.userData.led.material as THREE.MeshBasicMaterial).color.set(Math.floor(t / 400) % 2 ? 0xff5a4a : 0x8a2a2a);
+      continue;
+    }
+    if (look === 'repetidora') {
+      const b = boardFor(n, 'repetidora', relayBoard);
+      b.root.position.set(n.x + 0.5, liftAt(n.x + 0.5, n.y + 0.5), n.y + 0.5);
+      (b.root.userData.led.material as THREE.MeshBasicMaterial).color.set(Math.floor(t / 350) % 2 ? 0x2a5a8a : 0x6ac8ff);
       continue;
     }
     if (look === 'ball') {

@@ -893,22 +893,38 @@ test('las cinco leyendas: cada una tiene cuentero y lugar, Tabárez guía la bú
     if (l.story) { assert.ok(!L.cond(f), `${l.key}: espera su mini historia`); f[l.story] = true; }
     assert.ok(L.cond(f), `${l.key}: aparece cuando se cumplen sus condiciones`);
   }
-  // the whole chain with Tabárez: news before the Liga, then one legend after another, then the closing
+  // the whole chain with Tabárez: news before the Liga, legends of the road rewarded in any order, then the last chapter
   const flags = { badge1: true }, got = [];
   const api = { flag: (k) => !!flags[k], setFlag: (k) => { flags[k] = true; }, say: async () => {}, ask: async () => true, give: async (k, n) => { assert.ok(ITEMS[k]); assert.ok(!k.startsWith('mt_') && !ITEMS[k].held); got.push([k, n]); } };
   assert.equal(await tabarezTalk(api), true);
   assert.equal(await tabarezTalk(api), false, 'no repite la misma noticia');
+  flags.caught_ballenaplata = true;
+  assert.equal(await tabarezTalk(api), true, 'escucha una leyenda del viaje antes de la Liga');
+  assert.ok(flags.ev_ley_ok_ballenaplata && got.length === 1);
   flags.champion = flags.got_pluma = true;
   assert.equal(await tabarezTalk(api), true);
-  assert.ok(flags.ev_ley_intro);
-  for (const l of LEYENDAS) {
-    assert.equal(await tabarezTalk(api), true, `${l.key}: da una pista`);
-    assert.equal(got.length, LEYENDAS.indexOf(l));
-    flags[`caught_${l.key}`] = true;
-    await tabarezTalk(api);
-    assert.equal(got.length >= LEYENDAS.indexOf(l) + 1, true);
+  assert.ok(flags.ev_ley_pampero, 'abre el capítulo del Cardenal');
+  for (const step of ['ev_ms_cardenal_p_faro', 'ev_ms_cardenal_1', 'ev_ms_cardenal_2', 'ev_ms_cardenal_3']) {
+    assert.equal(await tabarezTalk(api), true, `${step}: da una pista`);
+    assert.ok(!flags.ev_ley_fin);
+    flags[step] = true;
   }
-  assert.ok(flags.ev_ley_fin);
+  flags.caught_pamperon = true;
+  await tabarezTalk(api);
+  assert.ok(flags.ev_ley_fin && flags.ev_ley_ok_pamperon, 'cierra el registro con el Cardenal');
+  assert.ok(!flags.ev_ley_cinco, 'faltan leyendas');
+  for (const l of LEYENDAS) flags[`caught_${l.key}`] = true;
+  await tabarezTalk(api);
+  assert.ok(flags.ev_ley_cinco && LEYENDAS.every((l) => flags[`ev_ley_ok_${l.key}`]), 'las cinco, premiadas una vez cada una');
+  const n = got.length;
+  await tabarezTalk(api);
+  assert.equal(got.length, n, 'no premia dos veces');
+  // every flag of the chapter survives the save validation
+  const S = newState({ name: 'Ana', look: 'player_f' });
+  const chapterFlags = Object.keys(flags).filter((k) => /^ev_(ley|ms_cardenal)/.test(k));
+  for (const k of chapterFlags) S.flags[k] = true;
+  const v = validateSave(JSON.parse(JSON.stringify(S)));
+  for (const k of chapterFlags) assert.ok(v.data?.flags?.[k], `${k} se guarda`);
   for (const k of Object.keys(flags)) if (k.startsWith('ev_')) assert.match(k, /^ev_[a-z0-9_]{1,40}$/);
 });
 
@@ -936,7 +952,7 @@ test('historia: Facu aparece antes de Rivera, Olivera es el recluta de las tres 
   assert.ok(r && r.arrive && !r.cond({ rival7: true }) && r.cond({}));
   assert.ok(SCRIPTS.rival_rivera && SCRIPTS.rival_lab_post && SCRIPTS.ley_cuento);
   for (const [map, name] of [['rocha', 'Olivera'], ['cabo', 'Bruma'], ['minas', 'Garúa']]) {
-    const n = OUTDOOR[map].npcs.find((o) => o.name === name && o.text);
+    const n = OUTDOOR[map].npcs.find((o) => o.name === name && (o.text || o.ms === 'cardenal'));
     assert.ok(n, `${name} vuelve a ${map}`);
     assert.ok(!n.cond({}) && n.cond({ anglo_clear: true }));
   }

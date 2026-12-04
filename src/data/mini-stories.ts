@@ -26,7 +26,7 @@ type Act = {
   say: string[];
   fight?: string;               // a wild creature to beat first (level: top of the map's band)
   fled?: string[];              // said when the fight was not won
-  trainer?: { name: string; cls: string; types: string[]; n: number; lose: string }; // or a person to beat first (levels: top of the map's band)
+  trainer?: { name: string; cls: string; types: string[]; n: number; lose: string; team?: [string, number][]; ai?: string }; // team: their own creatures, instead of picked by type // or a person to beat first (levels: top of the map's band)
   prize?: [string, number][];   // ordinary items handed over as thanks (festivals and optional stories)
   sfx?: string;                 // a sound that plays when the step is done
   take?: string[];              // key items handed over
@@ -37,6 +37,8 @@ type Act = {
   need?: string;                // only once this flag is set (e.g. the legend was caught); before that, the usual lines
   lv?: number;                  // level of the fight or the trainer's top creature, instead of the map's band (post-game)
   shoo?: [string, string[]];    // after the fight: another person of the story (by key) walks off, with what is said
+  off?: [string, string[]];     // when done: a thing of the story (by key, e.g. a machine) is switched off and goes, with what is said
+  heal?: boolean;               // heals the player's team before the step is done
 };
 type Person = {
   key: string; at: Place; look: string; name?: string; dir?: string; animal?: boolean;
@@ -44,6 +46,7 @@ type Person = {
   show?: [number, number?];     // visible while lo <= stage < hi
   part?: string;                // hidden once this part of the story is done (someone who goes away for good)
   closed?: string[];            // said while the story is not open yet (see Story.opens)
+  after?: string;               // only on the map once this flag is set (someone who comes back once the PP is gone)
   lines: [number, string[]][];  // what they say from a stage on (the last one that applies)
   acts?: Act[];
 };
@@ -506,6 +509,91 @@ export const MINI_STORIES: Story[] = [
       { key: 'novillo', at: { map: 'r_sarandi_durazno', near: [6, 61] }, look: 'animal:novillo', animal: true, part: 'tropa', lines: [[0, ['Un novillo de la tropa toma agua en la cañada y pisotea la orilla hasta hacerla barro.']]] },
     ],
   },
+  // ---------------------------------------------------------------- the last chapter, after the Liga: El regreso del pampero
+  {
+    // The Máquina Pampero called the Cardenal with the echo of the player's partner, and two PP relays on high ground still
+    // repeat that call: the bird circles over the sierras and never comes down to rest, so the pampero blows weaker every
+    // time. Tabárez tells it in the laboratorio after the Liga (ev_ley_pampero, leyendas.ts). Bruma (Cabo Polonio) and Garúa
+    // (Minas) switch off the relays they built; Martín waits at the foot of the Quebrada; Brumario sits at the nest, alone,
+    // and wants to see for himself who the bird chooses. Then the Cardenal Azul comes down (Lv 70) and Tabárez closes the
+    // record of the Proyecto Pampero (ev_ley_fin).
+    id: 'cardenal', title: 'El regreso del pampero', done: 4, parts: ['faro', 'fabrica'], opens: 'ev_ley_pampero',
+    owned: (f) => !!f.caught_pamperon && !f.ev_ms_cardenal_3, // caught before this chapter existed
+    people: [
+      {
+        key: 'bruma', at: { map: 'cabo', near: [8, 9] }, look: 'bruma', name: 'Bruma', after: 'anglo_clear',
+        closed: ['Vine a devolver lo que debía. El farero todavía no me habla, pero me deja limpiar la lámpara.', 'Díaz me dijo que cuidábamos el clima, y le creí porque quería creerle.', 'Desde acá se ve pasar al Cardenal Azul. Con eso me alcanza.'],
+        lines: [
+          [0, ['La antena de las rocas la instalé yo. Repite la llamada de la Máquina Pampero hacia el este.']],
+          [1, ['El faro gira, la antena calla y el cielo de la costa está limpio. Por primera vez, algo que hice sirve.']],
+        ],
+        acts: [{
+          at: 0, part: 'faro',
+          say: ['Tabárez te mandó. Sí, esa antena es del PP: una repetidora. Copia la llamada de la máquina de Díaz y la tira al cielo, día y noche.', 'El Cardenal la oye, da vueltas sobre el país y no encuentra dónde bajar.', 'La apago yo, que sé cómo. Pero antes quiero saber una cosa: si el pájaro baja, ¿va a bajar ante alguien que lo merezca?', 'Peleá conmigo. Sin máquinas, sin niebla.'],
+          trainer: { name: 'Bruma', cls: 'Ex admin. PP', types: ['veneno', 'siniestro'], n: 5, lose: 'Está bien. Ahora sí.', team: [['yarara', 63], ['vespertino', 64], ['viudanegra', 64], ['zarigueya', 65], ['buho', 66]], ai: 'smart' },
+          fled: ['La repetidora sigue parpadeando. Bruma espera, con los brazos cruzados.'],
+          then: ['Bruma sube a las rocas, abre la caja de la antena y corta los cables uno por uno.'],
+          off: ['antena', ['La luz azul de la repetidora se apaga. El zumbido que se oía bajo las olas se termina.']],
+        }],
+      },
+      {
+        key: 'antena', at: { map: 'cabo', near: [10, 8] }, look: 'repetidora', after: 'anglo_clear', part: 'faro',
+        closed: ['Una antena gris sobre una caja con el logo del PP tachado. Una luz azul parpadea, aunque nadie la mira.'],
+        lines: [[0, ['Una repetidora del PP: una antena sobre una caja de chapa. La luz azul parpadea al ritmo de un zumbido grave.', 'La caja tiene un candado. Bruma, la que limpia la lámpara del faro, la mira cada tanto.']]],
+      },
+      {
+        key: 'garua', at: { map: 'minas', near: [14, 20] }, look: 'garua', name: 'Garúa', after: 'anglo_clear',
+        closed: ['Estoy desarmando la fábrica pieza por pieza, con una orden del juzgado en el bolsillo.', 'La armé yo, así que sé por dónde empezar.', 'Seguí a Díaz porque sus números cerraban. Nunca me pregunté para quién.'],
+        lines: [
+          [0, ['La repetidora del oeste es esa antena. La diseñé yo, y la apago yo, pero no con un Cuervo encima.']],
+          [1, ['La fábrica queda vacía para fin de mes. Después voy a plantar algo en el patio. No sé qué todavía.']],
+        ],
+        acts: [{
+          at: 0, part: 'fabrica',
+          say: ['¿La llamada? Claro que sigue. Díaz pidió dos repetidoras para que llegara a todo el país: una en Cabo Polonio y esta.', 'Tengo la llave del tablero, pero un Cuervo hizo nido arriba de la antena. Le gusta el zumbido, y no deja que nadie se acerque.', 'Si lo espantás, la desconecto.'],
+          fight: 'cuervon', lv: 65, fled: ['El Cuervo vuelve a posarse sobre la antena y grazna.'],
+          shoo: ['cuervo', ['El Cuervo grazna, se sacude y se aleja hacia las sierras.']],
+          then: ['Garúa abre el tablero, gira una llave y baja una palanca.', 'Listo. Es la última máquina del PP que apago. Me queda raro.'],
+          off: ['antena', ['La antena deja de zumbar y la luz azul se apaga.']],
+        }],
+      },
+      {
+        key: 'antena_m', at: { map: 'minas', near: [16, 19] }, look: 'repetidora', after: 'anglo_clear', part: 'fabrica',
+        closed: ['Una antena del PP sobre una caja de chapa. Una luz azul parpadea. Nadie sabe para qué sigue prendida.'],
+        lines: [[0, ['Una repetidora del PP. Zumba bajo, y la luz azul parpadea sin parar.', 'Arriba de la antena hay un Cuervo que no le saca el ojo a nadie.']]],
+      },
+      { key: 'cuervo', at: { map: 'minas', near: [17, 19] }, look: 'animal:cuervon', animal: true, after: 'anglo_clear', part: 'fabrica', lines: [[0, ['Un Cuervo grande, posado junto a la antena. Infla las plumas y grazna cuando alguien se acerca.']]] },
+      {
+        key: 'martin', at: { map: 'quebrada_cuervos', from: 'quebrada', frac: 0.12 }, look: 'biologo', name: 'Martín', show: [1, 2],
+        lines: [[1, ['Las dos repetidoras callaron. Lo medí: el viento volvió a moverse en el valle.']]],
+        acts: [{
+          at: 1,
+          say: ['¡{player}! El Maestro me mandó a esperarte acá. Las dos antenas están apagadas: lo vimos en los instrumentos.', 'El Cardenal bajó hasta las sierras esta mañana, dio una vuelta sobre el nido y volvió a subir.', 'No es la llamada. Arriba hay alguien sentado junto al nido, y no se mueve. No me animé a subir.'],
+          heal: true,
+          then: ['Tus criaturas quedan listas. Yo vuelvo al laboratorio a contarle al Maestro.'],
+          leave: true,
+        }],
+      },
+      {
+        key: 'brumario', at: { map: 'quebrada_cuervos', near: [14, 4] }, look: 'brumario', name: 'Brumario', show: [2, 4],
+        lines: [[3, ['Andá. Te está esperando arriba, donde estaban las máquinas.']]],
+        acts: [
+          {
+            at: 2,
+            say: ['Sabía que ibas a subir. Las antenas se apagaron una después de la otra, y el viento cambió.', 'Vine a ver al pájaro que quise encerrar. No a llevármelo: a verlo. Llevo días acá y no baja.', 'Tabárez dice que el Cardenal elige. Yo quiero ver a quién elige, y por qué.', 'Mostrame qué tiene tu equipo que no tenía el mío.'],
+            trainer: { name: 'Brumario', cls: 'Ex jefe PP', types: ['veneno', 'siniestro'], n: 5, lose: 'Eso. Eso es lo que no tenía.', team: [['yarara', 64], ['zorromonte', 65], ['cuervon', 66], ['lobomarino', 67], ['caudillo', 68]], ai: 'smart' },
+            fled: ['Brumario se vuelve a sentar junto al nido. No dice nada.'],
+            then: ['Un viento helado baja por la quebrada. Brumario se corre del nido, despacio.', 'Mirá arriba. Ahí viene.'],
+          },
+          {
+            at: 3, need: 'caught_pamperon',
+            say: ['Lo vi bajar. Se posó al lado tuyo como si te conociera de siempre.', 'Yo le puse dos máquinas alrededor. Vos le apagaste las antenas y subiste a pedirle permiso.', 'Me voy al pueblo. Hay un vivero en Treinta y Tres que busca gente. Quiero hacer algo que crezca.'],
+            leave: true,
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 const stageFlag = (s: Story, n: number) => `ev_ms_${s.id}_${n}`;
@@ -541,8 +629,8 @@ export const MS_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> 
     if (act.trainer) {
       const hi = act.lv ?? (mapBand(npc.map) ?? [20, 24])[1];
       const T = act.trainer;
-      const team = teamOf(T.types, Array.from({ length: T.n }, (_, i) => hi - (T.n - 1 - i)), `ms_${s.id}_${p.key}`);
-      const res = await api.battle({ id: `ms_${s.id}_${p.key}`, name: T.name, cls: T.cls, look: p.look, team, prize: hi * 40, intro: null, lose: T.lose, after: null, ai: 'basic' }, { canLose: true });
+      const team = T.team ?? teamOf(T.types, Array.from({ length: T.n }, (_, i) => hi - (T.n - 1 - i)), `ms_${s.id}_${p.key}`);
+      const res = await api.battle({ id: `ms_${s.id}_${p.key}`, name: T.name, cls: T.cls, look: p.look, team, prize: hi * 40, intro: null, lose: T.lose, after: null, ai: T.ai ?? 'basic' }, { canLose: true });
       if (res !== 'win') { api.healParty({ silent: true }); if (act.fled) await api.say(act.fled, name); return; }
     }
     if (act.shoo) {
@@ -550,6 +638,7 @@ export const MS_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> 
       const away = s.people.find((o) => o.key === act.shoo![0])?.flies ? api.npcFlyOff : api.npcWalkOff;
       await away(`ms_${s.id}_${act.shoo[0]}`);
     }
+    if (act.heal) api.healParty();
     for (const k of act.take ?? []) api.takeItem(k, 1);
     if (act.give) await api.give(act.give, 1);
     if (act.grant) { await api.give(act.grant[0], 1); api.setFlag(act.grant[1]); }
@@ -559,6 +648,7 @@ export const MS_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> 
       api.setFlag(partFlag(s, act.part));
       if ((s.parts ?? []).every((q) => api.flag(partFlag(s, q)))) api.setFlag(stageFlag(s, st + 1));
     } else api.setFlag(stageFlag(s, st + 1));
+    if (act.off) { api.sfx('cancel'); api.npcHide?.(`ms_${s.id}_${act.off[0]}`); await api.say(act.off[1]); }
     api.applyFlagTiles?.(); // scenery that changes with this step (a net pulled out of the water)
     if (act.then) await api.say(act.then, name);
     if (act.leave) await api.npcWalkOff(npc.id);
@@ -659,7 +749,7 @@ export function addMiniStories(OUTDOOR: Record<string, any>, INTERIOR: Record<st
       if (!m) continue;
       const [lo, hi] = [p.show?.[0] ?? 0, p.show?.[1] ?? Infinity];
       const partDone = (f) => !!(p as any).part && !!f[partFlag(s, (p as any).part)];
-      const cond = (f: Record<string, boolean>) => { const st = stageOf(s, has(f)); return st >= lo && st < hi && !partDone(f); };
+      const cond = (f: Record<string, boolean>) => { const st = stageOf(s, has(f)); return st >= lo && st < hi && !partDone(f) && (!p.after || !!f[p.after]); };
       const role = { script: 'ms_step', ms: s.id, msKey: p.key, id: `ms_${s.id}_${p.key}`, name: p.name, map: p.at.map };
       if (p.at.replace) {
         const n = (m.npcs ?? []).find((o) => o.script === p.at.replace);

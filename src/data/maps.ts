@@ -437,8 +437,9 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
       { x: 14, y: 8, look: 'prof', dir: 'up', id: 'tabarez_qb', arrive: true, cond: (f) => !f.quebrada_clear },
     ],
     items: [{ x: 3, y: 8, item: 'ultraesfera', id: 'qbc_item1' }, { x: 27, y: 32, item: 'mate_dulce', id: 'qbc_item2' }],
-    // After the Liga the Cardenal comes back to rest where it was freed; the feather Tabárez gave you is the sign.
-    legend: { x: 14, y: 1, species: 'pamperon', level: 70, flag: 'caught_pamperon', cond: (f) => f.champion && f.got_pluma, text: ['La Pluma Azul se pone tibia en tu bolsillo.', 'Un viento helado baja desde el cielo. El Cardenal Azul volvió a la quebrada.'] },
+    // After the Liga, once the PP relays are off and Brumario steps aside (mini story `cardenal`), the Cardenal comes back to
+    // rest where it was freed; the feather Tabárez gave you is the sign.
+    legend: { x: 14, y: 1, species: 'pamperon', level: 70, flag: 'caught_pamperon', cond: (f) => !!(f.champion && f.got_pluma && f.ev_ms_cardenal_3), text: ['La Pluma Azul se pone tibia en tu bolsillo y vuelve a chispear.', 'Un viento helado baja desde el cielo. El Cardenal Azul se posa en el nido y te mira.'] },
   },
   // ------------------------------------------------------------ localidades (sin gimnasio)
   rosario: {

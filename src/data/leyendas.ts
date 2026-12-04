@@ -1,11 +1,10 @@
 // The five legends and the Maestro Tabárez as a mentor.
 //
-// During the journey, one storyteller per legend tells what the old people say about it (ev_ley_<species>). After the
-// Liga, Tabárez opens the last chapter in his laboratory: he gives a partial lead to the next legend, listens to each
-// capture and rewards it, and closes the story when the five are registered. Each legend only shows up when the ones
-// before it are at peace (see the `legend` entries of the maps), and the Ombú, the oldest, comes last.
-// Ballenaplata (Isla Gorriti) and the Ombú (Sarandí Grande) show up during the journey, at the end of their own mini
-// story (mini-stories.ts): their `story` flag, not the Liga.
+// During the journey, one storyteller per legend tells what the old people say about it (ev_ley_<species>), and four of
+// them are caught in their own place, each with its own mini story (mini-stories.ts). Only the Cardenal Azul waits for
+// the Liga: Tabárez opens the last chapter in his laboratorio («El regreso del pampero», mini story `cardenal`), and when
+// the bird is caught he closes the record of the Proyecto Pampero. He also listens to every other legend the player
+// brings and rewards it, in any order, and says a word more when the five are together.
 //
 // Before that, every time the player comes back to Carmelo, Tabárez has something to say about the latest thing that
 // happened on the road (ev_tab_<n>), and the people who left the Equipo PP turn up again once it is dissolved.
@@ -26,10 +25,10 @@ type Legend = {
 /** In the order they can be found. */
 export const LEYENDAS: Legend[] = [
   {
-    key: 'pamperon', name: 'Cardenal Azul', needs: ['got_pluma'],
+    key: 'pamperon', name: 'Cardenal Azul', needs: ['got_pluma'], story: 'ev_ms_cardenal_3',
     teller: { map: 'ecilda', near: [8, 8], look: 'abuela', name: 'Abuela' },
     tale: ['Mi madre tendía la ropa mirando el cielo. Si pasaba el cardenal azul, la dejaba colgada toda la noche.', 'Decía que detrás de él venía el pampero, y que al otro día amanecía limpio y frío.', 'Hace años que no lo veo pasar. Y hace años que la niebla no se va del todo.'],
-    lead: ['El Cardenal Azul volvió a volar, y todo pájaro vuelve a su nido.', 'Vos sabés dónde lo viste por primera vez. Llevá la pluma: sin ella no baja.'],
+    lead: ['Las dos antenas están apagadas. Martín te espera al pie de la Quebrada de los Cuervos.', 'Todo pájaro vuelve a su nido. Llevá la pluma: sin ella no baja.'],
     told: ['Lo trajiste. No encerrado: con vos, que es otra cosa.', 'Díaz quiso una jaula. Vos le ofreciste compañía, y él eligió. Esa es toda la diferencia entre su proyecto y el nuestro.'],
     prize: ['ultraesfera', 5],
   },
@@ -88,9 +87,13 @@ const NEWS: [string, string[]][] = [
   ['anglo_clear', ['Díaz declaró dos días seguidos. Entregó los planos de todas las torres.', '{rival} está revisando conmigo lo que le mandó al PP. No fue culpa suya, pero quiere repararlo.', 'A vos te queda lo tuyo: el Estadio Centenario.']],
 ];
 
+/** Where the last chapter stands, as Tabárez sees it from the laboratorio (stages of the mini story `cardenal`). */
+const chapter = (api: any) => (api.flag('caught_pamperon') ? 4 : [3, 2, 1].find((n) => api.flag(`ev_ms_cardenal_${n}`)) ?? 0);
+
 /**
- * Tabárez in his laboratory, once the player has the PokeDex. Says the news of the road, then (after the Liga) leads
- * the search for the five legends. Returns true when he said something, so the caller can keep the PokeDex review short.
+ * Tabárez in his laboratory, once the player has the PokeDex. Says the news of the road, then (after the Liga) opens and
+ * follows the last chapter, the Cardenal Azul, and rewards every legend the player brings. Returns true when he said
+ * something, so the caller can keep the PokeDex review short.
  */
 export async function tabarezTalk(api: any): Promise<boolean> {
   const who = { name: 'Maestro Tabárez' };
@@ -102,42 +105,63 @@ export async function tabarezTalk(api: any): Promise<boolean> {
     spoke = true;
   }
   NEWS.forEach(([flag], i) => { if (api.flag(flag)) api.setFlag(`ev_tab_${i}`); });
-  if (!api.flag('champion')) return spoke;
 
-  if (!api.flag('ev_ley_intro')) {
-    api.setFlag('ev_ley_intro');
-    await api.say(['Campeón de la Liga Oriental. Salió de este laboratorio con una Pokeball y una carta por buscar.', 'Sentate, {player}. Ahora que el cielo volvió a ser de nadie, quiero mostrarte en qué trabajo.'], who);
-    await api.say(['Díaz y yo estudiamos una sola criatura, el Cardenal Azul, y creímos que era única.', 'Revisando los registros con Almada y con {rival} encontramos otras cuatro. Aparecen en cuentos de fogón, en partes de pesca, en actas viejas. Siempre las mismas cinco.', 'El viento, el mar, el sol, el monte y un árbol. Las cinco leyendas.'], who);
-    const heard = LEYENDAS.filter((l) => api.flag(tellFlag(l.key))).length;
-    await api.say(heard >= 3 ? ['Vos recorriste el país escuchando a la gente. Seguro que ya te contaron más de una.']
-      : ['En cada rincón del país hay alguien que cuenta una. Vale la pena escucharlos: saben más que mis instrumentos.'], who);
-    await api.say(['No te pido que las captures para mí. Te pido que las encuentres antes de que aparezca otro Díaz.', 'Empezá por la que ya conocés. Y volvé a contarme.'], who);
-    return true;
-  }
-  for (const l of LEYENDAS) {
-    if (!api.flag(`caught_${l.key}`) || api.flag(toldFlag(l.key))) continue;
+  // the legends caught on the road (and, at the end, the Cardenal): each one is heard and rewarded once, in any order
+  const thanks = async (l: Legend) => {
     api.setFlag(toldFlag(l.key));
     await api.say(l.told, who);
     await api.say('Esto es para el camino que falta.', who);
     await api.give(l.prize[0], l.prize[1]);
     spoke = true;
+  };
+  for (const l of LEYENDAS) if (l.key !== 'pamperon' && api.flag(`caught_${l.key}`) && !api.flag(toldFlag(l.key))) await thanks(l);
+  if (!api.flag('champion')) return spoke;
+
+  if (!api.flag('ev_ley_pampero')) { // the chapter opens (also for saves that heard the older post-Liga talk, ev_ley_intro)
+    api.setFlag('ev_ley_pampero');
+    api.setFlag('ev_ley_intro');
+    await api.say(['Campeón de la Liga Oriental. Saliste de este laboratorio con una Pokeball y una carta por entregar.', 'Sentate, {player}. Tengo una noticia buena y una mala.'], who);
+    await api.say(['La buena: Díaz habló. Entregó los planos de la Máquina Pampero, hoja por hoja.', 'La mala está en la última hoja. Para que la llamada de la máquina llegara a todo el país, el PP instaló dos repetidoras en lugares altos: una en Cabo Polonio y otra en Minas.', 'Siguen prendidas. Repiten el eco del viento de tu compañero, día y noche.'], who);
+    await api.say(['El Cardenal oye esa llamada, da vueltas sobre el país y no baja a descansar. Si no descansa, el pampero llega cada vez más débil.', 'Mirá tu Pluma Azul. Ya no chispea.'], who);
+    if (!api.flag('caught_pamperon')) await api.say(['Las antenas las armaron dos personas que hoy están del otro lado. Si alguien sabe apagarlas sin romper nada, son ellas.', 'Cuando estén las dos en silencio, Martín te va a esperar en la Quebrada de los Cuervos.'], who);
+    const others = LEYENDAS.filter((l) => l.key !== 'pamperon');
+    const caught = others.filter((l) => api.flag(`caught_${l.key}`)).length;
+    await api.say(caught === others.length ? ['Las otras cuatro leyendas ya las encontraste vos. Falta el viento, que fue el primero.']
+      : caught ? ['De las otras cuatro leyendas ya trajiste alguna. Las que faltan siguen en su lugar, esperando a quien escuche a la gente.']
+      : ['Revisando los registros con Almada y con {rival} encontramos otras cuatro leyendas: el mar, el sol, el monte y un árbol.', 'Cada una vive en su lugar, y en cada rincón hay alguien que la cuenta. Ninguna tiene apuro. El Cardenal, sí.'], who);
+    return true;
   }
-  const next = LEYENDAS.find((l) => !api.flag(`caught_${l.key}`));
-  if (!next) {
-    if (!api.flag('ev_ley_fin')) {
-      api.setFlag('ev_ley_fin');
-      await api.say(['Las cinco. El viento, el mar, el sol, el monte y el árbol, todas con la misma persona.', 'Hace veinte años firmé un proyecto para entender el clima y casi termino ayudando a venderlo.', 'Vos hiciste lo contrario: recorriste el país, lo escuchaste y te ganaste su confianza. Eso no lo mide ningún instrumento.'], who);
-      await api.say(['El registro del Proyecto Pampero se cierra hoy, con tu nombre en la última página.', 'Gracias, {player}. De parte mía, y de un cielo que vuelve a ser de nadie.'], who);
-      await api.give('garrapinada', 3);
-      await api.give('dulce_de_leche', 3);
-      return true;
-    }
-    return spoke;
+
+  const st = chapter(api);
+  if (st === 4 && !api.flag('ev_ley_fin')) {
+    if (!api.flag(toldFlag('pamperon'))) await thanks(LEYENDAS[0]);
+    api.setFlag('ev_ley_fin');
+    await api.say(['Martín me contó que Brumario se fue al pueblo, a trabajar en un vivero. Bruma limpia la lámpara del faro y Garúa termina de vaciar la fábrica.', 'Todos los que estuvieron con Díaz encontraron algo que hacer con las manos. Eso también lo trajo el viento.'], who);
+    await api.say(['Hace veinte años firmé un proyecto para entender el clima y casi termino ayudando a venderlo.', 'Vos hiciste lo contrario: recorriste el país, lo escuchaste y te ganaste su confianza. Eso no lo mide ningún instrumento.'], who);
+    await api.say(['El registro del Proyecto Pampero se cierra hoy, con tu nombre en la última página.', 'Gracias, {player}. De parte mía, y de un cielo que vuelve a ser de nadie.'], who);
+    await api.give('garrapinada', 3);
+    await api.give('dulce_de_leche', 3);
+    spoke = true;
+  } else if (st < 4) {
+    const lead = st === 0 ? (api.flag('ev_ms_cardenal_p_faro') ? ['Una antena calla. Falta la de Minas: Garúa está desarmando la fábrica.']
+        : api.flag('ev_ms_cardenal_p_fabrica') ? ['Una antena calla. Falta la de Cabo Polonio: Bruma limpia la lámpara del faro.']
+        : ['Las repetidoras siguen prendidas: una en Cabo Polonio, otra en Minas. La Pluma Azul sigue apagada.'])
+      : st === 1 ? LEYENDAS[0].lead
+      : st === 2 ? ['Martín dice que hay alguien sentado junto al nido. Andá con cuidado.', 'Llevá la pluma: sin ella no baja.']
+      : ['Martín vio al Cardenal posado en el nido de la Quebrada. Te está esperando.'];
+    await api.say(lead, who);
+    return true;
   }
-  if (next.needs.every((f) => api.flag(f))) { await api.say(next.lead, who); return true; }
-  // only the Cardenal can be out of reach here: older saves without the feather
-  await api.say(['El Cardenal Azul volvió a volar, pero no baja ante cualquiera.', 'Dejó una pluma en la Quebrada de los Cuervos. Sin ella no te va a reconocer.'], who);
-  return true;
+  if (st === 4 && LEYENDAS.every((l) => api.flag(`caught_${l.key}`)) && !api.flag('ev_ley_cinco')) {
+    api.setFlag('ev_ley_cinco');
+    await api.say(['Las cinco. El viento, el mar, el sol, el monte y el árbol, todas con la misma persona.', 'Díaz y yo creímos que el Cardenal era único. Vos encontraste a toda la familia.'], who);
+    await api.give('ultraesfera', 3);
+    spoke = true;
+  }
+  // a partial lead to one legend still out there, when there is nothing else to say
+  const next = LEYENDAS.find((l) => !api.flag(`caught_${l.key}`) && l.needs.every((f) => api.flag(f)));
+  if (!spoke && next) { await api.say(next.lead, who); spoke = true; }
+  return spoke;
 }
 
 export const LEYENDA_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> = {
@@ -152,8 +176,6 @@ export const LEYENDA_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<vo
 /** People who left the Equipo PP, back in the places where the player met them, once the PP is dissolved. */
 const AFTER_PP: { map: string; near: [number, number]; look: string; name: string; text: string[] }[] = [
   { map: 'rocha', near: [10, 20], look: 'obrero', name: 'Olivera', text: ['Me llamo Olivera. Fui recluta: el alambre de San José, las geodas de Artigas, la máquina de esta laguna.', 'Tres veces me cruzaste y tres veces perdí. A la tercera entendí que estaba del lado equivocado.', 'Ahora cuento flamencos para el guardaparque. Pagan menos, pero duermo.'] },
-  { map: 'cabo', near: [8, 9], look: 'bruma', name: 'Bruma', text: ['Vine a devolver lo que debía. El farero todavía no me habla, pero me deja limpiar la lámpara.', 'Díaz me dijo que cuidábamos el clima, y le creí porque quería creerle.', 'Desde acá se ve pasar al Cardenal Azul. Con eso me alcanza.'] },
-  { map: 'minas', near: [14, 20], look: 'garua', name: 'Garúa', text: ['Estoy desarmando la fábrica pieza por pieza, con una orden del juzgado en el bolsillo.', 'La armé yo, así que sé por dónde empezar.', 'Seguí a Díaz porque sus números cerraban. Nunca me pregunté para quién.'] },
 ];
 
 const solid = (c: string | undefined) => c === undefined || !!TILE_INFO[c]?.solid;
