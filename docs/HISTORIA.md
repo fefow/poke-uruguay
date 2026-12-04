@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-12-04 (v308)
+> Última actualización: 2026-12-04 (v309)
 >
 > Entrenadores: cada entrenador usa en batalla un retrato grande dibujado a partir de su sprite del mapa, y su nombre, título y sprite corresponden a la misma persona (mujer con nombre y título de mujer, hombre con nombre y título de hombre; Don/Doña solo para gente mayor o de campo).
 
@@ -61,7 +61,7 @@ Después de elegir Nueva partida sigue la presentación de Tabárez en el labora
 | Capataces (Ferreira, Rondeau, Bianchi, Cáceres, Vidal) | Jefes de edificio | Refinería, Parrilla, Aduana, Radio, Muelle | Ver misiones |
 | **Recluta Olivera** | Recluta | San José (alambre), Artigas (geodas), Rocha (laguna) | El mismo recluta en las tres ciudades: reconoce al jugador, duda cada vez más y deja el PP en Rocha |
 
-**Después del PP (`anglo_clear`):** Olivera cuenta flamencos en la Laguna de Rocha, Bruma ayuda al farero en Cabo Polonio y Garúa desarma la fábrica de Minas con una orden del juzgado. Almada trabaja en el laboratorio de Carmelo desde que deja el PP (`obs_clear`). Brumario no vuelve.
+**Después del PP (`anglo_clear`):** Olivera cuenta flamencos en la Laguna de Rocha, Bruma ayuda al farero en Cabo Polonio y Garúa desarma la fábrica de Minas con una orden del juzgado. Almada trabaja en el laboratorio de Carmelo desde que deja el PP (`obs_clear`). Brumario no vuelve hasta después de la Liga: aparece solo en el nido de la Quebrada, en el capítulo final (ver «El regreso del pampero»), y al terminarlo se va a trabajar a un vivero de Treinta y Tres.
 
 ## Recorrido por ciudades (orden de `STOPS`)
 
@@ -83,7 +83,7 @@ Cada pareja de ciudades tiene una localidad en medio. Las ciudades sin gimnasio 
 14. **Tranqueras** (localidad) y **Rivera. Gimnasio 5.** En la ruta, antes de la ciudad, Facu mide el viento para «el estudio» y no cree que sea del PP; tras el combate cuenta que vio la Torre de Artigas con sus propios ojos (`rival7`). Mariela, Ministra de Defensa, **Lucha**. Rivera tiene tres lugares: el gimnasio, la **Aduana** (misión de Bianchi, MT Puño Gaucho) y Mi Zoo (safari); donde estaba la Torre ahora hay una plaza. **Mi Zoo** tiene entrada de zoológico (quincho de paja, cartel «MI ZOO», ventanillas): adentro, el Boletero vende la entrada por tiempo y la Guardaparque controla los molinetes; mapa del parque, afiches y folletos se leen. El parque tiene cuatro sectores con sus criaturas: Monte nativo, Serranía, Pampa y Bañado (las de agua solo en sus lagunas). Durante la visita la mochila solo muestra Safari Balls y Galletas de Campaña.
 15. **Paso del Río Tacuarembó** (localidad) y **Tacuarembó. Gimnasio 6.** Ramón, Ministro de Ganadería, **Planta**; lo conociste antes sin saber quién era (`amistad.ts`). Bicicleta y ciclovía. Misión de la **Parrilla** (Rondeau, MT Parrillada). Mini historia El potro del domador (Fuerza). **Fiesta de la Patria Gaucha** (`fiesta.ts`): empieza la primera vez que entrás al pueblo y dura dos días del reloj; el campo al noreste se vuelve predio con sortija, jineteada y taba (premios sin MT ni equipables) y regalo de un Criollo; al terminar el segundo día se desarma para siempre.
 16. **Tupambaé** (localidad) y **Melo.** En la **Torre de las Ánimas** el Ánima del Sereno (`anima_clear`, MT Triturar) abre el camino.
-17. **Arbolito** (localidad) y **Treinta y Tres. Gimnasio 7.** Juan A. Lavalleja, **Roca**. Al este está la **Quebrada de los Cuervos** (mapa propio, pide la medalla): el ayudante **Martín** sube detrás del jugador; **Brumario** custodia al Cardenal Azul; al vencerlo el Cardenal se va, Tabárez llega, cuenta la historia completa y entrega la **Pluma Azul** (`quebrada_clear`). El Cardenal se captura después de la Liga. Festival: **Festival del Olimar**.
+17. **Arbolito** (localidad) y **Treinta y Tres. Gimnasio 7.** Juan A. Lavalleja, **Roca**. Al este está la **Quebrada de los Cuervos** (mapa propio, pide la medalla): el ayudante **Martín** sube detrás del jugador; **Brumario** custodia al Cardenal Azul; al vencerlo el Cardenal se va, Tabárez llega, cuenta la historia completa y entrega la **Pluma Azul** (`quebrada_clear`). El Cardenal se captura después de la Liga, en el capítulo final «El regreso del pampero». Festival: **Festival del Olimar**.
 18. **Lascano** (localidad) y **Rocha.** La laguna está cubierta de niebla; Olivera vigila el camino a La Paloma y, al perder por tercera vez, apaga el aparato y deja el PP.
 19. **La Paloma** (localidad, Guardería) y **Cabo Polonio.** Bruma robó la lámpara del faro; al vencerla se devuelve y el farero da el **Farol** (Destello).
 20. **Maldonado. Gimnasio 8.** Lucía, OSE, **Agua**. Casino Peninsula (las fichas nunca vuelven a dinero; las tragamonedas son un minijuego sin texto dentro de la máquina, con 1, 3 o 5 líneas: filas y diagonales; música de salón suave).
@@ -105,7 +105,7 @@ El Ticket del Buquebus llega de la mano del obrero del Anglo. En el barco (amarr
 1. En la Rambla de Montevideo aparece **Obdulio** (`ev_obdulio_mvd`, antes de ser Campeón), entrega un Chivito y señala el cielo pesado sobre el puerto.
 2. Con las 12 medallas y la Fábrica de Minas liberada (`pp_clear`), en Montevideo se abre la **Torre del puerto** (sede del PP, 3 pisos diseñados a medida de 16×10: `sede_1`, `sede_2`, `sede_3` en `maps-act2.ts`). Piso 1: **Bruma** (flag `ev_sede_1`); los reclutas confirman los cortes de UTE, frontera y combustible hechos por los Líderes. Piso 2: **Brumario** y **Garúa** en dos tandas (`ev_sede_2a`, `ev_sede_2`, premio Pan casero ×2); al vencerla llega **Facu**, frena a los refuerzos y cura al equipo antes de subir. Cúpula: **Dr. Díaz**; aparecen caminando Facu, Tabárez y el Cardenal Azul, y se apaga la niebla (flag `anglo_clear`, el Medidor baja a 0 %). Hasta entonces el Estadio Centenario está cerrado y la gente de Montevideo lo explica.
 3. **Liga en el Estadio Centenario:** Estela (aire), Teófilo (roca y tierra), Dolores (veneno y bicho), Federico (lucha y normal), duelo final con Facu y el Campeón **Obdulio** (reconoce al jugador de los encuentros previos, con revancha).
-4. Epílogo: semanas después, en Carmelo, se habla de legendarias (viento helado en la Quebrada, un canto en Maldonado) y Tabárez deja dicho que el jugador pase por el laboratorio. Ahí empieza **Las cinco leyendas**.
+4. Epílogo: semanas después, en Carmelo, se habla de legendarias (viento helado en la Quebrada, un canto en Maldonado) y Tabárez deja dicho que el jugador pase por el laboratorio. Ahí empieza el capítulo final, **El regreso del pampero** (ver Las cinco leyendas).
 
 ## Mecanismos de los gimnasios (`gym-puzzles.ts`, `gym-layouts.ts`)
 
@@ -126,13 +126,13 @@ Cada gimnasio tiene su propio camino hasta el líder. El estado del mecanismo vi
 | Canelones, INAVI (Bicho) | Enjambres que tapan pasillos de la ruta del laberinto y se turnan cada 10 pasos. |
 | Montevideo, UTE (Eléctrico) | Puerta blindada de la oficina: se abre con cuatro luces prendidas; cuatro tableros cambian las luces de a pares. |
 
-## Las cinco leyendas (después de la Liga)
+## Las cinco leyendas
 
-El viento, el mar, el sol, el monte y el árbol. Durante el viaje, un **cuentero** por leyenda cuenta lo que dicen los viejos (flags `ev_ley_<especie>`). Después de la Liga, Tabárez abre el último capítulo en el laboratorio (`ev_ley_intro`): da una pista parcial de la siguiente leyenda, escucha cada captura y la premia con objetos comunes (`ev_ley_ok_<especie>`), y cierra el registro del Proyecto Pampero cuando están las cinco (`ev_ley_fin`). Cada leyenda aparece solo cuando las anteriores están en paz.
+El viento, el mar, el sol, el monte y el árbol. Durante el viaje, un **cuentero** por leyenda cuenta lo que dicen los viejos (flags `ev_ley_<especie>`). Cuatro se atrapan en su lugar durante el viaje, cada una con su mini historia. Solo el **Cardenal Azul** queda para después de la Liga, con el capítulo final «El regreso del pampero». Tabárez escucha cada leyenda que el jugador le trae, en cualquier orden y también antes de la Liga, y la premia una vez con objetos comunes (`ev_ley_ok_<especie>`). El registro del Proyecto Pampero se cierra con el Cardenal (`ev_ley_fin`); si además están las cinco, Tabárez lo dice y regala 3 Ultraesferas (`ev_ley_cinco`). Las otras cuatro **no** son requisito del Cardenal: cada una es independiente, y el viento fue la primera leyenda que Tabárez y Díaz estudiaron, así que cierra la historia sin esperar a las demás.
 
 | Orden | Leyenda | Dónde aparece | Condición | Cuentero | Pista de Tabárez |
 |---|---|---|---|---|---|
-| 1 | **Cardenal Azul** (viento) | Quebrada de los Cuervos, donde estaba el nido | Campeón y Pluma Azul | Abuela, Ecilda Paullier | Todo pájaro vuelve a su nido |
+| 1 | **Cardenal Azul** (viento) | Quebrada de los Cuervos, donde estaba el nido | Campeón, Pluma Azul y el capítulo «El regreso del pampero» hasta vencer a Brumario | Abuela, Ecilda Paullier | Todo pájaro vuelve a su nido |
 | 2 | **Ballenaplata** (mar) | Agua al sur de Isla Gorriti (en canoa) | Mini historia «El canto de Gorriti»; se puede atrapar antes de la Liga | Pescador viejo, La Paloma | Una bióloga de Isla Gorriti grabó un canto que este año no volvió |
 | 3 | **Soldemayo** (sol) | Sobre la Piedra Alta, en la plaza de Florida | Mini historia «El sol de Piedra Alta»; se puede atrapar antes de la Liga | Profesor jubilado, Treinta y Tres | Una maestra de Florida quiere jurar la bandera sobre la Piedra Alta |
 | 4 | **Yaguareté** (monte) | Minas, entre los cerros del norte | Mini historia «Las huellas de la sierra»; se puede atrapar antes de la Liga | Tropero, Casupá | Almada midió noches sin un grillo; un investigador puso cámaras en esos cerros |
@@ -187,7 +187,21 @@ Partidas viejas que ya atraparon al Yaguareté cuentan la historia como terminad
 
 Partidas viejas que ya atraparon al Ombú cuentan la historia como terminada.
 
-**Plan del usuario (2026-12-04):** cada leyenda va a tener su mini historia y se va a atrapar en su lugar durante el viaje; solo el **Cardenal Azul** queda para después de la Liga, con un capítulo final que se desbloquea al ganarla. Hechas así: Ballenaplata, Soldemayo, Yaguareté y Ombú.
+### El regreso del pampero (capítulo final del Cardenal Azul, después de la Liga)
+
+`mini-stories.ts`, id `cardenal`, flags `ev_ms_cardenal_1`…`ev_ms_cardenal_4` y partes `ev_ms_cardenal_p_faro`, `ev_ms_cardenal_p_fabrica`. La historia se abre con la charla de Tabárez (`ev_ley_pampero`, solo siendo Campeón; también la oyen las partidas que ya habían escuchado la charla vieja de las cinco leyendas). Niveles de posliga (63 a 70). Sin acertijos; todos los que llegan o se van, caminando.
+
+1. **Inicio (laboratorio de Carmelo).** Tabárez: Díaz entregó los planos de la Máquina Pampero, y la última hoja dice que el PP instaló dos **repetidoras** en lugares altos (Cabo Polonio y Minas) para que la llamada llegara a todo el país. Siguen prendidas y repiten el eco del viento del compañero del jugador: el Cardenal oye la llamada, da vueltas y no baja a descansar, y el pampero llega cada vez más débil. La Pluma Azul ya no chispea. Las antenas las armaron dos personas «que hoy están del otro lado».
+2. **Misión (en cualquier orden).** Las repetidoras se ven desde que el PP se disuelve (antena de chapa con mástil, plato y luz azul que parpadea; en 3D, caja con mástil y luz).
+   - **Cabo Polonio:** **Bruma**, que limpia la lámpara del faro, reconoce la antena de las rocas. Antes de apagarla pide un combate «sin máquinas ni niebla» (5 criaturas, Lv 63-66). Al perder sube a las rocas, corta los cables y la antena se apaga.
+   - **Minas:** **Garúa** tiene la llave del tablero, pero un **Cuervo** hizo nido sobre la antena. Se lo espanta con un combate (Lv 65), se va hacia las sierras y Garúa baja la palanca: «la última máquina del PP que apago».
+3. **Quebrada de los Cuervos.** Con las dos calladas, **Martín** espera al pie del sendero: el Cardenal bajó, dio una vuelta y volvió a subir porque hay alguien junto al nido. Cura al equipo y se vuelve caminando al laboratorio.
+4. **El nido.** **Brumario**, solo, sentado donde estaban las máquinas. No quiere llevarse al pájaro: quiere ver a quién elige. Combate (yarará, zorro de monte, cuervo, lobo marino y caudillo, Lv 64-68). Al perder se corre del nido y baja el viento.
+5. **Desenlace.** El **Cardenal Azul** (Lv 70) se posa en el nido; la Pluma se pone tibia y vuelve a chispear. Después de atraparlo, Brumario cuenta que se va a trabajar a un vivero de Treinta y Tres y se va caminando. En el laboratorio, Tabárez escucha la historia, cuenta qué hace cada ex PP y **cierra el registro del Proyecto Pampero** con el nombre del jugador en la última página (Garrapiñada ×3, Dulce de leche ×3, Ultraesfera ×5 por el Cardenal).
+
+Partidas viejas que ya atraparon al Cardenal después de la Liga cuentan el capítulo como terminado y reciben el cierre de Tabárez en la próxima visita.
+
+**Plan del usuario (2026-12-04):** cada leyenda va a tener su mini historia y se va a atrapar en su lugar durante el viaje; solo el **Cardenal Azul** queda para después de la Liga, con un capítulo final que se desbloquea al ganarla. Hechas así: Ballenaplata, Soldemayo, Yaguareté y Ombú; el capítulo del Cardenal, después de la Liga, también (v309).
 
 **Niveles de las leyendas:** todas aparecen en nivel 50 (Ballenaplata, Soldemayo, Yaguareté, Ombú); el Cardenal Azul, en nivel 70.
 
@@ -229,7 +243,7 @@ Anglo 6, Muelle 4, Represa 10, Radio 3, Torre 8, Aduana 3, Parrilla 3, Ánimas 5
 - **Pistas:** quienes bloquean un camino solo describen la situación, nunca dicen qué hacer; las pistas son parciales y repartidas.
 - **Favores entre pueblos:** 13 cadenas (faro, queso, radio, carta, cosecha, frontera, cuchilla, cerro, laguna, cerro_mina, sierra, costa, ciudad). No tocan la historia del PP.
 - **Eventos de ciudad (opcionales, una vez):** examen del casco histórico (Colonia), payada (San José), torneo del Club de Remo (Mercedes: el remero Gustavo, la remera Paula y el comodoro Aldo), tesoro del marinero (Rocha), trueques, adivinos, carrera de la Ciclovía, concurso de bichos (Canelones) y **la llamada de candombe** (Montevideo): al director de la cuerda del Barrio Sur, junto a la Rambla, le faltan el repique (en la playa Pocitos) y el piano (en el Parque Batlle); avisados, cada tamborilero se va caminando y aparece junto a él; con los tres tambores la cuerda toca y regala 2 Chivitos y 3 Ultraballs (flags `ev_candombe_ok`, `ev_candombe_rep`, `ev_candombe_pia`, `ev_candombe`).
-- **Mini historias:** cadenas de eventos en una ciudad y sus alrededores para conseguir un objeto o abrir un camino, sin acertijos (La soga del escalador, El cuaderno de Quiroga, La canoa del Cuareim, Las bicicletas que no llegan, El potro del domador, La vendimia; de las leyendas: El canto de Gorriti, El sol de Piedra Alta, Las huellas de la sierra, La sombra del ombú).
+- **Mini historias:** cadenas de eventos en una ciudad y sus alrededores para conseguir un objeto o abrir un camino, sin acertijos (La soga del escalador, El cuaderno de Quiroga, La canoa del Cuareim, Las bicicletas que no llegan, El potro del domador, La vendimia; de las leyendas: El canto de Gorriti, El sol de Piedra Alta, Las huellas de la sierra, La sombra del ombú; después de la Liga, El regreso del pampero).
 - **Festivales de pueblo (opcionales, una vez, mismo motor que las mini historias; premian con objetos comunes, nunca MT ni equipables):**
   - **Fiesta del Mate (San José).** Inicio: a la organizadora le faltan la yerba y el mate grande para la rueda de la plaza. Misión: la yerba la tiene el yerbatero de Rosario; el mate de calabaza, un artesano de Ecilda Paullier al que una comadreja le tomó el galpón (combate salvaje). Dos vecinos dan una pista cada uno. Desenlace: se arma la rueda; premio 3 Mates y 2 Superballs. Flags `ev_ms_mate_*`.
   - **El carnaval de Artigas.** Inicio: la escuela de samba sale última y no está lista. Misión: el traje de la portabandera (con amatistas de la cantera) lo tiene la costurera de Tranqueras; el surdo quedó en la costa de Belén con una mulita adentro (combate salvaje). Desenlace: la batería arranca y la escuela desfila por la avenida; premio 2 Ultraballs y 2 alfajores triples. Flags `ev_ms_carnaval_*`.

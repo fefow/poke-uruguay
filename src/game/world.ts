@@ -1150,7 +1150,7 @@ function updateNpc(n, now, dt) {
     return;
   }
   // Townsfolk that stand still glance around now and then, and turn toward the player when they pass close by.
-  if (!n.def.wander && n.visible && !W_.scriptRunning && !input.busy && n.def.look && n.def.look !== 'ball' && n.def.look !== 'machine'
+  if (!n.def.wander && n.visible && !W_.scriptRunning && !input.busy && n.def.look && n.def.look !== 'ball' && n.def.look !== 'machine' && n.def.look !== 'repetidora'
       && !n.def.script && !n.def.trainer && !n.def.sight && !n.def.patrol && !n.def.gate && !n.def.blocker && !n.def.critter && !String(n.def.look).startsWith('animal:')) {
     n.glanceAt ??= now + 1500 + worldRng.next() * 5000;
     if (now >= n.glanceAt) {
@@ -2226,6 +2226,7 @@ function drawWorld(g, t) {
     if (!player && n.def.look === null) continue;
     if (!player && n.def.look === 'ball') { drawBallIcon(g, sx + 8, sy + 6); continue; }
     if (!player && n.def.look === 'machine') { drawFogMachine(g, sx, sy, t); continue; }
+    if (!player && n.def.look === 'repetidora') { drawRelay(g, sx, sy, t); continue; }
     let look = player ? state().player.look : n.def.look;
     if (look === 'swimmer' && tileAt(n.x, n.y) !== '~') look = 'turista'; // swimmers only show in the water
     const frameIdx = n.moving ? ((n.step ?? Math.floor(n.t / 100)) % 2) + 1 : 0;
@@ -2571,6 +2572,25 @@ function drawFogMachine(g, sx, sy, t) {
   const k = (t / 400) % 1;
   g.fillStyle = `rgba(210,215,225,${0.7 - k * 0.6})`;
   g.beginPath(); g.arc(sx + 8 + Math.sin(t / 300) * 2, sy + 2 - k * 7, 2.5 + k * 2.5, 0, 7); g.fill();
+}
+
+/** PP relay (repetidora): a lattice mast on a tin box, a dish and a blue light that blinks with the call it repeats. */
+function drawRelay(g, sx, sy, t) {
+  shadow(g, sx + 8, sy + 14, 7, 2.4);
+  g.fillStyle = '#3a3e4a'; g.fillRect(sx + 2, sy + 8, 12, 7);
+  g.fillStyle = '#6a7080'; g.fillRect(sx + 2, sy + 8, 12, 2);
+  g.fillStyle = '#c8b84a'; g.fillRect(sx + 4, sy + 11, 3, 2);
+  g.fillStyle = '#8a90a0'; g.fillRect(sx + 7, sy - 12, 2, 20);
+  g.fillStyle = '#5a6070';
+  for (let y = -10; y < 8; y += 4) { g.fillRect(sx + 6, sy + y, 4, 1); }
+  g.fillStyle = '#b8c0cc'; g.fillRect(sx + 9, sy - 6, 4, 3); g.fillRect(sx + 12, sy - 7, 1, 5);
+  const on = Math.floor(t / 350) % 2 === 0;
+  g.fillStyle = on ? '#6ac8ff' : '#2a5a8a'; g.fillRect(sx + 7, sy - 14, 2, 2);
+  if (on) {
+    const k = (t / 350) % 1;
+    g.strokeStyle = `rgba(106,200,255,${0.6 - k * 0.5})`; g.lineWidth = 1;
+    g.beginPath(); g.arc(sx + 8, sy - 13, 3 + k * 5, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+  }
 }
 
 function drawBallIcon(g, x, y) { drawPickBall(g, x, y); }
