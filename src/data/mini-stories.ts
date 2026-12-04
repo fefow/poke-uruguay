@@ -393,6 +393,63 @@ export const MINI_STORIES: Story[] = [
       },
     ],
   },
+  {
+    // Sierras de Minas: noches sin un grillo y huellas enormes en el barro. Un investigador ató una cámara trampa a un
+    // eucalipto, pero un Gatomontés no deja tocarla; y unos cazadores de Casupá acampan en la sierra para matar al
+    // «tigre» que creen que les mató un ternero. Las fotos muestran un yaguareté tomando agua y a perros cimarrones con
+    // el ternero: con eso los cazadores levantan el campamento y el Yaguareté baja de los cerros.
+    id: 'yaguarete', title: 'Las huellas de la sierra', done: 5,
+    owned: (f) => !!f.caught_yaguarete && !f.ev_ms_yaguarete_1, // caught before this story existed
+    people: [
+      {
+        key: 'investigador', at: { map: 'minas', near: [47, 28] }, look: 'biologo', name: 'Investigador Matías',
+        lines: [
+          [0, ['Estudio la fauna de las sierras. Este año las noches están raras.']],
+          [1, ['La cámara está atada a un eucalipto en los cerros del sureste. Sin esas fotos nadie me va a creer.']],
+          [3, ['Los cazadores acampan en la sierra del suroeste. Esperan que baje el sol para subir.']],
+          [4, ['La sierra está callada otra vez, pero es otro silencio. Algo baja de los cerros del norte.']],
+          [5, ['Ya no necesito la cámara para saberlo: cuando la sierra se calla, sé quién anda.']],
+        ],
+        acts: [
+          {
+            at: 0, say: ['Hace un mes que en las sierras de Minas hay noches enteras sin un grillo. Y en el barro del arroyo aparecieron huellas del tamaño de una mano abierta.', 'Até una cámara trampa a un eucalipto de los cerros del sureste. Saca una foto cada vez que algo pasa por delante.', 'Ahora no puedo acercarme: un Gatomontés hizo de ese árbol su rascadero y no deja que nadie toque la cámara.', 'Y hay algo peor. Unos cazadores de Casupá dicen que un tigre les mató un ternero, y acamparon en la sierra del suroeste. Si me traés la tarjeta de la cámara, vamos a saber qué anda ahí arriba.'],
+          },
+          {
+            at: 2, take: ['tarjeta_camara'], sfx: 'select',
+            say: ['La tarjeta de la cámara. A ver qué pasó por ahí.', 'Mirá esta: un felino manchado, más grande que un ternero, tomando agua en el arroyo. Es un yaguareté. En el país se lo daba por extinto hace más de cien años.', 'Y esta otra, de la misma noche: tres perros cimarrones arrastrando algo hacia el bajo. Al ternero no lo mató el yaguareté.'],
+            give: 'fotos_sierra', then: ['Llevale las fotos a los cazadores antes de que se haga de noche. A mí no me escuchan.'],
+          },
+          {
+            at: 4, need: 'caught_yaguarete', say: ['Lo atrapaste. Vi el destello de la Pokeball desde acá abajo.', 'Pensé que lo mejor era no tocarlo nunca. Pero con gente buscándolo en la sierra, con vos está más seguro que solo.'],
+            then: ['Voy a dejar la cámara en el eucalipto. Los grillos volvieron, y eso también quiero registrarlo.'],
+          },
+        ],
+      },
+      {
+        key: 'gato', at: { map: 'minas', near: [58, 39] }, dir: 'up', look: 'animal:gatomontes', animal: true, show: [0, 2],
+        lines: [[0, ['Un Gatomontés se frota contra el tronco de un eucalipto. Atada al tronco hay una caja verde con un lente.']]],
+        acts: [{
+          at: 1, say: ['El Gatomontés arquea el lomo y bufa. No piensa dejar su rascadero.'],
+          fight: 'gatomontes', lv: gymAce('minas') - 2, fled: ['El Gatomontés vuelve a frotarse contra el eucalipto.'],
+          shoo: ['gato', ['El Gatomontés salta entre las piedras y se pierde en la sierra.', 'Abrís la caja verde del eucalipto y sacás la tarjeta de la cámara.']], give: 'tarjeta_camara',
+        }],
+      },
+      {
+        key: 'cazador', at: { map: 'minas', near: [15, 37] }, look: 'gaucho', name: 'Ramírez', show: [0, 4],
+        lines: [[0, ['Cuando baje el sol subimos a la sierra. Ese tigre no me mata otro ternero.']]],
+        acts: [{
+          at: 3, say: ['¿Fotos? Fotos saca cualquiera. Yo perdí un ternero y vi las huellas con mis propios ojos.', 'Si querés que te escuche, primero mostrame que sabés andar por el monte.'],
+          trainer: { name: 'Ramírez', cls: 'Cazador', types: ['siniestro', 'tierra'], n: 3, lose: 'Está bien. Te escucho.' }, lv: gymAce('minas'),
+          fled: ['Ramírez vuelve a sentarse junto al fogón.'],
+          take: ['fotos_sierra'],
+          shoo: ['peon', ['Ramírez mira las fotos un largo rato y se las pasa al peón.', 'El peón apaga el fogón con tierra, junta la leña y baja hacia el camino.']],
+          then: ['Perros cimarrones… Y el otro, tomando agua como si nada.', 'Mi abuelo decía que el yaguareté no tocaba el ganado mientras tuviera monte. Pensé que eran cuentos.', 'Nos volvemos a Casupá. A los perros los vamos a buscar de día, que es lo que había que hacer.'],
+          leave: true,
+        }],
+      },
+      { key: 'peon', at: { map: 'minas', near: [14, 36] }, look: 'obrero', name: 'Peón', show: [0, 4], lines: [[0, ['El patrón dice que esta noche subimos. Yo tigre no vi: vi huellas, nada más.']]] },
+    ],
+  },
 ];
 
 const stageFlag = (s: Story, n: number) => `ev_ms_${s.id}_${n}`;
@@ -562,4 +619,23 @@ export function addMiniStories(OUTDOOR: Record<string, any>, INTERIOR: Record<st
       if (i >= 0) m.doors[i] = { to: s.gym.to, req: (f: Record<string, boolean>) => stageOf(s, has(f)) >= s.done, deny: s.gym.deny };
     }
   }
+}
+
+/**
+ * «Las huellas de la sierra»: the hunters' camp (a fogón and its firewood) in a pocket of the sierra southwest of
+ * Minas, gone once they leave, and the eucalipto with the camera trap in the cerros of the southeast. Runs after the editor's patches (they redraw the town) and before the people are placed.
+ */
+export function addYaguareteCamp(m: any) {
+  if (!m) return;
+  const g: string[][] = m.tiles.map((r: string) => [...r]);
+  const camp: { flag: string; x: number; y: number; ch: string }[] = [];
+  for (const [x, y, ch] of [[16, 36, 'П'], [18, 36, 'τ']] as [number, number, string][]) {
+    if (g[y]?.[x] !== '.') continue; // the editor moved the sierra: no camp rather than a fire in the way
+    g[y][x] = ch;
+    for (const flag of ['ev_ms_yaguarete_4', 'caught_yaguarete']) camp.push({ flag, x, y, ch: '.' });
+  }
+  // the eucalipto with the camera trap, among the cerros of the southeast (the Gatomontés stands under it)
+  if ('μ.'.includes(g[38]?.[58])) g[38][58] = 'Ö';
+  m.tiles = g.map((r) => r.join(''));
+  m.flagTiles = [...(m.flagTiles ?? []), ...camp];
 }

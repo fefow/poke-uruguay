@@ -586,7 +586,7 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
       { x: 21, y: 10, look: 'gaucho', wander: true, text: ['Mi abuelo contaba que el yaguareté vivió por acá, antes de que se lo creyera extinto.'] },
     ],
     items: [{ x: 23, y: 5, item: 'alfajor', id: 'min_item1' }],
-    legend: { x: 21, y: 4, species: 'yaguarete', level: 50, flag: 'caught_yaguarete', cond: (f) => f.champion && f.caught_pamperon && f.caught_ballenaplata && f.caught_soldemayo, text: 'Entre los cerros, unos ojos dorados te observan. Una presencia enorme llena el aire.' },
+    legend: { x: 21, y: 4, species: 'yaguarete', level: 50, flag: 'caught_yaguarete', cond: (f) => !!f.ev_ms_yaguarete_4, text: ['La sierra está en silencio. Ni un grillo.', 'Entre los cerros, unos ojos dorados te observan. El Yaguareté baja de las piedras sin hacer ruido.'] },
   },
 };
 
@@ -836,7 +836,7 @@ import { addFrayBentosStory } from './fraybentos.ts';
 import { addMuelleStory, clearPierFolk } from './muelle.ts';
 import { addCityEvents } from './events.ts';
 import { addFavors } from './favors.ts';
-import { addMiniStories } from './mini-stories.ts';
+import { addMiniStories, addYaguareteCamp } from './mini-stories.ts';
 import { addAmistad } from './amistad.ts';
 import { addFiesta } from './fiesta.ts';
 import { addLeyendas } from './leyendas.ts';
@@ -1721,6 +1721,7 @@ varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same res
   for (const [id, m] of Object.entries(INTERIOR) as [string, any][]) if (id.startsWith('ferry')) for (const n of m.npcs ?? []) if (n.trainer && !n.adjacent) n.sight = Math.max(n.sight ?? 3, 14);
   addCityEvents(OUTDOOR);
   addFavors(OUTDOOR);
+  addYaguareteCamp(OUTDOOR.minas); // el campamento de los cazadores de «Las huellas de la sierra»
   addMiniStories(OUTDOOR, INTERIOR);
   addAmistad(OUTDOOR);
   addFiesta(OUTDOOR);

@@ -50,10 +50,11 @@ export const LEYENDAS: Legend[] = [
     prize: ['chivito', 2],
   },
   {
-    key: 'yaguarete', name: 'Yaguareté', needs: ['caught_pamperon', 'caught_ballenaplata', 'caught_soldemayo'],
+    key: 'yaguarete', name: 'Yaguareté', needs: [],
     teller: { map: 'casupa', near: [14, 12], look: 'gaucho', name: 'Tropero' },
     tale: ['Mi bisabuelo decía que al último yaguareté lo mataron hace más de cien años.', 'Yo arreo ganado por estas cuchillas desde gurí. Hay noches, cerca de Minas, en que la tropa entera se queda quieta mirando los cerros.', 'A un animal que no existe no se lo mira así.'],
-    lead: ['Almada midió algo raro en las sierras de Minas: noches enteras sin un solo grillo.', 'Un silencio así lo impone un cazador. Y en esos cerros hace un siglo que no queda ninguno. O eso creíamos.'],
+    lead: ['Almada midió algo raro en las sierras de Minas: noches enteras sin un solo grillo.', 'Un investigador de fauna puso cámaras en esos cerros. Si alguien sabe qué anda por ahí, es él.'],
+    story: 'ev_ms_yaguarete_4',
     told: ['El Yaguareté. Lo dimos por extinto y nos estuvo mirando todo este tiempo.', 'No lo trates como un trofeo. Es lo más antiguo que camina por este país. O casi.'],
     prize: ['garrapinada', 2],
   },

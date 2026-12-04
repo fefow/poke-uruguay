@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-12-04 (v306)
+> Última actualización: 2026-12-04 (v307)
 >
 > Entrenadores: cada entrenador usa en batalla un retrato grande dibujado a partir de su sprite del mapa, y su nombre, título y sprite corresponden a la misma persona (mujer con nombre y título de mujer, hombre con nombre y título de hombre; Don/Doña solo para gente mayor o de campo).
 
@@ -90,7 +90,7 @@ Cada pareja de ciudades tiene una localidad en medio. Las ciudades sin gimnasio 
     - Identidad de la ciudad (rehecha en v304 con la geografía real, mapa de 72x56): al oeste, Punta Ballena con pinos y **Casapueblo** sobre el acantilado; arriba, el centro de **Maldonado** con la **Catedral de San Fernando** (dos campanarios y cúpula) frente a la **Plaza San Fernando**, la Policlínica y la planta de OSE (gimnasio) junto al arroyo Maldonado; al este, el **Puente de La Barra** cruza el arroyo hacia La Barra y La Paloma. Al sur baja la **península de Punta del Este**: la **Rambla Mansa** (playa del lado de la bahía), la **Avenida Gorlero** al medio, la **Rambla Brava** con sus torres y **La Mano** en la arena (Parada 1), el **Casino Peninsula** en la primera manzana, el almacén sobre Gorlero, la feria artesanal de la **Plaza Artigas**, el **puerto de yates** con muelles, veleros y lobos marinos, y en la punta el **faro** con su plaza y la Playa de los Ingleses. Desde la costa se ven **Isla Gorriti** en la bahía e **Isla de Lobos** con su faro. Los vecinos comentan Casapueblo, el faro, la Mano y los lobos marinos.
     - **Canal de Gorriti (opcional, solo con la Canoa).** El mar de Maldonado está cerrado con rocas y agua profunda: la única ruta navegable es un hueco en el muro sur de la ciudad (entre boyas rojas), que abre un canal marcado de más de 240 casillas (en v304 el canal sale de la boca del puerto de yates, entre boyas rojas), con mar profundo y arrecifes a los lados, tres bancos de arena con objetos y nueve nadadores que suben de nivel hacia la isla. Un cartel en la playa y dos vecinos lo anuncian. Termina en **Isla Gorriti**: ruinas del Fortín de San Fernando, lobos marinos, dos entrenadores (Arqueólogo y Guardaparque), un guardaparque que cuenta del canto en el agua y tres objetos. La isla es el lugar de **Ballenaplata**, que se atrapa durante el viaje con la mini historia «El canto de Gorriti» (ver Las cinco leyendas); ya no flota frente al puerto.
 21. **Piriápolis** (localidad). **Observatorio del Cerro**: el **Dr. Díaz** en persona retira las tablas de calibración y confronta al jugador antes de retirarse; luego combate **Almada** (`obs_clear`, MT Terremoto). Facu y Tabárez escriben por celular.
-22. **Minas.** Policlínica propia (`poli_min`) y **Fábrica**: Garúa (`pp_clear`, MT Vendaval, cinemática `fabrica_off`). Decisión de niebla `fog3`.
+22. **Minas.** Policlínica propia (`poli_min`) y **Fábrica**: Garúa (`pp_clear`, MT Vendaval, cinemática `fabrica_off`). Decisión de niebla `fog3`. En las sierras del pueblo, la mini historia **«Las huellas de la sierra»** lleva al **Yaguareté** (ver Las cinco leyendas).
 23. **Casupá** (localidad) y **Florida. Gimnasio 9.** Juan M. Boiso Lanza, **Volador**. Tras la medalla Boiso regala el **Silbato del Hornero** (MO Vuelo, flag `got_vuelo`). Mini historia de leyenda **El sol de Piedra Alta** (Soldemayo sobre la Piedra Alta).
 24. **Sarandí Grande** (localidad) y **Durazno. Gimnasio 10.** Candelaria, ANCAP, **Fuego**: el gimnasio, los entrenadores y los salvajes de la zona volcánica son todos de Fuego. Cerrado hasta liberar el **Depósito de la refinería** (Ferreira, MT Descarga). Los edificios tomados por el PP tienen fachada propia.
 25. **San Ramón** (localidad) y **Canelones. Gimnasio 11.** Tomás, INAVI, **Bicho**. Concurso de Bichos; mini historia La vendimia (Tomás está en San Ramón, espantando tres enjambres, hasta que se despejan las parras). El gimnasio es un viñedo laberinto y hábitat de insectos (setos con uvas, flores y telarañas, colmenas, hongos gigantes, árboles); sus entrenadores usan solo criaturas de tipo Bicho.
@@ -135,7 +135,7 @@ El viento, el mar, el sol, el monte y el árbol. Durante el viaje, un **cuentero
 | 1 | **Cardenal Azul** (viento) | Quebrada de los Cuervos, donde estaba el nido | Campeón y Pluma Azul | Abuela, Ecilda Paullier | Todo pájaro vuelve a su nido |
 | 2 | **Ballenaplata** (mar) | Agua al sur de Isla Gorriti (en canoa) | Mini historia «El canto de Gorriti»; se puede atrapar antes de la Liga | Pescador viejo, La Paloma | Una bióloga de Isla Gorriti grabó un canto que este año no volvió |
 | 3 | **Soldemayo** (sol) | Sobre la Piedra Alta, en la plaza de Florida | Mini historia «El sol de Piedra Alta»; se puede atrapar antes de la Liga | Profesor jubilado, Treinta y Tres | Una maestra de Florida quiere jurar la bandera sobre la Piedra Alta |
-| 4 | **Yaguareté** (monte) | Minas, entre los cerros | Campeón y las tres anteriores | Tropero, Casupá | Almada midió noches sin un grillo en las sierras |
+| 4 | **Yaguareté** (monte) | Minas, entre los cerros del norte | Mini historia «Las huellas de la sierra»; se puede atrapar antes de la Liga | Tropero, Casupá | Almada midió noches sin un grillo; un investigador puso cámaras en esos cerros |
 | 5 | **Ombú** (árbol) | Sarandí Grande, donde termina el pueblo | Campeón y las cuatro anteriores | Paisano, Sarandí Grande | Un árbol que ayer no estaba, en un pueblo antes de Durazno |
 
 ### El canto de Gorriti (mini historia de Ballenaplata, durante el viaje)
@@ -162,7 +162,20 @@ Partidas viejas que ya atraparon a Ballenaplata frente al puerto cuentan la hist
 
 Soldemayo ya no aparece en el Estadio Centenario. Partidas viejas que lo atraparon allí después de la Liga cuentan la historia como terminada.
 
-**Plan del usuario (2026-12-04):** cada leyenda va a tener su mini historia y se va a atrapar en su lugar durante el viaje; solo el **Cardenal Azul** queda para después de la Liga, con un capítulo final que se desbloquea al ganarla. Por ahora están hechas así Ballenaplata y Soldemayo.
+### Las huellas de la sierra (mini historia del Yaguareté, durante el viaje)
+
+`mini-stories.ts`, id `yaguarete`, flags `ev_ms_yaguarete_1`…`ev_ms_yaguarete_5`. Se hace al llegar a Minas; los combates siguen al as del gimnasio de Minas. Ya no depende de la Liga ni de las otras leyendas. La validación de guardado acepta al Yaguareté sin ser Campeón. Objetos de misión: **Tarjeta de la cámara** y **Fotos de la sierra**.
+
+1. **Inicio.** Junto al río del este de Minas, el **Investigador Matías** (look `biologo`, con cámara al hombro) cuenta que hace un mes hay noches sin un grillo y huellas del tamaño de una mano en el barro del arroyo. Ató una **cámara trampa** a un eucalipto de los cerros del sureste, pero un **Gatomontés** usa el árbol de rascadero y no deja acercarse. Además, unos **cazadores de Casupá** acamparon en la sierra del suroeste (se ven el fogón y la leña) para matar al «tigre» que creen que les mató un ternero.
+2. **Misión.**
+   - **La cámara:** el Gatomontés está bajo el eucalipto, entre los cerros del sureste. Se lo espanta con un combate (nivel del as de Minas − 2); se va saltando entre las piedras y se saca la **Tarjeta de la cámara**.
+   - **Las fotos:** Matías revisa la tarjeta: un felino manchado tomando agua en el arroyo (un yaguareté, que se daba por extinto) y, la misma noche, tres perros cimarrones con el ternero. Entrega las **Fotos de la sierra**.
+   - **Los cazadores:** en el campamento, **Ramírez** (Cazador) no quiere escuchar; hay que ganarle (tres criaturas de Siniestro/Tierra, hasta el nivel del as de Minas). Mira las fotos, el **Peón** apaga el fogón y se van los dos caminando hacia Casupá. El campamento desaparece del mapa.
+3. **Desenlace.** La sierra vuelve a callarse y el **Yaguareté** (Lv 50) baja de los cerros del norte. Al atraparlo, Matías dice que con el jugador está más seguro que solo y deja la cámara para registrar la vuelta de los grillos.
+
+Partidas viejas que ya atraparon al Yaguareté cuentan la historia como terminada.
+
+**Plan del usuario (2026-12-04):** cada leyenda va a tener su mini historia y se va a atrapar en su lugar durante el viaje; solo el **Cardenal Azul** queda para después de la Liga, con un capítulo final que se desbloquea al ganarla. Por ahora están hechas así Ballenaplata, Soldemayo y el Yaguareté.
 
 **Niveles de las leyendas:** todas aparecen en nivel 50 (Ballenaplata, Soldemayo, Yaguareté, Ombú); el Cardenal Azul, en nivel 70.
 
@@ -204,7 +217,7 @@ Anglo 6, Muelle 4, Represa 10, Radio 3, Torre 8, Aduana 3, Parrilla 3, Ánimas 5
 - **Pistas:** quienes bloquean un camino solo describen la situación, nunca dicen qué hacer; las pistas son parciales y repartidas.
 - **Favores entre pueblos:** 13 cadenas (faro, queso, radio, carta, cosecha, frontera, cuchilla, cerro, laguna, cerro_mina, sierra, costa, ciudad). No tocan la historia del PP.
 - **Eventos de ciudad (opcionales, una vez):** examen del casco histórico (Colonia), payada (San José), torneo del Club de Remo (Mercedes: el remero Gustavo, la remera Paula y el comodoro Aldo), tesoro del marinero (Rocha), trueques, adivinos, carrera de la Ciclovía, concurso de bichos (Canelones) y **la llamada de candombe** (Montevideo): al director de la cuerda del Barrio Sur, junto a la Rambla, le faltan el repique (en la playa Pocitos) y el piano (en el Parque Batlle); avisados, cada tamborilero se va caminando y aparece junto a él; con los tres tambores la cuerda toca y regala 2 Chivitos y 3 Ultraballs (flags `ev_candombe_ok`, `ev_candombe_rep`, `ev_candombe_pia`, `ev_candombe`).
-- **Mini historias:** cadenas de eventos en una ciudad y sus alrededores para conseguir un objeto o abrir un camino, sin acertijos (La soga del escalador, El cuaderno de Quiroga, La canoa del Cuareim, Las bicicletas que no llegan, El potro del domador, La vendimia; de las leyendas, El canto de Gorriti y El sol de Piedra Alta).
+- **Mini historias:** cadenas de eventos en una ciudad y sus alrededores para conseguir un objeto o abrir un camino, sin acertijos (La soga del escalador, El cuaderno de Quiroga, La canoa del Cuareim, Las bicicletas que no llegan, El potro del domador, La vendimia; de las leyendas: El canto de Gorriti, El sol de Piedra Alta, Las huellas de la sierra).
 - **Festivales de pueblo (opcionales, una vez, mismo motor que las mini historias; premian con objetos comunes, nunca MT ni equipables):**
   - **Fiesta del Mate (San José).** Inicio: a la organizadora le faltan la yerba y el mate grande para la rueda de la plaza. Misión: la yerba la tiene el yerbatero de Rosario; el mate de calabaza, un artesano de Ecilda Paullier al que una comadreja le tomó el galpón (combate salvaje). Dos vecinos dan una pista cada uno. Desenlace: se arma la rueda; premio 3 Mates y 2 Superballs. Flags `ev_ms_mate_*`.
   - **El carnaval de Artigas.** Inicio: la escuela de samba sale última y no está lista. Misión: el traje de la portabandera (con amatistas de la cantera) lo tiene la costurera de Tranqueras; el surdo quedó en la costa de Belén con una mulita adentro (combate salvaje). Desenlace: la batería arranca y la escuela desfila por la avenida; premio 2 Ultraballs y 2 alfajores triples. Flags `ev_ms_carnaval_*`.
