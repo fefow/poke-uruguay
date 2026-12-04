@@ -8,7 +8,7 @@
 // in any order are "parts" (ev_ms_<id>_p_<part>); when every part is done the story moves to the next stage.
 // A story whose prize the player already owns (older saves, or the debug jump) counts as finished.
 import { TILE_INFO } from '../gfx/tiles.ts';
-import { mapBand, badgeOf } from './route.ts';
+import { mapBand, badgeOf, gymAce } from './route.ts';
 import { teamOf } from './map-gen.ts';
 
 type Place = {
@@ -292,17 +292,16 @@ export const MINI_STORIES: Story[] = [
       })),
     ],
   },
-  // ---------------------------------------------------------------- legends (post-game)
+  // ---------------------------------------------------------------- legends (each one caught in its own place, during the journey)
   {
     // Isla Gorriti: the marine biologist records the song of Ballenaplata, but this winter it does not come. Her hydrophone
     // is under a sea lion at the marina of Punta del Este, and a fisherman's net is stuck on the island's rocks. With both
     // sorted out she lowers the hydrophone, the song starts and the whale surfaces south of the island (only by canoe).
-    id: 'ballena', title: 'El canto de Gorriti', done: 4, parts: ['hidrofono', 'red'], opens: 'champion',
+    id: 'ballena', title: 'El canto de Gorriti', done: 4, parts: ['hidrofono', 'red'],
     owned: (f) => !!f.caught_ballenaplata && !f.ev_ms_ballena_1, // caught before this story existed
     people: [
       {
         key: 'biologa', at: { map: 'gorriti', near: [29, 44] }, look: 'exploradora', name: 'Bióloga Inés',
-        closed: ['Soy bióloga marina. Estudio a los lobos de la isla y grabo lo que suena bajo el agua.', 'Hay sonidos en esta bahía que todavía no sé explicar.'],
         lines: [
           [1, ['Sin el hidrófono no oigo nada, y con una red en el agua no se acerca. Hacen falta las dos cosas.']],
           [3, ['El canto sigue. Viene del agua, del lado sur de la isla.']],
@@ -325,7 +324,7 @@ export const MINI_STORIES: Story[] = [
         lines: [[0, ['Arreglo motores, radios y todo lo que se moje en este puerto.']], [2, ['Que la bióloga cuide ese aparato. Bajo el agua no hay taller.']]],
         acts: [{
           at: 1, part: 'hidrofono', say: ['¿Venís por el hidrófono de la bióloga? Está reparado, en la caja del muelle.', 'El problema es que un Lobo Fino se echó a dormir encima y no hay quien lo mueva. Si lo despertás vos, es tuyo.'],
-          fight: 'lobito', lv: 50, fled: ['El Lobo Fino vuelve a echarse sobre la caja.'],
+          fight: 'lobito', lv: gymAce('punta') - 2, fled: ['El Lobo Fino vuelve a echarse sobre la caja.'],
           shoo: ['lobo', ['El Lobo Fino se sacude, se tira al agua y se aleja nadando hacia las rocas.']], give: 'hidrofono',
         }],
       },
@@ -335,7 +334,7 @@ export const MINI_STORIES: Story[] = [
         lines: [[0, ['Pesco en esta bahía desde gurí. La isla la conozco piedra por piedra.']], [2, ['Sin la red pesco con caña, como mi abuelo. Se saca menos, pero se saca.']]],
         acts: [{
           at: 1, part: 'red', say: ['¿La red de las rocas? Es mía. La tormenta la arrancó del bote y quedó enganchada ahí.', 'Para sacarla hay que meterse en el agua fría, y por un pedazo de nailon roto no me mojo. Si querés que la saque, ganame.'],
-          trainer: { name: 'Rubén', cls: 'Pescador', types: ['agua', 'normal'], n: 3, lose: 'Bien. Palabra es palabra.' }, lv: 52,
+          trainer: { name: 'Rubén', cls: 'Pescador', types: ['agua', 'normal'], n: 3, lose: 'Bien. Palabra es palabra.' }, lv: gymAce('punta'),
           fled: ['La red se queda donde está. El agua está demasiado fría.'],
           then: ['Rubén se mete al agua hasta la cintura, desengancha la red de las rocas y la arrastra hasta la arena.', 'Listo. La costa quedó limpia.'],
         }],
