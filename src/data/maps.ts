@@ -808,7 +808,6 @@ const BASE_INTERIOR: Record<string, MapDef> = {
       { x: 2, y: 10, look: 'nurse', dir: 'right', script: 'nurse' },
       { x: 9, y: 10, look: 'vendedor', dir: 'left', script: 'shop', stock: ['ultraesfera', 'mate_dulce', 'dulce_de_leche', 'chivito', 'alfajor', 'torta_frita'] },
     ],
-    legend: { x: 6, y: 1, species: 'soldemayo', level: 50, flag: 'caught_soldemayo', cond: (f) => f.champion && f.caught_pamperon && f.caught_ballenaplata, text: 'El sol de la bandera aparece sobre la Torre de los Homenajes…' },
   }),
 };
 

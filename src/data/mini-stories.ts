@@ -40,6 +40,7 @@ type Act = {
 };
 type Person = {
   key: string; at: Place; look: string; name?: string; dir?: string; animal?: boolean;
+  flies?: boolean;              // a bird: when shooed it takes off instead of walking away
   show?: [number, number?];     // visible while lo <= stage < hi
   part?: string;                // hidden once this part of the story is done (someone who goes away for good)
   closed?: string[];            // said while the story is not open yet (see Story.opens)
@@ -342,6 +343,56 @@ export const MINI_STORIES: Story[] = [
       { key: 'guardaparque', at: { map: 'gorriti', near: [36, 40] }, look: 'guardaparque', name: 'Guardaparque', lines: [[0, ['La isla es reserva. Acá los lobos marinos tienen prioridad, y las personas esperan.']], [1, ['La bióloga viene todos los inviernos. Este año está preocupada: dice que el mar está callado.', 'Su aparato lo arreglan en el puerto de Punta del Este. Rubén, el pescador, anda por la costa del este.']]] },
     ],
   },
+  {
+    // Florida: a school wants to raise its flag on the Piedra Alta, as the town did in 1825. The flag is mended but a
+    // Hornero took its cord for a nest, and the school's bugle ended up at the aeroclub. With both back, the whole school
+    // raises the flag, and the sun of the flag, Soldemayo, comes down to look at it from above the stone.
+    id: 'sol', title: 'El sol de Piedra Alta', done: 4, parts: ['bandera', 'clarin'],
+    owned: (f) => !!f.caught_soldemayo && !f.ev_ms_sol_1, // caught after the Liga, before this story existed
+    people: [
+      {
+        key: 'maestra', at: { map: 'florida', near: [31, 21] }, look: 'maestra', name: 'Maestra Graciela',
+        lines: [
+          [1, ['Sin bandera no hay jura, y sin clarín los chicos no saben cuándo empezar. Hacen falta las dos cosas.']],
+          [3, ['El sol sigue ahí arriba, sobre la piedra. Mirando la bandera.']],
+          [4, ['Cada mañana izamos la bandera acá. Ya no esperamos que baje nadie: alcanza con saber que puede.']],
+        ],
+        acts: [
+          { at: 0, say: ['Soy maestra de la escuela de la plaza. Todos los años mis alumnos juran la bandera acá, sobre la Piedra Alta, donde en 1825 se declaró la independencia.', 'Los viejos de Florida dicen que aquella mañana el sol bajó a mirar, y que tenía cara. Por eso el sol de la bandera la tiene.', 'Este año no podemos. La bandera de la escuela se rasgó con el viento y está en lo de Doña Elvira, la costurera. Y el clarín de la escuela lo prestamos al aeroclub y no volvió.'] },
+          {
+            at: 2, take: ['bandera_escuela', 'clarin'], say: ['¡La bandera, remendada, y el clarín! Chicos, en fila frente a la piedra.'], sfx: 'select',
+            then: ['Los alumnos forman frente a la Piedra Alta. Uno toca el clarín y la maestra iza la bandera de la escuela.', 'Cuando la bandera llega arriba, el sol se queda quieto sobre la piedra. Es más grande y está más cerca. Tiene cara, y mira la bandera.', 'Despacio. Está justo encima de la Piedra Alta.'],
+          },
+          {
+            at: 3, need: 'caught_soldemayo', say: ['Mis alumnos lo vieron bajar. Lo van a contar toda la vida, y nadie les va a creer.', 'Que se quede con vos. Una leyenda cuidada por alguien que recorrió el país está bien cuidada.'],
+            then: ['Nosotros vamos a seguir izando la bandera todas las mañanas.'],
+          },
+        ],
+      },
+      { key: 'alumno', at: { map: 'florida', near: [29, 20] }, look: 'nino', name: 'Alumno', lines: [[0, ['La maestra dice que sin la bandera no hay jura. Yo ya me sé el juramento de memoria.']], [3, ['¡Bajó el sol! ¡Tiene cara de verdad!']], [4, ['Cuando sea grande quiero recorrer el país como vos.']]] },
+      { key: 'alumna', at: { map: 'florida', near: [33, 20] }, look: 'girl', name: 'Alumna', lines: [[0, ['El clarín lo toco yo. Bueno, lo tocaba, cuando lo teníamos.']], [3, ['No me tiembla la mano. Bueno, un poco.']], [4, ['Ahora toco el clarín todas las mañanas, aunque no baje nadie.']]] },
+      {
+        key: 'costurera', at: { map: 'florida', door: 'casa_florida' }, look: 'abuela', name: 'Doña Elvira',
+        lines: [[0, ['Coso para medio Florida. Si algo se rompe, termina en esta mesa.']], [2, ['Que la icen bien alto. Esa bandera tiene más remiendos que tela, pero aguanta.']]],
+        acts: [{
+          at: 1, part: 'bandera', say: ['¿La bandera de la escuela? Ya la remendé. Me falta la driza, el cordón para izarla.', 'La dejé en la vereda y un Hornero se la llevó para su nido. Ahí está, mirá, con el cordón en el pico. Si lo espantás, la coso en un minuto.'],
+          fight: 'hornerito', lv: gymAce('florida') - 2, fled: ['El Hornero vuelve a la vereda con el cordón en el pico.'],
+          shoo: ['hornero', ['El Hornero suelta el cordón y se va volando hacia los árboles de la plaza.']], give: 'bandera_escuela',
+          then: ['Doña Elvira cose la driza al borde de la bandera y la dobla en triángulo.', 'Llevásela a la maestra. Y que no la dejen en la vereda.'],
+        }],
+      },
+      { key: 'hornero', at: { map: 'florida', near: [18, 25] }, look: 'animal:hornerito', animal: true, flies: true, part: 'bandera', lines: [[0, ['Un Hornero tironea de un cordón blanco y celeste más largo que él. Lo quiere llevar hasta un farol.']]] },
+      {
+        key: 'mecanico', at: { map: 'florida', near: [56, 22] }, look: 'obrero', name: 'Mecánico Sosa',
+        lines: [[0, ['Atiendo las avionetas del aeroclub. Las de práctica y las viejas, que ya no vuelan pero se cuidan igual.']], [2, ['Sin clarín aviso los despegues a los gritos. Funciona igual.']]],
+        acts: [{
+          at: 1, part: 'clarin', say: ['¿El clarín de la escuela? Lo usamos para avisar a los pilotos cuando la pista está libre, desde que se rompió la sirena.', 'Me lo pidieron hace un mes y lo sigo teniendo, ya sé. Hagamos así: si me ganás, lo devuelvo y aviso a los gritos.'],
+          trainer: { name: 'Sosa', cls: 'Mecánico', types: ['volador', 'normal'], n: 3, lose: 'Ganaste. Tomá el clarín, y saludame a la maestra.' }, lv: gymAce('florida'),
+          fled: ['Sosa se guarda el clarín en el bolsillo del mameluco.'], give: 'clarin',
+        }],
+      },
+    ],
+  },
 ];
 
 const stageFlag = (s: Story, n: number) => `ev_ms_${s.id}_${n}`;
@@ -381,7 +432,11 @@ export const MS_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> 
       const res = await api.battle({ id: `ms_${s.id}_${p.key}`, name: T.name, cls: T.cls, look: p.look, team, prize: hi * 40, intro: null, lose: T.lose, after: null, ai: 'basic' }, { canLose: true });
       if (res !== 'win') { api.healParty({ silent: true }); if (act.fled) await api.say(act.fled, name); return; }
     }
-    if (act.shoo) { await api.say(act.shoo[1]); await api.npcWalkOff(`ms_${s.id}_${act.shoo[0]}`); }
+    if (act.shoo) {
+      await api.say(act.shoo[1]);
+      const away = s.people.find((o) => o.key === act.shoo![0])?.flies ? api.npcFlyOff : api.npcWalkOff;
+      await away(`ms_${s.id}_${act.shoo[0]}`);
+    }
     for (const k of act.take ?? []) api.takeItem(k, 1);
     if (act.give) await api.give(act.give, 1);
     if (act.grant) { await api.give(act.grant[0], 1); api.setFlag(act.grant[1]); }
@@ -408,7 +463,7 @@ export function spot(m: any, at: Place): [number, number] | null {
   const rows: string[] = m.tiles;
   const h = rows.length, w = rows[0].length;
   const tile = (x: number, y: number) => rows[y]?.[x];
-  const taken = new Set<string>([...(m.npcs ?? []), ...(m.items ?? [])].map((o) => `${o.x},${o.y}`));
+  const taken = new Set<string>([...(m.npcs ?? []), ...(m.items ?? []), ...(m.legend ? [m.legend] : [])].map((o) => `${o.x},${o.y}`));
   const seeds: [number, number][] = [];
   if (m.indoor) {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (tile(x, y) === 'm') seeds.push([x, y]);

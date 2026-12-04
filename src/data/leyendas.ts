@@ -41,11 +41,12 @@ export const LEYENDAS: Legend[] = [
     prize: ['dulce_de_leche', 2],
   },
   {
-    key: 'soldemayo', name: 'Soldemayo', needs: ['caught_pamperon', 'caught_ballenaplata'],
-    teller: { map: 'florida', near: [22, 26], look: 'maestra', name: 'Maestra' },
-    tale: ['En Florida se declaró la independencia, y a mis alumnos les cuento lo que me contaron a mí.', 'El sol de la bandera tiene cara porque alguien lo vio así: un sol que mira.', 'Dicen que solo se muestra ante quien recorrió el país entero, y que elige el lugar más alto de la capital.'],
-    lead: ['Con el viento y el mar en calma, algo cambió sobre la capital.', 'Los cuidadores del Centenario dicen que hay una luz sobre la Torre de los Homenajes, y que se ve desde la cancha de la final.'],
-    told: ['El sol de la bandera. Pensé que era una figura, no una criatura.', 'Solo se muestra ante quien recorrió todo el país. Vos lo caminaste de Carmelo a Montevideo, pueblo por pueblo.'],
+    key: 'soldemayo', name: 'Soldemayo', needs: [],
+    teller: { map: 'quebrada', near: [20, 20], look: 'oldman', name: 'Profesor jubilado' },
+    tale: ['Esta ciudad lleva el número de los que cruzaron el río en 1825 para empezar la independencia.', 'Mi maestra decía que el sol de la bandera tiene cara porque alguien lo vio así: un sol que mira.', 'Según ella, baja a mirar cuando un pueblo entero iza su bandera. La última vez fue sobre la Piedra Alta, en Florida, y de eso hace mucho.'],
+    lead: ['En Florida, una maestra quiere que su escuela jure la bandera sobre la Piedra Alta, como se hizo en 1825.', 'Me escribió que este año le faltan cosas para hacerlo. Los viejos de Florida dicen que ese día el sol bajó a mirar.'],
+    story: 'ev_ms_sol_3',
+    told: ['El sol de la bandera. Pensé que era una figura, no una criatura.', 'Bajó a mirar una escuela entera izando su bandera. Hay leyendas que se cuidan solas, mientras alguien se acuerde de izarla.'],
     prize: ['chivito', 2],
   },
   {
@@ -181,10 +182,34 @@ export function addLeyendas(OUTDOOR: Record<string, any>) {
     const at = m && spot(m, { map: p.map, near: p.near });
     if (at) (m.npcs ??= []).push({ x: at[0], y: at[1], look: p.look, dir: 'down', name: p.name, text: p.text, cond: (f) => !!f.anglo_clear });
   }
+  placeSoldemayo(OUTDOOR);
   const sar = OUTDOOR.sarandi;
   if (sar && !sar.legend) {
     const at = clearing(sar, [Math.round(sar.tiles[0].length * 0.7), Math.round(sar.tiles.length * 0.35)]);
     const ombu = LEYENDAS.find((l) => l.key === 'ombu')!;
     if (at) sar.legend = { x: at[0], y: at[1], species: 'ombu', level: 50, flag: 'caught_ombu', cond: (f) => !!f.champion && ombu.needs.every((k) => f[k]), text: ['Donde termina el pueblo y empieza el campo hay un ombú enorme que ayer no estaba.', 'Bajo su sombra no se oye nada. Las ramas se mueven sin viento.'] };
   }
+}
+
+/**
+ * «El sol de Piedra Alta» (mini-stories.ts): once the school raises its flag, Soldemayo floats just above the Piedra Alta
+ * of Florida's square (the stone with the most paving around it, on the free side closest to the school's teacher).
+ */
+function placeSoldemayo(OUTDOOR: Record<string, any>) {
+  const m = OUTDOOR.florida;
+  if (!m || m.legend) return;
+  const rows: string[] = m.tiles;
+  const taken = new Set<string>([...(m.npcs ?? []), ...(m.items ?? [])].map((o) => `${o.x},${o.y}`));
+  let stone: [number, number] | null = null, paved = -1;
+  rows.forEach((r, y) => [...r].forEach((c, x) => {
+    if (c !== 'ƅ') return;
+    let n = 0;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if ('c='.includes(rows[y + dy]?.[x + dx] ?? '#')) n++;
+    if (n > paved) { paved = n; stone = [x, y]; }
+  }));
+  const s = stone as [number, number] | null;
+  const at = s && ([[0, -1], [-1, 0], [1, 0], [0, 1]] as const).map(([dx, dy]) => [s[0] + dx, s[1] + dy] as [number, number])
+    .find(([x, y]) => !solid(rows[y]?.[x]) && !taken.has(`${x},${y}`));
+  const spot2 = at ?? clearing(m, s ?? [32, 20]);
+  if (spot2) m.legend = { x: spot2[0], y: spot2[1], species: 'soldemayo', level: 50, flag: 'caught_soldemayo', cond: (f) => !!f.ev_ms_sol_3, text: ['Sobre la Piedra Alta el aire brilla como al mediodía.', 'Un sol con cara baja hasta la altura de la bandera y te mira.'] };
 }

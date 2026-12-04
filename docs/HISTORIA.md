@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-12-04 (v305)
+> Última actualización: 2026-12-04 (v306)
 >
 > Entrenadores: cada entrenador usa en batalla un retrato grande dibujado a partir de su sprite del mapa, y su nombre, título y sprite corresponden a la misma persona (mujer con nombre y título de mujer, hombre con nombre y título de hombre; Don/Doña solo para gente mayor o de campo).
 
@@ -91,7 +91,7 @@ Cada pareja de ciudades tiene una localidad en medio. Las ciudades sin gimnasio 
     - **Canal de Gorriti (opcional, solo con la Canoa).** El mar de Maldonado está cerrado con rocas y agua profunda: la única ruta navegable es un hueco en el muro sur de la ciudad (entre boyas rojas), que abre un canal marcado de más de 240 casillas (en v304 el canal sale de la boca del puerto de yates, entre boyas rojas), con mar profundo y arrecifes a los lados, tres bancos de arena con objetos y nueve nadadores que suben de nivel hacia la isla. Un cartel en la playa y dos vecinos lo anuncian. Termina en **Isla Gorriti**: ruinas del Fortín de San Fernando, lobos marinos, dos entrenadores (Arqueólogo y Guardaparque), un guardaparque que cuenta del canto en el agua y tres objetos. La isla es el lugar de **Ballenaplata**, que se atrapa durante el viaje con la mini historia «El canto de Gorriti» (ver Las cinco leyendas); ya no flota frente al puerto.
 21. **Piriápolis** (localidad). **Observatorio del Cerro**: el **Dr. Díaz** en persona retira las tablas de calibración y confronta al jugador antes de retirarse; luego combate **Almada** (`obs_clear`, MT Terremoto). Facu y Tabárez escriben por celular.
 22. **Minas.** Policlínica propia (`poli_min`) y **Fábrica**: Garúa (`pp_clear`, MT Vendaval, cinemática `fabrica_off`). Decisión de niebla `fog3`.
-23. **Casupá** (localidad) y **Florida. Gimnasio 9.** Juan M. Boiso Lanza, **Volador**. Tras la medalla Boiso regala el **Silbato del Hornero** (MO Vuelo, flag `got_vuelo`).
+23. **Casupá** (localidad) y **Florida. Gimnasio 9.** Juan M. Boiso Lanza, **Volador**. Tras la medalla Boiso regala el **Silbato del Hornero** (MO Vuelo, flag `got_vuelo`). Mini historia de leyenda **El sol de Piedra Alta** (Soldemayo sobre la Piedra Alta).
 24. **Sarandí Grande** (localidad) y **Durazno. Gimnasio 10.** Candelaria, ANCAP, **Fuego**: el gimnasio, los entrenadores y los salvajes de la zona volcánica son todos de Fuego. Cerrado hasta liberar el **Depósito de la refinería** (Ferreira, MT Descarga). Los edificios tomados por el PP tienen fachada propia.
 25. **San Ramón** (localidad) y **Canelones. Gimnasio 11.** Tomás, INAVI, **Bicho**. Concurso de Bichos; mini historia La vendimia (Tomás está en San Ramón, espantando tres enjambres, hasta que se despejan las parras). El gimnasio es un viñedo laberinto y hábitat de insectos (setos con uvas, flores y telarañas, colmenas, hongos gigantes, árboles); sus entrenadores usan solo criaturas de tipo Bicho.
 26. **Las Piedras** (localidad; la ruta hacia Montevideo es el Camino Maldonado, cueva de tres veteranos y guardia de la Liga) y **Montevideo. Gimnasio 12.** Sofía, UTE, **Eléctrico**, en el Palacio de la Luz. El puerto queda cerrado por la Torre del puerto del PP (ver Final). Montevideo es la ciudad más grande del juego (64x42): se entra por el oeste, desde el Camino Maldonado, a través del Parque Batlle (Estadio Centenario con la Torre de los Homenajes); la Avenida Italia y el Bulevar Artigas bajan a 18 de Julio (Shopping, Policlínica, Palacio de la Luz) y a la Rambla con la playa Pocitos y su muelle. En el centro, la Plaza Independencia (monumento y mausoleo de Artigas, Palacio Salvo, Teatro Solís) y la Puerta de la Ciudadela, que lleva a la Ciudad Vieja: Mercado del Puerto, Plaza Matriz, el muelle con el Buquebus amarrado y la Torre del puerto. Del otro lado de la bahía se ve el Cerro con su fortaleza.
@@ -130,13 +130,13 @@ Cada gimnasio tiene su propio camino hasta el líder. El estado del mecanismo vi
 
 El viento, el mar, el sol, el monte y el árbol. Durante el viaje, un **cuentero** por leyenda cuenta lo que dicen los viejos (flags `ev_ley_<especie>`). Después de la Liga, Tabárez abre el último capítulo en el laboratorio (`ev_ley_intro`): da una pista parcial de la siguiente leyenda, escucha cada captura y la premia con objetos comunes (`ev_ley_ok_<especie>`), y cierra el registro del Proyecto Pampero cuando están las cinco (`ev_ley_fin`). Cada leyenda aparece solo cuando las anteriores están en paz.
 
-| Orden | Leyenda | Dónde aparece | Condición (además de ser Campeón) | Cuentero | Pista de Tabárez |
+| Orden | Leyenda | Dónde aparece | Condición | Cuentero | Pista de Tabárez |
 |---|---|---|---|---|---|
-| 1 | **Cardenal Azul** (viento) | Quebrada de los Cuervos, donde estaba el nido | Pluma Azul | Abuela, Ecilda Paullier | Todo pájaro vuelve a su nido |
+| 1 | **Cardenal Azul** (viento) | Quebrada de los Cuervos, donde estaba el nido | Campeón y Pluma Azul | Abuela, Ecilda Paullier | Todo pájaro vuelve a su nido |
 | 2 | **Ballenaplata** (mar) | Agua al sur de Isla Gorriti (en canoa) | Mini historia «El canto de Gorriti»; se puede atrapar antes de la Liga | Pescador viejo, La Paloma | Una bióloga de Isla Gorriti grabó un canto que este año no volvió |
-| 3 | **Soldemayo** (sol) | Estadio Centenario, cancha de la final | Cardenal y Ballenaplata | Maestra, Florida | Una luz sobre la Torre de los Homenajes |
-| 4 | **Yaguareté** (monte) | Minas, entre los cerros | Las tres anteriores | Tropero, Casupá | Almada midió noches sin un grillo en las sierras |
-| 5 | **Ombú** (árbol) | Sarandí Grande, donde termina el pueblo | Las cuatro anteriores | Paisano, Sarandí Grande | Un árbol que ayer no estaba, en un pueblo antes de Durazno |
+| 3 | **Soldemayo** (sol) | Sobre la Piedra Alta, en la plaza de Florida | Mini historia «El sol de Piedra Alta»; se puede atrapar antes de la Liga | Profesor jubilado, Treinta y Tres | Una maestra de Florida quiere jurar la bandera sobre la Piedra Alta |
+| 4 | **Yaguareté** (monte) | Minas, entre los cerros | Campeón y las tres anteriores | Tropero, Casupá | Almada midió noches sin un grillo en las sierras |
+| 5 | **Ombú** (árbol) | Sarandí Grande, donde termina el pueblo | Campeón y las cuatro anteriores | Paisano, Sarandí Grande | Un árbol que ayer no estaba, en un pueblo antes de Durazno |
 
 ### El canto de Gorriti (mini historia de Ballenaplata, durante el viaje)
 
@@ -150,7 +150,19 @@ El viento, el mar, el sol, el monte y el árbol. Durante el viaje, un **cuentero
 
 Partidas viejas que ya atraparon a Ballenaplata frente al puerto cuentan la historia como terminada.
 
-**Plan del usuario (2026-12-04):** cada leyenda va a tener su mini historia y se va a atrapar en su lugar durante el viaje; solo el **Cardenal Azul** queda para después de la Liga, con un capítulo final que se desbloquea al ganarla. Por ahora solo Ballenaplata está hecha así.
+### El sol de Piedra Alta (mini historia de Soldemayo, durante el viaje)
+
+`mini-stories.ts`, id `sol`, flags `ev_ms_sol_1`…`ev_ms_sol_4` y partes `ev_ms_sol_p_bandera`, `ev_ms_sol_p_clarin`. Se puede hacer apenas se llega a Florida; los niveles siguen al gimnasio de Florida. La validación de guardado acepta a Soldemayo sin ser Campeón. La pista llega antes: en Treinta y Tres, un **Profesor jubilado** (cuentero de la leyenda) cuenta que el sol de la bandera baja a mirar cuando un pueblo entero iza su bandera, y que la última vez fue sobre la Piedra Alta.
+
+1. **Inicio.** Junto a la Piedra Alta, en la plaza de Florida, la **Maestra Graciela** y dos alumnos esperan para jurar la bandera, como se hizo en 1825. Los viejos dicen que aquella mañana el sol bajó a mirar, y por eso el sol de la bandera tiene cara. Este año no pueden: la **bandera de la escuela** se rasgó y está en lo de la costurera, y el **clarín** de la escuela quedó prestado en el aeroclub.
+2. **Misión (en cualquier orden).**
+   - **Bandera:** frente a su casa, **Doña Elvira**, la costurera, ya la remendó, pero un **Hornero** se llevó la driza para su nido (se lo ve en la vereda con el cordón). Se lo espanta con un combate (nivel del as de Florida − 2); el Hornero se va volando y ella cose la driza y entrega la **Bandera de la escuela** (objeto de misión).
+   - **Clarín:** en el campo del aeroclub, el **Mecánico Sosa** lo usa para avisar los despegues desde que se rompió la sirena; si se le gana (tres criaturas de Volador/Normal, hasta el nivel del as de Florida), entrega el **Clarín** (objeto de misión).
+3. **Desenlace.** Con las dos cosas, los alumnos forman frente a la piedra, una alumna toca el clarín y la maestra iza la bandera. El sol se queda quieto sobre la piedra, más grande y con cara: **Soldemayo** (Lv 50) aparece justo encima de la Piedra Alta. Al atraparlo, la maestra dice que sus alumnos lo van a contar toda la vida y que la escuela va a seguir izando la bandera cada mañana.
+
+Soldemayo ya no aparece en el Estadio Centenario. Partidas viejas que lo atraparon allí después de la Liga cuentan la historia como terminada.
+
+**Plan del usuario (2026-12-04):** cada leyenda va a tener su mini historia y se va a atrapar en su lugar durante el viaje; solo el **Cardenal Azul** queda para después de la Liga, con un capítulo final que se desbloquea al ganarla. Por ahora están hechas así Ballenaplata y Soldemayo.
 
 **Niveles de las leyendas:** todas aparecen en nivel 50 (Ballenaplata, Soldemayo, Yaguareté, Ombú); el Cardenal Azul, en nivel 70.
 
@@ -192,7 +204,7 @@ Anglo 6, Muelle 4, Represa 10, Radio 3, Torre 8, Aduana 3, Parrilla 3, Ánimas 5
 - **Pistas:** quienes bloquean un camino solo describen la situación, nunca dicen qué hacer; las pistas son parciales y repartidas.
 - **Favores entre pueblos:** 13 cadenas (faro, queso, radio, carta, cosecha, frontera, cuchilla, cerro, laguna, cerro_mina, sierra, costa, ciudad). No tocan la historia del PP.
 - **Eventos de ciudad (opcionales, una vez):** examen del casco histórico (Colonia), payada (San José), torneo del Club de Remo (Mercedes: el remero Gustavo, la remera Paula y el comodoro Aldo), tesoro del marinero (Rocha), trueques, adivinos, carrera de la Ciclovía, concurso de bichos (Canelones) y **la llamada de candombe** (Montevideo): al director de la cuerda del Barrio Sur, junto a la Rambla, le faltan el repique (en la playa Pocitos) y el piano (en el Parque Batlle); avisados, cada tamborilero se va caminando y aparece junto a él; con los tres tambores la cuerda toca y regala 2 Chivitos y 3 Ultraballs (flags `ev_candombe_ok`, `ev_candombe_rep`, `ev_candombe_pia`, `ev_candombe`).
-- **Mini historias:** cadenas de eventos en una ciudad y sus alrededores para conseguir un objeto o abrir un camino, sin acertijos (La soga del escalador, El cuaderno de Quiroga, La canoa del Cuareim, Las bicicletas que no llegan, El potro del domador, La vendimia; después de la Liga, El canto de Gorriti).
+- **Mini historias:** cadenas de eventos en una ciudad y sus alrededores para conseguir un objeto o abrir un camino, sin acertijos (La soga del escalador, El cuaderno de Quiroga, La canoa del Cuareim, Las bicicletas que no llegan, El potro del domador, La vendimia; de las leyendas, El canto de Gorriti y El sol de Piedra Alta).
 - **Festivales de pueblo (opcionales, una vez, mismo motor que las mini historias; premian con objetos comunes, nunca MT ni equipables):**
   - **Fiesta del Mate (San José).** Inicio: a la organizadora le faltan la yerba y el mate grande para la rueda de la plaza. Misión: la yerba la tiene el yerbatero de Rosario; el mate de calabaza, un artesano de Ecilda Paullier al que una comadreja le tomó el galpón (combate salvaje). Dos vecinos dan una pista cada uno. Desenlace: se arma la rueda; premio 3 Mates y 2 Superballs. Flags `ev_ms_mate_*`.
   - **El carnaval de Artigas.** Inicio: la escuela de samba sale última y no está lista. Misión: el traje de la portabandera (con amatistas de la cantera) lo tiene la costurera de Tranqueras; el surdo quedó en la costa de Belén con una mulita adentro (combate salvaje). Desenlace: la batería arranca y la escuela desfila por la avenida; premio 2 Ultraballs y 2 alfajores triples. Flags `ev_ms_carnaval_*`.
