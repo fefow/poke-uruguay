@@ -18,6 +18,7 @@ type Legend = {
   told: string[];            // Tabárez, when the player comes back with it
   prize: [string, number];
   needs: string[];           // flags that must be set before it shows up (besides `champion`)
+  story?: string;            // set by the legend's own mini story (mini-stories.ts), the last step before it shows up
 };
 
 /** In the order they can be found. */
@@ -34,7 +35,8 @@ export const LEYENDAS: Legend[] = [
     key: 'ballenaplata', name: 'Ballenaplata', needs: [],
     teller: { map: 'paloma', near: [18, 6], look: 'pescador', name: 'Pescador viejo' },
     tale: ['En invierno, frente a Maldonado, canta una ballena del color de la plata.', 'Cuando canta, los pescadores apagamos el motor. No es por respeto: es que el mar se queda quieto y da miedo hacer ruido.', 'Nadie la vio desde la playa. Hay que estar en el agua.'],
-    lead: ['Los biólogos de la costa grabaron un canto frente a Maldonado. Dura horas y calma el oleaje.', 'Desde la playa no se la ve. Los que la oyeron estaban en el agua.'],
+    lead: ['Una bióloga marina pasa los inviernos en Isla Gorriti, frente a Maldonado. Grabó un canto que dura horas y calma el oleaje.', 'Este año me escribió preocupada: el canto no volvió. Desde la playa no se la ve; los que la oyeron estaban en el agua.'],
+    story: 'ev_ms_ballena_3',
     told: ['Ballenaplata. La oí una sola vez, de joven, desde un bote prestado.', 'El Cardenal ordena el viento y ella ordena el mar. Empiezo a creer que cada parte del país tiene quien la cuide.'],
     prize: ['dulce_de_leche', 2],
   },
@@ -183,6 +185,6 @@ export function addLeyendas(OUTDOOR: Record<string, any>) {
   if (sar && !sar.legend) {
     const at = clearing(sar, [Math.round(sar.tiles[0].length * 0.7), Math.round(sar.tiles.length * 0.35)]);
     const ombu = LEYENDAS.find((l) => l.key === 'ombu')!;
-    if (at) sar.legend = { x: at[0], y: at[1], species: 'ombu', level: 70, flag: 'caught_ombu', cond: (f) => !!f.champion && ombu.needs.every((k) => f[k]), text: ['Donde termina el pueblo y empieza el campo hay un ombú enorme que ayer no estaba.', 'Bajo su sombra no se oye nada. Las ramas se mueven sin viento.'] };
+    if (at) sar.legend = { x: at[0], y: at[1], species: 'ombu', level: 50, flag: 'caught_ombu', cond: (f) => !!f.champion && ombu.needs.every((k) => f[k]), text: ['Donde termina el pueblo y empieza el campo hay un ombú enorme que ayer no estaba.', 'Bajo su sombra no se oye nada. Las ramas se mueven sin viento.'] };
   }
 }

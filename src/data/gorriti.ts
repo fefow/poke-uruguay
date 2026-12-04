@@ -173,6 +173,8 @@ export function makeIsland() {
     signs: ['ISLA GORRITI\nRuinas del Fortín de San Fernando. Zona de lobos marinos: no acercarse.'],
     npcs,
     items,
+    // Ballenaplata surfaces south of the island once the biologist hears its song again (only by canoe)
+    legend: { x: 32, y: 48, species: 'ballenaplata', level: 50, flag: 'caught_ballenaplata', cond: (f) => !!f.ev_ms_ballena_3, text: ['El mar alrededor de la canoa se queda quieto de golpe.', 'Una ballena del color de la plata asoma junto a la borda y canta.'] },
     enc: { rate: 0.1, list: wildList(['agua', 'normal', 'volador'], lo0 + 1, hi0, 8, 'gorriti-isla') },
     fish: fishList(lo0 + 1, ace, 'gorriti-isla'),
   };
@@ -244,12 +246,22 @@ export function addMaldonado(outdoor: Record<string, any>, all: Record<string, a
 }
 
 /**
- * Ballenaplata «solo se oye desde el agua»: after the editor's patches, the legend floats in the marked channel just off
- * the port (the middle of the opening, a few rows above the south edge), so it is only reached by canoe.
+ * «El canto de Gorriti» (mini-stories.ts): a fisherman's net stuck off the east beach of the island, until he pulls it
+ * out. Runs after the editor's patches (they redraw the island's tiles).
  */
-export function placeBallenaplata(outdoor: Record<string, any>) {
-  const m = outdoor.punta;
-  if (!m?.legend) return;
-  const H = m.tiles.length, mid = (SEA_GAP[0] + SEA_GAP[1]) >> 1;
-  for (let y = H - 7; y > 0; y--) if (m.tiles[y]?.[mid] === '~') { m.legend.x = mid; m.legend.y = y; return; }
+export function addGorritiNet(outdoor: Record<string, any>) {
+  const m = outdoor.gorriti;
+  if (!m) return;
+  const g: Grid = m.tiles.map((r: string) => [...r]);
+  const net: { flag: string; x: number; y: number; ch: string }[] = [];
+  for (const y of [31, 32]) {
+    let x = g[y].length - 1;
+    while (x > 0 && g[y][x - 1] !== 's') x--; // first water tile off the east beach
+    for (const nx of [x + 1, x + 2]) if (g[y][nx] === '~') {
+      g[y][nx] = 'Г';
+      for (const flag of ['ev_ms_ballena_p_red', 'caught_ballenaplata']) net.push({ flag, x: nx, y, ch: '~' });
+    }
+  }
+  m.tiles = rows(g);
+  m.flagTiles = [...(m.flagTiles ?? []), ...net];
 }

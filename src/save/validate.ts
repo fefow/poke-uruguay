@@ -143,10 +143,11 @@ export function validateSave(d: any) {
   const chosen = STARTERS.find((s) => flags[`starter_${s}`]);
   if (starterLines.length > 1) e('más de un inicial');
   if (starterLines.length === 1 && (!chosen || !LINES[chosen].includes(starterLines[0].species))) e('inicial no coincide con el elegido');
-  // Legendaries: only after becoming champion, at most one each.
+  // Legendaries: at most one each. Ballenaplata is caught during the journey (Isla Gorriti); the rest after the Liga.
   for (const leg of ['pamperon', 'ballenaplata', 'soldemayo', 'yaguarete', 'ombu']) {
     const n = all.filter((c) => c.species === leg).length;
-    if (n > 1 || (n === 1 && !(flags.champion && flags[`caught_${leg}`]))) e(`${SPECIES[leg].name} no se pudo haber atrapado`);
+    const ok = flags[`caught_${leg}`] && (leg === 'ballenaplata' || flags.champion);
+    if (n > 1 || (n === 1 && !ok)) e(`${SPECIES[leg].name} no se pudo haber atrapado`);
   }
 
   // Bag

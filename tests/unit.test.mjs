@@ -761,15 +761,23 @@ test('mini historias: cadenas de pasos con personas en mapas reales, ítems clav
       npcWalkOff: async () => {}, choose: async () => { throw new Error(`${s.id}: no hay elecciones ni acertijos`); },
     };
     const stage = () => stageOf(s, (k) => !!flags[k]);
+    const outside = new Set(); // flags the story waits for but does not set (the Liga, the legend caught)
+    if (s.opens) {
+      const who = placed[0];
+      await MS_SCRIPTS.ms_step(api, who[1]);
+      assert.equal(stage(), 0, `${s.id}: no empieza antes de ${s.opens}`);
+      flags[s.opens] = true; outside.add(s.opens);
+    }
     for (let guard = 0; stage() < s.done && guard < 30; guard++) {
       const st = stage();
       const who = placed.find(([p]) => (p.acts ?? []).some((a) => a.at === st && !(a.part && flags[`ev_ms_${s.id}_p_${a.part}`])));
       assert.ok(who, `${s.id}: alguien hace avanzar la etapa ${st}`);
+      for (const a of who[0].acts) if (a.at === st && a.need) { flags[a.need] = true; outside.add(a.need); }
       await MS_SCRIPTS.ms_step(api, who[1]);
     }
     assert.equal(stage(), s.done, `${s.id} completa`);
     assert.deepEqual(Object.keys(bag).filter((k) => !['soga', 'canoa', 'bici', 'guantes'].includes(k)), [], `${s.id}: no quedan encargos en la mochila`);
-    for (const k of Object.keys(flags)) assert.match(k, /^(ev_[a-z0-9_]{1,40}|got_[a-z]+)$/);
+    for (const k of Object.keys(flags)) if (!outside.has(k)) assert.match(k, /^(ev_[a-z0-9_]{1,40}|got_[a-z]+)$/);
   }
 });
 
@@ -882,6 +890,7 @@ test('las cinco leyendas: cada una tiene cuentero y lugar, Tabárez guía la bú
     const f = { champion: true };
     assert.ok(!L.cond(f) || l.needs.length === 0, `${l.key}: espera a las anteriores`);
     for (const k of l.needs) f[k] = true;
+    if (l.story) { assert.ok(!L.cond(f), `${l.key}: espera su mini historia`); f[l.story] = true; }
     assert.ok(L.cond(f), `${l.key}: aparece cuando se cumplen sus condiciones`);
   }
   // the whole chain with Tabárez: news before the Liga, then one legend after another, then the closing

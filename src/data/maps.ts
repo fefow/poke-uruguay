@@ -252,7 +252,6 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
       { x: 25, y: 10, look: 'boy', text: ['El gimnasio de acá es la planta potabilizadora de OSE. Su presidenta, Lucía, usa tipo Agua.', 'Planta y Eléctrico le hacen daño.'] },
     ],
     items: [{ x: 1, y: 13, item: 'alfajor', id: 'pde_item1' }],
-    legend: { x: 24, y: 12, species: 'ballenaplata', level: 55, flag: 'caught_ballenaplata', cond: (f) => f.champion, text: 'Un canto profundo sale del agua.' },
   },
 
   cabo: {
@@ -439,7 +438,7 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
     ],
     items: [{ x: 3, y: 8, item: 'ultraesfera', id: 'qbc_item1' }, { x: 27, y: 32, item: 'mate_dulce', id: 'qbc_item2' }],
     // After the Liga the Cardenal comes back to rest where it was freed; the feather Tabárez gave you is the sign.
-    legend: { x: 14, y: 1, species: 'pamperon', level: 50, flag: 'caught_pamperon', cond: (f) => f.champion && f.got_pluma, text: ['La Pluma Azul se pone tibia en tu bolsillo.', 'Un viento helado baja desde el cielo. El Cardenal Azul volvió a la quebrada.'] },
+    legend: { x: 14, y: 1, species: 'pamperon', level: 70, flag: 'caught_pamperon', cond: (f) => f.champion && f.got_pluma, text: ['La Pluma Azul se pone tibia en tu bolsillo.', 'Un viento helado baja desde el cielo. El Cardenal Azul volvió a la quebrada.'] },
   },
   // ------------------------------------------------------------ localidades (sin gimnasio)
   rosario: {
@@ -587,7 +586,7 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
       { x: 21, y: 10, look: 'gaucho', wander: true, text: ['Mi abuelo contaba que el yaguareté vivió por acá, antes de que se lo creyera extinto.'] },
     ],
     items: [{ x: 23, y: 5, item: 'alfajor', id: 'min_item1' }],
-    legend: { x: 21, y: 4, species: 'yaguarete', level: 65, flag: 'caught_yaguarete', cond: (f) => f.champion && f.caught_pamperon && f.caught_ballenaplata && f.caught_soldemayo, text: 'Entre los cerros, unos ojos dorados te observan. Una presencia enorme llena el aire.' },
+    legend: { x: 21, y: 4, species: 'yaguarete', level: 50, flag: 'caught_yaguarete', cond: (f) => f.champion && f.caught_pamperon && f.caught_ballenaplata && f.caught_soldemayo, text: 'Entre los cerros, unos ojos dorados te observan. Una presencia enorme llena el aire.' },
   },
 };
 
@@ -809,7 +808,7 @@ const BASE_INTERIOR: Record<string, MapDef> = {
       { x: 2, y: 10, look: 'nurse', dir: 'right', script: 'nurse' },
       { x: 9, y: 10, look: 'vendedor', dir: 'left', script: 'shop', stock: ['ultraesfera', 'mate_dulce', 'dulce_de_leche', 'chivito', 'alfajor', 'torta_frita'] },
     ],
-    legend: { x: 6, y: 1, species: 'soldemayo', level: 60, flag: 'caught_soldemayo', cond: (f) => f.champion && f.caught_pamperon && f.caught_ballenaplata, text: 'El sol de la bandera aparece sobre la Torre de los Homenajes…' },
+    legend: { x: 6, y: 1, species: 'soldemayo', level: 50, flag: 'caught_soldemayo', cond: (f) => f.champion && f.caught_pamperon && f.caught_ballenaplata, text: 'El sol de la bandera aparece sobre la Torre de los Homenajes…' },
   }),
 };
 
@@ -855,7 +854,7 @@ export const OUTDOOR: Record<string, MapDef> = { ...BASE_OUTDOOR, ...ACT2_OUTDOO
 export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTERIOR, ...RADIO, ...ADUANA, ...TORRE, ...SAFARI_GATE_MAP, ...ROUTE_INTERIOR, ...REPRESA_INTERIOR };
 rewire(OUTDOOR);
 export const MAPS: Record<string, MapDef> = { ...OUTDOOR, ...INTERIOR };
-import { addMaldonado, placeBallenaplata } from './gorriti.ts';
+import { addMaldonado, addGorritiNet } from './gorriti.ts';
 addMaldonado(OUTDOOR, MAPS);
 
 /**
@@ -1626,7 +1625,7 @@ export const MAP_ORIGINALS = Object.fromEntries(Object.entries(MAPS).map(([id, m
   }];
 }));
 applyMapEdits(MAPS, EDITS);
-placeBallenaplata(OUTDOOR); // la ballena flota en el canal, frente al puerto
+addGorritiNet(OUTDOOR); // la red del pescador en la costa este de Isla Gorriti
 varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same result where it already ran)
 // Limpieza de tiles heredados en overrides e identidad uruguaya en ciudades con edición manual.
 (function polishOverriddenMaps() {

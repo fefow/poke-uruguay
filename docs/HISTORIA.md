@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-12-04 (v304)
+> Última actualización: 2026-12-04 (v305)
 >
 > Entrenadores: cada entrenador usa en batalla un retrato grande dibujado a partir de su sprite del mapa, y su nombre, título y sprite corresponden a la misma persona (mujer con nombre y título de mujer, hombre con nombre y título de hombre; Don/Doña solo para gente mayor o de campo).
 
@@ -88,7 +88,7 @@ Cada pareja de ciudades tiene una localidad en medio. Las ciudades sin gimnasio 
 19. **La Paloma** (localidad, Guardería) y **Cabo Polonio.** Bruma robó la lámpara del faro; al vencerla se devuelve y el farero da el **Farol** (Destello).
 20. **Maldonado. Gimnasio 8.** Lucía, OSE, **Agua**. Casino Peninsula (las fichas nunca vuelven a dinero; las tragamonedas son un minijuego sin texto dentro de la máquina, con 1, 3 o 5 líneas: filas y diagonales; música de salón suave).
     - Identidad de la ciudad (rehecha en v304 con la geografía real, mapa de 72x56): al oeste, Punta Ballena con pinos y **Casapueblo** sobre el acantilado; arriba, el centro de **Maldonado** con la **Catedral de San Fernando** (dos campanarios y cúpula) frente a la **Plaza San Fernando**, la Policlínica y la planta de OSE (gimnasio) junto al arroyo Maldonado; al este, el **Puente de La Barra** cruza el arroyo hacia La Barra y La Paloma. Al sur baja la **península de Punta del Este**: la **Rambla Mansa** (playa del lado de la bahía), la **Avenida Gorlero** al medio, la **Rambla Brava** con sus torres y **La Mano** en la arena (Parada 1), el **Casino Peninsula** en la primera manzana, el almacén sobre Gorlero, la feria artesanal de la **Plaza Artigas**, el **puerto de yates** con muelles, veleros y lobos marinos, y en la punta el **faro** con su plaza y la Playa de los Ingleses. Desde la costa se ven **Isla Gorriti** en la bahía e **Isla de Lobos** con su faro. Los vecinos comentan Casapueblo, el faro, la Mano y los lobos marinos.
-    - **Canal de Gorriti (opcional, solo con la Canoa).** El mar de Maldonado está cerrado con rocas y agua profunda: la única ruta navegable es un hueco en el muro sur de la ciudad (entre boyas rojas), que abre un canal marcado de más de 240 casillas (en v304 el canal sale de la boca del puerto de yates, entre boyas rojas), con mar profundo y arrecifes a los lados, tres bancos de arena con objetos y nueve nadadores que suben de nivel hacia la isla. Un cartel en la playa y dos vecinos lo anuncian. Termina en **Isla Gorriti**: ruinas del Fortín de San Fernando, lobos marinos, dos entrenadores (Arqueólogo y Guardaparque), un guardaparque que cuenta del canto en el agua y tres objetos. La legendaria Ballenaplata sigue en Maldonado (post-campeón), flotando en el canal frente al puerto: solo se la alcanza en canoa; la cueva de la isla queda para más adelante.
+    - **Canal de Gorriti (opcional, solo con la Canoa).** El mar de Maldonado está cerrado con rocas y agua profunda: la única ruta navegable es un hueco en el muro sur de la ciudad (entre boyas rojas), que abre un canal marcado de más de 240 casillas (en v304 el canal sale de la boca del puerto de yates, entre boyas rojas), con mar profundo y arrecifes a los lados, tres bancos de arena con objetos y nueve nadadores que suben de nivel hacia la isla. Un cartel en la playa y dos vecinos lo anuncian. Termina en **Isla Gorriti**: ruinas del Fortín de San Fernando, lobos marinos, dos entrenadores (Arqueólogo y Guardaparque), un guardaparque que cuenta del canto en el agua y tres objetos. La isla es el lugar de **Ballenaplata**, que se atrapa durante el viaje con la mini historia «El canto de Gorriti» (ver Las cinco leyendas); ya no flota frente al puerto.
 21. **Piriápolis** (localidad). **Observatorio del Cerro**: el **Dr. Díaz** en persona retira las tablas de calibración y confronta al jugador antes de retirarse; luego combate **Almada** (`obs_clear`, MT Terremoto). Facu y Tabárez escriben por celular.
 22. **Minas.** Policlínica propia (`poli_min`) y **Fábrica**: Garúa (`pp_clear`, MT Vendaval, cinemática `fabrica_off`). Decisión de niebla `fog3`.
 23. **Casupá** (localidad) y **Florida. Gimnasio 9.** Juan M. Boiso Lanza, **Volador**. Tras la medalla Boiso regala el **Silbato del Hornero** (MO Vuelo, flag `got_vuelo`).
@@ -133,10 +133,26 @@ El viento, el mar, el sol, el monte y el árbol. Durante el viaje, un **cuentero
 | Orden | Leyenda | Dónde aparece | Condición (además de ser Campeón) | Cuentero | Pista de Tabárez |
 |---|---|---|---|---|---|
 | 1 | **Cardenal Azul** (viento) | Quebrada de los Cuervos, donde estaba el nido | Pluma Azul | Abuela, Ecilda Paullier | Todo pájaro vuelve a su nido |
-| 2 | **Ballenaplata** (mar) | Mar de Maldonado | Ninguna | Pescador viejo, La Paloma | Un canto que solo se oye desde el agua |
+| 2 | **Ballenaplata** (mar) | Agua al sur de Isla Gorriti (en canoa) | Mini historia «El canto de Gorriti»; se puede atrapar antes de la Liga | Pescador viejo, La Paloma | Una bióloga de Isla Gorriti grabó un canto que este año no volvió |
 | 3 | **Soldemayo** (sol) | Estadio Centenario, cancha de la final | Cardenal y Ballenaplata | Maestra, Florida | Una luz sobre la Torre de los Homenajes |
 | 4 | **Yaguareté** (monte) | Minas, entre los cerros | Las tres anteriores | Tropero, Casupá | Almada midió noches sin un grillo en las sierras |
 | 5 | **Ombú** (árbol) | Sarandí Grande, donde termina el pueblo | Las cuatro anteriores | Paisano, Sarandí Grande | Un árbol que ayer no estaba, en un pueblo antes de Durazno |
+
+### El canto de Gorriti (mini historia de Ballenaplata, durante el viaje)
+
+`mini-stories.ts`, id `ballena`, flags `ev_ms_ballena_1`…`ev_ms_ballena_4` y partes `ev_ms_ballena_p_hidrofono`, `ev_ms_ballena_p_red`. Se puede hacer apenas se llega a la isla en canoa (Medalla Rivera); los niveles siguen al gimnasio de Maldonado. La validación de guardado acepta a Ballenaplata sin ser Campeón.
+
+1. **Inicio.** En la playa sur de Isla Gorriti, la **Bióloga Inés** cuenta que hace tres inviernos graba un canto que entra a la bahía por el sur de la isla y aquieta el mar. Este año no se oye: su **hidrófono** quedó en reparación en el taller del puerto de yates, y la última tormenta dejó una **red de pesca** enganchada en las rocas de la costa este (la red se ve en el agua). El guardaparque de la isla repite las dos cosas.
+2. **Misión (en cualquier orden).**
+   - **Hidrófono:** en el muelle del puerto de Punta del Este, el **Técnico del puerto** lo tiene reparado, pero un **Lobo Fino** se echó a dormir sobre la caja (se ve sobre el muelle). Se lo despierta con un combate (nivel del as de Maldonado − 2); el lobo se tira al agua y se va nadando, y el técnico entrega el **Hidrófono** (objeto de misión).
+   - **Red:** en la costa este de la isla, el **Pescador Rubén** reconoce que la red es suya pero no quiere meterse al agua fría; si se le gana (tres criaturas de Agua/Normal, hasta el nivel del as de Maldonado), entra al agua y la saca. La red desaparece del mapa en ese momento.
+3. **Desenlace.** Con las dos cosas, la bióloga baja el hidrófono al agua y se oye el canto. **Ballenaplata** (Lv 50) asoma en el agua al sur de la isla y solo se llega en canoa. Al atraparla, la bióloga cuenta que grabó todo y sigue en la isla.
+
+Partidas viejas que ya atraparon a Ballenaplata frente al puerto cuentan la historia como terminada.
+
+**Plan del usuario (2026-12-04):** cada leyenda va a tener su mini historia y se va a atrapar en su lugar durante el viaje; solo el **Cardenal Azul** queda para después de la Liga, con un capítulo final que se desbloquea al ganarla. Por ahora solo Ballenaplata está hecha así.
+
+**Niveles de las leyendas:** todas aparecen en nivel 50 (Ballenaplata, Soldemayo, Yaguareté, Ombú); el Cardenal Azul, en nivel 70.
 
 ## Maestro Tabárez como mentor
 
@@ -176,7 +192,7 @@ Anglo 6, Muelle 4, Represa 10, Radio 3, Torre 8, Aduana 3, Parrilla 3, Ánimas 5
 - **Pistas:** quienes bloquean un camino solo describen la situación, nunca dicen qué hacer; las pistas son parciales y repartidas.
 - **Favores entre pueblos:** 13 cadenas (faro, queso, radio, carta, cosecha, frontera, cuchilla, cerro, laguna, cerro_mina, sierra, costa, ciudad). No tocan la historia del PP.
 - **Eventos de ciudad (opcionales, una vez):** examen del casco histórico (Colonia), payada (San José), torneo del Club de Remo (Mercedes: el remero Gustavo, la remera Paula y el comodoro Aldo), tesoro del marinero (Rocha), trueques, adivinos, carrera de la Ciclovía, concurso de bichos (Canelones) y **la llamada de candombe** (Montevideo): al director de la cuerda del Barrio Sur, junto a la Rambla, le faltan el repique (en la playa Pocitos) y el piano (en el Parque Batlle); avisados, cada tamborilero se va caminando y aparece junto a él; con los tres tambores la cuerda toca y regala 2 Chivitos y 3 Ultraballs (flags `ev_candombe_ok`, `ev_candombe_rep`, `ev_candombe_pia`, `ev_candombe`).
-- **Mini historias:** cadenas de eventos en una ciudad y sus alrededores para conseguir un objeto o abrir un camino, sin acertijos (La soga del escalador, El cuaderno de Quiroga, La canoa del Cuareim, Las bicicletas que no llegan, El potro del domador, La vendimia).
+- **Mini historias:** cadenas de eventos en una ciudad y sus alrededores para conseguir un objeto o abrir un camino, sin acertijos (La soga del escalador, El cuaderno de Quiroga, La canoa del Cuareim, Las bicicletas que no llegan, El potro del domador, La vendimia; después de la Liga, El canto de Gorriti).
 - **Festivales de pueblo (opcionales, una vez, mismo motor que las mini historias; premian con objetos comunes, nunca MT ni equipables):**
   - **Fiesta del Mate (San José).** Inicio: a la organizadora le faltan la yerba y el mate grande para la rueda de la plaza. Misión: la yerba la tiene el yerbatero de Rosario; el mate de calabaza, un artesano de Ecilda Paullier al que una comadreja le tomó el galpón (combate salvaje). Dos vecinos dan una pista cada uno. Desenlace: se arma la rueda; premio 3 Mates y 2 Superballs. Flags `ev_ms_mate_*`.
   - **El carnaval de Artigas.** Inicio: la escuela de samba sale última y no está lista. Misión: el traje de la portabandera (con amatistas de la cantera) lo tiene la costurera de Tranqueras; el surdo quedó en la costa de Belén con una mulita adentro (combate salvaje). Desenlace: la batería arranca y la escuela desfila por la avenida; premio 2 Ultraballs y 2 alfajores triples. Flags `ev_ms_carnaval_*`.
