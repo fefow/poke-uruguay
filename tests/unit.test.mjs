@@ -758,7 +758,7 @@ test('mini historias: cadenas de pasos con personas en mapas reales, ítems clav
       battle: async (t) => { assert.ok(t.team.length && t.team.every(([sp]) => SPECIES[sp]), `${s.id}: equipo de ${t.name}`); return 'win'; }, healParty() {},
       takeItem: (k) => { assert.ok(bag[k], `${s.id}: entrega ${k} sin tenerlo`); delete bag[k]; },
       wildBattle: async (sp) => { assert.ok(SPECIES[sp], `${s.id}: especie ${sp}`); return 'win'; },
-      npcWalkOff: async () => {}, choose: async () => { throw new Error(`${s.id}: no hay elecciones ni acertijos`); },
+      npcWalkOff: async () => {}, npcFlyOff: async () => {}, choose: async () => { throw new Error(`${s.id}: no hay elecciones ni acertijos`); },
     };
     const stage = () => stageOf(s, (k) => !!flags[k]);
     const outside = new Set(); // flags the story waits for but does not set (the Liga, the legend caught)
@@ -910,6 +910,23 @@ test('las cinco leyendas: cada una tiene cuentero y lugar, Tabárez guía la bú
   }
   assert.ok(flags.ev_ley_fin);
   for (const k of Object.keys(flags)) if (k.startsWith('ev_')) assert.match(k, /^ev_[a-z0-9_]{1,40}$/);
+});
+
+test('Soldemayo: se atrapa en Florida, sobre la Piedra Alta, al terminar «El sol de Piedra Alta» (sin ser Campeón)', async () => {
+  const { OUTDOOR, MAPS } = await import('../src/data/maps.ts');
+  const L = OUTDOOR.florida.legend;
+  assert.equal(L?.species, 'soldemayo');
+  assert.equal(L.level, 50);
+  assert.equal(OUTDOOR.florida.tiles[L.y + 1][L.x], 'ƅ', 'flota justo encima de la Piedra Alta');
+  assert.ok(!L.cond({ champion: true }) && L.cond({ ev_ms_sol_3: true }));
+  assert.ok(!Object.values(MAPS).some((m) => m !== OUTDOOR.florida && m.legend?.species === 'soldemayo'), 'ya no está en el Centenario');
+  const s = goodSave();
+  s.party.push({ ...mon('soldemayo', 50, 9), ot: s.player.id });
+  s.dex.seen.push('soldemayo'); s.dex.caught.push('soldemayo');
+  Object.assign(s.flags, { ev_ms_sol_1: true, ev_ms_sol_p_bandera: true, ev_ms_sol_p_clarin: true, ev_ms_sol_2: true, ev_ms_sol_3: true });
+  assert.ok(validateSave(s).errors.some((x) => /Soldemayo/.test(x)), 'sin la marca de captura no vale');
+  s.flags.caught_soldemayo = true;
+  assert.ok(!validateSave(s).errors.some((x) => /Soldemayo/.test(x)), validateSave(s).errors.join(', '));
 });
 
 test('historia: Facu aparece antes de Rivera, Olivera es el recluta de las tres ciudades y los ex PP vuelven al final', async () => {

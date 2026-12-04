@@ -143,10 +143,11 @@ export function validateSave(d: any) {
   const chosen = STARTERS.find((s) => flags[`starter_${s}`]);
   if (starterLines.length > 1) e('más de un inicial');
   if (starterLines.length === 1 && (!chosen || !LINES[chosen].includes(starterLines[0].species))) e('inicial no coincide con el elegido');
-  // Legendaries: at most one each. Ballenaplata is caught during the journey (Isla Gorriti); the rest after the Liga.
+  // Legendaries: at most one each. Ballenaplata (Isla Gorriti) and Soldemayo (Piedra Alta, Florida) are caught during
+  // the journey; the rest after the Liga.
   for (const leg of ['pamperon', 'ballenaplata', 'soldemayo', 'yaguarete', 'ombu']) {
     const n = all.filter((c) => c.species === leg).length;
-    const ok = flags[`caught_${leg}`] && (leg === 'ballenaplata' || flags.champion);
+    const ok = flags[`caught_${leg}`] && (['ballenaplata', 'soldemayo'].includes(leg) || flags.champion);
     if (n > 1 || (n === 1 && !ok)) e(`${SPECIES[leg].name} no se pudo haber atrapado`);
   }
 
