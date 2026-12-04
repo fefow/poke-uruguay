@@ -26,6 +26,9 @@ import { worldRng } from '../core/rng.ts';
 import { h, wait, clamp, sanitizeName } from '../core/util.ts';
 import { info as logInfo } from '../core/debuglog.ts';
 import { say, ask, choose, fmt, fadeOut, fadeIn, uiRoot, closeDialog, toast, textInput, setLineFilter } from './ui.ts';
+import { setTalker, setFaceLookup } from '../data/faces.ts';
+// Faces in the dialog box: the visible people of this map who carry the speaker's name.
+setFaceLookup((name) => W_.npcs.filter((n) => n.visible && (n.def.name ?? n.def.trainer?.name) === name).map((n) => n.def));
 import { nightTalk, nightLine } from '../data/night-talk.ts';
 import { sortija, jineteada, slots } from './minigames.ts';
 import { state, flag, setFlag, addItem, hasItem, removeItem, markCaught, markSeen, loseMoney, spend, PARTY_MAX, badgeCount, settings } from './state.ts';
@@ -1293,6 +1296,11 @@ const BOOKS = [
 ];
 
 async function talkTo(n) {
+  setTalker(n.def); // the dialog face is the person you talk to (faces.ts)
+  try { return await talkToNpc(n); } finally { setTalker(null); }
+}
+
+async function talkToNpc(n) {
   const p = W_.player;
   if (n.def.look && n.def.look !== 'ball') n.dir = opposite(p.dir);
   const d = n.def;

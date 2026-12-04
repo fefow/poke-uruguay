@@ -115,7 +115,7 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
       })(),
     },
     npcs: [
-      { x: PARK.gate.x, y: PARK.gate.y, look: 'cop', dir: 'up', script: 'ev_concurso_salida', name: 'Guardaparque' },
+      { x: PARK.gate.x, y: PARK.gate.y, look: 'guardaparque', dir: 'up', script: 'ev_concurso_salida', name: 'Guardaparque' },
     ],
   },
   durazno: {
@@ -188,7 +188,7 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
       tr(CIC.gateSpots[0], 'ciclista', 'cic_a', 'Nicolás', 'Ciclista', ['volador', 'electrico'], [44, 45], ['¡Carrera! Si me ganás, seguís.', 'Me pasaste por encima.', 'Más adelante hay más ciclistas.'], { gate: true, sight: 4, dir: 'down' }),
       tr(CIC.gateSpots[1], 'ciclista', 'cic_b', 'Camila', 'Ciclista', ['electrico', 'normal'], [45, 46], ['Esta ciclovía es mía. Pagá peaje con un combate.', 'Buen ritmo.', 'Al final hay alguien esperando.'], { gate: true, sight: 4, dir: 'down' }),
       tr(CIC.gateSpots[2], 'ciclista', 'cic_c', 'Tomás', 'Ciclista', ['volador', 'normal'], [46, 47], ['El último tramo es el más duro.', 'Estaba difícil.', 'Ya casi llegás.'], { gate: true, sight: 4, dir: 'down' }),
-      { x: CIC.walk[3].x, y: CIC.walk[3].y + 1, look: 'oldman', dir: 'down', script: 'gift_ciclovia' },
+      { x: CIC.walk[3].x, y: CIC.walk[3].y + 1, look: 'ciclista', dir: 'down', script: 'gift_ciclovia' },
     ],
     items: [{ ...CIC.itemSpots[0], item: 'dulce_de_leche', id: 'cic_item1' }],
   },
@@ -594,7 +594,7 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
   casa_sal: house('Casa en Salto', casaNpc('girl', ['Las naranjas de Salto son las mejores. Probá un gajo.', 'Los termas relajan hasta al más nervioso.'])),
   casa_sal2: house('Casa en Salto', { x: 6, y: 3, look: 'cop', dir: 'left', script: 'gift_sal' }),
   casa_pay: house('Casa en Paysandú', casaNpc('oldman', ['Paysandú resistió un sitio de varios meses.', 'Por eso le dicen la Heroica.'])),
-  casa_pay2: house('Casa en Paysandú', { x: 6, y: 3, look: 'sailor', dir: 'left', script: 'gift_pay' }, { x: 3, y: 5, look: 'oldman', dir: 'right', script: 'gift_cana3' }),
+  casa_pay2: house('Casa en Paysandú', { x: 6, y: 3, look: 'sailor', dir: 'left', script: 'gift_pay' }, { x: 3, y: 5, look: 'pescador', dir: 'right', script: 'gift_cana3' }),
   casa_frb: house('Casa en Fray Bentos', { x: 6, y: 3, look: 'gaucho', dir: 'left', script: 'gift_soga', name: 'Escalador' }, casaNpc('clerk', ['Mi abuelo trabajó en el Anglo. Decía que el olor del frigorífico se sentía a kilómetros.'], { x: 6, y: 3 })),
   casa_frb_faro: house('Casa del farero', { x: 6, y: 3, look: 'keeper', dir: 'left', script: 'keeper_colonia' }),
   casa_frb2: house('Casa en Fray Bentos', { x: 6, y: 3, look: 'girl', dir: 'left', script: 'gift_frb' }),

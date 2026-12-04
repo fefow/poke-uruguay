@@ -1311,6 +1311,39 @@ test('shops: every shop counter is run by the same vendedor', async () => {
   assert.deepEqual(bad, []);
 });
 
+test('dialog face: the person you talk to shows their own map sprite', async () => {
+  const { faceLook, setTalker, setFaceLookup, FACES } = await import('../src/data/faces.ts');
+  try {
+    setTalker({ name: 'Vecino', look: 'gaucho' });
+    assert.equal(faceLook('Vecino'), 'gaucho');
+    assert.equal(faceLook('Maestro Tabárez'), 'prof', 'another character in the same script keeps their face');
+    setTalker({ look: 'hincha' });
+    assert.equal(faceLook('Surfista'), 'hincha', 'a person with no name speaks with their own face');
+    assert.equal(faceLook('Dr. Díaz'), FACES['Dr. Díaz']);
+    setTalker(null);
+    setFaceLookup((n) => (n === 'Vecina' ? [{ name: 'Vecina', look: 'abuela' }] : []));
+    assert.equal(faceLook('Vecina'), 'abuela', 'the only person on the map with that name');
+    assert.equal(faceLook('Vecino'), FACES.Vecino);
+  } finally { setTalker(null); setFaceLookup(() => []); }
+});
+
+test('dialog face: named people on the map use the look of their character', async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const { FACES, SHARED_NAMES } = await import('../src/data/faces.ts');
+  const { SCRIPTS } = await import('../src/data/story.ts');
+  const bad = [];
+  for (const [id, m] of Object.entries(MAPS)) for (const n of m.npcs ?? []) {
+    const own = n.name ?? n.trainer?.name;
+    if (own && FACES[own] && !SHARED_NAMES.has(own) && n.look !== FACES[own]) bad.push(`${id}: ${own} uses ${n.look}, not ${FACES[own]}`);
+    // a person with no name whose script only ever speaks as one fixed character is that character
+    if (own || !n.script || !SCRIPTS[n.script]) continue;
+    const voices = [...new Set([...SCRIPTS[n.script].toString().matchAll(/name: '([^']+)'/g)].map((x) => x[1]))];
+    if (voices.length === 1 && FACES[voices[0]] && !SHARED_NAMES.has(voices[0]) && n.look !== FACES[voices[0]]) bad.push(`${id}: ${n.script} speaks as ${voices[0]} with ${n.look}`);
+  }
+  assert.equal(MAPS.casa_artigas.npcs.find((n) => n.msKey === 'pescador')?.look, 'pescador', 'the Pescador of the canoe story');
+  assert.deepEqual(bad, []);
+});
+
 test('trainers: battle portrait, map sprite and name are the same person', async () => {
   const { MAPS } = await import('../src/data/maps.ts');
   const { MINI_STORIES } = await import('../src/data/mini-stories.ts');
