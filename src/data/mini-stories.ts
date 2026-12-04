@@ -434,7 +434,7 @@ export function addMiniStories(OUTDOOR: Record<string, any>, INTERIOR: Record<st
       const role = { script: 'ms_step', ms: s.id, msKey: p.key, id: `ms_${s.id}_${p.key}`, name: p.name, map: p.at.map };
       if (p.at.replace) {
         const n = (m.npcs ?? []).find((o) => o.script === p.at.replace);
-        if (n) { Object.assign(n, role, { text: undefined, cond: p.show ? cond : n.cond }); continue; }
+        if (n) { Object.assign(n, role, { look: p.look, text: undefined, cond: p.show ? cond : n.cond }); continue; } // the story's look: map sprite and dialog face are one person
       }
       const at = spot(m, p.at);
       if (!at) continue;

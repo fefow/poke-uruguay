@@ -8,7 +8,7 @@ export function addFrayBentosStory(m: any) {
     // on the waterfront, facing the town: tells the history in three stages (see SCRIPTS.frb_historia)
     { x: 22, y: 22, look: 'maestra', dir: 'up', name: 'Profesora Irene', script: 'frb_historia' },
     // an old fisherman at the foot of the pier
-    { x: 11, y: 22, look: 'sailor', dir: 'left', name: 'Pescador', text: ['Desde chico pesco bajo ese muelle. El río tiene humor propio.', 'Hoy no vi a la gente de la boletería. Los del barco andan nerviosos y nadie me explica por qué.'] },
+    { x: 11, y: 22, look: 'pescador', dir: 'left', name: 'Pescador', text: ['Desde chico pesco bajo ese muelle. El río tiene humor propio.', 'Hoy no vi a la gente de la boletería. Los del barco andan nerviosos y nadie me explica por qué.'] },
     // retired Anglo worker by the factory gate: tells how the plant worked
     { x: 34, y: 15, look: 'obrero', dir: 'right', name: 'Jubilado del Anglo', text: ['Trabajé treinta años en esa planta. Las cámaras de frío tienen el piso cubierto de hielo: si arrancás a patinar, no frenás hasta chocar con algo.', 'Si entrás, no te enojes con el piso. Se aprende probando dónde te frenás.'] },
     // a kid who collects tins from the old factory
