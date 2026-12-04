@@ -1835,3 +1835,29 @@ test('sellos del editor: capturar, girar y espejar mueven puertas y carteles con
   assert.deepEqual(W2.doors[0], { x: 2, y: 1, to: 'casa_a', deny: 'k' });
   assert.equal(st.parseLibrary([{ name: 'a', tiles: [['.', '.']] }, { name: '', tiles: [['.']] }, { name: 'b', tiles: [['..']] }, 5]).length, 1);
 });
+
+test('Yaguareté: se atrapa en Minas con «Las huellas de la sierra», sin esperar a la Liga', async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const m = MAPS.minas;
+  assert.equal(m.legend.species, 'yaguarete');
+  assert.equal(m.legend.level, 50);
+  assert.ok(!m.legend.cond({ champion: true, caught_pamperon: true, caught_ballenaplata: true, caught_soldemayo: true }), 'la Liga sola no alcanza');
+  assert.ok(m.legend.cond({ ev_ms_yaguarete_4: true }), 'aparece al terminar la mini historia');
+  // the hunters' camp is on the map until they leave
+  const camp = (m.flagTiles ?? []).filter((e) => e.flag === 'ev_ms_yaguarete_4');
+  assert.ok(camp.length >= 1, 'campamento de los cazadores');
+  for (const e of camp) assert.equal(m.tiles[e.y][e.x], e.x === 16 ? 'П' : 'τ');
+  for (const k of ['investigador', 'gato', 'cazador', 'peon']) assert.ok(m.npcs.some((n) => n.ms === 'yaguarete' && n.msKey === k), k);
+  // a save that caught it during the journey is valid
+  const s = goodSave();
+  Object.assign(s.flags, { ev_ms_yaguarete_1: true, ev_ms_yaguarete_2: true, ev_ms_yaguarete_3: true, ev_ms_yaguarete_4: true, caught_yaguarete: true });
+  const y = mon('yaguarete', 50, 5);
+  y.ot = s.player.id;
+  s.party.push(y);
+  s.dex.caught.push('yaguarete'); s.dex.seen.push('yaguarete');
+  let r = validateSave(s);
+  assert.equal(r.ok, true, r.errors.join(', '));
+  delete s.flags.caught_yaguarete;
+  r = validateSave(s);
+  assert.equal(r.ok, false, 'sin la flag de captura no vale');
+});

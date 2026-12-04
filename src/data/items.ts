@@ -84,6 +84,8 @@ const BASE_ITEMS = {
   hidrofono: { name: 'Hidrófono', pocket: 'quest', price: 0, desc: 'Un micrófono que se baja al agua para oír lo que suena en el mar. Es de la bióloga de Isla Gorriti; lo repararon en el taller del puerto de yates.' },
   bandera_escuela: { name: 'Bandera de la escuela', pocket: 'quest', price: 0, desc: 'La bandera de la escuela de Florida, remendada por Doña Elvira y con la driza nueva. Se iza sobre la Piedra Alta.' },
   clarin: { name: 'Clarín', pocket: 'quest', price: 0, desc: 'El clarín de la escuela de Florida. Lo tenía prestado el aeroclub para avisar los despegues.' },
+  tarjeta_camara: { name: 'Tarjeta de la cámara', pocket: 'quest', price: 0, desc: 'La tarjeta de memoria de una cámara trampa de las sierras de Minas. Es del Investigador Matías.' },
+  fotos_sierra: { name: 'Fotos de la sierra', pocket: 'quest', price: 0, desc: 'Fotos de la cámara trampa: un yaguareté tomando agua en el arroyo y, la misma noche, perros cimarrones con un ternero.' },
   remos: { name: 'Remos', pocket: 'quest', price: 0, desc: 'Un par de remos con iniciales talladas en el mango. Los trajo la corriente hasta Belén.' },
   correa: { name: 'Correa de motor', pocket: 'quest', price: 0, desc: 'Una correa nueva del taller de la frontera, en Rivera. Es la medida de un camión.' },
   yerba_fiesta: { name: 'Bolsa de yerba', pocket: 'quest', price: 0, desc: 'La yerba de la Fiesta del Mate, secada con leña de monte en Rosario. La esperan en San José.' },
