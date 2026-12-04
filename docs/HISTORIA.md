@@ -146,11 +146,13 @@ El viento, el mar, el sol, el monte y el árbol. Durante el viaje, un **cuentero
 2. **Misión (en cualquier orden).**
    - **Hidrófono:** en el muelle del puerto de Punta del Este, el **Técnico del puerto** lo tiene reparado, pero un **Lobo Fino** se echó a dormir sobre la caja (se ve sobre el muelle). Se lo despierta con un combate (nivel del as de Maldonado − 2); el lobo se tira al agua y se va nadando, y el técnico entrega el **Hidrófono** (objeto de misión).
    - **Red:** en la costa este de la isla, el **Pescador Rubén** reconoce que la red es suya pero no quiere meterse al agua fría; si se le gana (tres criaturas de Agua/Normal, hasta el nivel del as de Maldonado), entra al agua y la saca. La red desaparece del mapa en ese momento.
-3. **Desenlace.** Con las dos cosas, la bióloga baja el hidrófono al agua y se oye el canto. **Ballenaplata** (as de Maldonado + 2) asoma en el agua al sur de la isla y solo se llega en canoa. Al atraparla, la bióloga cuenta que grabó todo y sigue en la isla.
+3. **Desenlace.** Con las dos cosas, la bióloga baja el hidrófono al agua y se oye el canto. **Ballenaplata** (Lv 50) asoma en el agua al sur de la isla y solo se llega en canoa. Al atraparla, la bióloga cuenta que grabó todo y sigue en la isla.
 
 Partidas viejas que ya atraparon a Ballenaplata frente al puerto cuentan la historia como terminada.
 
 **Plan del usuario (2026-12-04):** cada leyenda va a tener su mini historia y se va a atrapar en su lugar durante el viaje; solo el **Cardenal Azul** queda para después de la Liga, con un capítulo final que se desbloquea al ganarla. Por ahora solo Ballenaplata está hecha así.
+
+**Niveles de las leyendas:** todas aparecen en nivel 50 (Ballenaplata, Soldemayo, Yaguareté, Ombú); el Cardenal Azul, en nivel 70.
 
 ## Maestro Tabárez como mentor
 

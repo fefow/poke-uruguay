@@ -185,6 +185,6 @@ export function addLeyendas(OUTDOOR: Record<string, any>) {
   if (sar && !sar.legend) {
     const at = clearing(sar, [Math.round(sar.tiles[0].length * 0.7), Math.round(sar.tiles.length * 0.35)]);
     const ombu = LEYENDAS.find((l) => l.key === 'ombu')!;
-    if (at) sar.legend = { x: at[0], y: at[1], species: 'ombu', level: 70, flag: 'caught_ombu', cond: (f) => !!f.champion && ombu.needs.every((k) => f[k]), text: ['Donde termina el pueblo y empieza el campo hay un ombú enorme que ayer no estaba.', 'Bajo su sombra no se oye nada. Las ramas se mueven sin viento.'] };
+    if (at) sar.legend = { x: at[0], y: at[1], species: 'ombu', level: 50, flag: 'caught_ombu', cond: (f) => !!f.champion && ombu.needs.every((k) => f[k]), text: ['Donde termina el pueblo y empieza el campo hay un ombú enorme que ayer no estaba.', 'Bajo su sombra no se oye nada. Las ramas se mueven sin viento.'] };
   }
 }

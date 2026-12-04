@@ -174,7 +174,7 @@ export function makeIsland() {
     npcs,
     items,
     // Ballenaplata surfaces south of the island once the biologist hears its song again (only by canoe)
-    legend: { x: 32, y: 48, species: 'ballenaplata', level: ace + 2, flag: 'caught_ballenaplata', cond: (f) => !!f.ev_ms_ballena_3, text: ['El mar alrededor de la canoa se queda quieto de golpe.', 'Una ballena del color de la plata asoma junto a la borda y canta.'] },
+    legend: { x: 32, y: 48, species: 'ballenaplata', level: 50, flag: 'caught_ballenaplata', cond: (f) => !!f.ev_ms_ballena_3, text: ['El mar alrededor de la canoa se queda quieto de golpe.', 'Una ballena del color de la plata asoma junto a la borda y canta.'] },
     enc: { rate: 0.1, list: wildList(['agua', 'normal', 'volador'], lo0 + 1, hi0, 8, 'gorriti-isla') },
     fish: fishList(lo0 + 1, ace, 'gorriti-isla'),
   };
