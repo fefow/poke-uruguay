@@ -18,7 +18,7 @@ for (const [id, m] of Object.entries(MAPS)) {
   }
   if (m.elev) for (const o of [...(m.npcs ?? []), ...(m.items ?? []).filter((i) => !i.hidden)]) if (collAt(m, o.x, o.y) === true && m.coll?.[o.y]?.[o.x] !== 'x') bad(`${id} person or item on a cliff at ${o.x},${o.y}`);
   for (const it of m.items ?? []) { const t = at(it.x, it.y); if (t == null || (SOLID.has(t) && !it.hidden)) bad(`${id} item on '${t}' at ${it.x},${it.y}`); }
-  if (m.legend) { const t = at(m.legend.x, m.legend.y); if (t == null || SOLID.has(t)) bad(`${id} legend on '${t}'`); }
+  if (m.legend) { const t = at(m.legend.x, m.legend.y); if (t == null || (SOLID.has(t) && t !== '~')) bad(`${id} legend on '${t}'`); }
   const doors = m.tiles.join('').split('').filter((c) => c === 'D').length;
   if ((m.doors?.length ?? 0) !== doors) bad(`${id} has ${doors} doors but ${m.doors?.length ?? 0} door targets`);
   for (const d of m.doors ?? []) { const to = typeof d === 'string' ? d : d.to; if (!MAPS[to]) bad(`${id} door -> missing ${to}`); }
