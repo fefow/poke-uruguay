@@ -808,6 +808,8 @@ function build(v: WorldView) {
   }
   for (const sm of staticMats.splice(0)) { boardMats.delete(sm); sm.map?.dispose(); sm.dispose(); }
   bldMesh = null;
+  bldWallMesh = null;
+  bldFade = null;
   const m = v.map;
   // los surcos de las parcelas (Colonización) se prenden y apagan sin rearmar la escena: el suelo es siempre la tierra
   const tiles = craneless(m, (v.tiles as any[]).map(unplow)) as any;
@@ -1457,6 +1459,7 @@ function build(v: WorldView) {
   }
   staticGroup.add(cpGroup);
   if (bldMesh) staticGroup.add(bldMesh);
+  if (bldWallMesh) { staticGroup.add(bldWallMesh); staticTex.push(bldWallMesh); }
   // el techo del peaje (se vuelve transparente cuando el jugador pasa por abajo) y el cartel azul con su nombre
   // lo que tapa al jugador cuando camina por detrás (la caseta del barco): transparente mientras está en su zona
   behindFade = null;
@@ -1519,6 +1522,27 @@ function build(v: WorldView) {
 }
 // ---------------------------------------------------------------- edificios con su pixel art
 let bldMesh: THREE.Mesh | null = null;
+let bldWallMesh: THREE.Mesh | null = null; // frontones y paredes de atrás (color liso), con el mismo desvanecido
+// Edificios que tapan al jugador: cada edificio tiene su zona (los casilleros que su volumen tapa en pantalla) y,
+// mientras el jugador camina por ahí, se vuelve transparente con un tramado de puntos (como el techo del peaje).
+// El tramado descarta píxeles en vez de mezclar: el edificio sigue siendo opaco para el resto de la escena.
+let bldFade: { zones: [number, number, number, number][]; k: number[] } | null = null;
+const BLD_FADE_SLOTS = 4;
+const bldFadeU = { value: Array.from({ length: BLD_FADE_SLOTS }, () => new THREE.Vector2(-1, 1)) };
+function fadeByBuilding(mat: THREE.Material) {
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uBldFade = bldFadeU;
+    sh.vertexShader = `uniform vec2 uBldFade[${BLD_FADE_SLOTS}];\nattribute float aBid;\nvarying float vBldK;\n` + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      vBldK = 1.0;
+      for (int i = 0; i < ${BLD_FADE_SLOTS}; i++) if (abs(aBid - uBldFade[i].x) < 0.5) vBldK = uBldFade[i].y;`);
+    sh.fragmentShader = 'varying float vBldK;\nfloat bldBayer2(vec2 a) { a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); }\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+      if (vBldK < 0.999) {
+        vec2 bp = gl_FragCoord.xy;
+        float bt = bldBayer2(0.5 * bp) * 0.25 + bldBayer2(bp);
+        if (bt >= vBldK) discard;
+      }`);
+  };
+}
 // ---------------------------------------------------------------- borde del mapa y salidas
 const EDGE_DROP = 2.4; // cuánto baja el barranco del borde del mapa
 // flecha «›» acostada en el suelo, apuntando hacia -z (norte)
@@ -1587,7 +1611,9 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
   // atlas con los tiles de edificio que usa este mapa
   const cells = new Map<string, number>();
   const cellOf = (c: string) => { let i = cells.get(c); if (i == null) { i = cells.size; cells.set(c, i); } return i; };
-  const pos: number[] = [], uv: number[] = [], nor: number[] = [];
+  const pos: number[] = [], uv: number[] = [], nor: number[] = [], bids: number[] = [];
+  const walls: THREE.BufferGeometry[] = [];
+  let bid = 0; // edificio al que pertenecen las caras que se agregan
   const quad = (a: number[], b: number[], c: number[], d: number[], cell: number) => {
     // a-b arriba (izq-der), d-c abajo (izq-der); la normal sale de la cara
     const col = cell % 32, row = Math.floor(cell / 32);
@@ -1595,7 +1621,7 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
     const v1 = 1 - (row * 16 + 0.05) / 512, v0 = 1 - ((row + 1) * 16 - 0.05) / 512;
     const n = new THREE.Vector3().subVectors(new THREE.Vector3(...d), new THREE.Vector3(...a)).cross(new THREE.Vector3().subVectors(new THREE.Vector3(...b), new THREE.Vector3(...a))).normalize();
     for (const [p, q] of [[a, [u0, v1]], [d, [u0, v0]], [b, [u1, v1]], [b, [u1, v1]], [d, [u0, v0]], [c, [u1, v0]]] as [number[], number[]][]) {
-      pos.push(...p); uv.push(...q); nor.push(n.x, n.y, n.z);
+      pos.push(...p); uv.push(...q); nor.push(n.x, n.y, n.z); bids.push(bid);
     }
   };
   // Cada columna de tiles de edificio se corta en edificios: filas de techo arriba y filas de fachada abajo.
@@ -1632,25 +1658,38 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
   // las columnas vecinas con el mismo frente y fondo son el mismo edificio y comparten el caballete y el fondo
   const ridgeOf = new Map<Seg, number>();
   const depthOf = new Map<Seg, number>();
+  const bidOf = new Map<Seg, number>();
+  // zona de cada edificio: columnas que ocupa y filas (de su fachada para atrás) donde su volumen tapa al jugador
+  const zones: [number, number, number, number][] = [];
   for (let x = 0; x < W; x++) for (const sg of colSegs[x]) {
     if (ridgeOf.has(sg)) continue;
     const run: Seg[] = [sg];
     for (let xx = x + 1, o = twin(xx, sg); o; xx++, o = twin(xx, sg)) run.push(o);
     const d = Math.min(sg.y1 + 1 - sg.y0, Math.max(2, Math.max(...run.map(roofRowsOf)) + 1));
     const r = Math.max(...run.map((o) => ownRidge(o, d)));
-    for (const o of run) { ridgeOf.set(o, r); depthOf.set(o, d); }
+    for (const o of run) { ridgeOf.set(o, r); depthOf.set(o, d); bidOf.set(o, zones.length); }
+    zones.push([x, x + run.length - 1, sg.y1 - 1, sg.y1 - 1]); // sin la fila de la puerta: al entrar no parpadea
   }
   const EAVE = 0.16; // alero: el techo sobresale de la fachada
   for (let x = 0; x < W; x++) for (const sg of colSegs[x]) {
       const { y0, y1, F } = sg;
       const bLift = m.elev ? lev(x, y1) * LEVEL_H : 0;
       LIFT = bLift;
+      bid = bidOf.get(sg)!;
       const R = y1 - y0 + 1 - F;
       for (let yy = y0; yy <= y1; yy++) used.add(yy * W + x);
       const front = y1 + 1, back = front - depthOf.get(sg)!;
       const top = F * FACADE_H;
       const zm = (front + back) / 2;
       const ridge = Math.max(top + 0.3, ridgeOf.get(sg)!);
+      {
+        // lo más alto del edificio, llevado al suelo en la dirección de la cámara: hasta ahí tapa en pantalla.
+        // El jugador (un casillero de alto en pantalla) cuenta como tapado si queda cubierto más de un tercio.
+        const T = Math.tan(PHI_CAM);
+        const zTop = Math.min(back - (bLift + top) / T, zm - (bLift + ridge) / T);
+        const z = zones[bid];
+        z[2] = Math.min(z[2], Math.floor(zTop - 0.15) + 1);
+      }
       const left = twin(x - 1, sg), right = twin(x + 1, sg);
       const x0 = x, x1 = x + 1;
       // fachada: una cara por fila, de abajo hacia arriba
@@ -1682,7 +1721,7 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
         const arr: number[] = [];
         for (const t of tri) for (const o of [t, [t[0], t[2], t[1]]]) for (const j of o) arr.push(...P[j]); // las dos caras
         g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
-        parts.push(paint(g, wallCol, 0.03, xs));
+        walls.push(paint(g, wallCol, 0.03, xs));
       };
       if (!left) gable(x0);
       if (!right) gable(x1);
@@ -1693,7 +1732,8 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
         if (x % 2 === 0) parts.push(paint(at(new THREE.ConeGeometry(0.18, 0.32, 6), x + 0.5, ridge + 0.68, zm), domeCol, 0.02, x));
       }
       const bw = box(1, top, 0.02);
-      parts.push(paint(at(bw, x + 0.5, top / 2, back + 0.01), wallCol, 0.03, x));
+      walls.push(paint(at(bw, x + 0.5, top / 2, back + 0.01), wallCol, 0.03, x));
+      for (const w of walls.slice(-3)) if (!w.attributes.aBid) w.setAttribute('aBid', new THREE.Float32BufferAttribute(new Array(w.attributes.position.count).fill(bid), 1));
       // escalón de la vereda frente a la fachada
       if (!isBld(tiles, W, H, x, front)) parts.push(paint(at(box(1, 0.06, 0.18), x + 0.5, 0.03, front + 0.09), groundColor(x, Math.min(H - 1, front)).clone().multiplyScalar(0.85), 0.02, x));
   }
@@ -1719,7 +1759,9 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    geo.setAttribute('aBid', new THREE.Float32BufferAttribute(bids, 1));
     const mat = boardMat(atlas);
+    fadeByBuilding(mat);
     mat.alphaTest = 0;
     mat.side = THREE.FrontSide;
     staticMats.push(mat);
@@ -1727,6 +1769,20 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
     bldMesh.castShadow = true;
     bldMesh.receiveShadow = true;
   }
+  if (walls.length) {
+    const wg = mergeGeometries(walls.map((p) => {
+      const q = p.index ? p.toNonIndexed() : p;
+      for (const k of Object.keys(q.attributes)) if (k !== 'position' && k !== 'color' && k !== 'aBid') q.deleteAttribute(k);
+      return q;
+    }), false);
+    wg.computeVertexNormals();
+    const wm = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0 });
+    fadeByBuilding(wm);
+    bldWallMesh = new THREE.Mesh(wg, wm);
+    bldWallMesh.castShadow = true;
+    bldWallMesh.receiveShadow = true;
+  }
+  bldFade = zones.length ? { zones, k: zones.map(() => 1) } : null;
   return used;
 }
 
@@ -1975,6 +2031,20 @@ export function drawWorld3D(v: WorldView, t: number) {
     tollRoof.k += ((under ? 0.3 : 1) - tollRoof.k) * 0.15;
     tollRoof.mat.opacity = tollRoof.k;
     tollRoof.mat.depthWrite = tollRoof.k > 0.95;
+  }
+  if (bldFade) {
+    const { x, y } = v.player;
+    let n = 0;
+    bldFade.zones.forEach(([x0, x1, y0, y1], i) => {
+      const under = x >= x0 && x <= x1 && y >= y0 && y <= y1;
+      let k = bldFade!.k[i];
+      if (!under && k === 1) return;
+      k += ((under ? 0.3 : 1) - k) * 0.15;
+      if (k > 0.99) k = 1;
+      bldFade!.k[i] = k;
+      if (k < 1 && n < BLD_FADE_SLOTS) bldFadeU.value[n++].set(i, k);
+    });
+    for (; n < BLD_FADE_SLOTS; n++) bldFadeU.value[n].set(-1, 1);
   }
   if (behindFade) {
     const { x, y } = v.player;
