@@ -1015,6 +1015,21 @@ function build(v: WorldView) {
         const q = new THREE.PlaneGeometry(1, 1, 2, 2);
         q.rotateX(-Math.PI / 2);
         q.translate(cx, -0.12, cz);
+        // Agua profunda ('ӫ'): color más oscuro por vértice, mezclado con las celdas vecinas para que el borde sea gradual
+        const pos = q.getAttribute('position');
+        const col = new Float32Array(pos.count * 3);
+        for (let i = 0; i < pos.count; i++) {
+          const vx = Math.round((pos.getX(i) - cx + 0.5) * 2) / 2, vz = Math.round((pos.getZ(i) - cz + 0.5) * 2) / 2;
+          let deep = 0, n = 0;
+          for (const dx of vx === 0 ? [-1, 0] : vx === 1 ? [0, 1] : [0]) for (const dy of vz === 0 ? [-1, 0] : vz === 1 ? [0, 1] : [0]) {
+            const nc = ch(x + dx, y + dy);
+            if (nc == null || kindOf(nc) !== 'water') { deep += 0; n++; continue; }
+            deep += nc === 'ӫ' ? 1 : 0; n++;
+          }
+          const f = n ? deep / n : 0, k = 1 - f * 0.62;
+          col[i * 3] = k * (1 - f * 0.1); col[i * 3 + 1] = k * (1 - f * 0.05); col[i * 3 + 2] = k;
+        }
+        q.setAttribute('color', new THREE.BufferAttribute(col, 3));
         waterGeo.push(q);
         // Animated shoreline foam strips where water touches dry land
         if (!m.indoor && c !== 'Ϡ') {
@@ -1383,7 +1398,7 @@ function build(v: WorldView) {
   if (waterGeo.length) {
     const wg = mergeGeometries(waterGeo.map((p) => { const q = p.toNonIndexed(); q.deleteAttribute('uv'); q.deleteAttribute('normal'); return q; }), false);
     const waterCol = theme === 'arena' ? 0x2d8fd6 : theme === 'colorada' || theme === 'seca' ? 0x4b93b8 : 0x42a2e2;
-    waterMat = new THREE.MeshStandardMaterial({ color: waterCol, transparent: true, opacity: 0.8, roughness: 0.18, metalness: 0.16, flatShading: true });
+    waterMat = new THREE.MeshStandardMaterial({ color: waterCol, transparent: true, opacity: 0.8, roughness: 0.18, metalness: 0.16, flatShading: true, vertexColors: true });
     waterMat.onBeforeCompile = (sh) => {
       sh.uniforms.uTime = waterTime;
       sh.vertexShader = 'uniform float uTime;\nvarying vec3 vWaterW;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
