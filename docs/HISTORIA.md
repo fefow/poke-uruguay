@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-12-04 (v307)
+> Última actualización: 2026-12-04 (v308)
 >
 > Entrenadores: cada entrenador usa en batalla un retrato grande dibujado a partir de su sprite del mapa, y su nombre, título y sprite corresponden a la misma persona (mujer con nombre y título de mujer, hombre con nombre y título de hombre; Don/Doña solo para gente mayor o de campo).
 
@@ -136,7 +136,7 @@ El viento, el mar, el sol, el monte y el árbol. Durante el viaje, un **cuentero
 | 2 | **Ballenaplata** (mar) | Agua al sur de Isla Gorriti (en canoa) | Mini historia «El canto de Gorriti»; se puede atrapar antes de la Liga | Pescador viejo, La Paloma | Una bióloga de Isla Gorriti grabó un canto que este año no volvió |
 | 3 | **Soldemayo** (sol) | Sobre la Piedra Alta, en la plaza de Florida | Mini historia «El sol de Piedra Alta»; se puede atrapar antes de la Liga | Profesor jubilado, Treinta y Tres | Una maestra de Florida quiere jurar la bandera sobre la Piedra Alta |
 | 4 | **Yaguareté** (monte) | Minas, entre los cerros del norte | Mini historia «Las huellas de la sierra»; se puede atrapar antes de la Liga | Tropero, Casupá | Almada midió noches sin un grillo; un investigador puso cámaras en esos cerros |
-| 5 | **Ombú** (árbol) | Sarandí Grande, donde termina el pueblo | Campeón y las cuatro anteriores | Paisano, Sarandí Grande | Un árbol que ayer no estaba, en un pueblo antes de Durazno |
+| 5 | **Ombú** (árbol) | Sarandí Grande, en el potrero donde termina el pueblo | Mini historia «La sombra del ombú»; se puede atrapar antes de la Liga | Paisano, Sarandí Grande | La maestra de Sarandí Grande escribió que sus alumnos vieron un ombú que al otro día no estaba |
 
 ### El canto de Gorriti (mini historia de Ballenaplata, durante el viaje)
 
@@ -175,7 +175,19 @@ Soldemayo ya no aparece en el Estadio Centenario. Partidas viejas que lo atrapar
 
 Partidas viejas que ya atraparon al Yaguareté cuentan la historia como terminada.
 
-**Plan del usuario (2026-12-04):** cada leyenda va a tener su mini historia y se va a atrapar en su lugar durante el viaje; solo el **Cardenal Azul** queda para después de la Liga, con un capítulo final que se desbloquea al ganarla. Por ahora están hechas así Ballenaplata, Soldemayo y el Yaguareté.
+### La sombra del ombú (mini historia del Ombú, durante el viaje)
+
+`mini-stories.ts`, id `ombu`, flags `ev_ms_ombu_1`…`ev_ms_ombu_4` y partes `ev_ms_ombu_p_carancho`, `ev_ms_ombu_p_tropa`. Se hace al pasar por Sarandí Grande, entre la medalla de Florida y Durazno; los combates siguen al gimnasio de Florida. La validación de guardado acepta al Ombú sin ser Campeón. El Paisano de la plaza (cuentero) dice que el ombú solo se queda quieto donde las criaturas del campo vuelven a su sombra.
+
+1. **Inicio.** En la plaza de Sarandí Grande, la **Maestra Rosa** cuenta que sacó a sus alumnos al potrero del este y volvieron diciendo que vieron un ombú enorme; a la tarde solo había un círculo de pasto aplastado. Desde entonces el campo está callado: teros, horneros y mulitas se fueron. Dos vecinos completan la pista: una **Alumna** vio al Carancho en el alambrado de la Ruta 5 apenas se sale del pueblo, y una **Vecina** sabe de una tropa acampada en la cañada, pasando el primer puente.
+2. **Misión (en cualquier orden).**
+   - **Carancho:** en la Ruta 5, al salir de Sarandí, un **Peón de estancia** cuida el alambrado donde un **Carancho** (se ve parado en el poste) caza a los pájaros chicos. Se lo enfrenta (nivel del as de Florida − 2); da dos vueltas y se va volando hacia el norte.
+   - **Tropa:** pasando el primer puente de la Ruta 5, el **Tropero Ciriaco** tiene la tropa (un novillo se ve en la orilla) pisoteando la cañada donde toman agua los bichos. Si se le gana (tres criaturas Normal/Lucha, hasta el nivel de la ruta), silba, la tropa arranca hacia Durazno y él se va caminando detrás.
+3. **Desenlace.** De vuelta en Sarandí, la maestra oye a los teros y ve una copa enorme al este del pueblo. El **Ombú** (Lv 50) aparece en el potrero y se queda. Al atraparlo, la maestra cuenta que los alumnos lo vieron irse con el jugador y que va a contar la historia en cada clase.
+
+Partidas viejas que ya atraparon al Ombú cuentan la historia como terminada.
+
+**Plan del usuario (2026-12-04):** cada leyenda va a tener su mini historia y se va a atrapar en su lugar durante el viaje; solo el **Cardenal Azul** queda para después de la Liga, con un capítulo final que se desbloquea al ganarla. Hechas así: Ballenaplata, Soldemayo, Yaguareté y Ombú.
 
 **Niveles de las leyendas:** todas aparecen en nivel 50 (Ballenaplata, Soldemayo, Yaguareté, Ombú); el Cardenal Azul, en nivel 70.
 
@@ -217,7 +229,7 @@ Anglo 6, Muelle 4, Represa 10, Radio 3, Torre 8, Aduana 3, Parrilla 3, Ánimas 5
 - **Pistas:** quienes bloquean un camino solo describen la situación, nunca dicen qué hacer; las pistas son parciales y repartidas.
 - **Favores entre pueblos:** 13 cadenas (faro, queso, radio, carta, cosecha, frontera, cuchilla, cerro, laguna, cerro_mina, sierra, costa, ciudad). No tocan la historia del PP.
 - **Eventos de ciudad (opcionales, una vez):** examen del casco histórico (Colonia), payada (San José), torneo del Club de Remo (Mercedes: el remero Gustavo, la remera Paula y el comodoro Aldo), tesoro del marinero (Rocha), trueques, adivinos, carrera de la Ciclovía, concurso de bichos (Canelones) y **la llamada de candombe** (Montevideo): al director de la cuerda del Barrio Sur, junto a la Rambla, le faltan el repique (en la playa Pocitos) y el piano (en el Parque Batlle); avisados, cada tamborilero se va caminando y aparece junto a él; con los tres tambores la cuerda toca y regala 2 Chivitos y 3 Ultraballs (flags `ev_candombe_ok`, `ev_candombe_rep`, `ev_candombe_pia`, `ev_candombe`).
-- **Mini historias:** cadenas de eventos en una ciudad y sus alrededores para conseguir un objeto o abrir un camino, sin acertijos (La soga del escalador, El cuaderno de Quiroga, La canoa del Cuareim, Las bicicletas que no llegan, El potro del domador, La vendimia; de las leyendas: El canto de Gorriti, El sol de Piedra Alta, Las huellas de la sierra).
+- **Mini historias:** cadenas de eventos en una ciudad y sus alrededores para conseguir un objeto o abrir un camino, sin acertijos (La soga del escalador, El cuaderno de Quiroga, La canoa del Cuareim, Las bicicletas que no llegan, El potro del domador, La vendimia; de las leyendas: El canto de Gorriti, El sol de Piedra Alta, Las huellas de la sierra, La sombra del ombú).
 - **Festivales de pueblo (opcionales, una vez, mismo motor que las mini historias; premian con objetos comunes, nunca MT ni equipables):**
   - **Fiesta del Mate (San José).** Inicio: a la organizadora le faltan la yerba y el mate grande para la rueda de la plaza. Misión: la yerba la tiene el yerbatero de Rosario; el mate de calabaza, un artesano de Ecilda Paullier al que una comadreja le tomó el galpón (combate salvaje). Dos vecinos dan una pista cada uno. Desenlace: se arma la rueda; premio 3 Mates y 2 Superballs. Flags `ev_ms_mate_*`.
   - **El carnaval de Artigas.** Inicio: la escuela de samba sale última y no está lista. Misión: el traje de la portabandera (con amatistas de la cantera) lo tiene la costurera de Tranqueras; el surdo quedó en la costa de Belén con una mulita adentro (combate salvaje). Desenlace: la batería arranca y la escuela desfila por la avenida; premio 2 Ultraballs y 2 alfajores triples. Flags `ev_ms_carnaval_*`.
