@@ -4,6 +4,8 @@
 // Liga, Tabárez opens the last chapter in his laboratory: he gives a partial lead to the next legend, listens to each
 // capture and rewards it, and closes the story when the five are registered. Each legend only shows up when the ones
 // before it are at peace (see the `legend` entries of the maps), and the Ombú, the oldest, comes last.
+// Ballenaplata (Isla Gorriti) and the Ombú (Sarandí Grande) show up during the journey, at the end of their own mini
+// story (mini-stories.ts): their `story` flag, not the Liga.
 //
 // Before that, every time the player comes back to Carmelo, Tabárez has something to say about the latest thing that
 // happened on the road (ev_tab_<n>), and the people who left the Equipo PP turn up again once it is dissolved.
@@ -59,10 +61,11 @@ export const LEYENDAS: Legend[] = [
     prize: ['garrapinada', 2],
   },
   {
-    key: 'ombu', name: 'Ombú', needs: ['caught_pamperon', 'caught_ballenaplata', 'caught_soldemayo', 'caught_yaguarete'],
+    key: 'ombu', name: 'Ombú', needs: [],
     teller: { map: 'sarandi', near: [16, 12], look: 'oldman', name: 'Paisano' },
-    tale: ['En la llanura un ombú solo se ve desde una legua. Por eso los viejos se guiaban por ellos.', 'Mi abuelo hablaba de uno que no estaba nunca dos veces en el mismo lugar. Decía que toda criatura bajó alguna vez de su sombra.', 'Según él, solo se deja ver cuando el viento, el mar, el sol y el monte están en paz. Yo nunca lo vi.'],
-    lead: ['Queda una leyenda, la más vieja. Dicen que toda criatura descendió de su sombra.', 'En el centro del país, antes de Durazno, hay un pueblo de plaza grande. Me escribieron que ahí creció un árbol que ayer no estaba.'],
+    tale: ['En la llanura un ombú solo se ve desde una legua. Por eso los viejos se guiaban por ellos.', 'Mi abuelo hablaba de uno que no estaba nunca dos veces en el mismo lugar. Decía que toda criatura bajó alguna vez de su sombra.', 'Según él, solo se queda quieto donde las criaturas del campo vuelven a su sombra. Yo nunca lo vi.'],
+    lead: ['Queda una leyenda, la más vieja. Dicen que toda criatura descendió de su sombra.', 'La maestra de Sarandí Grande me escribió: sus alumnos vieron un ombú enorme en el potrero, y al otro día no estaba. Desde entonces el campo está callado.'],
+    story: 'ev_ms_ombu_3',
     told: ['El Ombú. Entonces era cierto: hay un árbol del que bajó todo lo demás.', 'Guardalo bien. No hay otro.'],
     prize: ['pan_casero', 3],
   },
@@ -171,7 +174,8 @@ function clearing(m: any, near: [number, number]): [number, number] | null {
   return best;
 }
 
-/** Puts the storytellers and the former PP people on their maps, and the Ombú on the plain of Sarandí Grande. */
+/** Puts the storytellers and the former PP people on their maps, and the Ombú on the plain of Sarandí Grande (it shows up
+ * once «La sombra del ombú» brings the creatures back to the field). */
 export function addLeyendas(OUTDOOR: Record<string, any>) {
   for (const l of LEYENDAS) {
     const m = OUTDOOR[l.teller.map];
@@ -188,7 +192,7 @@ export function addLeyendas(OUTDOOR: Record<string, any>) {
   if (sar && !sar.legend) {
     const at = clearing(sar, [Math.round(sar.tiles[0].length * 0.7), Math.round(sar.tiles.length * 0.35)]);
     const ombu = LEYENDAS.find((l) => l.key === 'ombu')!;
-    if (at) sar.legend = { x: at[0], y: at[1], species: 'ombu', level: 50, flag: 'caught_ombu', cond: (f) => !!f.champion && ombu.needs.every((k) => f[k]), text: ['Donde termina el pueblo y empieza el campo hay un ombú enorme que ayer no estaba.', 'Bajo su sombra no se oye nada. Las ramas se mueven sin viento.'] };
+    if (at) sar.legend = { x: at[0], y: at[1], species: 'ombu', level: 50, flag: 'caught_ombu', cond: (f) => !!f[ombu.story!], text: ['Donde termina el pueblo y empieza el campo hay un ombú enorme que ayer no estaba.', 'Bajo su copa duermen teros y mulitas. Las ramas se mueven sin viento.'] };
   }
 }
 

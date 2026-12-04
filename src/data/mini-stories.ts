@@ -450,6 +450,62 @@ export const MINI_STORIES: Story[] = [
       { key: 'peon', at: { map: 'minas', near: [14, 36] }, look: 'obrero', name: 'Peón', show: [0, 4], lines: [[0, ['El patrón dice que esta noche subimos. Yo tigre no vi: vi huellas, nada más.']]] },
     ],
   },
+  {
+    id: 'ombu', title: 'La sombra del ombú', done: 4, parts: ['carancho', 'tropa'],
+    owned: (f) => !!f.caught_ombu && !f.ev_ms_ombu_1, // caught before this story existed
+    people: [
+      {
+        key: 'maestra', at: { map: 'sarandi', near: [9, 11] }, look: 'maestra', name: 'Maestra Rosa',
+        lines: [
+          [1, ['Mientras el campo siga callado, el ombú no se queda. Los gurises lo vieron una sola mañana.']],
+          [3, ['Está al este del pueblo, donde termina la plaza y empieza el potrero. Andá despacio: los teros lo cuidan.']],
+          [4, ['Los gurises ya no dibujan otra cosa. Mañana salimos todos a sentarnos a su sombra.']],
+        ],
+        acts: [
+          { at: 0, say: ['Soy la maestra de la escuela. La semana pasada saqué a los gurises al potrero del este, y volvieron gritando que habían visto un ombú enorme, solo en el medio del campo.', 'Fui a la tarde y no había nada. Solo un círculo de pasto aplastado, del tamaño de una casa.', 'Y otra cosa: el campo se quedó callado. Los teros, los horneros, las mulitas: se fueron todos. El Paisano de la plaza dice que el ombú solo se queda donde las criaturas vuelven a su sombra.'] },
+          {
+            at: 2, say: ['¿Escuchás? Los teros volvieron al potrero. Y los horneros están otra vez en los postes.'], sfx: 'select',
+            then: ['…', 'Mirá hacia el este. Donde termina el pueblo hay una copa enorme que esta mañana no estaba.', 'Esta vez se queda. Andá vos primero: a mí todavía me tiemblan las piernas.'],
+          },
+          {
+            at: 3, need: 'caught_ombu', say: ['Los gurises te vieron desde la ventana de la escuela. Dicen que el ombú se fue con vos caminando, despacito.', 'Toda criatura bajó de su sombra, decía el abuelo del Paisano. Ahora entiendo por qué los animales se fueron cuando el campo dejó de ser de ellos.'],
+            then: ['Le voy a contar esta historia a cada clase que pase por la escuela.'],
+          },
+        ],
+      },
+      {
+        key: 'alumna', at: { map: 'sarandi', near: [12, 12] }, look: 'girl', name: 'Alumna', show: [0, 3],
+        lines: [[0, ['Yo vi el ombú. Era más grande que la escuela, y debajo había teros durmiendo.']], [1, ['Desde que llegó el Carancho a la Ruta 5 no baja ni un pájaro al potrero. Se para en el alambrado, apenas salís del pueblo por la ruta, y los caza a todos.']]],
+      },
+      {
+        key: 'vecina', at: { map: 'sarandi', near: [20, 11] }, look: 'campesina', name: 'Vecina', show: [0, 3],
+        lines: [[0, ['El campo está raro. A la tarde no se oye ni un grillo.']], [1, ['Hay una tropa acampada en la Ruta 5, pasando el primer puente, a la orilla de la cañada. Los novillos pisotean el barro y corren a cuanta mulita asoma.', 'Mientras esté ahí, ningún bicho baja a tomar agua.']]],
+      },
+      {
+        key: 'peon', at: { map: 'r_sarandi_durazno', near: [11, 85] }, look: 'boy', name: 'Peón de estancia',
+        lines: [[0, ['Cuido el alambrado de la estancia. Este año hay más caranchos que teros.']], [2, ['Desde que se fue el Carancho, los teros volvieron a gritar a cualquier hora. Da gusto.']]],
+        acts: [{
+          at: 1, part: 'carancho', say: ['¿El Carancho? Está ahí, en el poste del alambrado. Hace dos semanas que no se mueve.', 'Los pájaros chicos no se animan a bajar al potrero de Sarandí con él vigilando. Yo le tiro piedras y ni se inmuta.'],
+          fight: 'carancho', lv: gymAce('florida') - 2, fled: ['El Carancho vuelve a pararse en el poste y no te saca los ojos de encima.'],
+          shoo: ['carancho', ['El Carancho abre las alas, da dos vueltas sobre el alambrado y se va volando hacia el norte, lejos del pueblo.']],
+          then: ['Se fue. Ahora los teros van a volver a bajar.'],
+        }],
+      },
+      { key: 'carancho', at: { map: 'r_sarandi_durazno', near: [12, 83] }, look: 'animal:carancho', animal: true, part: 'carancho', lines: [[0, ['Un Carancho grande, parado en un poste del alambrado, vigila el campo. Los pájaros chicos pasan lejos.']]] },
+      {
+        key: 'tropero', at: { map: 'r_sarandi_durazno', near: [8, 62] }, look: 'gaucho', name: 'Tropero Ciriaco',
+        lines: [[0, ['Llevo la tropa a la feria de Durazno. Acá hay agua y pasto, y no tengo apuro.']]],
+        acts: [{
+          at: 1, part: 'tropa', say: ['¿Que mi tropa espanta a los bichos de la cañada? Los novillos tienen sed, y los bichos que esperen.', 'Este lugar es cómodo y no me pienso mover. Salvo que me ganes. Ahí sí me apuro.'],
+          trainer: { name: 'Ciriaco', cls: 'Tropero', types: ['normal', 'lucha'], n: 3, lose: 'Bueno, bueno. Palabra de tropero.' },
+          fled: ['La tropa sigue tomando agua en la cañada.'],
+          shoo: ['novillo', ['Ciriaco silba y revolea el rebenque. Los novillos dejan la cañada y arrancan por la ruta hacia Durazno.']],
+          then: ['La cañada queda para los bichos. Yo sigo viaje.'], leave: true,
+        }],
+      },
+      { key: 'novillo', at: { map: 'r_sarandi_durazno', near: [6, 61] }, look: 'animal:novillo', animal: true, part: 'tropa', lines: [[0, ['Un novillo de la tropa toma agua en la cañada y pisotea la orilla hasta hacerla barro.']]] },
+    ],
+  },
 ];
 
 const stageFlag = (s: Story, n: number) => `ev_ms_${s.id}_${n}`;

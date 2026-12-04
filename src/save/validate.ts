@@ -144,8 +144,8 @@ export function validateSave(d: any) {
   if (starterLines.length > 1) e('más de un inicial');
   if (starterLines.length === 1 && (!chosen || !LINES[chosen].includes(starterLines[0].species))) e('inicial no coincide con el elegido');
   // Legendaries: at most one each. Some are caught during the journey with their own mini story (Ballenaplata in
-  // Isla Gorriti, Soldemayo on the Piedra Alta, Yaguareté in the sierras of Minas); the rest after the Liga.
-  const journey = new Set(['ballenaplata', 'soldemayo', 'yaguarete']);
+  // Isla Gorriti, Soldemayo on the Piedra Alta, Yaguareté in the sierras of Minas, Ombú in Sarandí Grande); the rest after the Liga.
+  const journey = new Set(['ballenaplata', 'soldemayo', 'yaguarete', 'ombu']);
   for (const leg of ['pamperon', 'ballenaplata', 'soldemayo', 'yaguarete', 'ombu']) {
     const n = all.filter((c) => c.species === leg).length;
     const ok = flags[`caught_${leg}`] && (journey.has(leg) || flags.champion);
