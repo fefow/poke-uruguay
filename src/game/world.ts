@@ -18,6 +18,7 @@ import { overworldCreature } from '../gfx/overworld-creatures.ts';
 import { W, H, setRenderer, getRenderer, text as ctext } from '../gfx/screen.ts';
 import { CONTEST_CITY, contestScore } from '../data/events.ts';
 import { vignette, shadow, backdrop, mapGlow, motes, grade, weatherAt, rain, lightning } from '../gfx/fx.ts';
+import { seaLegendCanvas, SEA_W, SEA_H, SEA_WL } from '../gfx/sea-legend.ts';
 import { setFx, nightLevel, pixiActive } from '../gfx/pixi-layer.ts';
 import { is3D, drawWorld3D } from '../gfx/world-3d.ts';
 import { input } from '../core/input.ts';
@@ -237,6 +238,7 @@ export function loadMap(id, x, y, dir = 'down') {
     dir = 'down';
   }
   const m = MAPS[id];
+  W_.wxForce = null; W_.murkTo = null; W_.seaShow = null; W_.boltAt = -1e9;
   // a park redrawn since the save (Mi Zoo grew): a visitor saved on what is now a tree or a pond goes back to the entrance
   if ((m as any).start && (TILE_INFO[m.tiles[y]?.[x]]?.solid ?? true)) ({ x, y } = (m as any).start);
   if (W_.map?.safari && !m.safari) safariStrip();
@@ -366,7 +368,7 @@ function battleWeather() {
     }
     return 'clear';
   }
-  const wx = m.dark ? 'clear' : weatherAt(m.id, m.weather);
+  const wx = m.dark ? 'clear' : mapWx(m);
   if (wx === 'rain' || wx === 'storm' || wx === 'fog') return wx;
   if (m.id === 'quebrada_cuervos' && flag('quebrada_clear')) return 'pampero';
   return 'clear';
@@ -378,7 +380,7 @@ function updateAmbience() {
   if (!m) return;
   if (m.indoor) return setAmbience({});
   if (m.theme === 'cueva') return setAmbience({ drips: 1, wind: 0.2 });
-  const wx = m.dark ? 'clear' : weatherAt(m.id, m.weather);
+  const wx = m.dark ? 'clear' : mapWx(m);
   const night = nightLevel();
   const next: any = { wind: 0.25 };
   if (wx === 'rain') next.rain = 0.7;
@@ -1585,6 +1587,29 @@ export async function runScript(fn) {
   }
 }
 
+/**
+ * The weather of a map right now: a scene can force it (a storm while a legend comes up), a map can tie it to the
+ * story (weatherIf: the sea stays rough while Ballenaplata waits), otherwise the usual weather of the place.
+ */
+function mapWx(m) {
+  if (W_.wxForce) return W_.wxForce;
+  const story = m.weatherIf?.(flagsObj());
+  return story ?? weatherAt(m.id, m.weather);
+}
+/** How murky the sea looks (0 calm, 1 dark and rough), easing toward what the scene or the map asks for. */
+function murkNow() {
+  const m = W_.map;
+  const target = W_.murkTo ?? (m?.murkIf?.(flagsObj()) ? 1 : 0);
+  W_.murkV = (W_.murkV ?? target) + (target - (W_.murkV ?? target)) * 0.025;
+  if (Math.abs(W_.murkV - target) < 0.002) W_.murkV = target;
+  return W_.murkV;
+}
+/** A legend that rises from the sea (def.sea): how far up it is (a scene animates it; once placed it is up). */
+function seaRise(L) {
+  if (L === W_.seaShow) return Math.min(1.2, (performance.now() - L.t0) / L.ms);
+  return 1;
+}
+
 // ---------------------------------------------------------------- script API
 export const api = {
   get state() { return state(); },
@@ -2134,6 +2159,53 @@ export const api = {
     }
   },
   hallOfFame: () => import('./scenes.ts').then((m) => m.hallOfFame()),
+  /** A pause in a scene that Z or X cut short. */
+  pause: (ms) => skippableWait(ms),
+  /** The player walks to (x, y) during a scene, one step at a time along dry free ground (the camera follows). */
+  async playerWalkTo(x, y) {
+    const p = W_.player;
+    const start = `${p.x},${p.y}`, goal = `${x},${y}`;
+    if (start === goal) return true;
+    const prev = new Map<string, string | null>([[start, null]]);
+    const q: [number, number][] = [[p.x, p.y]];
+    let found = false;
+    for (let i = 0; i < q.length && !found; i++) {
+      const [cx, cy] = q[i];
+      for (const [dx, dy] of Object.values(DIRS) as number[][]) {
+        const nx = cx + dx, ny = cy + dy, k = `${nx},${ny}`;
+        if (prev.has(k) || tileAt(nx, ny) === '~' || solidAt(nx, ny, { player: true }) || W_.map.doorWarps?.[k]) continue;
+        prev.set(k, `${cx},${cy}`);
+        if (k === goal) { found = true; break; }
+        q.push([nx, ny]);
+      }
+    }
+    if (!found) return false;
+    const path: string[] = [];
+    for (let k: string | null = goal; k && k !== start; k = prev.get(k) ?? null) path.unshift(k);
+    for (const k of path) {
+      const [nx, ny] = k.split(',').map(Number);
+      p.dir = ny < p.y ? 'up' : ny > p.y ? 'down' : nx < p.x ? 'left' : 'right';
+      p.from = { x: p.x, y: p.y };
+      p.x = nx; p.y = ny;
+      p.moving = true; p.t = 0; p.dur = WALK_MS;
+      let last = performance.now();
+      while (p.t < p.dur) { await wait(16); const now = performance.now(); p.t += now - last; last = now; }
+      p.moving = false; p.t = 0;
+    }
+    return true;
+  },
+  /** The player turns to face a direction ('up', 'down', 'left', 'right'). */
+  playerFace(dir) { if (DIRS[dir]) W_.player.dir = dir; },
+  /** A lightning bolt over the scene: a flash and the thunder. */
+  thunder() { W_.boltAt = performance.now(); sfx('thunder'); },
+  /** A scene sets the weather and how dark and rough the sea looks (null, null: back to the map's own). */
+  seaMood(wx: string | null, murk: number | null) { W_.wxForce = wx; W_.murkTo = murk; },
+  /** A sea legend comes up through the water at (x, y), over `ms` (shown by the scene, before the story places it). */
+  async seaRise(species: string, x: number, y: number, ms = 3200) {
+    W_.seaShow = { species, x, y, sea: true, t0: performance.now(), ms };
+    await wait(ms);
+  },
+  seaClear() { W_.seaShow = null; },
   /** Story cinematic by name (see game/cinematics.ts). */
   cinematic: (name) => import('./cinematics.ts').then((m) => m.playStoryScene(name)),
   credits: async () => {
@@ -2189,6 +2261,16 @@ function drawWorld(g, t) {
   }
   if (!m.indoor) { drawElevation(g, m, W_.tiles, x0, y0, x1, y1, cx, cy); drawBuildingTrim(g, W_.tiles, x0, y0, x1, y1, cx, cy, m.theme); }
   if (!m.indoor) { drawShoreFoam(g, frame, t, x0, y0, x1, y1, cx, cy); drawCastShadows(g, x0, y0, x1, y1, cx, cy); }
+  // a murky sea (Ballenaplata up): the water goes grey-green and dark, with whitecaps running across it
+  const murkW = m.indoor ? 0 : murkNow();
+  if (murkW > 0.01) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    const ch = W_.tiles[y][x];
+    if (ch !== '~' && ch !== 'ӫ') continue;
+    g.fillStyle = `rgba(28,44,48,${0.5 * murkW})`;
+    g.fillRect(x * T - cx, y * T - cy, T, T);
+    const k = (Math.sin(x * 1.9 + y * 0.7 - t / 260) + Math.sin(y * 2.3 - t / 410)) * 0.5;
+    if (k > 0.78) { g.fillStyle = `rgba(220,232,236,${0.7 * murkW})`; g.fillRect(x * T - cx + ((x * 5 + y * 3) % 9), y * T - cy + ((x * 7 + y) % 12), 5, 1); }
+  }
   // light sources for the WebGL layer: street lamps, fires and (at night) lit windows
   {
     const lights = [];
@@ -2211,10 +2293,15 @@ function drawWorld(g, t) {
     drawGroundBall(g, it.x * T - cx, it.y * T - cy - 1);
   }
   // legend
-  if (W_.legend) {
-    const spr = creatureSprite(W_.legend.species);
+  const L = W_.seaShow ?? W_.legend;
+  if (L?.sea) {
+    // a sea legend: the water line crosses its body (see gfx/sea-legend.ts), drawn a bit larger than a person
+    const k = 0.6, w = Math.round(SEA_W * k), hh = Math.round(SEA_H * k);
+    g.drawImage(seaLegendCanvas(L.species, seaRise(L), t, '2d'), Math.round(L.x * T - cx + T / 2 - w / 2), Math.round(L.y * T - cy + 12 - SEA_WL * k), w, hh);
+  } else if (L) {
+    const spr = creatureSprite(L.species);
     const bob = Math.sin(t / 300) * 2;
-    g.drawImage(spr, W_.legend.x * T - cx - 8, W_.legend.y * T - cy - 18 + bob, 32, 32);
+    g.drawImage(spr, L.x * T - cx - 8, L.y * T - cy - 18 + bob, 32, 32);
   }
   // entities sorted by y
   const ents: any[] = W_.npcs.filter((n) => n.visible).map((n) => ({ n, pos: entityPos(n) }));
@@ -2329,7 +2416,9 @@ function drawWorld(g, t) {
     const night = grade(g, cave ? 0 : undefined); // hour 0: the night grade, whatever the clock says
     if (!pixiActive()) motes(g, t, { night });
     if (!m.dark && m.theme !== 'cueva') {
-      const wx = weatherAt(m.id, m.weather);
+      const wx = mapWx(m);
+      const murk = murkNow();
+      if (murk > 0.01) { g.fillStyle = `rgba(14,24,38,${0.34 * murk})`; g.fillRect(0, 0, W, H); }
       if (wx === 'rain' || wx === 'storm') rain(g, t);
       if (wx === 'storm') { rain(g, t * 1.7); lightning(g, t); }
       if (wx === 'fog' || plantRunning()) { drawFog(g, t); g.fillStyle = 'rgba(205,212,222,0.22)'; g.fillRect(0, 0, W, H); }
@@ -2375,22 +2464,34 @@ function drawWorld(g, t) {
   }
   if (m.dark && !m.indoor) { g.save(); g.scale(Z, Z); drawMachineGlows(g, t, cx, cy, activeMachines()); g.restore(); }
   vignette(g, m.indoor ? 0.7 : 1);
+  boltFlash(g);
   if (W_.flash) { g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); }
+}
+
+/** A lightning bolt a scene asked for (api.thunder): a white flash that fades in a fraction of a second. */
+function boltFlash(g) {
+  const age = performance.now() - (W_.boltAt ?? -1e9);
+  if (age < 0 || age > 420) return;
+  const a = age < 70 ? 0.75 : age < 140 ? 0.2 : age < 200 ? 0.55 : 0.55 * (1 - (age - 200) / 220);
+  g.fillStyle = `rgba(236,242,255,${Math.max(0, a)})`;
+  g.fillRect(0, 0, W, H);
 }
 
 // Prueba visual 3D: el mundo lo dibuja Three.js; el canvas 2D queda transparente encima para lluvia, rayos y destellos.
 function drawWorld3DFrame(g, t) {
   const m = W_.map;
-  const wx = m.dark || m.indoor || m.theme === 'cueva' ? 'clear' : weatherAt(m.id, m.weather);
+  const wx = m.dark || m.indoor || m.theme === 'cueva' ? 'clear' : mapWx(m);
+  const murk = m.indoor ? 0 : murkNow();
   const machines = !m.dark && !m.indoor && activeMachines().length > 0;
   const story = (m.id === 'cabo' && !flag('cabo_clear')) || ((m.id === 'quebrada' || m.id === 'quebrada_cuervos') && !flag('quebrada_clear'));
   // the same fog as the 2D map: a running PP machine is thickest, then the story fog, then the weather
   const fog = machines ? 'machine' : story ? 'story' : wx === 'fog' || (!m.dark && !m.indoor && plantRunning()) ? 'weather' : null;
   const userZ = Math.min(3, Math.max(1, Math.round(settings.mapZoom ?? 1)));
-  drawWorld3D({ map: m, tiles: W_.tiles, npcs: W_.npcs, items: W_.items, legend: W_.legend, player: W_.player, emote: W_.emote, lit: !!W_.lit, bike: !!W_.bike, flash: W_.flash, look: state().player.look || 'player_m', fishing: W_.fishing ?? null, fog, weather: wx as any, checkpoint: state().checkpoint?.map === m.id ? state().checkpoint : null, zoom: userZ, entityPos, tileAt, fogRing: fogRoomRing() }, t);
+  drawWorld3D({ map: m, tiles: W_.tiles, npcs: W_.npcs, items: W_.items, legend: W_.seaShow ?? W_.legend, seaRise: (L) => seaRise(L), murk, player: W_.player, emote: W_.emote, lit: !!W_.lit, bike: !!W_.bike, flash: W_.flash, look: state().player.look || 'player_m', fishing: W_.fishing ?? null, fog, weather: wx as any, checkpoint: state().checkpoint?.map === m.id ? state().checkpoint : null, zoom: userZ, entityPos, tileAt, fogRing: fogRoomRing() }, t);
   g.clearRect(0, 0, W, H);
   // La lluvia se dibuja en 3D en espacio de mundo; el rayo sigue iluminando toda la pantalla
   if (wx === 'storm') lightning(g, t);
+  if (murk > 0.01) { g.fillStyle = `rgba(14,24,38,${0.2 * murk})`; g.fillRect(0, 0, W, H); }
   if (fogRoomRing()) { g.fillStyle = 'rgba(204,210,220,0.3)'; g.fillRect(0, 0, W, H); drawFog(g, t); }
   if (fog && !m.dark) {
     // a thin veil over everything (like the 2D one) and the drifting banks on top
@@ -2399,6 +2500,7 @@ function drawWorld3DFrame(g, t) {
     drawFog(g, t);
   }
   vignette(g, m.indoor ? 0.5 : 0.7);
+  boltFlash(g);
   if (W_.flash) { g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); }
 }
 

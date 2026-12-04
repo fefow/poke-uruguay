@@ -171,6 +171,10 @@ const SFX = {
   step_sand: (t) => noise(t, 0.07, 0.1, sfxGain, { hp: 1200 }),
   step_stone: (t) => { noise(t, 0.03, 0.12, sfxGain, { hp: 2500 }); tone(520, t, 0.025, { duty: 0.5, vol: 0.08 }); },
   grass: (t) => noise(t, 0.05, 0.12, sfxGain, { hp: 4000 }),
+  // a storm over the sea: the crack of the bolt, then a long low rumble
+  thunder: (t) => { noise(t, 0.09, 0.9, sfxGain, { hp: 2200 }); noise(t + 0.05, 1.5, 0.8, sfxGain, { hp: 40 }); tone(48, t + 0.05, 1.3, { type: 'triangle', slide: -14, vol: 0.9 }); tone(62, t + 0.4, 0.9, { type: 'triangle', slide: -20, vol: 0.6 }); },
+  // the song of Ballenaplata: two long, low calls that bend up and down
+  whale: (t) => { tone(170, t, 1.7, { type: 'sine', slide: 130, vol: 0.55, vib: 2 }); tone(300, t + 1.1, 1.5, { type: 'sine', slide: -150, vol: 0.4, vib: 3 }); tone(85, t, 2.4, { type: 'triangle', slide: 20, vol: 0.3 }); },
   splash: (t) => { noise(t, 0.22, 0.45, sfxGain, { hp: 1200 }); tone(700, t, 0.12, { type: 'sine', slide: -350, vol: 0.25 }); },
   boulder: (t) => { noise(t, 0.3, 0.7, sfxGain); tone(70, t, 0.3, { type: 'triangle', vol: 0.8 }); },
   // Aduana: la alarma del pórtico escáner, tres pitidos agudos que alternan
@@ -319,7 +323,7 @@ export function lowHpAlarm(on) {
  * so music, effect and cry never pile up at full volume. Footsteps and tiny UI blips do not duck.
  */
 const NO_DUCK = /^(select|confirm|cancel|menu|bump|step_|grass|expTick|lowhp|run|dash|charge|orb|aura|poof|stat_)/;
-const DUCK_LEN: Record<string, number> = { faint: 0.8, heal: 0.8, evolve: 0.8, catch: 0.6, levelup: 0.45, encounter: 0.45, save: 0.35, fx_quake: 0.8, fx_wave: 0.7, fx_flame: 0.6, fx_shadow: 0.7, fx_swarm: 0.7, fx_rocks: 0.6, fx_bubbles: 0.6, st_slp: 0.75, st_brn: 0.45, boulder: 0.4 };
+const DUCK_LEN: Record<string, number> = { thunder: 1.2, whale: 2.4, faint: 0.8, heal: 0.8, evolve: 0.8, catch: 0.6, levelup: 0.45, encounter: 0.45, save: 0.35, fx_quake: 0.8, fx_wave: 0.7, fx_flame: 0.6, fx_shadow: 0.7, fx_swarm: 0.7, fx_rocks: 0.6, fx_bubbles: 0.6, st_slp: 0.75, st_brn: 0.45, boulder: 0.4 };
 function duck(len: number, depth = 0.4) {
   if (!ctx || !duckGain) return;
   const now = ctx.currentTime;

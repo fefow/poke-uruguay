@@ -3647,17 +3647,23 @@ export function drawElevation(g, m, tiles, x0: number, y0: number, x1: number, y
     if (elevAt(m, x, y - 1) > elevAt(m, x, y) && !STEP_TILES.has(tiles[y - 1]?.[x])) { P(sx, sy, 'rgba(30,20,10,0.28)', T, 3); P(sx, sy + 3, 'rgba(30,20,10,0.12)', T, 2); }
     const d = dropSides(m, x, y);
     const ch = tiles[y]?.[x];
-    if (!d || STEP_TILES.has(ch) || (TILE_INFO[ch]?.solid && !TILE_INFO[ch]?.over)) continue;
+    if ((!d && !(m.elevRock && elevAt(m, x, y))) || STEP_TILES.has(ch) || (TILE_INFO[ch]?.solid && !TILE_INFO[ch]?.over)) continue;
     const r = new Rng(x * 7919 + y * 104729);
+    // a map can ask for bare stone instead of earth (the Piedra Alta of Isla Gorriti)
+    const C = m.elevRock ? ['#7c8088', '#9ea3ab', '#5a5e66', '#4a4e56', '#c2c6cc', '#3a3e46'] : ['#7e5c3e', '#9a724e', '#62452c', '#543822', '#b4885c', '#4a2e1a'];
     if (d & 4) { // south face: understated earth-and-rock embankment under a grass overhang
-      P(sx, sy + 5, '#7e5c3e', T, T - 5);
+      P(sx, sy + 5, C[0], T, T - 5);
       for (let yy = sy + 6; yy < sy + T - 2; yy += 4) {
-        P(sx, yy, '#9a724e', T, 1); P(sx, yy + 3, '#62452c', T, 1);
-        for (let xx = sx + ((yy >> 2) % 2 ? 2 : 6); xx < sx + T; xx += 8) P(xx, yy + 1, '#543822', 1, 2);
+        P(sx, yy, C[1], T, 1); P(sx, yy + 3, C[2], T, 1);
+        for (let xx = sx + ((yy >> 2) % 2 ? 2 : 6); xx < sx + T; xx += 8) P(xx, yy + 1, C[3], 1, 2);
       }
-      for (let i = 0; i < 2; i++) P(sx + r.int(1, 13), sy + r.int(7, 12), '#b4885c', 2, 1);
-      P(sx, sy + 4, 'rgba(255,244,210,0.45)', T, 1); P(sx, sy + 5, '#4a2e1a', T, 1); // soft lit lip and edge shadow
-      P(sx, sy + T - 2, '#4a2e1a', T, 2);
+      for (let i = 0; i < 2; i++) P(sx + r.int(1, 13), sy + r.int(7, 12), C[4], 2, 1);
+      P(sx, sy + 4, 'rgba(255,244,210,0.45)', T, 1); P(sx, sy + 5, C[5], T, 1); // soft lit lip and edge shadow
+      P(sx, sy + T - 2, C[5], T, 2);
+    }
+    if (m.elevRock && !(d & 4)) { // the rest of a stone block: grey rock with cracks, so the top reads as one boulder
+      P(sx, sy, '#8d9199', T, T);
+      for (let i = 0; i < 4; i++) P(sx + r.int(1, 13), sy + r.int(1, 13), i % 2 ? '#a9adb4' : '#6c7078', r.int(2, 4), 1);
     }
     if (d & 8) { P(sx, sy, 'rgba(54,36,20,0.42)', 2, T); P(sx + 2, sy, 'rgba(255,244,210,0.28)', 1, T); }
     if (d & 2) { P(sx + T - 2, sy, 'rgba(42,28,16,0.46)', 2, T); P(sx + T - 3, sy, 'rgba(255,244,210,0.24)', 1, T); }

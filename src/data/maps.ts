@@ -855,6 +855,7 @@ export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTE
 rewire(OUTDOOR);
 export const MAPS: Record<string, MapDef> = { ...OUTDOOR, ...INTERIOR };
 import { addMaldonado, addGorritiNet } from './gorriti.ts';
+import { addGorritiScene } from './gorriti-scene.ts';
 addMaldonado(OUTDOOR, MAPS);
 
 /**
@@ -1625,7 +1626,8 @@ export const MAP_ORIGINALS = Object.fromEntries(Object.entries(MAPS).map(([id, m
   }];
 }));
 applyMapEdits(MAPS, EDITS);
-addGorritiNet(OUTDOOR); // la red del pescador en la costa este de Isla Gorriti
+addGorritiNet(OUTDOOR); // la red del PP en la costa este de Isla Gorriti
+addGorritiScene(OUTDOOR); // «El canto de Gorriti»: la piedra alta, el campamento, el PP y la gente de la isla
 varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same result where it already ran)
 // Limpieza de tiles heredados en overrides e identidad uruguaya en ciudades con edición manual.
 (function polishOverriddenMaps() {
