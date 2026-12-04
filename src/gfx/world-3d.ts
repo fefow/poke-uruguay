@@ -16,6 +16,7 @@ import { cellCanvas, pieceKey } from './edges.ts';
 import { charSprite, protestSprite } from './characters.ts';
 import { drawGroundBall } from './items.ts';
 import { creatureSprite } from './creatures.ts';
+import { seaLegendCanvas, SEA_W, SEA_H, SEA_WL } from './sea-legend.ts';
 import { overworldCreature } from './overworld-creatures.ts';
 import { skyHour } from './screen.ts';
 import { updateFishing3D, type Fishing3D } from './fishing-3d.ts';
@@ -48,6 +49,8 @@ let sun: THREE.DirectionalLight, hemi: THREE.HemisphereLight, playerLamp: THREE.
 let staticGroup: THREE.Group | null = null;
 let waterMat: THREE.MeshStandardMaterial | null = null;
 let waterTime = { value: 0 };
+/** Mar turbio: oscurece el agua y levanta espuma (aparición de Ballenaplata). */
+const waterMurk = { value: 0 };
 let windTime = { value: 0 };
 let builtKey = '';
 let drewAt = -1;
@@ -709,6 +712,10 @@ interface WorldView {
   weather?: 'clear' | 'rain' | 'storm' | 'fog';
   /** punto de control guardado en este mapa (la baliza del mojón de al lado va verde) */
   checkpoint?: { x: number; y: number } | null;
+  /** una leyenda del mar (legend.sea): cuánto asomó (0 bajo el agua, 1 arriba) */
+  seaRise?: (legend: any) => number;
+  /** mar turbio (0 calmo, 1 oscuro y picado), cuando aparece una leyenda del mar */
+  murk?: number;
   entityPos: (e: any) => { x: number; y: number };
   tileAt: (x: number, y: number) => string | null;
 }
@@ -1401,15 +1408,19 @@ function build(v: WorldView) {
     waterMat = new THREE.MeshStandardMaterial({ color: waterCol, transparent: true, opacity: 0.8, roughness: 0.18, metalness: 0.16, flatShading: true, vertexColors: true });
     waterMat.onBeforeCompile = (sh) => {
       sh.uniforms.uTime = waterTime;
+      sh.uniforms.uMurk = waterMurk;
       sh.vertexShader = 'uniform float uTime;\nvarying vec3 vWaterW;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
         vec4 wp = modelMatrix * vec4(transformed, 1.0);
         float wv = sin(wp.x * 2.3 + uTime * 1.7) * 0.036 + cos(wp.z * 2.9 + uTime * 1.3) * 0.036;
         transformed.y += wv;
         vWaterW = vec3(wp.x, wv, wp.z);`);
-      sh.fragmentShader = 'uniform float uTime;\nvarying vec3 vWaterW;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `
+      sh.fragmentShader = 'uniform float uTime;\nuniform float uMurk;\nvarying vec3 vWaterW;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `
         float crest = smoothstep(0.042, 0.072, vWaterW.y);
         float glint = smoothstep(0.86, 0.99, sin(vWaterW.x * 5.2 + uTime * 2.4) * cos(vWaterW.z * 4.7 - uTime * 1.9));
-        gl_FragColor.rgb += vec3(0.22, 0.28, 0.32) * crest + vec3(0.35, 0.38, 0.42) * glint;
+        gl_FragColor.rgb += vec3(0.22, 0.28, 0.32) * crest + vec3(0.35, 0.38, 0.42) * glint * (1.0 - uMurk);
+        // mar turbio: gris verdoso y oscuro, con crestas de espuma que corren
+        float chop = smoothstep(0.55, 0.95, sin(vWaterW.x * 3.1 - uTime * 3.4 + sin(vWaterW.z * 2.3)) * cos(vWaterW.z * 2.7 + uTime * 2.1));
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.13, 0.2, 0.22) + vec3(0.5, 0.55, 0.55) * chop, uMurk * 0.62);
         #include <dithering_fragment>`);
     };
     const wm = new THREE.Mesh(wg, waterMat);
@@ -2050,6 +2061,7 @@ export function drawWorld3D(v: WorldView, t: number) {
     camReady = false;
   }
   waterTime.value = t / 1000;
+  waterMurk.value = v.murk ?? 0;
   windTime.value = t / 1000;
   const wx = v.weather ?? 'clear';
   const windBoost = wx === 'storm' ? 2.4 : wx === 'rain' ? 1.5 : 1;
@@ -2213,7 +2225,14 @@ export function drawWorld3D(v: WorldView, t: number) {
     const b = boardFor(it, 'ball', () => board(ballCanvas(), 1));
     stand(b, { x: it.x * T, y: it.y * T });
   });
-  if (v.legend) {
+  if (v.legend?.sea) {
+    // leyenda del mar: la línea de agua del dibujo queda sobre la superficie y el resto del cuerpo, bajo el agua
+    seen.add(v.legend);
+    const c = seaLegendCanvas(v.legend.species, v.seaRise?.(v.legend) ?? 1, t, '3d');
+    const b = boardFor(v.legend, 'sea:' + v.legend.species, () => { const bb = board(c, 4.2); if (bb.mesh) bb.mesh.castShadow = false; return bb; });
+    texOf(c).needsUpdate = true;
+    b.root.position.set(v.legend.x + 0.5, -0.06 - ((SEA_H - SEA_WL) / SEA_H) * b.h * Math.cos(TILT_CHAR), v.legend.y + 0.6);
+  } else if (v.legend) {
     seen.add(v.legend);
     const b = boardFor(v.legend, 'legend:' + v.legend.species, () => board(creatureSprite(v.legend.species), 2));
     stand(b, { x: v.legend.x * T, y: v.legend.y * T });

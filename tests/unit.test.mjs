@@ -760,6 +760,11 @@ test('mini historias: cadenas de pasos con personas en mapas reales, ítems clav
       wildBattle: async (sp) => { assert.ok(SPECIES[sp], `${s.id}: especie ${sp}`); return 'win'; },
       npcWalkOff: async () => {}, npcFlyOff: async () => {}, choose: async () => { throw new Error(`${s.id}: no hay elecciones ni acertijos`); },
     };
+    // a story's big scene (gorriti-scene.ts) moves people, the weather and the sea: those calls only need to exist here
+    const SCENE_API = ['npcWalkNextTo', 'npcWalkTo', 'npcWalkIn', 'npcFaceNpc', 'npcFacePlayer', 'playerFaceNpc', 'playerFace', 'playerWalkTo', 'pause', 'thunder', 'seaMood', 'seaRise', 'seaClear', 'showCreature', 'hideCreature', 'flash'];
+    for (const k of SCENE_API) api[k] ??= async () => true;
+    const give0 = api.give;
+    api.give = async (k, n) => { if (s.id === 'ballena' && ITEMS[k]?.held) return; return give0(k, n); }; // the PP captain of Gorriti drops an equippable, like every PP boss
     const stage = () => stageOf(s, (k) => !!flags[k]);
     const outside = new Set(); // flags the story waits for but does not set (the Liga, the legend caught)
     if (s.opens) {
@@ -1876,4 +1881,42 @@ test('Yaguareté: se atrapa en Minas con «Las huellas de la sierra», sin esper
   delete s.flags.caught_yaguarete;
   r = validateSave(s);
   assert.equal(r.ok, false, 'sin la flag de captura no vale');
+});
+
+test('Isla Gorriti: piedra alta, PP en la isla, tormenta y Ballenaplata que asoma del agua', async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const { elevAt, cliffAt, STEP_TILES } = await import('../src/gfx/tiles.ts');
+  const m = MAPS.gorriti;
+  // the Piedra Alta: raised rock with steps; Inés stands on its top, the whale comes up at its foot
+  assert.equal(elevAt(m, 32, 44), 1, 'la piedra alta está un nivel arriba');
+  assert.ok(STEP_TILES.has(m.tiles[43][31]), 'escalones al norte de la piedra');
+  assert.ok(!cliffAt(m, m.tiles, 32, 44) && !cliffAt(m, m.tiles, 31, 44), 'la cima se pisa');
+  assert.equal(m.tiles[42][31], '.', 'se llega al pie de la piedra');
+  assert.ok(m.legend.sea && m.legend.species === 'ballenaplata' && m.legend.level === 50);
+  assert.equal(m.tiles[m.legend.y][m.legend.x], '~', 'Ballenaplata en el agua, al pie de la piedra');
+  assert.ok(!m.legend.cond({ ev_ms_ballena_2: true }) && m.legend.cond({ ev_ms_ballena_3: true }) && !m.legend.cond({ champion: true }));
+  // the sea is rough while it waits, calm before and after
+  assert.equal(m.weatherIf({ ev_ms_ballena_3: true }), 'storm');
+  assert.equal(m.weatherIf({ ev_ms_ballena_3: true, caught_ballenaplata: true }), null);
+  assert.ok(m.murkIf({ ev_ms_ballena_3: true }) && !m.murkIf({}));
+  // the PP: patrolling recruits, the two at the camp, the captain who arrives walking; all gone once the whale is up
+  const pp = m.npcs.filter((n) => n.look === 'grunt' || n.look === 'pp_capataz');
+  assert.ok(pp.filter((n) => n.patrol && n.trainer).length >= 4, 'reclutas rondando la isla');
+  assert.ok(m.npcs.some((n) => n.id === 'gor_jefe' && n.arrive && n.look === 'pp_capataz'), 'el capitán llega caminando');
+  for (const n of pp) assert.ok(n.cond && n.cond({}) && !n.cond({ ev_ms_ballena_3: true }), `${n.id ?? n.trainer?.id} se va con el PP`);
+  assert.ok(!m.npcs.find((n) => n.id === 'gor_r1').cond({ ev_ms_ballena_pp: true }), 'los reclutas del campamento se van cuando se los echa');
+  // people of the island who move about and talk to each other
+  assert.ok(m.npcs.filter((n) => n.script === 'gor_charla').length >= 8);
+  assert.ok(m.npcs.filter((n) => n.wander && n.script === 'gor_charla').length >= 3);
+  // the PP launch leaves with them
+  assert.ok((m.flagTiles ?? []).some((e) => e.flag === 'ev_ms_ballena_3' && m.tiles[e.y][e.x] === 'β'));
+  // the scene's flag and the catch are valid in a save, without the Liga
+  const s = goodSave();
+  Object.assign(s.flags, { ev_ms_ballena_1: true, ev_ms_ballena_p_hidrofono: true, ev_ms_ballena_p_red: true, ev_ms_ballena_2: true, ev_ms_ballena_pp: true, ev_ms_ballena_3: true, caught_ballenaplata: true });
+  const b = mon('ballenaplata', 50, 5);
+  b.ot = s.player.id;
+  s.party.push(b);
+  s.dex.caught.push('ballenaplata'); s.dex.seen.push('ballenaplata');
+  const r = validateSave(s);
+  assert.equal(r.ok, true, r.errors.join(', '));
 });

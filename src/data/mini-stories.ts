@@ -39,6 +39,7 @@ type Act = {
   shoo?: [string, string[]];    // after the fight: another person of the story (by key) walks off, with what is said
   off?: [string, string[]];     // when done: a thing of the story (by key, e.g. a machine) is switched off and goes, with what is said
   heal?: boolean;               // heals the player's team before the step is done
+  scene?: string;               // a scripted scene (SCENES) runs after `say`; the step is done only if it returns true
 };
 type Person = {
   key: string; at: Place; look: string; name?: string; dir?: string; animal?: boolean;
@@ -299,26 +300,26 @@ export const MINI_STORIES: Story[] = [
   // ---------------------------------------------------------------- legends (each one caught in its own place, during the journey)
   {
     // Isla Gorriti: the marine biologist records the song of Ballenaplata, but this winter it does not come. Her hydrophone
-    // is under a sea lion at the marina of Punta del Este, and a fisherman's net is stuck on the island's rocks. With both
-    // sorted out she lowers the hydrophone, the song starts and the whale surfaces south of the island (only by canoe).
+    // is under a sea lion at the marina of Punta del Este, and the Equipo PP stretched a net across the island's east rocks
+    // (a fisherman pulls it out). With both sorted out she calls the whale from the Piedra Alta: the scene with the PP,
+    // the storm, the whale coming up and the PP's captain is in gorriti-scene.ts. It is caught by canoe.
     id: 'ballena', title: 'El canto de Gorriti', done: 4, parts: ['hidrofono', 'red'],
     owned: (f) => !!f.caught_ballenaplata && !f.ev_ms_ballena_1, // caught before this story existed
     people: [
       {
-        key: 'biologa', at: { map: 'gorriti', near: [29, 44] }, look: 'exploradora', name: 'Bióloga Inés',
+        key: 'biologa', at: { map: 'gorriti', near: [26, 44] }, look: 'exploradora', name: 'Bióloga Inés',
         lines: [
-          [1, ['Sin el hidrófono no oigo nada, y con una red en el agua no se acerca. Hacen falta las dos cosas.']],
-          [3, ['El canto sigue. Viene del agua, del lado sur de la isla.']],
+          [1, ['Sin el hidrófono no oigo nada, y con la red del PP en el agua no se acerca. Hacen falta las dos cosas.']],
+          [3, ['Está ahí, al pie de la piedra alta. Andá en canoa, despacio: con este mar no la apures.']],
           [4, ['Cada tanto el mar de la bahía se queda quieto. Ahora sé por qué, y ya no me da miedo.']],
         ],
         acts: [
-          { at: 0, say: ['Soy bióloga marina. Hace tres inviernos que grabo un canto que llega a la bahía por el sur de la isla. Dura horas, y mientras suena el mar se aquieta.', 'Este invierno no se oye nada. Mi hidrófono, el micrófono que va bajo el agua, se rompió y lo dejé en el taller del puerto de yates.', 'Y con la última tormenta una red de pesca quedó enganchada en las rocas del este de la isla. Las ballenas no se acercan a una costa con redes.'] },
+          { at: 0, say: ['Soy bióloga marina. Hace tres inviernos que grabo un canto que llega a la bahía por el sur de la isla. Dura horas, y mientras suena el mar se aquieta.', 'Este invierno no se oye nada. Mi hidrófono, el micrófono que va bajo el agua, se rompió y lo dejé en el taller del puerto de yates.', 'Y no estamos solos: el Equipo PP amarró una lancha en el desembarcadero y tendió una red en las rocas del este. Las ballenas no se acercan a una costa con redes.', 'Si alguien saca esa red y me trae el hidrófono, la llamo desde la piedra alta. Pero con estos dos mirando…'] },
           {
-            at: 2, take: ['hidrofono'], say: ['El hidrófono, y la costa sin redes. Lo bajo al agua.'], sfx: 'select',
-            then: ['…', 'Escuchá. Un canto largo y grave, que hace vibrar hasta las piedras del Fortín.', 'Algo grande, del color de la plata, se acerca por el sur de la isla. Andá en canoa, despacio. Yo me quedo grabando.'],
+            at: 2, scene: 'gorriti_canto', take: ['hidrofono'], say: ['¡El hidrófono! Y Rubén ya sacó la red de las rocas.'],
           },
           {
-            at: 3, need: 'caught_ballenaplata', say: ['La grabación salió entera: el canto, el silencio, y después tu canoa.', 'Nunca pensé que alguien la iba a ver de cerca. Cuidala: el mar la va a extrañar.'],
+            at: 3, need: 'caught_ballenaplata', say: ['La grabación salió entera: el canto, la tormenta, el capitán gritando y después tu canoa.', 'Nunca pensé que alguien la iba a ver de cerca. Cuidala: el mar la va a extrañar.'],
             then: ['Voy a seguir grabando. Ahora sé qué escuchar.'],
           },
         ],
@@ -335,15 +336,15 @@ export const MINI_STORIES: Story[] = [
       { key: 'lobo', at: { map: 'punta', near: [23, 39] }, look: 'animal:lobito', animal: true, part: 'hidrofono', lines: [[0, ['Un Lobo Fino duerme panza arriba sobre una caja de madera. La caja tiene una etiqueta del taller del puerto.']]] },
       {
         key: 'pescador', at: { map: 'gorriti', near: [53, 32] }, look: 'pescador', name: 'Pescador Rubén',
-        lines: [[0, ['Pesco en esta bahía desde gurí. La isla la conozco piedra por piedra.']], [2, ['Sin la red pesco con caña, como mi abuelo. Se saca menos, pero se saca.']]],
+        lines: [[0, ['Pesco en esta bahía desde gurí. La isla la conozco piedra por piedra.']], [2, ['La red de los de gris quedó en la arena. Que vengan a buscarla, si se animan.']]],
         acts: [{
-          at: 1, part: 'red', say: ['¿La red de las rocas? Es mía. La tormenta la arrancó del bote y quedó enganchada ahí.', 'Para sacarla hay que meterse en el agua fría, y por un pedazo de nailon roto no me mojo. Si querés que la saque, ganame.'],
+          at: 1, part: 'red', say: ['¿La red de las rocas? No es mía: la tendieron los de gris, de punta a punta, para cerrarle el paso a lo que canta.', 'Yo sé desengancharla sin romperla, pero hay que meterse al agua fría y que los de la lancha no me vean. Si querés que la saque, ganame primero: quiero saber si estás para lo que viene.'],
           trainer: { name: 'Rubén', cls: 'Pescador', types: ['agua', 'normal'], n: 3, lose: 'Bien. Palabra es palabra.' }, lv: gymAce('punta'),
           fled: ['La red se queda donde está. El agua está demasiado fría.'],
-          then: ['Rubén se mete al agua hasta la cintura, desengancha la red de las rocas y la arrastra hasta la arena.', 'Listo. La costa quedó limpia.'],
+          then: ['Rubén se mete al agua hasta la cintura, desengancha la red de las rocas y la arrastra hasta la arena.', 'Listo. La costa quedó limpia. Los de la lancha se van a enojar, pero que se enojen.'],
         }],
       },
-      { key: 'guardaparque', at: { map: 'gorriti', near: [36, 40] }, look: 'guardaparque', name: 'Guardaparque', lines: [[0, ['La isla es reserva. Acá los lobos marinos tienen prioridad, y las personas esperan.']], [1, ['La bióloga viene todos los inviernos. Este año está preocupada: dice que el mar está callado.', 'Su aparato lo arreglan en el puerto de Punta del Este. Rubén, el pescador, anda por la costa del este.']]] },
+      { key: 'guardaparque', at: { map: 'gorriti', near: [36, 40] }, look: 'guardaparque', name: 'Guardaparque', lines: [[0, ['La isla es reserva. Acá los lobos marinos tienen prioridad, y las personas esperan.', 'Este invierno llegó una lancha del Equipo PP. No tengo cómo sacarlos: dicen que la playa es de todos.']], [1, ['La bióloga viene todos los inviernos. Este año está preocupada: dice que el mar está callado.', 'Su aparato lo arreglan en el puerto de Punta del Este. Rubén, el pescador, anda por la costa del este, cerca de la red.']], [3, ['Nunca vi una tormenta así. Y nunca vi irse tan rápido a esa lancha.']]] },
     ],
   },
   {
@@ -606,6 +607,8 @@ export function stageOf(s: Story, has: (k: string) => boolean): number {
   return 0;
 }
 const byId = (id: string) => MINI_STORIES.find((m) => m.id === id)!;
+/** Big scripted moments of a story (registered by their own modules, e.g. gorriti-scene.ts). */
+export const SCENES: Record<string, (api: any, npc?: any) => Promise<boolean>> = {};
 
 export const MS_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> = {
   async ms_step(api, npc) {
@@ -621,6 +624,7 @@ export const MS_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> 
       return;
     }
     await api.say(act.say, name);
+    if (act.scene && !(await SCENES[act.scene]?.(api, npc))) return;
     if (act.fight) {
       const hi = act.lv ?? (mapBand(npc.map) ?? [20, 24])[1];
       const res = await api.wildBattle(act.fight, hi);
