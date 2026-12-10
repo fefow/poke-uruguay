@@ -106,10 +106,10 @@ async function boot() {
   setVolumes(settings);
   requestAnimationFrame(frame);
 
-  const bar = $('#loader-bar');
+  const loader = $('#loader');
   const label = $('#loader-label');
   const setP = (p, msg?) => {
-    bar.style.setProperty('--p', p.toFixed(3));
+    loader.style.setProperty('--p', p.toFixed(3)); // revela el logo de Zernux
     $('#loader-pct').textContent = `${Math.round(p * 100)}%`;
     if (msg) label.textContent = msg;
   };
@@ -152,6 +152,7 @@ async function boot() {
     await nextFrame();
   }
   setP(1, '¡Listo para tomar!');
+  loader.classList.add('done');
   await wait(500);
   const start = $('#loader-start');
   start.hidden = false;

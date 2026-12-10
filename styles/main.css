@@ -549,40 +549,42 @@ button { font: inherit; color: inherit; }
 .slot-preview { position: absolute; right: 3cqi; top: 3cqi; width: 40cqi; padding: 2cqi; z-index: 61; }
 .slot-card { display: grid; gap: 0.6cqi; font-size: 3.2cqi; & .champ { color: oklch(0.6 0.15 80); } }
 
-/* ---------------------------------------------------------------- loader */
+/* ---------------------------------------------------------------- loader (Zernux) */
+/* El logo del estudio se arma con la carga real (--p, 0..1): primero se dibuja la marca, después se descubre el nombre. */
 .loader {
+  --zx-white: #f4f4f4; --zx-accent: #ff2d55; /* color fuerte del estudio: cambiar solo acá */
+  --zx-a: clamp(0, calc(var(--p) / 0.6), 1); /* marca: 0% a 60% */
+  --zx-b: clamp(0, calc((var(--p) - 0.35) / 0.65), 1); /* nombre: 35% a 100% */
   position: absolute; inset: 0 12.5%; container-type: inline-size; z-index: 100;
-  display: grid; place-content: center; justify-items: center; gap: 2.4cqi;
-  background: radial-gradient(80% 70% at 50% 40%, var(--night-2), var(--night)); box-shadow: 0 0 0 100vmax var(--night);
+  display: grid; place-content: center; justify-items: center; gap: 3.6cqi;
+  background: #000; box-shadow: 0 0 0 100vmax #000;
   font-size: 4cqi;
   view-transition-name: loader;
+  transition: --p 0.25s;
 }
-.loader-flag {
-  position: relative; width: 30cqi; aspect-ratio: 3 / 2; border-radius: 1cqi; overflow: hidden;
-  display: grid; grid-template-rows: repeat(9, 1fr);
-  background: #fff;
-  box-shadow: 0 0 0 3px oklch(0.16 0.04 270);
-  & i { background: var(--celeste); }
-  & i:nth-child(1) { grid-row: 2; } & i:nth-child(2) { grid-row: 4; } & i:nth-child(3) { grid-row: 6; } & i:nth-child(4) { grid-row: 8; } & i:nth-child(5) { display: none; }
-  & b {
-    position: absolute; left: 5%; top: 6%; width: 34%; aspect-ratio: 1; border-radius: 50%;
-    background: repeating-conic-gradient(var(--sun) 0 11deg, transparent 11deg 22.5deg);
-    animation: spin 6s linear infinite;
-    &::after { content: ''; position: absolute; inset: 24%; border-radius: 50%; background: var(--sun); }
-  }
+.zx-logo { width: 46cqi; overflow: visible; }
+.zx-ghost { stroke: var(--zx-white); opacity: 0.09; }
+.zx-draw { stroke: var(--zx-white); stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--zx-a)); }
+.zx-slash { stroke: var(--zx-accent); stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - clamp(0, calc((var(--p) - 0.9) / 0.1), 1)); }
+.zx-fill { stroke: var(--zx-white); clip-path: inset(-4px calc((1 - var(--zx-b)) * 100%) -4px -4px); }
+.zx-edge {
+  fill: var(--zx-accent); translate: calc(var(--zx-b) * 112px) 0;
+  opacity: calc(min(var(--zx-b) * 20, 1) * (1 - var(--zx-done, 0)));
+  filter: drop-shadow(0 0 2px var(--zx-accent));
 }
-@keyframes spin { to { rotate: 1turn; } }
-.loader-title { margin: 0; font-family: var(--font-pixel); font-size: 5.6cqi; letter-spacing: 0.04em; text-shadow: 0.6cqi 0.6cqi 0 var(--celeste-deep); }
-.loader-sub { margin: -1cqi 0 1cqi; color: var(--sun); font-family: var(--font-pixel); font-size: 2.4cqi; letter-spacing: 0.08em; }
-.loader-track { width: 60cqi; height: 3cqi; border: 2px solid var(--paper); border-radius: 99px; padding: 2px; }
-.loader-bar { height: 100%; width: calc(var(--p) * 100%); border-radius: 99px; background: linear-gradient(90deg, var(--celeste), var(--sun)); transition: --p 0.25s; }
-.loader-meta { margin: 0; font-size: 3.2cqi; color: oklch(0.85 0.03 235); display: flex; gap: 3cqi; font-variant-numeric: tabular-nums; }
-.loader-start { justify-self: center; font-size: 3cqi; animation: blink 1.8s ease-in-out infinite; }
+.loader.done { --zx-done: 1; & .zx-mark { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--zx-accent) 70%, transparent)); animation: zx-pop 0.5s ease-out; } }
+@keyframes zx-pop { 40% { scale: 1.06; } }
+.zx-mark { transform-box: fill-box; transform-origin: center; }
+.loader-meta { margin: 0; font-size: 3.2cqi; color: oklch(0.82 0 0); display: flex; gap: 3cqi; font-variant-numeric: tabular-nums; & #loader-pct { color: var(--zx-accent); } }
+.loader-start {
+  justify-self: center; font-size: 2.4cqi; animation: blink 1.8s ease-in-out infinite;
+  background: transparent; color: var(--zx-white); border: 2px solid var(--zx-accent); border-radius: 0.6cqi; box-shadow: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
   /* Stop looping decoration but let one-shot animations (banner, toasts) play normally. */
-  .loader-flag b, .loader-start, .title-press, .dialog-arrow { animation: none !important; }
+  .zx-mark, .loader-start, .title-press, .dialog-arrow { animation: none !important; }
 }
 
 ::view-transition-old(loader) { animation: 0.4s ease both fade-out; }
