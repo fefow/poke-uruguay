@@ -743,6 +743,7 @@ button { font: inherit; color: inherit; }
   opacity: 0.8;
   transition: opacity 0.15s, background 0.15s, transform 0.15s;
   &:hover { opacity: 1; background: var(--celeste-deep); transform: translateY(-1px); }
+  &.is-on { opacity: 1; background: var(--sun); color: var(--ink); border-color: var(--ink); }
   &.is-off { opacity: 0.45; text-decoration: line-through; }
 }
 .hud-speed {
@@ -1018,7 +1019,7 @@ body {
 .hud-map { position: absolute; top: 24px; right: 24px; width: 340px; box-sizing: border-box; grid-template-columns: minmax(0, 1fr); padding: 12px; border-radius: 18px; display: grid; gap: 8px;
   &.is-hidden { display: none; } }
 .hud-place { min-width: 0; display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 600; & .tb-place { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
-.hud-map .tb-tools { padding: 0; border: 0; justify-content: space-between; }
+.hud-map .tb-tools { padding: 0; border: 0; flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
 .hud-map .tb-btn { width: 38px; height: 38px; }
 .hud-team { position: relative; z-index: 5; width: 100%; min-height: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: 8px; border-radius: 18px; background: oklch(0.16 0.05 270 / 0.78); border: 1px solid oklch(0.7 0.1 250 / 0.4); backdrop-filter: blur(6px); box-shadow: 0 6px 24px oklch(0 0 0 / 0.35); }
 .hud-team[hidden] { display: none; }
@@ -1060,7 +1061,9 @@ body {
 .tb-tools { display: flex; gap: 6px; }
 .tb-btn { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border-radius: 10px; border: 1px solid oklch(1 0 0 / 0.18);
   background: oklch(1 0 0 / 0.06); color: var(--paper); cursor: pointer; transition: background .15s, transform .15s;
-  &:hover { background: var(--celeste-deep); transform: translateY(-1px); } &:focus-visible { outline: 2px solid var(--sun); } }
+  &[hidden] { display: none; }
+  &.is-on { background: var(--sun); color: var(--ink); border-color: var(--sun); }
+  &:hover { background: var(--celeste-deep); color: var(--paper); transform: translateY(-1px); } &:focus-visible { outline: 2px solid var(--sun); } }
 /* tooltips */
 .hud [data-tip] { position: relative; }
 .hud [data-tip]::after {
@@ -1280,6 +1283,8 @@ body.gb:has(.hud-map.is-open) .gb-pad .gb-right .gb-btn { opacity: 0; pointer-ev
 
 /* Place-name sign: a wooden board like the ones that greet you in classic towns. */
 .map-banner {
+  display: grid;
+  gap: 0.45cqi;
   background: linear-gradient(#d9a45c, #c08840);
   border: 0.5cqi solid #6a4220;
   box-shadow: inset 0 0 0 0.35cqi #e8c080, 0 0.5cqi 0 #4a2c14;
@@ -1287,6 +1292,11 @@ body.gb:has(.hud-map.is-open) .gb-pad .gb-right .gb-btn { opacity: 0; pointer-ev
   color: #fff6dc;
   text-shadow: 0.25cqi 0.25cqi 0 #5a3414;
   letter-spacing: 0.1cqi;
+}
+.map-banner .banner-title { font-family: var(--font-pixel); font-size: 2.5cqi; line-height: 1.15; }
+.map-banner .banner-sub {
+  font-family: var(--font-ui); font-size: 2cqi; font-weight: 600; letter-spacing: 0.02em;
+  color: #fff0c4; opacity: 0.94; text-shadow: 0.15cqi 0.15cqi 0 #4a2c14;
 }
 
 /* v204: bigger direction pad with a generous touch area around it (thumbs land beside the cross, not on it) */
@@ -1526,15 +1536,27 @@ body.gb.gb-off .panel-back { display: block; position: absolute; top: 1.2cqi; ri
 .bhud-balls i.is-status { background: linear-gradient(oklch(0.75 0.16 85) 50%, #fff 50%); }
 .bhud-weather {
   position: absolute; top: 3cqi; right: 3cqi; padding: 0.5cqi 1.5cqi;
+  display: inline-flex; align-items: baseline; gap: 1cqi;
   border-radius: 999px; border: 0.3cqi solid var(--ink); background: oklch(0.24 0.04 250 / 0.86);
   color: #fff; font-family: var(--font-pixel); font-size: 1.8cqi; letter-spacing: 0.03em;
 }
+.bhud-weather-sub { font-family: var(--font-ui); font-size: 1.75cqi; opacity: 0.9; font-weight: 500; }
 .bhud-weather[data-wx='fog'] { background: oklch(0.38 0.03 260 / 0.9); }
 .bhud-weather[data-wx='storm'] { background: oklch(0.32 0.11 265 / 0.92); color: oklch(0.92 0.14 95); }
 .bhud-weather[data-wx='pampero'] { background: oklch(0.44 0.1 230 / 0.9); }
+.bhud-trait {
+  display: inline-block; margin-top: 0.2cqi; padding: 0.1cqi 0.9cqi; border-radius: 999px;
+  background: oklch(0.28 0.04 245 / 0.14); border: 1px solid oklch(0.35 0.04 245 / 0.25);
+  color: var(--ink-soft); font-size: 1.75cqi; font-weight: 600; letter-spacing: 0.01em;
+}
 .mv-eff {
   margin-left: auto; padding: 0.05cqi 0.7cqi; border-radius: 0.5cqi;
   font-family: var(--font-pixel); font-size: 1.7cqi; line-height: 1.25;
+}
+.mv-unreg {
+  margin-left: auto; padding: 0.05cqi 0.8cqi; border-radius: 0.5cqi;
+  background: oklch(0.86 0.02 250); color: oklch(0.38 0.04 250);
+  font-size: 1.75cqi; font-weight: 600;
 }
 .mv-eff.is-super { background: oklch(0.52 0.16 145); color: #fff; }
 .mv-eff.is-weak { background: oklch(0.72 0.06 255); color: #16141e; }
@@ -1574,3 +1596,10 @@ body.gb.gb-off .panel-back { display: block; position: absolute; top: 1.2cqi; ri
 .dev-alt { background: #fff; color: var(--ink); }
 .dev-status { margin: 0; min-height: 3.4cqi; font-size: 2.6cqi; color: var(--ink-soft); &.is-ok { color: oklch(0.45 0.13 150); } &.is-bad { color: oklch(0.5 0.19 28); } }
 .panel-dev [hidden] { display: none !important; }
+
+/* --- Diario de viaje --- */
+.panel-journal .journal-summary { font-size: 2.7cqi; color: var(--ink-soft); font-weight: 600; margin: 0.2cqi 0; }
+.journal-list li { align-items: center; gap: 1.4cqi; font-size: 3.3cqi; }
+.journal-tag { padding: 0.3cqi 1.2cqi; border-radius: 99px; font-size: 2.2cqi; font-weight: 700; white-space: nowrap; background: oklch(0.88 0.06 235); color: var(--ink); }
+.journal-tag.is-done { background: oklch(0.85 0.12 145); color: oklch(0.2 0.08 145); }
+.journal-tag.is-pending { background: oklch(0.92 0.02 255); color: var(--ink-soft); }

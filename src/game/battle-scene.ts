@@ -1,9 +1,10 @@
 // Battle presentation: canvas animation + DOM HUD/menus driving BattleEngine.
-import { BattleEngine, STATUS_SHORT, WEATHER_LABELS, type BattleWeather } from './battle-engine.ts';
+import { BattleEngine, STATUS_SHORT, WEATHER_LABELS, canShowEffectiveness as engineCanShowEff, effBadgeFor as engineEffBadge, type BattleWeather } from './battle-engine.ts';
 import { SPECIES } from '../data/species.ts';
 import { MOVES } from '../data/moves.ts';
 import { TYPES, effectiveness } from '../data/types.ts';
 import { ITEMS } from '../data/items.ts';
+import { traitOf } from '../data/traits.ts';
 import { creatureSprite, SPRITE } from '../gfx/creatures.ts';
 import { charSprite } from '../gfx/characters.ts';
 import { drawPortrait, preloadPortrait } from '../gfx/trainer-portraits.ts';
@@ -125,7 +126,7 @@ function drawBattle(g, t) {
   A.t = t;
   const [s1, s2, g1, g2] = BG[A.bg] ?? BG.field;
   const in3D = is3D();
-  if (in3D) { g.clearRect(0, 0, W, H); drawBattle3D(A.bg in BG ? A.bg : 'field', [s1, s2, g1, g2], t, A.shakeScreen ?? 0, !NO_TINT.has(A.bg)); }
+  if (in3D) { g.clearRect(0, 0, W, H); drawBattle3D(A.bg in BG ? A.bg : 'field', [s1, s2, g1, g2], t, A.shakeScreen ?? 0, !NO_TINT.has(A.bg), engine?.weather ?? 'clear'); }
   else drawBattleBackdrop(g, t, s1, s2, g1, g2);
   const sx = A.shakeScreen ? Math.round(Math.sin(t / 18) * A.shakeScreen) : 0;
   const sy = A.shakeScreen ? Math.round(Math.cos(t / 14) * A.shakeScreen * 0.65) : 0;
@@ -353,6 +354,7 @@ function buildHud() {
     const el = h('div', { class: `bhud bhud-${side}` },
       h('div', { class: 'bhud-row' }, h('span', { class: 'bhud-name' }), h('span', { class: 'bhud-status' }), h('span', { class: 'bhud-lv' })),
       h('div', { class: 'bhud-subrow' }, h('div', { class: 'bhud-types' }), h('div', { class: 'bhud-stages' })),
+      h('div', { class: 'bhud-trait', hidden: true }),
       h('div', { class: 'hpbar' }, h('span', { class: 'hpbar-label', text: 'PS' }), h('div', { class: 'hpbar-track' }, h('div', { class: 'hpbar-fill' }))),
       side === 'ply' ? h('div', { class: 'bhud-hp' }) : null,
       side === 'ply' ? h('div', { class: 'expbar' }, h('div', { class: 'expbar-fill' })) : null,
@@ -369,13 +371,26 @@ function buildHud() {
   hud = { layer, foe, ply, balls, weather };
 }
 
+const WEATHER_HINT: Record<BattleWeather, string> = {
+  clear: '',
+  rain: '+Agua · −Fuego',
+  storm: '+Agua·Eléc. · −Fuego',
+  fog: '+Siniestro·Veneno · −Precisión',
+  pampero: '+Volador · +Vel. Pampero',
+};
+
 function setWeatherBadge() {
   if (!hud?.weather) return;
-  const wx = engine?.weather ?? 'clear';
+  const wx = (engine?.weather ?? 'clear') as BattleWeather;
   const label = WEATHER_LABELS[wx] ?? '';
+  const hint = WEATHER_HINT[wx] ?? '';
   hud.weather.hidden = !label;
-  hud.weather.textContent = label;
+  hud.weather.replaceChildren(
+    h('span', { text: label }),
+    hint ? h('small', { class: 'bhud-weather-sub', text: hint }) : '',
+  );
   hud.weather.dataset.wx = wx;
+  if (hint) hud.weather.title = `${label}: ${hint}`;
 }
 
 function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
@@ -385,6 +400,19 @@ function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
   el.querySelector('.bhud-name').textContent = displayName(c);
   el.querySelector('.bhud-lv').textContent = `Nv${c.level}`;
   el.querySelector('.bhud-types').replaceChildren(...SPECIES[c.species].types.map((t) => h('span', { class: 'type-chip', style: { '--type': TYPES[t].color }, text: TYPES[t].name })));
+  const traitEl = el.querySelector('.bhud-trait');
+  if (traitEl) {
+    const showTrait = which === 'ply' || canShowEffectiveness(c.species);
+    if (showTrait) {
+      const tr = traitOf(c.species);
+      traitEl.hidden = false;
+      traitEl.textContent = `Instinto: ${tr.name}`;
+      traitEl.title = tr.desc;
+    } else {
+      traitEl.hidden = true;
+      traitEl.textContent = '';
+    }
+  }
   const battler = which === 'ply' ? engine?.p : engine?.f;
   const stgEl = el.querySelector('.bhud-stages');
   if (stgEl && battler?.stages) {
@@ -779,23 +807,13 @@ async function chooseAction() {
   return { type: 'run' };
 }
 
-function effBadgeFor(d, foeSpecies: string | null) {
-  if (!foeSpecies || !SPECIES[foeSpecies]) return null;
-  const fTypes = SPECIES[foeSpecies].types;
-  if (d.cat === 'est') {
-    if ((d.fx?.status || d.fx?.foe) && effectiveness(d.type, fTypes) === 0) return { txt: '×0', cls: 'is-zero' };
-    if (d.fx?.status === 'psn' && (fTypes.includes('veneno') || fTypes.includes('acero'))) return { txt: '×0', cls: 'is-zero' };
-    if (d.fx?.status === 'brn' && fTypes.includes('fuego')) return { txt: '×0', cls: 'is-zero' };
-    if (d.fx?.status === 'par' && fTypes.includes('electrico')) return { txt: '×0', cls: 'is-zero' };
-    return null;
-  }
-  const eff = effectiveness(d.type, fTypes);
-  if (eff === 0) return { txt: '×0', cls: 'is-zero' };
-  if (eff >= 4) return { txt: '×4', cls: 'is-super' };
-  if (eff > 1) return { txt: '×2', cls: 'is-super' };
-  if (eff <= 0.25) return { txt: '×¼', cls: 'is-weak' };
-  if (eff < 1) return { txt: '×½', cls: 'is-weak' };
-  return null;
+/** Move effectiveness multipliers only unlock once that foe species has been registered (caught) in the PokeDex. */
+export function canShowEffectiveness(foeSpecies: string | null, caughtList: string[] = state()?.dex?.caught ?? []): boolean {
+  return engineCanShowEff(foeSpecies, caughtList);
+}
+
+export function effBadgeFor(d, foeSpecies: string | null, caughtList: string[] = state()?.dex?.caught ?? []) {
+  return engineEffBadge(d, foeSpecies, caughtList);
 }
 
 async function chooseMove(c, { forgetting = false, incoming = null }: { forgetting?: boolean; incoming?: string | null } = {}) {
@@ -829,11 +847,12 @@ async function chooseMove(c, { forgetting = false, incoming = null }: { forgetti
   const show = (i) => {
     const d = MOVES[c.moves[i].id];
     const eb = effBadgeFor(d, foeSp);
+    const knownFoe = !foeSp || canShowEffectiveness(foeSp);
     info.replaceChildren(
       h('div', { class: 'mi-head' },
         h('span', { class: 'type-chip', style: { '--type': TYPES[d.type].color }, text: TYPES[d.type].name }),
         h('span', { class: 'mi-cat', text: CAT[d.cat] }),
-        eb ? h('b', { class: `mv-eff ${eb.cls}`, text: eb.txt }) : null),
+        eb ? h('b', { class: `mv-eff ${eb.cls}`, text: eb.txt }) : (!knownFoe ? h('span', { class: 'mv-unreg', text: 'Sin registrar', title: 'Atrapá esta especie para ver la efectividad en la PokeDex' }) : null)),
       h('dl', { class: 'mi-stats' },
         h('dt', { text: 'Poder' }), h('dd', { text: d.cat === 'est' || !d.power ? '—' : String(d.power) }),
         h('dt', { text: 'Precisión' }), h('dd', { text: d.fx?.never ? '—' : String(d.acc) })),
@@ -862,7 +881,7 @@ async function play(events, leveled) {
     const e = events[i];
     switch (e.t) {
       case 'text':
-        await say(e.msg, { battle: true, auto: 1100 });
+        await say(e.msg, { battle: true, auto: 900 });
         break;
       case 'anim':
         A.lastType = e.move;
@@ -875,14 +894,14 @@ async function play(events, leveled) {
         const heavy = !!(e.crit || e.eff > 1 || e.hp === 0);
         if (settings.anims && heavy && e.amount > 0) {
           A.tint = e.crit ? 'rgba(255, 224, 120, 0.36)' : 'rgba(255, 255, 255, 0.26)';
-          await baseWait(60);
+          await baseWait(50);
           A.tint = null;
         }
         if (settings.anims && e.amount > 0) burst(e.side, e.eff, e.crit, e.amount);
         rumble(heavy ? 280 : 140, heavy ? 0.92 : 0.4, e.side === 0 ? 0.65 : 0.25);
         hitReaction(side, e.side === 0 ? -1 : 1, e.eff, e.crit, e.hp === 0);
         setHud(side, e.side === 0 ? engine.p.c : engine.f.c, { hp: e.hp });
-        await wait(500);
+        await wait(380);
         A.plyFlash = A.foeFlash = 0;
         break;
       }
@@ -896,7 +915,7 @@ async function play(events, leveled) {
           A.tint = 'rgba(255, 215, 90, 0.28)';
           setTimeout(() => { A.tint = null; }, 170);
         }
-        await wait(300);
+        await wait(260);
         break;
       case 'bark':
         if (engine?.trainer) {
@@ -913,7 +932,7 @@ async function play(events, leveled) {
       case 'heal':
         sfx('heal');
         setHud(e.side === 0 ? 'ply' : 'foe', e.side === 0 ? engine.p.c : engine.f.c, { hp: e.hp });
-        await wait(400);
+        await wait(320);
         break;
       case 'hud':
         setHud('ply', engine.p.c, { hp: e.php });
@@ -924,15 +943,15 @@ async function play(events, leveled) {
         // Only the stage chips change: the bars keep the HP of this moment, not the end of the turn.
         setHud('ply', engine.p.c, { hp: e.php ?? shownHp('ply', engine.p.c) });
         setHud('foe', engine.f.c, { hp: e.fhp ?? shownHp('foe', engine.f.c) });
-        A.fx = { kind: 'status', color: e.up ? '#ff8a5a' : '#5a8aff', x: e.side === 0 ? 84 : 236, y: e.side === 0 ? 140 : 70, start: performance.now(), dur: 500 };
-        await wait(450);
+        A.fx = { kind: 'status', color: e.up ? '#ff8a5a' : '#5a8aff', x: e.side === 0 ? 84 : 236, y: e.side === 0 ? 140 : 70, start: performance.now(), dur: 400 };
+        await wait(340);
         A.fx = null;
         break;
       case 'statusAnim': {
         const col = { brn: '#ff6a2a', psn: '#b05ad0', par: '#f2e05c', slp: '#c8d0ff' }[e.status];
         sfx(`st_${e.status}`);
-        A.fx = { kind: 'status', color: col, x: e.side === 0 ? 84 : 236, y: e.side === 0 ? 140 : 70, start: performance.now(), dur: 500 };
-        await wait(450);
+        A.fx = { kind: 'status', color: col, x: e.side === 0 ? 84 : 236, y: e.side === 0 ? 140 : 70, start: performance.now(), dur: 400 };
+        await wait(340);
         A.fx = null;
         break;
       }

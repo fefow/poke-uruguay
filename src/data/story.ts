@@ -1,6 +1,6 @@
 // Story scripts. Each receives the script API (see game/script-api.js) and the
 // NPC that triggered it. Text uses Rioplatense Spanish ("vos"), in a sober tone aimed at adults.
-import { SAFARI_START } from './safari.ts';
+import { SAFARI_START, SAFARI_WILD_SPECIES } from './safari.ts';
 import { SPECIES } from './species.ts';
 import { EVENT_SCRIPTS, riddleFor } from './events.ts';
 import { FAVOR_SCRIPTS } from './favors.ts';
@@ -64,28 +64,28 @@ export const LEADERS = {
   },
   correo: {
     order: 2, id: 'leader_correo', name: 'Marta', cls: 'Presidenta del Correo Uruguayo', look: 'leader_correo', ai: 'smart', items: ['mate'],
-    team: teamOf(['normal'], [10, 11, 12], 'correo'), prize: 800, badge: 'badge2', badgeName: 'Medalla Mercedes', reward: 'superesfera', rewardQty: 2, tm: 'mt_derribo',
+    team: [['nandulin', 18], ['criollo', 21]], prize: 800, badge: 'badge2', badgeName: 'Medalla Mercedes', reward: 'superesfera', rewardQty: 2, tm: 'mt_derribo',
     intro: ['Soy Marta, presidenta del Correo Uruguayo.', 'Llevamos cartas y paquetes a todos los rincones del país, con sol, lluvia o niebla.', 'Mis criaturas son simples y confiables. Eso, en un combate, vale mucho.'],
     lose: 'Entrega completada. Buen combate.',
     after: ['La Medalla Mercedes es tuya.', 'Seguí hacia Fray Bentos. Dicen que el viejo Anglo volvió a prender las luces.'],
   },
   boiso: {
     order: 9, id: 'leader_boiso', name: 'Juan M. Boiso Lanza', cls: 'Pionero de la aviación', look: 'leader_boiso', ai: 'smart', items: ['mate_dulce'],
-    team: teamOf(['volador'], [30, 32, 34, 36, 38], 'boiso'), prize: 4400, badge: 'badge9', badgeName: 'Medalla Florida', reward: 'mate_dulce', rewardQty: 2, tm: 'mt_pico_taladro',
+    team: [['teruterazo', 46], ['hornerazo', 48], ['pitogue', 49], ['carancho', 51], ['mainumbi', 53]], prize: 4400, badge: 'badge9', badgeName: 'Medalla Florida', reward: 'mate_dulce', rewardQty: 2, tm: 'mt_pico_taladro',
     intro: ['Soy Juan Manuel Boiso Lanza. En mil novecientos once fui el primer uruguayo en cruzar el Río de la Plata en un biplano.', 'Florida tiene el mejor viento de la llanura. Acá se aprende a volar.', 'Veamos si podés seguirme el ritmo.'],
     lose: 'Aterrizaje forzoso. Me ganaste en el aire.',
     after: ['La Medalla Florida es tuya.', 'Con ella, el Silbato del Hornero te obedece: ya podés volar a cualquier ciudad que hayas visitado.', 'Seguí hacia Durazno. Se pone caluroso.'],
   },
   inavi: {
     order: 11, id: 'leader_inavi', name: 'Tomás', cls: 'Presidente del INAVI', look: 'leader_inavi', ai: 'smart', items: ['mate_dulce'],
-    team: teamOf(['bicho'], [38, 40, 42, 44, 46], 'inavi'), prize: 6800, badge: 'badge11', badgeName: 'Medalla Canelones', reward: 'mate_dulce', rewardQty: 3, tm: 'mt_zumbido',
+    team: [['escarabajon', 54], ['camoati', 55], ['escorpio', 56], ['tarantula', 57], ['luceron', 58], ['monarca', 59]], prize: 6800, badge: 'badge11', badgeName: 'Medalla Canelones', reward: 'mate_dulce', rewardQty: 3, tm: 'mt_zumbido',
     intro: ['Soy Tomás, presidente del Instituto Nacional de Vitivinicultura.', 'Canelones es tierra de viñedos, y un viñedo sin insectos no existe.', 'Que empiece la vendimia.'],
     lose: 'Cosecha perdida… pero qué buena cosecha de combate.',
     after: ['La Medalla Canelones es tuya.', 'Falta una sola medalla: Montevideo, el Palacio de la Luz.', 'Y después, Dr. Díaz. Tené cuidado.'],
   },
   ute: {
     order: 8, id: 'leader_ute', name: 'Sofía', cls: 'Presidenta de UTE', look: 'leader_ute', ai: 'smart', items: ['mate'],
-    team: [['luciernito', 7], ['nimbo', 7], ['cotorrayo', 9]], prize: 1400, badge: 'badge8', badgeName: 'Medalla Montevideo', reward: 'mate', rewardQty: 1, tm: 'mt_descarga',
+    team: [['luceron', 53], ['pararrayo', 55], ['fanal', 57], ['carabela', 59], ['temblador', 60], ['cotorrueno', 62]], prize: 1400, badge: 'badge8', badgeName: 'Medalla Montevideo', reward: 'mate', rewardQty: 1, tm: 'mt_descarga',
     intro: ['Soy Sofía, presidenta de UTE, la empresa estatal que lleva la luz a todo el país.', 'Este es el Palacio de la Luz: desde acá se dirige la energía de Montevideo.', 'Veamos si resistís la corriente.'],
     lose: 'Se cortó el circuito. Fue un buen combate.',
     after: ['La Medalla Montevideo es tuya. Son doce: la Liga está abierta.', 'Pero antes del Estadio Centenario, Dr. Díaz te espera en el puerto. Es el fundador del Equipo PP.'],
@@ -99,21 +99,21 @@ export const LEADERS = {
   },
   lavalleja: {
     order: 5, id: 'leader_lavalleja', name: 'Juan A. Lavalleja', cls: 'Héroe de los Treinta y Tres', look: 'leader_lavalleja', ai: 'smart', items: ['mate_dulce'],
-    team: [['mulitin', 27], ['hornerazo', 28], ['tortugal', 28], ['mulitron', 30]], prize: 3200, badge: 'badge5', badgeName: 'Medalla Treinta y Tres', reward: 'ultraesfera', rewardQty: 5, tm: 'mt_avalancha',
+    team: [['cerro', 40], ['butiazal', 41], ['laud', 42], ['penasco', 43]], prize: 3200, badge: 'badge5', badgeName: 'Medalla Treinta y Tres', reward: 'ultraesfera', rewardQty: 5, tm: 'mt_avalancha',
     intro: ['Soy Juan Antonio Lavalleja. Con treinta y dos compañeros desembarqué en la Agraciada para liberar la Provincia Oriental.', 'Esta ciudad lleva el nombre de aquel grupo: los Treinta y Tres Orientales.', 'La piedra de estas sierras lo resiste todo. Veamos si vos también.'],
     lose: 'Hacía mucho que nadie me ganaba.',
     after: ['La Medalla Treinta y Tres es tuya.', 'El jefe del Equipo PP subió a la Quebrada de los Cuervos, el valle al este de la ciudad. Quiere capturar al Cardenal Azul.', 'Tenés que detenerlo.'],
   },
   ancap: {
     order: 7, id: 'leader_ancap', name: 'Candelaria', cls: 'Presidenta de ANCAP', look: 'leader_ancap', ai: 'smart', items: ['mate_dulce'],
-    team: [['corcel', 34], ['fogata', 35], ['cortadora', 36], ['crinfuego', 37], ['aguaraflama', 39]], prize: 4200, badge: 'badge7', badgeName: 'Medalla Durazno', reward: 'ultraesfera', rewardQty: 5, need: ['refineria_clear', ['Ahora no puedo combatir. El Equipo PP tomó el depósito de la refinería, acá en Durazno.', 'Si ese combustible sale para Montevideo, la niebla va a tapar la capital. Sacalos y te espero.']], tm: 'mt_fogon',
+    team: [['cortadora', 49], ['luzmala', 51], ['fogata', 53], ['crinfuego', 54], ['aguaraflama', 56]], prize: 4200, badge: 'badge7', badgeName: 'Medalla Durazno', reward: 'ultraesfera', rewardQty: 5, need: ['refineria_clear', ['Ahora no puedo combatir. El Equipo PP tomó el depósito de la refinería, acá en Durazno.', 'Si ese combustible sale para Montevideo, la niebla va a tapar la capital. Sacalos y te espero.']], tm: 'mt_fogon',
     intro: ['Bienvenido a Durazno. Soy Candelaria, presidenta de ANCAP.', 'Mi organismo refina los combustibles del país: el fuego es mi oficio.', 'Veamos si tus criaturas aguantan el calor.'],
     lose: 'Se apagó la llama. Buen combate.',
     after: ['La Medalla Durazno es tuya.', 'Falta poco: Canelones y, después, Montevideo.', 'Dicen que el fundador del Equipo PP espera en la capital.'],
   },
   mgap: {
     order: 4, id: 'leader_mgap', name: 'Ramón', cls: 'Ministro de Ganadería', look: 'leader_mgap', ai: 'smart', items: ['mate_dulce'],
-    team: [['butiazal', 35], ['cortadora', 35], ['cardal', 36], ['curupi', 37], ['talamonte', 38]], prize: 4800, badge: 'badge4', badgeName: 'Medalla Tacuarembó', reward: 'pan_casero', rewardQty: 2, tm: 'mt_megaagotar',
+    team: [['cerro', 32], ['cardal', 34], ['irupe', 35], ['talamonte', 37]], prize: 4800, badge: 'badge4', badgeName: 'Medalla Tacuarembó', reward: 'pan_casero', rewardQty: 2, tm: 'mt_megaagotar',
     intro: ['Buenas, entrenador. Soy Ramón, ministro de Ganadería, Agricultura y Pesca.', 'Mi trabajo es cuidar el campo y el monte, que sostienen al país.', 'La naturaleza no se rinde fácil. Veamos si vos tampoco.'],
     lose: 'El monte te eligió. Es tuyo el triunfo.',
     after: ['La Medalla Tacuarembó es tuya.', 'Hacia el este el camino sigue a Melo y a la Quebrada de los Cuervos.', 'Allá arriba se juntan los jefes del Equipo PP. Tené cuidado.'],
@@ -127,14 +127,14 @@ export const LEADERS = {
   },
   quiroga: {
     order: 2, id: 'leader_quiroga', name: 'Horacio Quiroga', cls: 'Escritor', look: 'leader_quiroga', ai: 'smart', items: ['dulce_de_leche'],
-    team: [['tonina', 44], ['venadalto', 45], ['mantis', 46], ['anta', 46], ['luzmala', 47], ['amatista', 48]], prize: 5800, badge: 'badge2', badgeName: 'Medalla Salto', reward: 'pan_casero', rewardQty: 3, tm: 'mt_premonicion',
+    team: [['fatuo', 25], ['fanal', 26], ['curupi', 29]], prize: 5800, badge: 'badge2', badgeName: 'Medalla Salto', reward: 'pan_casero', rewardQty: 3, tm: 'mt_premonicion',
     intro: ['Te esperaba, {player}. Escribí tu llegada antes de que llegaras.', 'Soy Horacio Quiroga. Nací en Salto y le debo a esta ciudad mis cuentos más oscuros.', 'Veamos si tu camino coincide con lo que escribí.'],
     lose: 'El final no era ese. Qué honor.',
     after: ['La Medalla Salto es tuya.', 'La Represa sigue bajo control de los de gris, al oeste de la ciudad.', 'Seguí hacia Artigas y Rivera. El camino se pone más duro.'],
   },
   anglo: {
     order: 1, id: 'leader_anglo', name: 'Zoraida', cls: 'Directora del Centro Toxicológico', look: 'leader_dark', ai: 'smart', items: ['dulce_de_leche', 'dulce_de_leche'],
-    team: [['ciempies', 47], ['viudanegra', 48], ['sapo', 48], ['escolopendra', 49], ['yararita', 49], ['escuerzo', 50]], prize: 6500, badge: 'badge1', badgeName: 'Medalla Fray Bentos', reward: 'alfajor_triple', rewardQty: 5, tm: 'mt_sombra_nocturna',
+    team: [['ciempies', 20], ['viuda', 21], ['cururu', 24]], prize: 6500, badge: 'badge1', badgeName: 'Medalla Fray Bentos', reward: 'alfajor_triple', rewardQty: 5, tm: 'mt_sombra_nocturna',
     intro: ['Bienvenido al Centro de Información Toxicológica, {player}. Cada caja de estas salas guarda reactivos que llegan de todo el país.', 'Soy Zoraida. Atiendo a quien se intoxicó con una planta, un hongo o una picadura, y sé qué veneno es cada cosa.', 'Llegaste hasta acá usando las cajas. Ahora demostrá que sabés pelear como sabés moverte.'],
     lose: 'Antídoto a tiempo. Y llegaste mejor de lo que pensé.',
     after: ['La Medalla Fray Bentos es tuya. Es la tercera de doce.', 'El Equipo PP usa el viejo frigorífico como depósito. Hay gente que trabaja ahí adentro sin querer.', 'Del puerto sale un barco que lleva el nombre de una gran actriz. Quien lo sube puede conseguir una herramienta que abre el monte.'],
@@ -210,7 +210,7 @@ export const CHAMPION = (rematch) => ({
   aceIvs: [15, 15, 15, 15, 15, 15],
   aceLine: '¡En el Centenario no se entrega una pelota!',
   healLine: 'Un partido largo se gana cuidando el aliento.',
-  team: rescaleTeam([['capitan', 57], ['crinfuego', 57], ['albatros', 58], ['tucoterra', 58], ['yacaron', 58], ['aguaraflama', 60]], [gymAce('montevideo') + 5, gymAce('montevideo') + 8]).map(([sp, l]) => [sp, Math.min(95, l + (rematch ? 14 : 0))]),
+  team: rescaleTeam([['bagual', 57], ['capitan', 57], ['tucoterra', 58], ['albatros', 58], ['crinfuego', 59], ['aguaraflama', 61]], [gymAce('montevideo') + 1, gymAce('montevideo') + 6]).map(([sp, l]) => [sp, Math.min(95, l + (rematch ? 14 : 0))]),
   prize: rematch ? 24000 : 12000,
   intro: rematch
     ? ['Volviste, {player}. El Centenario siempre está abierto para una revancha.', 'Esta vez no me reservo nada.']
@@ -219,15 +219,43 @@ export const CHAMPION = (rematch) => ({
   after: ['Sos un verdadero campeón.'],
 });
 
+export const CHAMPION_REMATCH_TEAMS: Record<string, [string, number][]> = {
+  inc: [['mulitron', 71], ['tamandua', 72], ['centollon', 73], ['tucoterra', 74], ['tatucarreta', 74], ['escuerzo', 76]],
+  correo: [['teruterazo', 71], ['nanduro', 72], ['carnero', 73], ['venadalto', 74], ['toro', 75], ['bagual', 76]],
+  anglo: [['escolopendra', 71], ['escorpio', 72], ['vespertino', 73], ['tarantula', 74], ['viudanegra', 75], ['yarara', 76]],
+  quiroga: [['cabure', 71], ['pombero', 72], ['luzmala', 73], ['mantis', 74], ['curupi', 75], ['mainumbi', 76]],
+  defensa: [['capataz', 71], ['coatimundi', 72], ['carpinteroreal', 73], ['chajareal', 74], ['boleador', 75], ['capitan', 76]],
+  mgap: [['cardal', 72], ['irupe', 73], ['butiazal', 74], ['anta', 75], ['talamonte', 76], ['ceibarbol', 77]],
+  lavalleja: [['amatista', 72], ['cuarcita', 73], ['tucoterra', 74], ['cerro', 75], ['laud', 76], ['penasco', 77]],
+  ose: [['dorado', 72], ['mbiguazon', 73], ['franciscana', 74], ['yacaron', 75], ['patriarca', 76], ['carpinchon', 77]],
+  boiso: [['albatros', 72], ['hornerazo', 73], ['pitogue', 74], ['cotorrueno', 75], ['carancho', 76], ['jotereal', 77]],
+  ancap: [['pavesa', 72], ['cortadora', 73], ['fogata', 74], ['crinfuego', 75], ['aguaraflama', 76], ['tejufogon', 77]],
+  inavi: [['escarabajon', 72], ['camoati', 73], ['escorpio', 74], ['cortadora', 75], ['luceron', 76], ['monarca', 77]],
+  ute: [['pararrayo', 73], ['fanal', 74], ['temblador', 75], ['carabela', 76], ['tormenton', 77], ['cotorrueno', 78]],
+};
+
+export const COPA_BRACKETS: { name: string; cls: string; look: string; intro: string[]; lose: string; team: [string, number][] }[][] = [
+  [
+    { name: 'Florencia', cls: 'Campeona del Litoral', look: 'girl', intro: ['Vengo desde el río Uruguay a probar el césped del Centenario.'], lose: 'Qué ritmo tenés en la cancha.', team: [['bagual', 72], ['dorado', 73], ['carpinchon', 74], ['cotorrueno', 74], ['boleador', 75]] },
+    { name: 'Álvaro', cls: 'Retador de la Sierra', look: 'elite2', intro: ['En el este entrenamos con viento y piedra viva. Veamos cómo responde tu equipo.'], lose: 'Firme de verdad, Campeón.', team: [['tucoterra', 74], ['cerro', 75], ['escuerzo', 75], ['jotereal', 76], ['talamonte', 76]] },
+    { name: 'Obdulio', cls: 'Campeón Histórico', look: 'champion', intro: ['Llegaste a la final de la Copa Centenario. En esta cancha no se regala ni un palmo.'], lose: 'Copa merecida. Jugaste sin especular.', team: [['capitan', 75], ['patriarca', 76], ['caudillo', 76], ['cuchilla', 77], ['aguaraflama', 77], ['tejufogon', 79]] },
+  ],
+  [
+    { name: 'Valeria', cls: 'Finalista del Este', look: 'exploradora', intro: ['Desde Cabo Polonio y la Quebrada traje un equipo preparado para tres tiempos largos.'], lose: 'No alcancé a frenarte el ataque.', team: [['flamencoreal', 72], ['laud', 73], ['albatros', 74], ['mainumbi', 74], ['tonina', 75]] },
+    { name: 'Héctor', cls: 'Maestro de la Frontera', look: 'elite4', intro: ['Frontera norte presente en el Estadio. Hoy jugamos a máxima intensidad.'], lose: 'Excelente lectura de partido.', team: [['yarara', 74], ['gliptodonte', 75], ['capataz', 75], ['tarantula', 76], ['ceibarbol', 76]] },
+    { name: 'Obdulio', cls: 'Campeón Histórico', look: 'champion', intro: ['Otra final del Centenario frente a vos. Que empiece el partido, {player}.'], lose: 'Un título más con toda la garra.', team: [['caudillo', 75], ['laud', 76], ['margay', 76], ['tormenton', 77], ['aguaraflama', 77], ['carpinchon', 79]] },
+  ],
+];
+
 // Alto Mando: four members fought in a row before the Champion.
 export const ELITES = [
-  { name: 'Estela', cls: 'Alto Mando', look: 'elite1', items: ['dulce_de_leche', 'dulce_de_leche'], aceIvs: [15, 15, 15, 15, 15, 15], aceLine: '¡El viento de altura no perdona un descuido!', team: [['albatros', 53], ['monarca', 53], ['garzon', 53], ['carancho', 53], ['buho', 55]], prize: 7000,
+  { name: 'Estela', cls: 'Alto Mando', look: 'elite1', items: ['dulce_de_leche', 'dulce_de_leche'], aceIvs: [15, 15, 15, 15, 15, 15], aceLine: '¡El viento de altura no perdona un descuido!', team: [['hornerazo', 53], ['pitogue', 53], ['monarca', 54], ['garzon', 54], ['buho', 55]], prize: 7000,
     intro: ['Soy Estela, del Alto Mando. Mi territorio es el aire.', 'Pocos llegan hasta acá. Veamos qué tan alto volás.'], lose: 'Volaste más alto que yo.', after: ['Seguí. La próxima sala es de tierra firme.'] },
   { name: 'Teófilo', cls: 'Alto Mando', look: 'elite2', items: ['dulce_de_leche', 'dulce_de_leche'], aceIvs: [15, 15, 15, 15, 15, 15], aceLine: '¡Contra el basalto vivo se rompen todas las lanzas!', team: [['penasco', 58], ['gliptodonte', 58], ['tamandua', 59], ['tucoterra', 59], ['escuerzo', 61]], prize: 7500,
     intro: ['Teófilo, del Alto Mando. Piedra y tierra: lo que no se mueve.', 'Para pasar tenés que quebrarme.'], lose: 'Me quebraste. Bien hecho.', after: ['Adelante. La que sigue no juega limpio.'] },
-  { name: 'Dolores', cls: 'Alto Mando', look: 'elite3', items: ['dulce_de_leche', 'dulce_de_leche'], aceIvs: [15, 15, 15, 15, 15, 15], aceLine: 'Guardé el aguijón más letal para el cierre.', team: [['viudanegra', 59], ['escolopendra', 59], ['mantis', 60], ['zarigueya', 60], ['camoati', 61]], prize: 8000,
+  { name: 'Dolores', cls: 'Alto Mando', look: 'elite3', items: ['dulce_de_leche', 'dulce_de_leche'], aceIvs: [15, 15, 15, 15, 15, 15], aceLine: 'Guardé el aguijón más letal para el cierre.', team: [['viudanegra', 59], ['tarantula', 59], ['escorpio', 60], ['yarara', 60], ['jotereal', 61]], prize: 8000,
     intro: ['Dolores, del Alto Mando. Veneno y alas de insecto.', 'Cuidá tu equipo: con un solo roce alcanza.'], lose: 'Inmune a mi veneno. Increíble.', after: ['Pasá. El último de nosotros te espera.'] },
-  { name: 'Federico', cls: 'Alto Mando', look: 'elite4', items: ['dulce_de_leche', 'chivito'], aceIvs: [15, 15, 15, 15, 15, 15], aceLine: '¡Un último cruce antes de que pises la final!', team: [['capitan', 55], ['toro', 55], ['venadalto', 56], ['coatimundi', 56], ['lobomarino', 56]], prize: 9000,
+  { name: 'Federico', cls: 'Alto Mando', look: 'elite4', items: ['dulce_de_leche', 'chivito'], aceIvs: [15, 15, 15, 15, 15, 15], aceLine: '¡Un último cruce antes de que pises la final!', team: [['capataz', 55], ['coatimundi', 55], ['grison', 56], ['venadalto', 56], ['capitan', 57]], prize: 9000,
     intro: ['Federico. Último del Alto Mando antes del Campeón.', 'Fuerza, garra y sin trampa. Que empiece el partido.'], lose: 'Entraste a la historia. Andá por el Campeón.', after: ['La cancha está lista. El Campeón y tu rival te esperan.'] },
 ];
 
@@ -289,7 +317,7 @@ export const EVENTS = {
   },
   parrilla: {
     flag: 'parrilla_clear', name: 'Capataz Rondeau', mt: 'mt_parrillada', held: 'chapa_acero', prize: 2800,
-    team: [['yarara', 40], ['cuervon', 40], ['pombero', 41], ['zorromonte', 42]],
+    team: [['yarara', 40], ['escorpio', 40], ['pombero', 41], ['jotereal', 42]],
     intro: ['Esta parrilla es ahora cuartel del Equipo PP. Sin asado, la gente no se junta; y sin gente, nadie nos molesta.', 'No te voy a dejar arruinar el plan.'],
     lose: 'Me quedé sin brasas.',
     after: ['Está bien. Nos vamos. Que sigan con su asado.'],
@@ -305,7 +333,7 @@ export const EVENTS = {
   },
   radio: {
     flag: 'radio_clear', name: 'Locutora Cáceres', mt: 'mt_psiquico', held: 'bombilla_plata', prize: 3300,
-    team: [['vespertino', 46], ['pombero', 46], ['caudillo', 47], ['temblador', 48]],
+    team: [['vespertino', 46], ['fanal', 46], ['zorromonte', 47], ['temblador', 48]],
     intro: ['Esta radio ahora transmite lo que el Equipo PP quiere que se oiga. Nada de pronósticos reales.', 'Salí al aire sin permiso, y no pienso callarme.'],
     lose: 'Se cortó la transmisión…',
     after: ['Está bien, me voy. Que vuelva la programación de siempre.', 'Igual ya lo dijimos al aire cien veces: niebla, niebla, niebla. Alguien se lo va a creer.'],
@@ -548,7 +576,7 @@ export const SCRIPTS = {
   async garua(api) {
     if (api.flag('pp_clear')) return api.say('Mi plan fracasó. Esta vez de verdad.', { name: 'Garúa' });
     await api.say(['Así que lograste llegar hasta acá. Otra vez.', 'Te dije que el plan de la Represa era un ensayo.', 'Brumario cayó y Bruma también, pero las máquinas siguen en pie. Con ellas, la niebla vuelve en cuestión de semanas.', 'Desde esta fábrica se va a gobernar el clima del país.'], { name: 'Garúa' });
-    const res = await api.battle({ id: 'garua', name: 'Garúa', cls: 'Comandante PP', look: 'garua', ai: 'smart', team: bossAt('minas', [['yarara', 36], ['cuervon', 37], ['lobomarino', 37], ['pombero', 37], ['caudillo', 38]]), prize: 4500, lose: 'Se apagaron las máquinas…', items: ['mate_dulce', 'mate_dulce'] });
+    const res = await api.battle({ id: 'garua', name: 'Garúa', cls: 'Comandante PP', look: 'garua', ai: 'smart', team: bossAt('minas', [['yarara', 36], ['cuervon', 37], ['lobomarino', 37], ['caudillo', 38]], -1), prize: 4500, lose: 'Se apagaron las máquinas…', items: ['mate_dulce', 'mate_dulce'] });
     if (res !== 'win') return;
     await api.say('Está bien. Me rindo. Por ahora.', { name: 'Garúa' });
     api.setFlag('pp_clear');
@@ -764,6 +792,40 @@ export const SCRIPTS = {
     const L = LEADERS[npc.leader];
     if (L.need && !api.flag(L.need[0])) return api.say(L.need[1], { name: L.name });
     if (api.flag(L.badge)) {
+      if (api.flag('champion') && CHAMPION_REMATCH_TEAMS[npc.leader]) {
+        const first = !api.flag(`rmc_${npc.leader}`);
+        await api.say(first
+          ? [`¡{player}, Campeón! Desde que levantaste el título en el Centenario armé un equipo entero de exhibición para medirnos sin guardarnos nada.`, 'Cuando quieras jugamos seis contra seis, a nivel de Liga.']
+          : ['Bienvenido de vuelta al gimnasio, Campeón. Mi equipo titular está listo para otra revancha cuando dispongas.'], { name: L.name });
+        if (!(await api.ask('¿Aceptás el combate de nivel Campeón?'))) return;
+        const res = await api.battle({
+          ...L,
+          id: `rmc_${npc.leader}`,
+          intro: null,
+          team: CHAMPION_REMATCH_TEAMS[npc.leader],
+          items: ['dulce_de_leche', 'dulce_de_leche', 'chivito'],
+          aceIvs: [18, 18, 18, 18, 18, 18],
+          prize: 12000,
+        });
+        if (res !== 'win') return;
+        api.healParty({ silent: true });
+        await api.say('Tus criaturas quedaron recuperadas.');
+        if (first) {
+          api.setFlag(`rmc_${npc.leader}`);
+          await api.say(['Gran combate de Campeón. Tomá este obsequio de la casa.'], { name: L.name });
+          await api.give('garrapinada', 2);
+          const allDone = Object.keys(CHAMPION_REMATCH_TEAMS).every((k) => api.flag(`rmc_${k}`));
+          if (allDone && !api.flag('ev_rmc_master')) {
+            api.setFlag('ev_rmc_master');
+            api.sfx('catch');
+            await api.say(['Completaste las revanchas de los doce gimnasios del país. Llevate esta piedra como recuerdo del circuito oriental.'], { name: L.name });
+            await api.give('piedra_amatista', 1);
+          }
+        } else {
+          await api.say('Siempre es un honor medirme con el Campeón. Volvé cuando quieras.', { name: L.name });
+        }
+        return;
+      }
       // A rematch opens every two gyms, so the leader has had time to train.
       const tier = api.gymRematchTier(L.order);
       if (tier < 1 || api.flag(`rm${tier}_${L.id}`)) {
@@ -1182,7 +1244,7 @@ export const SCRIPTS = {
 
   async bruma2(api) {
     await api.say(['Volvimos a vernos.', 'Después del Anglo juré que no me ganarías otra vez.', 'Esta torre emite la niebla que tapa Artigas y el río Cuareim. Mientras esté encendida, nadie ve lo que cruza la frontera.'], { name: 'Bruma' });
-    const res = await api.battle({ id: 'bruma2', name: 'Bruma', cls: 'Admin. PP', look: 'bruma', ai: 'smart', team: bossAt('artigas', [['yarara', 42], ['vespertino', 43], ['viudanegra', 43], ['zarigueya', 44], ['zorromonte', 44]]), prize: 5000, lose: 'No… la niebla…', items: ['dulce_de_leche'] });
+    const res = await api.battle({ id: 'bruma2', name: 'Bruma', cls: 'Admin. PP', look: 'bruma', ai: 'smart', team: bossAt('artigas', [['yararita', 28], ['viudanegra', 29], ['cuervon', 30], ['zorromonte', 31]], -1), prize: 5000, lose: 'No… la niebla…', items: ['dulce_de_leche'] });
     if (res !== 'win') return;
     api.setFlag('torre_clear');
     await api.flash();
@@ -1195,7 +1257,7 @@ export const SCRIPTS = {
 
   async garua2(api) {
     await api.say(['Así que vos sos el entrenador que nos molesta.', 'Soy Garúa, comandante del Equipo PP.', 'La Represa mueve las torres: sin electricidad no hay niebla. Y yo controlo los interruptores.'], { name: 'Garúa' });
-    const res = await api.battle({ id: 'garua2', name: 'Garúa', cls: 'Comandante PP', look: 'garua', ai: 'smart', team: bossAt('salto', [['yarara', 46], ['lobomarino', 46], ['vespertino', 47], ['pombero', 47], ['caudillo', 48], ['temblador', 48]]), prize: 6000, lose: 'Otra vez a oscuras…', items: ['dulce_de_leche', 'dulce_de_leche'] });
+    const res = await api.battle({ id: 'garua2', name: 'Garúa', cls: 'Comandante PP', look: 'garua', ai: 'smart', team: bossAt('salto', [['yarara', 46], ['lobomarino', 46], ['caudillo', 48], ['temblador', 48]], -1), prize: 6000, lose: 'Otra vez a oscuras…', items: ['dulce_de_leche', 'dulce_de_leche'] });
     if (res !== 'win') return;
     api.setFlag('represa_clear');
     await api.flash();
@@ -1211,7 +1273,7 @@ export const SCRIPTS = {
 
   async bruma_anglo(api) {
     await api.say(['Así que sos vos el que anda haciendo ruido en Fray Bentos.', 'Soy Bruma, administradora del Equipo PP.', 'Este frigorífico guarda las máquinas de niebla. Dr. Díaz las necesita funcionando.', 'Y vos tenés algo que él lleva años buscando: esa criatura que te acompaña guarda el eco del Cardenal Azul. Entregámela y nadie se lastima.'], { name: 'Bruma' });
-    const res = await api.battle({ id: 'bruma_anglo', name: 'Bruma', cls: 'Admin. PP', look: 'bruma', ai: 'smart', team: bossAt('fraybentos', [['yararita', 8], ['zorrigris', 9], ['lechuza', 10]], -2), prize: 700, lose: 'No… las máquinas…', items: ['mate'] });
+    const res = await api.battle({ id: 'bruma_anglo', name: 'Bruma', cls: 'Admin. PP', look: 'bruma', ai: 'smart', team: bossAt('fraybentos', [['yararita', 8], ['zorrigris', 9], ['comadreja', 10]], -2), prize: 700, lose: 'No… las máquinas…', items: ['mate'] });
     if (res !== 'win') return;
     await api.say(['Perdí. Pero el proyecto es más grande que este frigorífico.', 'Dr. Díaz tiene torres y una represa, y yo no soy la única que sigue sus órdenes.'], { name: 'Bruma' });
     await api.give('mate', 1);
@@ -1286,7 +1348,7 @@ export const SCRIPTS = {
     await api.npcApproach('rival_sede', 6);
     await api.say(['¡{player}! Subí detrás tuyo, por la escalera de atrás.', 'Todo lo que le mandé al PP lo usó para armar esa máquina. Yo no sabía para qué era.', 'Si hay alguien que puede pararlo sos vos. Yo me quedo atrás: esta pelea es tuya.'], { name: '{rival}' });
     await api.say(['Llegaste con las doce medallas. Se nota que no te asustan las torres.', 'Pero no vas a apagarme a mí.'], { name: 'Dr. Díaz' });
-    const res = await api.battle({ id: 'calima', name: 'Dr. Díaz', cls: 'Fundador PP', look: 'calima', ai: 'smart', aceIvs: [15, 15, 15, 15, 15, 15], aceLine: '¡El Proyecto Pampero no va a caer ante vos!', healLine: 'Veinte años de trabajo no se apagan con un rasguño.', team: bossAt('montevideo', [['vespertino', 51], ['viudanegra', 52], ['tormenton', 53], ['yarara', 53], ['buho', 53], ['yacaron', 54]], 1), prize: 9000, lose: 'No… mi proyecto…', items: ['dulce_de_leche', 'dulce_de_leche', 'chivito'] });
+    const res = await api.battle({ id: 'calima', name: 'Dr. Díaz', cls: 'Fundador PP', look: 'calima', ai: 'smart', aceIvs: [15, 15, 15, 15, 15, 15], aceLine: '¡El Proyecto Pampero no va a caer ante vos!', healLine: 'Veinte años de trabajo no se apagan con un rasguño.', team: bossAt('montevideo', [['vespertino', 51], ['viudanegra', 52], ['yarara', 53], ['caudillo', 53], ['zarigueya', 54], ['yacaron', 55]], -1), prize: 9000, lose: 'No… mi proyecto…', items: ['dulce_de_leche', 'dulce_de_leche', 'chivito'] });
     if (res !== 'win') return;
     await api.flash();
     api.sfx('evolve');
@@ -1400,6 +1462,96 @@ export const SCRIPTS = {
         : ['Algunos pueblos pasaron un año difícil y otros siguen con la red de niebla. Nadie quedó del todo conforme, y todos entendieron por qué.']);
     await api.say(['Algunas semanas después, en Carmelo.', 'Se habla de criaturas legendarias avistadas en el país:', 'un viento helado en la Quebrada, un canto en la costa de Maldonado.', 'El Maestro Tabárez dejó dicho que pases por el laboratorio. Tu aventura continúa.']);
   },
+
+  async copa_centenario(api) {
+    const who = 'Comisionado de la Copa';
+    if (!api.flag('champion')) return api.say('La Copa Centenario abre sus inscripciones solo para Campeones de la Liga Oriental.', { name: who });
+    const wins = api.state.copaWins ?? 0;
+    await api.say([
+      wins ? `Copa Centenario del Estadio: ya levantaste este trofeo ${wins} ${wins === 1 ? 'vez' : 'veces'}.` : 'Bienvenido a la Copa Centenario: un torneo de exhibición de tres rondas seguidas sin pasar por la enfermería entre cruces.',
+      'Si ganás los tres partidos en la cancha, sumás un campeonato oficial al historial y te llevás premios del estadio.',
+    ], { name: who });
+    if (!(await api.ask('¿Te anotás en esta edición de la Copa Centenario?'))) return;
+    const rounds = COPA_BRACKETS[wins % COPA_BRACKETS.length];
+    for (let i = 0; i < rounds.length; i++) {
+      const f = rounds[i];
+      await api.say(`Ronda ${i + 1} de 3: ${f.name} (${f.cls}).`, { name: who });
+      await api.say(f.intro, { name: f.name });
+      const res = await api.battle({
+        id: `copa_${wins % COPA_BRACKETS.length}_${i}`,
+        name: f.name,
+        cls: f.cls,
+        look: f.look,
+        team: f.team,
+        items: ['dulce_de_leche', 'chivito'],
+        aceIvs: [18, 18, 18, 18, 18, 18],
+        prize: 5000,
+        intro: null,
+        lose: f.lose,
+        after: null,
+        ai: 'smart',
+      }, { canLose: true, music: 'battle' });
+      if (res !== 'win') {
+        api.healParty({ silent: true });
+        return api.say('Quedaste afuera en esta edición, pero el equipo médico del Centenario ya recuperó a tus criaturas.', { name: who });
+      }
+    }
+    api.healParty({ silent: true });
+    api.state.copaWins = wins + 1;
+    api.jingle('champion');
+    await api.say([`¡Campeón de la Copa Centenario! Título N.º ${api.state.copaWins} en el Estadio.`, 'Tu equipo quedó recuperado y el trofeo ya figura en tu ficha.'], { name: who });
+    await api.give('garrapinada', 2);
+    if (!api.flag('ev_copa_1')) {
+      api.setFlag('ev_copa_1');
+      await api.give('chivito', 2);
+    } else if (api.state.copaWins % 3 === 0) {
+      await api.give('dulce_de_leche', 2);
+    }
+  },
+
+  async liga_guia(api) {
+    const who = 'Encargado de la Liga';
+    if (!api.flag('champion')) {
+      return api.say(['La Liga de Uruguay: cuatro miembros del Alto Mando y el Campeón.', 'No podés volver atrás una vez que empezás.'], { name: who });
+    }
+    await api.say(['¡Campeón {player}! El campo central del Centenario está habilitado para tus revanchas y para la Copa Centenario.'], { name: who });
+    if (await api.ask('¿Querés pasar directo al campo central del Estadio?', { name: who })) {
+      await api.warp('estadio', 5, 11, 'up');
+    }
+  },
+
+  async safari_tracker(api) {
+    const who = 'Naturalista de Mi Zoo';
+    const S = api.state;
+    const count = SAFARI_WILD_SPECIES.filter((k) => S.dex.caught.includes(k)).length;
+    await api.say([`Llevo la estadística de fauna del parque: registraste ${count} de las ${SAFARI_WILD_SPECIES.length} especies de Mi Zoo en la PokeDex.`], { name: who });
+    if (count >= 10 && !api.flag('ev_zoo_10')) {
+      api.setFlag('ev_zoo_10');
+      api.sfx('catch');
+      await api.say('¡Diez especies del parque registradas! Acá tenés suministros de exploración.', { name: who });
+      await api.give('superesfera', 5);
+      return;
+    }
+    if (count >= 20 && !api.flag('ev_zoo_20')) {
+      api.setFlag('ev_zoo_20');
+      api.sfx('catch');
+      await api.say('¡Veinte especies registradas entre Monte, Serranía, Pampa y Bañado! Excelente trabajo de campo.', { name: who });
+      await api.give('ultraesfera', 3);
+      await api.give('garrapinada', 1);
+      return;
+    }
+    if (count >= 30 && !api.flag('ev_zoo_30')) {
+      api.setFlag('ev_zoo_30');
+      api.sfx('catch');
+      await api.say('¡Treinta especies de Mi Zoo en la PokeDex! Conocés el parque como los guardaparques.', { name: who });
+      await api.give('piedra_basalto', 1);
+      await api.give('alfajor_triple', 2);
+      return;
+    }
+    const next = count < 10 ? 10 : count < 20 ? 20 : count < 30 ? 30 : 0;
+    if (next) await api.say(`Cuando llegues a ${next} especies del parque registradas, volvé a buscar tu premio.`, { name: who });
+    else await api.say('Superaste todas las metas de registro de Mi Zoo. ¡Felicitaciones!', { name: who });
+  },
   // A guard who asks a riddle before letting you through (placed on routes by addRouteStory).
   async route_riddle(api, npc) {
     const [q, opts, ans] = riddleFor(npc.riddleId);
@@ -1451,6 +1603,6 @@ export const SCRIPTS = {
 // The late-game content was written for a longer climb: bring it down to the route's level curve.
 // Elite Four and Champion follow the eighth gym (ace 47); side missions follow the city they take place in.
 const LEAGUE_ACE = gymAce('montevideo');
-[[1, 3], [2, 4], [3, 5], [4, 6]].forEach(([a, b], i) => { ELITES[i].team = rescaleTeam(ELITES[i].team, [LEAGUE_ACE + a, LEAGUE_ACE + b]); });
+[[1, 3], [2, 4], [3, 5], [3, 5]].forEach(([a, b], i) => { ELITES[i].team = rescaleTeam(ELITES[i].team, [LEAGUE_ACE + a, LEAGUE_ACE + b]); });
 const EVENT_STOP = { refineria: 'durazno', parrilla: 'tacuarembo', aduana: 'rivera', radio: 'salto', muelle: 'paysandu' };
 for (const [ev, stop] of Object.entries(EVENT_STOP)) EVENTS[ev].team = bossAt(stop, EVENTS[ev].team);

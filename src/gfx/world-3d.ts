@@ -710,6 +710,8 @@ interface WorldView {
   fogRing?: [number, number] | null;
   /** clima exterior actual para oscurecimiento, lluvia 3D y partículas */
   weather?: 'clear' | 'rain' | 'storm' | 'fog';
+  /** fracción de niebla del Equipo PP aún presente en el país (0..1, del Medidor de Niebla) */
+  ppFog?: number;
   /** punto de control guardado en este mapa (la baliza del mojón de al lado va verde) */
   checkpoint?: { x: number; y: number } | null;
   /** una leyenda del mar (legend.sea): cuánto asomó (0 bajo el agua, 1 arriba) */
@@ -2387,15 +2389,24 @@ export function drawWorld3D(v: WorldView, t: number) {
   const zoom = v.zoom >= 2 ? 0.8 : 1;
   const dist = (indoor ? 10 : 15) * zoom;
   const camD = Math.hypot(dist * 0.95, dist * 0.78);
-  // Niebla del PP y del clima: medida en el suelo desde el jugador (near negativo, ver fog_vertex arriba), con los
-  // mismos radios que el degradé 2D: la máquina encendida deja ver poco más de un casillero alrededor.
-  const FOG_RING = { machine: [1.1, 4.2], story: [2.5, 8], weather: [4, 12] } as const;
+  // Niebla del PP y del clima: medida en el suelo desde el jugador (near negativo, ver fog_vertex arriba),
+  // abriendo el campo visual progresivamente a medida que baja la toxicidad del Medidor de Niebla (pp: 1..0).
+  const pp = Math.max(0, Math.min(1, v.ppFog ?? 0));
+  const clr = 1 - pp;
+  const FOG_RING = {
+    machine: [1.1 + clr * 0.6, 4.2 + clr * 1.4],
+    story: [2.5 + clr * 2.5, 8 + clr * 7],
+    weather: [4 + clr * 3.5, 12 + clr * 9],
+  } as const;
   const ring = v.fogRing ?? (!dark && !cave && !indoor && v.fog ? FOG_RING[v.fog] : null);
   _fogCol.copy(_fogDay).lerp(_fogNight, night * 0.82);
   if (dark) scene.fog = new THREE.Fog(0x05050c, camD - 1, camD + 5);
   else if (cave) scene.fog = new THREE.Fog(0x05050c, camD - 1, camD + 10);
   else if (ring) scene.fog = new THREE.Fog(_fogCol.getHex(), -ring[0], ring[1]);
-  else if (!indoor) scene.fog = new THREE.Fog(_sky.getHex(), camD + 10, camD + 34);
+  else if (!indoor) {
+    const horizonCol = _fogCol.clone().lerp(_sky, 1 - pp * 0.45);
+    scene.fog = new THREE.Fog(horizonCol.getHex(), camD + 14 - pp * 7, camD + 42 - pp * 18);
+  }
   else scene.fog = null;
   if (ring) scene.background = _fogCol;
   let tx = px, tz = pz;

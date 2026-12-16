@@ -16,7 +16,7 @@ const POS = {
   carmelo: [-58.28, -33.99, '#f2f2f2', 'Laboratorio del Maestro Tabárez'], colonia: [-57.84, -34.47, '#e8d8b8', 'Buquebus y Faro'], rosario: [-57.35, -34.31, null, 'Pescador retirado'],
   sanjose: [-56.71, -34.34, '#d8c8a0', 'Intendencia'], ecilda: [-56.8, -33.95], trinidad: [-56.9, -33.52, '#c8b890', 'Centro de tropas'],
   palmitas: [-57.3, -33.45], mercedes: [-57.6, -33.3, '#a8c8d8', 'Club de remo'], villasoriano: [-57.85, -33.2],
-  fraybentos: [-58.0, -33.1, '#c8506a', 'Gimnasio Siniestro · Frigorífico Anglo'], young: [-57.97, -32.7],
+  fraybentos: [-58.0, -33.1, '#c8506a', 'Gimnasio Toxicológico · Frigorífico Anglo'], young: [-57.97, -32.7],
   paysandu: [-57.9, -32.3, '#e0c898', 'Pan Casero y Alfajor Triple'], guichon: [-57.75, -32.0],
   salto: [-57.75, -31.38, '#8a5ad0', 'Gimnasio Psíquico · Represa'], belen: [-57.8, -30.95],
   artigas: [-56.95, -30.4, '#c8a0d8', 'Cooperativa de mineros · Torre de Niebla'], baltasar: [-56.3, -30.6],

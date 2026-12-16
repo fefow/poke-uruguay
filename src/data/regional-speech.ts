@@ -9,9 +9,10 @@
  *   - The litoral (Salto, Paysandú): river people, "che", "bo", the heat.
  *   - Canelones: "botija" for a kid, the farms and the vineyards.
  *   - Montevideo: "bo", "ta", "re", "posta", "de una".
+ *   - The south coast & littoral capitals (Colonia, San José, Flores, Soriano, Río Negro, Lavalleja, Maldonado):
+ *     local river, dairy, hill and coastal idioms alongside the Río de la Plata heritage.
  * Each entry finds the person by map and by the first line they used to say, and gives them new lines with the same
  * meaning. If that person is gone (the map was redrawn, or the line changed in the text editor), nothing happens.
- * Still pending (see docs/habla-regional.md): Colonia, San José, Flores, Soriano, Río Negro, Lavalleja and Maldonado.
  */
 
 const SPEECH = [
@@ -63,6 +64,34 @@ const SPEECH = [
   { map: 'montevideo', was: 'En la Rambla, la gente toma mate y mira el río.', look: 'girl', text: [
     '¿Qué hacés, bo? En la Rambla la gente toma mate y mira el río. Re tranqui.',
     'Parece un mar, pero es marrón por el barro que trae el río. Posta.'] },
+  // Colonia del Sacramento: riverfront & Barrio Histórico pride.
+  { map: 'colonia', was: 'Del Barrio Histórico no se va nadie sin sacarse una foto en las calles de piedra.', look: 'campesina', text: [
+    'Viste lo que es el Barrio Histórico, che. De estas calles de piedra y los faroles viejos nadie se va sin una foto.',
+    'Cuando aclara el Río de la Plata, desde el faro hasta parece verse la otra orilla.'] },
+  // San José de Mayo: dairy farms & maragato countryside voice.
+  { map: 'sanjose', was: 'Acá hay chacras y tambos en cada camino. La leche llega fresca a la mesa.', look: 'artesana', text: [
+    'Mire qué lindas chacras y tambos tenemos por acá, en cada camino.',
+    'Los maragatos cuidamos la cuenca lechera y cebamos mate parejo, pa\' todo el que llega.'] },
+  // Trinidad (Flores): central countryside ("usted") and town square warmth.
+  { map: 'trinidad', was: 'La Plaza Independencia tiene la fuente más fotografiada de Flores.', look: 'campesina', text: [
+    'Si anda paseando por Trinidad, dese una vuelta por la fuente de Plaza Independencia.',
+    'Acá en Flores nos conocemos todos, mire: entre la plaza y la canchita siempre hay mate y charla.'] },
+  // Mercedes (Soriano): Río Negro waterfront, rowing club & littoral "bo".
+  { map: 'mercedes', was: 'En el Río Negro se pesca el dorado. Dicen que pelea más que un entrenador.', look: 'campesina', text: [
+    'Bo, en el Río Negro se pesca cada dorado que pelea más que un entrenador.',
+    'Cuando aflojan los botes del club de remo, la rambla entera baja con el termo al hombro.'] },
+  // Fray Bentos (Río Negro): Río Uruguay coast & old Anglo memory.
+  { map: 'fraybentos', was: 'El río Uruguay se ve ancho desde la costanera.', look: 'artesana', text: [
+    'Che, mirá lo ancho que baja el río Uruguay desde nuestra costanera.',
+    'En Fray Bentos todo gira entre el muelle y las chimeneas viejas del Anglo, desde los tiempos de los abuelos.'] },
+  // Minas (Lavalleja): serrano landscape and misty hills.
+  { map: 'minas', was: 'Las sierras de Minas están llenas de arroyos y cerros para trepar.', look: 'nino', text: [
+    '¡Bo, acá en las sierras de Minas tenés arroyos y cerros para trepar de punta a punta!',
+    'Cuando sube la neblina por el Verdún y el Arequita, el aire huele a piedra mojada y carqueja.'] },
+  // Maldonado / Punta del Este: eastern coastal mix ("tú") and Atlantic landmarks.
+  { map: 'punta', was: 'Maldonado tiene la Mano más fotografiada del país.', look: 'artesana', text: [
+    'Acá en Maldonado todos pasan a ver La Mano saliendo de la arena, pero tú recorrete también el puerto y la costa.',
+    'Cuando sopla fresco del Atlántico, las gaviotas y los lobos marinos se adueñan de las rocas.'] },
 ];
 
 /** Gives one local in each city the way people speak there. */

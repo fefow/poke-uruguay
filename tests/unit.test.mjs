@@ -1883,6 +1883,114 @@ test('Yaguareté: se atrapa en Minas con «Las huellas de la sierra», sin esper
   assert.equal(r.ok, false, 'sin la flag de captura no vale');
 });
 
+test('boost v315: efectividad PokeDex solo tras captura, Diario de viaje y sprites 2D+3D de festivales', async () => {
+  const { canShowEffectiveness, effBadgeFor } = await import('../src/game/battle-engine.ts');
+  const { journalSections } = await import('../src/data/journal.ts');
+  const { TILE_INFO } = await import('../src/gfx/tiles.ts');
+  await import('../src/gfx/world-3d.ts');
+  const { PROPS_3D } = await import('../src/gfx/props-3d.ts');
+  const { OUTDOOR } = await import('../src/data/maps.ts');
+  const { newState, setState } = await import('../src/game/state.ts');
+  const { MOVES } = await import('../src/data/moves.ts');
+
+  const S = newState({ name: 'Sofía', look: 'player_f' });
+  setState(S);
+  S.dex.seen.push('teruterito');
+  assert.equal(canShowEffectiveness('teruterito', S.dex.caught), false, 'no muestra efectividad si solo fue avistado');
+  assert.equal(effBadgeFor(MOVES.impactrueno, 'teruterito', S.dex.caught), null, 'sin insignia antes de atrapar');
+  S.dex.caught.push('teruterito');
+  assert.equal(canShowEffectiveness('teruterito', S.dex.caught), true, 'muestra efectividad una vez capturado en PokeDex');
+  assert.equal(effBadgeFor(MOVES.impactrueno, 'teruterito', S.dex.caught)?.txt, '×2', 'insignia ×2 tras capturar');
+  assert.equal(effBadgeFor(MOVES.excavar, 'teruterito', S.dex.caught)?.txt, '×0', 'inmunidad ×0 tras capturar');
+
+  S.flags.has_starter = true;
+  S.flags.badge1 = true;
+  const rep = journalSections(S);
+  assert.equal(rep.tabs.length, 4, 'Diario tiene 4 secciones');
+  assert.ok(rep.tabs[0].rows.some((r) => /Mercedes/i.test(r.title)), 'guía siguiente gimnasio sin spoilers');
+  assert.ok(rep.summary.includes('Medallas: 1/12'), 'resumen del Diario cuenta medallas');
+  S.flags.champion = true;
+  S.flags.rmc_inc = true;
+  S.copaWins = 2;
+  const repPost = journalSections(S);
+  assert.ok(repPost.tabs[3].rows.some((r) => /Revanchas de Líderes/.test(r.title) && r.tag === '1/12'), 'Diario sigue revanchas post-Liga');
+  assert.ok(repPost.tabs[3].rows.some((r) => /Copa Centenario/.test(r.title) && /2 títulos/.test(r.tag)), 'Diario sigue Copa Centenario');
+
+  for (const ch of ['Ɣ', 'ƕ', 'Ɩ']) {
+    assert.ok(TILE_INFO[ch]?.solid && TILE_INFO[ch]?.over, `tile ${ch} sólido con profundidad`);
+    assert.equal(typeof PROPS_3D[ch], 'function', `prop 3D propio para ${ch}`);
+  }
+  assert.ok(OUTDOOR.sanjose.tiles.some((r) => r.includes('Ɣ')), 'San José tiene su rueda de mate propia');
+  assert.ok(OUTDOOR.artigas.tiles.some((r) => r.includes('ƕ')), 'Artigas tiene su carroza de carnaval propia');
+  assert.ok(OUTDOOR.quebrada.tiles.some((r) => r.includes('Ɩ')), 'Treinta y Tres tiene su escenario del Olimar propio');
+});
+
+test('boost v315: revanchas de Campeón (12 líderes), Copa Centenario, habla regional y guardado compatible', async () => {
+  const { CHAMPION_REMATCH_TEAMS, COPA_BRACKETS, LEADERS, SCRIPTS } = await import('../src/data/story.ts');
+  const { validateSave } = await import('../src/save/validate.ts');
+  const { MAPS, OUTDOOR } = await import('../src/data/maps.ts');
+  const { NIGHT_TALK } = await import('../src/data/night-talk.ts');
+
+  for (const [city, prefix] of [
+    ['colonia', /Barrio Histórico, che/],
+    ['sanjose', /lindas chacras/],
+    ['trinidad', /Plaza Independencia/],
+    ['mercedes', /Río Negro se pesca/],
+    ['fraybentos', /río Uruguay desde nuestra costanera/],
+    ['minas', /sierras de Minas tenés/],
+    ['punta', /La Mano saliendo de la arena/],
+  ]) {
+    const loc = OUTDOOR[city].npcs.find((n) => !n.trainer && !n.script && n.text && prefix.test([].concat(n.text)[0]));
+    assert.ok(loc, `habla regional aplicada en ${city}`);
+    assert.ok(NIGHT_TALK[[].concat(loc.text)[0]], `diálogo nocturno propio para habla regional de ${city}`);
+  }
+
+  assert.equal(Object.keys(CHAMPION_REMATCH_TEAMS).length, 12);
+  for (const [k, team] of Object.entries(CHAMPION_REMATCH_TEAMS)) {
+    assert.ok(LEADERS[k], `líder ${k}`);
+    assert.equal(team.length, 6, `${k} revancha de campeón con 6 criaturas`);
+    for (const [sp, lv] of team) {
+      assert.ok(SPECIES[sp], `${k}: especie válida ${sp}`);
+      assert.ok(lv >= 70 && lv <= 85, `${k}: nivel ${lv} acorde al post-Liga`);
+    }
+  }
+  assert.ok(CHAMPION_REMATCH_TEAMS.anglo.every(([sp]) => SPECIES[sp].types.includes('veneno')), 'revancha de Zoraida sigue siendo Veneno');
+  assert.equal(COPA_BRACKETS.length, 2);
+  for (const br of COPA_BRACKETS) {
+    assert.equal(br.length, 3);
+    for (const f of br) for (const [sp] of f.team) assert.ok(SPECIES[sp], `Copa especie válida ${sp}`);
+  }
+  for (const sc of ['copa_centenario', 'liga_guia', 'safari_tracker', 'ev_pesca_album', 'fg_practica']) {
+    assert.equal(typeof SCRIPTS[sc], 'function', `script ${sc} existe`);
+  }
+  assert.ok(OUTDOOR.ruta30.items.some((i) => i.id === 'ruta30_canoa0' && i.item === 'piedra_agata'), 'secreto de Canoa en Ruta 30');
+  assert.ok(MAPS.estadio.npcs.some((n) => n.script === 'copa_centenario'), 'Comisionado de la Copa en Estadio Centenario');
+  assert.ok(MAPS.safari_gate.npcs.some((n) => n.script === 'safari_tracker'), 'Naturalista en boletería de Mi Zoo');
+
+  // Guardado viejo sin copaWins sigue siendo válido y se normaliza a 0
+  const legacy = goodSave();
+  delete legacy.copaWins;
+  const rOld = validateSave(legacy);
+  assert.equal(rOld.ok, true, rOld.errors.join(', '));
+  assert.equal(rOld.data.copaWins, 0);
+
+  // copaWins y rmc_* antes de Campeón se rechazan; después de Campeón pasan
+  const preChamp = goodSave();
+  preChamp.flags.rmc_inc = true;
+  assert.equal(validateSave(preChamp).ok, false, 'rmc_* sin ser Campeón falla');
+  const preCopa = goodSave();
+  preCopa.copaWins = 1;
+  assert.equal(validateSave(preCopa).ok, false, 'copaWins > 0 sin ser Campeón falla');
+
+  const champ = goodSave();
+  for (let i = 1; i <= 12; i++) champ.flags[`badge${i}`] = true;
+  Object.assign(champ.flags, { represa_clear: true, torre_clear: true, quebrada_clear: true, cabo_clear: true, pp_clear: true, anglo_clear: true, elite1: true, elite2: true, elite3: true, elite4: true, rival4: true, champion: true, rmc_inc: true, rmc_ute: true });
+  champ.copaWins = 2;
+  const rChamp = validateSave(champ);
+  assert.equal(rChamp.ok, true, rChamp.errors.join(', '));
+  assert.equal(rChamp.data.copaWins, 2);
+});
+
 test('Isla Gorriti: piedra alta, PP en la isla, tormenta y Ballenaplata que asoma del agua', async () => {
   const { MAPS } = await import('../src/data/maps.ts');
   const { elevAt, cliffAt, STEP_TILES } = await import('../src/gfx/tiles.ts');

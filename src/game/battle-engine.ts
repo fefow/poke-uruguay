@@ -674,4 +674,28 @@ export function applyItem(itemKey, c) {
   return msg;
 }
 
+/** Move effectiveness multipliers only unlock once that foe species has been caught in the PokeDex. */
+export function canShowEffectiveness(foeSpecies: string | null, caughtList: string[] = []): boolean {
+  return !!(foeSpecies && SPECIES[foeSpecies] && caughtList.includes(foeSpecies));
+}
+
+export function effBadgeFor(d: any, foeSpecies: string | null, caughtList: string[] = []) {
+  if (!canShowEffectiveness(foeSpecies, caughtList)) return null;
+  const fTypes = SPECIES[foeSpecies!].types;
+  if (d.cat === 'est') {
+    if ((d.fx?.status || d.fx?.foe) && effectiveness(d.type, fTypes) === 0) return { txt: '×0', cls: 'is-zero' };
+    if (d.fx?.status === 'psn' && (fTypes.includes('veneno') || fTypes.includes('acero'))) return { txt: '×0', cls: 'is-zero' };
+    if (d.fx?.status === 'brn' && fTypes.includes('fuego')) return { txt: '×0', cls: 'is-zero' };
+    if (d.fx?.status === 'par' && fTypes.includes('electrico')) return { txt: '×0', cls: 'is-zero' };
+    return null;
+  }
+  const eff = effectiveness(d.type, fTypes);
+  if (eff === 0) return { txt: '×0', cls: 'is-zero' };
+  if (eff >= 4) return { txt: '×4', cls: 'is-super' };
+  if (eff > 1) return { txt: '×2', cls: 'is-super' };
+  if (eff <= 0.25) return { txt: '×¼', cls: 'is-weak' };
+  if (eff < 1) return { txt: '×½', cls: 'is-weak' };
+  return null;
+}
+
 export { TYPES };

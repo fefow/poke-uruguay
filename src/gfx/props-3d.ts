@@ -813,3 +813,43 @@ def('ƍ', ({ parts, glow, lamp, x, y }) => {
   for (let i = 0; i < 4; i++) put(glow, sph(0.045, 5, 4), cx - 0.3 + i * 0.2, 1.12, cz - 0.28, [0xf2d030, 0xff6a4a, 0x5ae08a, 0xf2d030][i], 0);
   lamp(cx, 1.15, cz, 0xffe490, false);
 });
+// Rueda de mate (San José: ronda de bancos de madera alrededor del mate grande y caldera).
+def('Ɣ', ({ parts, metal, lamp, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2 + 0.4;
+    put(parts, cyl(0.11, 0.12, 0.22, 6), cx + Math.cos(a) * 0.34, 0.11, cz + Math.sin(a) * 0.34, 0x9a6432, 0.07, i);
+  }
+  put(parts, cyl(0.16, 0.12, 0.26, 7), cx + 0.06, 0.14, cz, 0x7a4a22, 0.05, x);
+  put(parts, cyl(0.14, 0.14, 0.04, 7), cx + 0.06, 0.27, cz, 0x4a9a2a, 0.04);
+  put(metal, cyl(0.015, 0.015, 0.24, 5).rotateZ(-0.28), cx + 0.1, 0.35, cz, 0xc8d0dc, 0.02);
+  put(parts, cyl(0.09, 0.12, 0.2, 7), cx - 0.16, 0.1, cz + 0.06, 0xb8682e, 0.04);
+  lamp(cx, 0.55, cz, 0xffd088, false);
+});
+// Carroza de carnaval (Artigas: carro violeta y oro con corona de amatistas y plumas festivas).
+def('ƕ', ({ parts, wind, glow, lamp, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.92, 0.22, 0.78), cx, 0.2, cz, 0x58208a, 0.05);
+  put(parts, box(0.94, 0.06, 0.8), cx, 0.33, cz, 0xf2c02a, 0.03);
+  for (const sx of [-0.3, 0.3]) for (const sz of [-0.28, 0.28]) put(parts, cyl(0.1, 0.1, 0.07, 8).rotateZ(Math.PI / 2), cx + sx, 0.1, cz + sz, 0x22242c, 0.02);
+  put(parts, oct(0.24), cx, 0.62, cz, 0xa664f0, 0.06);
+  put(glow, oct(0.13), cx, 0.92, cz, 0xe6c8ff, 0.04);
+  for (const [ox, col] of [[-0.28, 0xe03a5a], [0.28, 0x5ae08a], [-0.14, 0xf2d030], [0.14, 0x5ae08a]] as [number, number][]) {
+    putWind(wind, tri2([0, 0, 0], [0.1, 0.44, 0.04], [-0.08, 0.38, -0.04]), cx + ox, 0.45, cz - 0.08, col, 0.04, x);
+  }
+  lamp(cx, 1.05, cz, 0xffb8f0, false);
+});
+// Escenario del Festival del Olimar (Treinta y Tres: tarima ribereña, arco celeste, luces y guitarras).
+def('Ɩ', ({ parts, glow, lamp, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.98, 0.26, 0.88), cx, 0.13, cz, 0x7a4e28, 0.05);
+  for (const s of [-0.43, 0.43]) put(parts, cyl(0.04, 0.045, 1.18, 6), cx + s, 0.74, cz - 0.32, 0x3c2a1c, 0.04);
+  put(parts, box(0.96, 0.22, 0.08), cx, 1.28, cz - 0.32, 0x1c4d8a, 0.03);
+  put(parts, box(0.68, 0.07, 0.09), cx, 1.28, cz - 0.31, 0xf2d030, 0.02);
+  for (const gx of [-0.2, 0.2]) {
+    put(parts, cyl(0.11, 0.13, 0.1, 7).rotateX(Math.PI / 2), cx + gx, 0.42, cz + 0.08, 0xc88038, 0.04);
+    put(parts, cyl(0.02, 0.02, 0.34, 5), cx + gx, 0.62, cz + 0.08, 0x5a3414, 0.03);
+  }
+  for (let i = 0; i < 4; i++) put(glow, sph(0.045, 5, 4), cx - 0.3 + i * 0.2, 1.15, cz - 0.27, [0xffe880, 0x5ac8ff, 0xffe880, 0x5ac8ff][i], 0);
+  lamp(cx, 1.18, cz, 0xffe490, false);
+});

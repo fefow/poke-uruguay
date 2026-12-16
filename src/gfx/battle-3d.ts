@@ -435,18 +435,23 @@ function strip(g: THREE.BufferGeometry) {
   return q;
 }
 
+const _fogMistCol = new THREE.Color(0xc4d0de);
+const _stormTop = new THREE.Color(0x283650);
+const _stormBot = new THREE.Color(0x647896);
+
 /** Dibuja el escenario 3D del combate. */
-export function drawBattle3D(bg: string, pal: Pal, t: number, shake: number, tinted: boolean) {
+export function drawBattle3D(bg: string, pal: Pal, t: number, shake: number, tinted: boolean, weather = 'clear') {
   const key = `${bg}|${pal.join()}`;
   if (key !== builtFor || !scene) { build(bg, pal); builtFor = key; }
   if (!scene) return;
   const tt = t / 1000;
   time.value = tt;
-  clouds.forEach((c, i) => { c.position.x = ((c.position.x + 30 + 0.004 * (1 + i * 0.2)) % 66) - 30; });
-  for (const sp of spinners) sp.rotation.z = -tt * 1.4;
+  const windRate = weather === 'pampero' ? 0.022 : weather === 'storm' ? 0.014 : 0.004;
+  clouds.forEach((c, i) => { c.position.x = ((c.position.x + 30 + windRate * (1 + i * 0.2)) % 66) - 30; });
+  for (const sp of spinners) sp.rotation.z = -tt * (weather === 'pampero' ? 3.2 : 1.4);
   if (motes) motes.position.y = Math.sin(tt * 0.9) * 0.18;
 
-  // hora del día suave (actualiza cielo, niebla, luces, estrellas, luna y ventanas urbanas)
+  // hora del día suave y clima oriental (actualiza cielo, niebla, luces, estrellas, luna y ventanas urbanas)
   const hr = skyHour();
   const dark = bg === 'cave';
   const indoor = bg === 'indoor';
@@ -455,29 +460,33 @@ export function drawBattle3D(bg: string, pal: Pal, t: number, shake: number, tin
     smoothstep(5.2, 6.7, hr) * (1 - smoothstep(6.7, 8.6, hr)),
     smoothstep(16.8, 18.6, hr) * (1 - smoothstep(18.6, 20.5, hr)),
   );
+  const rainDim = !dark && !indoor && (weather === 'storm' ? 0.65 : weather === 'rain' ? 0.38 : 0);
+  const fogMix = !dark && !indoor && weather === 'fog' ? 0.62 : 0;
   if (skyDomeMat) {
-    _cTop.copy(baseSkyTop).lerp(_duskTop, dusk * 0.8).lerp(_nightTop, night);
-    _cBot.copy(baseSkyBot).lerp(_duskBot, dusk * 0.85).lerp(_nightBot, night);
+    _cTop.copy(baseSkyTop).lerp(_duskTop, dusk * 0.8).lerp(_stormTop, rainDim * 0.75).lerp(_fogMistCol, fogMix * 0.55).lerp(_nightTop, night);
+    _cBot.copy(baseSkyBot).lerp(_duskBot, dusk * 0.85).lerp(_stormBot, rainDim * 0.75).lerp(_fogMistCol, fogMix * 0.7).lerp(_nightBot, night);
     skyDomeMat.uniforms.uTop.value.copy(_cTop);
     skyDomeMat.uniforms.uBot.value.copy(_cBot);
   }
   if (scene.fog instanceof THREE.Fog) {
-    _cFog.copy(baseFogCol).lerp(_duskBot, dusk * 0.7).lerp(_nightBot, night);
+    _cFog.copy(baseFogCol).lerp(_duskBot, dusk * 0.7).lerp(_stormBot, rainDim * 0.7).lerp(_fogMistCol, fogMix * 0.85).lerp(_nightBot, night);
     scene.fog.color.copy(_cFog);
+    scene.fog.near = weather === 'fog' && !dark && !indoor ? 6 : 20;
+    scene.fog.far = weather === 'fog' && !dark && !indoor ? 24 : 52;
   }
-  if (stars) (stars.material as THREE.PointsMaterial).opacity = Math.max(0, (night - 0.35) / 0.65) * (0.78 + 0.22 * Math.sin(tt * 2.1));
-  if (moon) (moon.material as THREE.MeshBasicMaterial).opacity = Math.max(0, (night - 0.3) / 0.7);
+  if (stars) (stars.material as THREE.PointsMaterial).opacity = Math.max(0, (night - 0.35) / 0.65) * (1 - Math.max(rainDim, fogMix) * 0.85) * (0.78 + 0.22 * Math.sin(tt * 2.1));
+  if (moon) (moon.material as THREE.MeshBasicMaterial).opacity = Math.max(0, (night - 0.3) / 0.7) * (1 - Math.max(rainDim, fogMix) * 0.7);
   for (const nm of nightGlows) {
     if (bg === 'city' && nm === nightGlows[0]) nm.color.setHex(night > 0.35 ? 0xffe080 : 0x5c80b4);
   }
   if (moteMat && !dark && !indoor) {
-    moteMat.color.setHex(night > 0.35 ? 0xdcff72 : dusk > 0.2 ? 0xffd080 : 0xfff8d8);
-    moteMat.opacity = night > 0.35 ? 0.55 + 0.25 * Math.sin(tt * 2.6) : 0.25 + dusk * 0.2;
+    moteMat.color.setHex(weather === 'pampero' ? 0xb8ecff : night > 0.35 ? 0xdcff72 : dusk > 0.2 ? 0xffd080 : 0xfff8d8);
+    moteMat.opacity = weather === 'pampero' ? 0.52 : night > 0.35 ? 0.55 + 0.25 * Math.sin(tt * 2.6) : 0.25 + dusk * 0.2;
   }
-  sun.intensity = dark ? 0.45 : 2.45 * (1 - night * 0.78);
+  sun.intensity = dark ? 0.45 : 2.45 * (1 - night * 0.78) * (1 - rainDim * 0.45) * (1 - fogMix * 0.25);
   _cSun.copy(_sunDay).lerp(_sunDusk, dusk * 0.75).lerp(_sunNight, night);
   sun.color.copy(_cSun);
-  hemi.intensity = dark ? 0.4 : 1.18 - night * 0.72;
+  hemi.intensity = dark ? 0.4 : (1.18 - night * 0.72) * (1 - rainDim * 0.2);
   camera.position.x = shake ? Math.sin(t / 20) * shake * 0.02 : 0;
   render3DScene(scene, camera);
 }

@@ -29,6 +29,7 @@ export function newState({ name, look }) {
     safari: null,
     contest: null,
     fiesta: null, // Fiesta de la Patria Gaucha: { t0 } = playtime (s) when it started (data/fiesta.ts)
+    copaWins: 0,
     created: Date.now(),
     saveCount: 0,
   };

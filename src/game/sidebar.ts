@@ -26,6 +26,10 @@ const ICON = {
   team: '<circle cx="12" cy="12" r="9.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.500 12h6.500a3 3 0 0 0 6 0h6.500" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" />',
   dex: '<path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3zm3 3v2h8V6z"/>',
   map: '<path d="M9 3l6 2 6-2v16l-6 2-6-2-6 2V5zm0 2v12l6 2V7z"/>',
+  journal: '<path d="M5 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z"/>',
+  bike: '<circle cx="5.5" cy="16.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="16.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 16.5 9.5 10h5l4 6.5M9.5 10l2.5 6.5M14 7h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  fly: '<path d="M21 4c-4.5.3-8.5 2.4-11.5 6L4.5 8.5 3 10l4.2 3-3 3 1.8 1.5 3-3L12 19l1.5-1.5L12 12.5c3.6-3 5.7-7 6-8.5z"/>',
+  rod: '<path d="M4 20 14.5 5l5 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19.5" cy="15.5" r="2"/>',
   music: '<path d="M9 3v12.500A3.500 3.500 0 1 0 11 18.700V8h8V3z"/>',
   gear: '<path d="M10.300 2h3.400l.5 2.600 1.700.7 2.200-1.500 2.400 2.400-1.500 2.200.7 1.700 2.600.5v3.400l-2.600.5-.7 1.700 1.500 2.200-2.400 2.400-2.200-1.500-1.700.7-.5 2.600h-3.400l-.5-2.600-1.700-.7-2.200 1.500-2.400-2.400 1.500-2.200-.7-1.700L2 13.700v-3.400l2.600-.5.7-1.700-1.500-2.200 2.400-2.400 2.200 1.500 1.700-.7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>',
   menu: '<path d="M3 5h18v2.500H3zm0 5.800h18v2.500H3zm0 5.800h18v2.500H3z"/>',
@@ -50,7 +54,7 @@ function button(key, tip, onClick, label = tip) {
 }
 let moreBtn;
 
-/** handlers: { menu, bag, party, dex, map, options, fog } — each opens that screen. */
+/** handlers: { menu, bag, party, dex, journal, bike, fly, rod, isRiding, map, options, fog } — each opens that screen. */
 export function mountSidebar(stageEl, hs = {}) {
   stage = stageEl;
   handlers = hs;
@@ -59,9 +63,13 @@ export function mountSidebar(stageEl, hs = {}) {
   moneyEl = h('b');
   const guard = (fn) => () => { if (!stage.classList.contains('is-game') || input.busy) return; fn?.(); };
   btns = {
+    journal: button('journal', 'Diario de viaje (L)', guard(() => handlers.journal?.()), 'Diario'),
     dex: button('dex', 'PokeDex', guard(() => handlers.dex?.())),
     party: button('team', 'Equipo', guard(() => handlers.party?.())),
     bag: button('bag', 'Mochila', guard(() => handlers.bag?.())),
+    bike: button('bike', 'Bicicleta (B)', guard(() => handlers.bike?.()), 'Bici'),
+    fly: button('fly', 'Silbato del Hornero (H)', guard(() => handlers.fly?.()), 'Volar'),
+    rod: button('rod', 'Caña de pescar (C)', guard(() => handlers.rod?.()), 'Pescar'),
     map: button('map', 'Mapa de Uruguay (T)', guard(() => handlers.map?.()), 'Mapa'),
     music: button('music', 'Música (N)', () => dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyN' })), 'Música'),
     options: button('gear', 'Ajustes (O)', guard(() => handlers.options?.()), 'Ajustes'),
@@ -150,8 +158,16 @@ export function updateSidebar(now, inGame) {
   nextPoll = now + 250;
   const S = show ? state() : null;
   if (!S) { sig = ''; return; }
+  const riding = !!handlers.isRiding?.();
+  const hasRod = !!(S.bag.cana_pescar || S.bag.cana_buena || S.bag.cana_super);
+  btns.journal.hidden = !S.flags.has_starter;
   btns.dex.hidden = !S.flags.dex;
   btns.party.hidden = !S.party.length;
+  btns.bike.hidden = !S.bag.bici;
+  btns.bike.classList.toggle('is-on', riding);
+  btns.bike.setAttribute('aria-pressed', String(riding));
+  btns.fly.hidden = !S.bag.silbato;
+  btns.rod.hidden = !hasRod;
   btns.map.hidden = !S.bag.mapa_uruguay;
   teamBox.hidden = !S.party.length;
   drawFace(S.player.look);
@@ -160,7 +176,7 @@ export function updateSidebar(now, inGame) {
   const fog = fogReading(S.flags);
   setFogLevel(fog.pct); // the weather follows the country's fog, whether or not the player has the device yet
   const hasFog = !!S.bag.medidor_niebla;
-  const next = [place, S.rivalName, S.player.name, S.player.money, badgeCount(), team, hasFog, fog.pct].join('|');
+  const next = [place, S.rivalName, S.player.name, S.player.money, badgeCount(), team, hasFog, fog.pct, riding, hasRod, !!S.bag.bici, !!S.bag.silbato, !!S.flags.has_starter].join('|');
   if (next === sig) return;
   sig = next;
   placeEl.textContent = place;

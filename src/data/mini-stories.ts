@@ -244,6 +244,7 @@ export const MINI_STORIES: Story[] = [
       },
       { key: 'vecino_sj', at: { map: 'sanjose', near: [14, 22] }, look: 'oldman', name: 'Vecino', lines: [[0, ['La yerba de la fiesta la seca siempre la misma familia, en Rosario. Nunca falló un año.']], [3, ['Qué rueda. Hacía años que la plaza no se llenaba así.']]] },
       { key: 'vecina_sj', at: { map: 'sanjose', near: [34, 12] }, look: 'abuela', name: 'Vecina', lines: [[0, ['El mate grande lo cura un artesano de Ecilda Paullier. Pasan cien manos por esa calabaza en una sola tarde.']], [3, ['Me tocó el mate veinte. Estaba mejor que el primero.']]] },
+      { key: 'cebador_fiesta', at: { map: 'sanjose', near: [22, 15] }, look: 'gaucho', name: 'Cebador de la rueda', show: [3], lines: [[3, ['La calabaza ya dio tres vueltas enteras a la plaza y el agua sigue a punto.', 'Cuando pasés por San José, sabés que tenés mate servido.']]] },
     ],
   },
   {
@@ -272,6 +273,7 @@ export const MINI_STORIES: Story[] = [
       },
       { key: 'vecino_art2', at: { map: 'artigas', near: [14, 14] }, look: 'hincha', name: 'Vecino', lines: [[0, ['Las costureras del carnaval trabajan en Tranqueras. Ahí la tela de la frontera llega más barata.']], [3, ['Todavía me zumban los oídos. Qué batería.']]] },
       { key: 'vecina_art2', at: { map: 'artigas', near: [44, 26] }, look: 'girl', name: 'Vecina', lines: [[0, ['Las escuelas ensayan en la costa de Belén. De noche se oyen los tambores desde el río.']], [3, ['La portabandera brillaba entera. Dicen que el tocado lleva amatistas de acá.']]] },
+      { key: 'pasista_art', at: { map: 'artigas', near: [34, 24] }, look: 'artesana', name: 'Pasista de la carroza', show: [3], lines: [[3, ['Con la carroza armada y el surdo afinado, la avenida parece otra.', 'Si volvés en febrero, vas a oír la batería desde la frontera.']]] },
     ],
   },
   {
@@ -295,6 +297,7 @@ export const MINI_STORIES: Story[] = [
         lines: [[0, [line]], [2, ['Buen combate. Esta noche canto por vos.']]] as [number, string[]][],
         acts: [{ at: 1, part, trainer: { name: who.split(' ').slice(1).join(' '), cls: who.split(' ')[0], types, n: 3, lose }, say: ['¿Venís por la rueda del festival? Entonces dejo la guitarra un momento.'], fled: ['Volvé cuando quieras. El festival espera.'], then: ['Me ganaste limpio. Decile al organizador que conmigo ya cumpliste.'] }],
       })),
+      { key: 'publico_olimar', at: { map: 'quebrada', near: [28, 11] }, look: 'girl', name: 'Espectadora del Olimar', show: [3], lines: [[3, ['Desde el escenario junto al puente se oye cantar hasta la costa del Olimar.', 'Anselmo, Rufino y Zulma cerraron la noche con tres milongas seguidas.']]] },
     ],
   },
   // ---------------------------------------------------------------- legends (each one caught in its own place, during the journey)

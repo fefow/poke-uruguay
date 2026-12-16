@@ -29,6 +29,7 @@ import { EGG, eggHint } from '../data/egg.ts';
 import { isDev } from '../core/devauth.ts';
 import { SAVE_CONFIG } from '../save/config.ts';
 import { fogReading, fogBand } from '../data/toxicity.ts';
+import { journalSections } from '../data/journal.ts';
 
 // ---------------------------------------------------------------- helpers
 function hpBar(c) {
@@ -142,6 +143,7 @@ export async function openPauseMenu() {
     if (S.flags.dex) entries.push(['PokeDex', openDex]);
     if (S.party.length) entries.push(['Equipo', () => openParty({ mode: 'field' })]);
     entries.push(['Mochila', () => openBag({ mode: 'field' })]);
+    entries.push(['Diario', openJournal]);
     if (hasItem('mapa_uruguay')) entries.push(['Mapa', openMap]);
     if (hasItem('silbato')) entries.push(['Vuelo', async () => { flight = await pickFlight(); }]);
     if (hasItem('bici')) entries.push(['Bicicleta', async () => {
@@ -150,6 +152,13 @@ export async function openPauseMenu() {
       await say(toggleBike());
       return true;
     }]);
+    if (hasItem('cana_super') || hasItem('cana_buena') || hasItem('cana_pescar')) {
+      entries.push(['Pescar', async () => {
+        const { useQuickRod } = await import('./world.ts');
+        setTimeout(() => { void useQuickRod(); }, 0);
+        return true;
+      }]);
+    }
     if (isDev()) entries.push(['Desarrollo', async () => { const { openDevMenu } = await import('./devtools.ts'); flight = await openDevMenu(); }]);
     entries.push([S.player.name, openCard]);
     entries.push(['Guardar', openSave]);
@@ -176,6 +185,67 @@ async function pickFlight() {
   if (!pts.length) { await say('Todavía no conocés ninguna ciudad adonde volar.'); return null; }
   const i = await choose(pts.map((p) => p.name), { cls: 'menu-sub' });
   return i < 0 ? null : pts[i];
+}
+
+export async function openFlight() {
+  const pt = await pickFlight();
+  if (!pt) return;
+  const { flyTo } = await import('./world.ts');
+  await flyTo(pt);
+}
+
+/** Diario de viaje: seguimiento de misiones activas, encargos, favores, festivales y leyendas sin spoilers. */
+export function openJournal() {
+  const S = state();
+  const report = journalSections(S);
+  let tabIdx = 0;
+  sfx('menu');
+  return panel('panel-journal', (el, close) => {
+    const tabs = h('nav', { class: 'bag-tabs' });
+    const list = h('ul', { class: 'bag-list journal-list' });
+    const desc = h('p', { class: 'bag-desc' });
+    const summary = h('div', { class: 'journal-summary', text: report.summary });
+    el.append(
+      h('header', { class: 'panel-title', text: 'Diario de viaje' }),
+      summary,
+      tabs,
+      list,
+      desc,
+      h('footer', { class: 'panel-foot', text: isTouch() ? 'Tocá una pestaña para cambiar de sección' : `←→ sección · ↑↓ detalle · ${keyName('b')} volver` }),
+    );
+    let nav;
+    const render = (start = 0) => {
+      const cur = report.tabs[tabIdx];
+      tabs.replaceChildren(...report.tabs.map((t, i) => {
+        const tab = h('span', { class: i === tabIdx ? 'is-active' : '', text: t.label });
+        tab.addEventListener('click', () => { if (i === tabIdx) return; tabIdx = i; sfx('select'); render(); });
+        return tab;
+      }));
+      const rows = cur.rows.map((r) => h('li', { class: `journal-row is-${r.tone ?? 'active'}` },
+        h('span', { class: 'item-name', text: r.title }),
+        h('b', { class: `journal-tag is-${r.tone ?? 'active'}`, text: r.tag }),
+      ));
+      if (!rows.length) desc.textContent = cur.empty;
+      list.replaceChildren(...rows);
+      nav = listNav(rows, {
+        start,
+        onMove: (i) => (desc.textContent = cur.rows[i]?.detail ?? cur.empty),
+        onPick: (i) => { desc.textContent = cur.rows[i]?.detail ?? cur.empty; sfx('select'); },
+        onCancel: () => close(null),
+        extra: (a) => {
+          if (a === 'left' || a === 'right') {
+            tabIdx = (tabIdx + (a === 'left' ? -1 : 1) + report.tabs.length) % report.tabs.length;
+            sfx('select');
+            render();
+            return true;
+          }
+          return false;
+        },
+      });
+    };
+    render();
+    return (a) => nav(a);
+  });
 }
 
 // ---------------------------------------------------------------- PARTY
@@ -925,6 +995,7 @@ export function openCard() {
   return panel('panel-card', (el, close) => {
     // In route order; the last number picks the medal drawing (each medal keeps its type's art).
     const badges = [['badge1', 'Trinidad', '#b8864a', 9], ['badge2', 'Mercedes', '#c8c0b0', 10], ['badge3', 'Fray Bentos', '#c8506a', 8], ['badge4', 'Salto', '#8a5ad0', 7], ['badge5', 'Rivera', '#c8402a', 6], ['badge6', 'Tacuarembó', '#4aa03c', 5], ['badge7', 'Treinta y Tres', '#a48e48', 3], ['badge8', 'Maldonado', '#e8c21c', 2], ['badge9', 'Florida', '#8ac8f0', 11], ['badge10', 'Durazno', '#e8702a', 4], ['badge11', 'Canelones', '#9ac83a', 12], ['badge12', 'Montevideo', '#3f86e0', 1]];
+    const rmcDone = Object.keys(S.flags).filter((k) => k.startsWith('rmc_') && S.flags[k]).length;
     el.append(
       h('header', { class: 'panel-title' }, h('span', { class: 'card-tab', text: 'Ficha de Entrenador' }), h('span', { text: `N.º ID ${S.player.id}` })),
       h('div', { class: 'card-body' },
@@ -936,6 +1007,7 @@ export function openCard() {
           h('dt', { text: 'Hora' }), h('dd', { text: `${timeText()} · día ${dayNumber() + 1} de viaje` }),
           h('dt', { text: 'Tiempo' }), h('dd', { text: formatTime(S.stats.playtime) }),
           h('dt', { text: 'Victorias' }), h('dd', { text: String(S.stats.battlesWon) }),
+          ...(S.flags.champion ? [h('dt', { text: 'Copa Centenario' }), h('dd', { text: `${S.copaWins ?? 0} · Líderes ${rmcDone}/12` })] : []),
           h('dt', { text: 'Inicio' }), h('dd', { text: new Date(S.created).toLocaleDateString('es-UY') }),
         ),
         h('div', { class: 'card-portrait', 'aria-hidden': 'true' }, cardFace(S.player.look)),
@@ -1071,10 +1143,15 @@ const CONTROLS = [
   ['X / K / Shift / Retroceso', 'Cancelar, volver'],
   ['Espacio (mantener)', 'Doble velocidad: caminar y combates'],
   ['Enter / Esc / M / Tab', 'Abrir el menú (en el menú, Enter acepta)'],
+  ['L', 'Abrir el Diario de viaje'],
+  ['B', 'Subir o bajar de la bicicleta (cuando la tengas)'],
+  ['H', 'Usar el Silbato del Hornero para volar (cuando lo tengas)'],
+  ['C', 'Lanzar la caña de pescar frente al agua'],
+  ['T', 'Abrir el Mapa de Uruguay (cuando lo tengas)'],
+  ['V', 'Alternar entre vista 3D y 2D'],
   ['N', 'Silenciar o activar la música'],
   ['O', 'Abrir ajustes'],
   ['P', 'Mostrar u ocultar el equipo'],
-  ['T', 'Abrir el Mapa de Uruguay (cuando lo tengas)'],
   ['F2', 'Panel de errores y notas'],
   ['Gamepad', 'Cruz = mover · botón inferior = aceptar · botón derecho = volver'],
 ];

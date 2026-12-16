@@ -7,8 +7,9 @@ import { settings, saveSettings, state } from './state.ts';
 import { creatureIcon } from '../gfx/creatures.ts';
 import { displayName, maxHp } from './creature.ts';
 
-let el, speed, party, btnMusic, btnParty, btnMenu, btnMap, savedEl;
+let el, speed, party, btnMusic, btnParty, btnMenu, btnMap, btnJournal, btnBike, btnFly, btnRod, savedEl;
 let isGame = () => false;
+let ridingCheck = () => false;
 let lastMusic = 0.5;
 let sig = '';
 let nextPoll = 0;
@@ -32,30 +33,54 @@ function syncButtons() {
   btnParty.setAttribute('aria-pressed', String(!!settings.hudParty));
 }
 
-export function mountHud({ screen, game, openSettings, openMap }) {
+export function mountHud({ screen, game, openSettings, openMap, openJournal, toggleBike, openFlight, useRod, isRiding }: {
+  screen: Element;
+  game: () => boolean;
+  openSettings: () => void;
+  openMap: () => void;
+  openJournal?: () => void;
+  toggleBike?: () => void;
+  openFlight?: () => void;
+  useRod?: () => void;
+  isRiding?: () => boolean;
+}) {
   isGame = game;
+  ridingCheck = isRiding ?? (() => false);
   speed = h('div', { class: 'hud-speed', 'aria-hidden': 'true' }, h('b', { text: '▶▶' }), h('span', { text: 'x2' }));
   party = h('ol', { class: 'hud-party', 'aria-label': 'Equipo' });
   btnMusic = h('button', { type: 'button', class: 'hud-btn', 'aria-label': 'Música' });
   btnParty = h('button', { type: 'button', class: 'hud-btn', 'aria-label': 'Equipo' }, '▤');
   btnMenu = h('button', { type: 'button', class: 'hud-btn', 'data-tip': 'Menú y mochila (Enter)', 'aria-label': 'Menú' }, '☰');
+  btnJournal = h('button', { type: 'button', class: 'hud-btn', 'data-tip': 'Diario de viaje (L)', 'aria-label': 'Diario de viaje', hidden: true }, '☷');
+  btnBike = h('button', { type: 'button', class: 'hud-btn', 'data-tip': 'Bicicleta (B)', 'aria-label': 'Bicicleta', hidden: true }, '🚲');
+  btnFly = h('button', { type: 'button', class: 'hud-btn', 'data-tip': 'Silbato del Hornero (H)', 'aria-label': 'Volar', hidden: true }, '🕊');
+  btnRod = h('button', { type: 'button', class: 'hud-btn', 'data-tip': 'Caña de pescar (C)', 'aria-label': 'Pescar', hidden: true }, '🎣');
   btnMap = h('button', { type: 'button', class: 'hud-btn', 'data-tip': 'Mapa de Uruguay (T)', 'aria-label': 'Mapa', hidden: true }, '⌖');
   const btnSet = h('button', { type: 'button', class: 'hud-btn', 'data-tip': 'Ajustes (O)', 'aria-label': 'Ajustes' }, '⚙');
   savedEl = h('div', { class: 'hud-saved', 'aria-hidden': 'true', text: '' });
-  el = h('div', { class: 'hud' }, h('div', { class: 'hud-tools' }, btnMenu, btnMap, btnMusic, btnSet, btnParty), speed, party, savedEl);
+  el = h('div', { class: 'hud' }, h('div', { class: 'hud-tools' }, btnMenu, btnJournal, btnBike, btnFly, btnRod, btnMap, btnMusic, btnSet, btnParty), speed, party, savedEl);
   screen.append(el);
 
+  const inWorld = () => isGame() && !input.busy && !document.querySelector('.bhud');
   const toggleMusic = () => setMusic(settings.music === 0);
   const toggleParty = () => { settings.hudParty = !settings.hudParty; saveSettings(); sig = ''; syncButtons(); };
   const settingsNow = () => { if (isGame() && !input.busy) openSettings(); };
+  const journalNow = () => { if (inWorld() && state()?.flags.has_starter) openJournal?.(); };
+  const bikeNow = () => { if (inWorld() && state()?.bag.bici) toggleBike?.(); };
+  const flyNow = () => { if (inWorld() && state()?.bag.silbato) openFlight?.(); };
+  const rodNow = () => { const S = state(); if (inWorld() && (S?.bag.cana_pescar || S?.bag.cana_buena || S?.bag.cana_super)) useRod?.(); };
   btnMusic.addEventListener('click', toggleMusic);
   btnParty.addEventListener('click', toggleParty);
   btnSet.addEventListener('click', settingsNow);
   const mapNow = () => { if (isGame() && !input.busy && state()?.bag.mapa_uruguay) openMap(); };
+  btnJournal.addEventListener('click', journalNow);
+  btnBike.addEventListener('click', bikeNow);
+  btnFly.addEventListener('click', flyNow);
+  btnRod.addEventListener('click', rodNow);
   btnMap.addEventListener('click', mapNow);
   btnMenu.addEventListener('click', () => { if (isGame() && !input.busy) input.press('start'); });
   // Don't steal focus from the game keys.
-  for (const b of [btnMenu, btnMap, btnMusic, btnParty, btnSet]) b.addEventListener('pointerdown', (e) => e.preventDefault());
+  for (const b of [btnMenu, btnJournal, btnBike, btnFly, btnRod, btnMap, btnMusic, btnParty, btnSet]) b.addEventListener('pointerdown', (e) => e.preventDefault());
 
   addEventListener('keydown', (e) => {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -64,6 +89,10 @@ export function mountHud({ screen, game, openSettings, openMap }) {
     else if (e.code === 'KeyP') toggleParty();
     else if (e.code === 'KeyO') settingsNow();
     else if (e.code === 'KeyT') mapNow();
+    else if (e.code === 'KeyL') journalNow();
+    else if (e.code === 'KeyB') bikeNow();
+    else if (e.code === 'KeyH') flyNow();
+    else if (e.code === 'KeyC') rodNow();
   });
   syncButtons();
 }
@@ -74,8 +103,15 @@ export function updateHud(now) {
   const game = isGame();
   const inBattle = !!document.querySelector('.bhud');
   const visible = game && !inBattle;
+  const SNow = state();
+  const hasRod = !!(SNow?.bag.cana_pescar || SNow?.bag.cana_buena || SNow?.bag.cana_super);
   el.hidden = !game;
-  btnMap.hidden = !(game && state()?.bag.mapa_uruguay);
+  btnJournal.hidden = !(visible && SNow?.flags.has_starter);
+  btnBike.hidden = !(visible && SNow?.bag.bici);
+  btnBike.classList.toggle('is-on', ridingCheck());
+  btnFly.hidden = !(visible && SNow?.bag.silbato);
+  btnRod.hidden = !(visible && hasRod);
+  btnMap.hidden = !(game && SNow?.bag.mapa_uruguay);
   el.classList.toggle('in-battle', inBattle);
   el.classList.toggle('is-busy', input.busy && !inBattle);
   speed.classList.toggle('is-on', visible && input.held('run'));

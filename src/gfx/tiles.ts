@@ -4306,6 +4306,9 @@ const SET_TILES = new Set(['c', '=', '_']);
     'Ƌ': { name: 'avioneta', solid: true, over: true },
     'ƌ': { name: 'barrica de bodega', solid: true, over: true },
     'ƍ': { name: 'escenario folklórico', solid: true, over: true },
+    'Ɣ': { name: 'rueda de mate', solid: true, over: true, anim: true },
+    'ƕ': { name: 'carroza de carnaval', solid: true, over: true },
+    'Ɩ': { name: 'escenario del Festival del Olimar', solid: true, over: true },
   });
   Object.assign(DRAW, {
     // Geoda de amatista (Artigas): basalto oscuro con cristales violeta brillantes
@@ -4410,6 +4413,40 @@ const SET_TILES = new Set(['c', '=', '_']);
       px(g, 2, 2, '#2a6ab0', 12, 2);
       for (const [x, c] of [[4, '#f2d030'], [7, '#ff6a4a'], [10, '#5ae08a'], [12, '#f2d030']] as [number, string][]) px(g, x, 4, c, 1, 1);
       blob(g, 8, 8.5, 2.2, 2.4, '#c88038'); px(g, 7, 5, '#6a4018', 2, 3);
+    },
+    // Rueda de mate (San José: bancos en ronda, calabaza grande, bombilla y caldera humeante)
+    'Ɣ': (g, _r, f) => {
+      blob(g, 8, 12.5, 6.2, 3, 'rgba(0,0,0,0.22)');
+      // tres troncos / bancos en ronda
+      px(g, 1, 9, OUTLINE, 4, 4); px(g, 2, 10, '#9a6432', 2, 2);
+      px(g, 11, 9, OUTLINE, 4, 4); px(g, 12, 10, '#9a6432', 2, 2);
+      px(g, 5, 12, OUTLINE, 6, 3); px(g, 6, 13, '#b47a44', 4, 1);
+      // caldera de cobre a la izquierda y mate grande al centro
+      px(g, 2, 4, OUTLINE, 5, 5); px(g, 3, 5, '#b8682e', 3, 3); px(g, 1, 5, '#8a481c', 1, 2);
+      blob(g, 10, 7.5, 3.3, 3.3, OUTLINE); blob(g, 10, 7.8, 2.5, 2.5, '#7a4a22');
+      px(g, 8, 5, '#4a9a2a', 4, 2); px(g, 9, 5, '#7ac446', 2, 1);
+      px(g, 11, 2, '#c8d0dc', 1, 4);
+      const s = (f ?? 0) % 2;
+      px(g, 3 + s, 2, 'rgba(245,250,255,0.75)', 2, 1);
+      px(g, 9 - s, 2, 'rgba(245,250,255,0.65)', 2, 1);
+    },
+    // Carroza de carnaval (Artigas: carro dorado y violeta con penacho de amatistas y plumas)
+    'ƕ': (g) => {
+      blob(g, 8, 14, 6.5, 2, 'rgba(0,0,0,0.28)');
+      px(g, 1, 10, OUTLINE, 14, 4); px(g, 2, 11, '#58208a', 12, 2); px(g, 2, 10, '#f2c02a', 12, 1);
+      px(g, 3, 13, '#22242c', 2, 2); px(g, 11, 13, '#22242c', 2, 2);
+      px(g, 3, 6, OUTLINE, 10, 5); px(g, 4, 7, '#7a34b8', 8, 3);
+      px(g, 5, 4, '#a664f0', 6, 4); px(g, 6, 2, '#e6c8ff', 4, 3);
+      for (const [x, y, c] of [[2, 5, '#e03a5a'], [13, 5, '#e03a5a'], [4, 2, '#5ae08a'], [11, 2, '#f2d030']] as [number, number, string][]) px(g, x, y, c, 2, 2);
+    },
+    // Escenario del Festival del Olimar (Treinta y Tres: arco celeste, tarima ribereña, focos y guitarras)
+    'Ɩ': (g) => {
+      px(g, 1, 11, OUTLINE, 14, 4); px(g, 2, 12, '#7a4e28', 12, 2); px(g, 2, 11, '#b8824c', 12, 1);
+      px(g, 1, 3, '#3c2a1c', 2, 9); px(g, 13, 3, '#3c2a1c', 2, 9);
+      px(g, 2, 1, '#1c4d8a', 12, 3); px(g, 4, 2, '#f2d030', 8, 1);
+      for (const x of [3, 6, 9, 12]) px(g, x, 4, '#ffe880', 1, 1);
+      blob(g, 5.5, 9, 1.8, 2.2, '#c88038'); px(g, 5, 6, '#5a3414', 1, 2);
+      blob(g, 10.5, 9, 1.8, 2.2, '#b06828'); px(g, 10, 6, '#5a3414', 1, 2);
     },
   });
 }

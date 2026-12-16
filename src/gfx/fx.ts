@@ -106,27 +106,39 @@ export function lightning(g, t) {
 }
 
 const DROPS = Array.from({ length: 130 }, (_, i) => ({ x: (i * 53) % W, y: (i * 89) % H, s: 0.8 + ((i * 7) % 5) / 8, l: 5 + (i % 4) }));
-/** Rain: slanted streaks falling at different speeds, a cool tint and a few splashes. */
-export function rain(g, t) {
+/** Rain & pampero gusts: slanted streaks falling at different speeds, a cool tint and splashes. */
+export function rain(g, t, storm = false) {
   g.save();
-  g.fillStyle = 'rgba(40,60,110,0.2)';
+  g.fillStyle = storm ? 'rgba(20,34,76,0.28)' : 'rgba(40,60,110,0.2)';
   g.fillRect(0, 0, W, H);
-  g.strokeStyle = 'rgba(210,228,255,0.75)';
+  g.strokeStyle = storm ? 'rgba(220,235,255,0.85)' : 'rgba(210,228,255,0.75)';
   g.lineWidth = 1;
   g.beginPath();
+  const slant = storm ? 2 : 1;
   for (const d of DROPS) {
-    const y = (d.y + t * 0.32 * d.s) % (H + 8) - 4;
-    const x = (((d.x - t * 0.08 * d.s) % W) + W) % W;
+    const y = (d.y + t * (storm ? 0.42 : 0.32) * d.s) % (H + 8) - 4;
+    const x = (((d.x - t * (storm ? 0.14 : 0.08) * d.s) % W) + W) % W;
     g.moveTo(Math.round(x), Math.round(y));
-    g.lineTo(Math.round(x) - 1, Math.round(y) + d.l);
+    g.lineTo(Math.round(x) - slant, Math.round(y) + d.l);
   }
   g.stroke();
   g.fillStyle = 'rgba(220,235,255,0.5)';
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < (storm ? 10 : 6); i++) {
     const ph = (t / 260 + i * 1.3) % 3;
     if (ph > 1) continue;
     const x = (i * 131 + Math.floor(t / 780) * 37) % W, y = (i * 71 + Math.floor(t / 780) * 53) % H;
     g.fillRect(x - Math.round(ph * 2), y, 1, 1); g.fillRect(x + Math.round(ph * 2), y, 1, 1);
+  }
+  if (storm) {
+    g.strokeStyle = 'rgba(200,220,255,0.28)';
+    for (let i = 0; i < 4; i++) {
+      const gx = ((W + 60) - ((t * 0.24 + i * 97) % (W + 120)));
+      const gy = 26 + ((i * 53) % (H - 48));
+      g.beginPath();
+      g.moveTo(Math.round(gx), gy);
+      g.lineTo(Math.round(gx) + 22, gy + 3);
+      g.stroke();
+    }
   }
   g.restore();
 }
