@@ -6,9 +6,12 @@ export type FxStyle = 'quake' | 'wave' | 'wind' | 'flame' | 'bolt' | 'leaves' | 
 export function pickStyle(type: string, kind: string, name = ''): FxStyle {
   if (kind === 'status' || kind === 'est') return null;
   const n = name.toLowerCase();
+  if (/burbuja/.test(n)) return 'bubbles';
+  if (/pistola agua/.test(n)) return null;
+  if (/bofet[oó]n/.test(n)) return 'impact';
   if (/terremoto|temblor|sismo|aplast|pisot|avalancha|derrumbe|excav|maremoto/.test(n)) return 'quake';
   if (/tornado|vendaval|torbellino|remolino|r[aá]faga|viento|pampero|ciclon|ciclón/.test(n)) return 'wind';
-  if (/\bola\b|tsunami|marea|oleaje|cascada|diluvio|surf|hidro|chorro|pistola agua|burbuja/.test(n)) return 'wave';
+  if (/\bola\b|tsunami|marea|oleaje|cascada|diluvio|surf|hidro|chorro/.test(n)) return 'wave';
   if (/trueno|rayo|descarga|chispa|impactrueno|el[eé]ctric/.test(n)) return 'bolt';
   if (/hoja|fac[oó]n|garra|pico|ara[nñ]|corte|aguij|colmillo|mordisc|triturar|ataque ala/.test(n)) {
     if (type === 'planta') return 'leaves';

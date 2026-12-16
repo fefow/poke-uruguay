@@ -260,11 +260,11 @@ export const NIGHT_TALK: Record<string, string[]> = {
      "Si los desalojás, hay recompensa."],
   "La aduana funciona otra vez. Gracias.":
     ["La aduana atiende otra vez, hasta de noche. Gracias."],
-  "La niebla de la Torre nos tiene sin sol desde hace días.":
-    ["La niebla de la Torre tapa hasta la luna. Hace días que no vemos el cielo.",
+  "La niebla de la Torre nos tiene sin sol desde hace días. Del puente del Cuareim no se ve Quaraí.":
+    ["La niebla de la Torre tapa hasta la luna sobre el Cuareim. Hace días que no vemos el cielo.",
      "La policía no puede entrar. Alguien tiene que subir."],
-  "El sol volvió a Rivera. Gracias.":
-    ["Esta noche se ven las estrellas en Rivera otra vez. Gracias."],
+  "Volvió el sol a Artigas. Desde el puente se ve Quaraí de nuevo.":
+    ["Esta noche se ven las estrellas sobre Artigas y el Cuareim otra vez. Gracias."],
   "Rivera y Santana do Livramento son una sola ciudad con dos banderas.":
     ["De noche Rivera y Santana do Livramento se ven como una sola ciudad con dos banderas.",
      "En el centro se habla español, portugués y el mezclado de los dos, hasta tarde."],

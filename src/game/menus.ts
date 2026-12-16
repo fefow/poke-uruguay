@@ -1,6 +1,6 @@
 // Panels: pause menu, party, summary, bag, PokeDex, trainer card, options,
 // save, shop and PC storage.
-import { natureOf, natureText } from '../data/natures.ts';
+import { NATURES, natureOf, natureText } from '../data/natures.ts';
 import { traitOf } from '../data/traits.ts';
 import { h, clamp, formatTime, pad, wait } from '../core/util.ts';
 import { input, keyName } from '../core/input.ts';
@@ -38,6 +38,8 @@ function hpBar(c) {
     h('div', { class: 'hpbar-track' }, h('div', { class: 'hpbar-fill no-anim', style: { '--hp': r }, 'data-level': r > 0.5 ? 'good' : r > 0.2 ? 'mid' : 'low' })));
 }
 const typeChip = (t) => h('span', { class: 'type-chip', style: { '--type': TYPES[t].color }, text: TYPES[t].name });
+
+const panelFoot = (desktop: string, touch = 'Tocá Volver para salir') => h('footer', { class: 'panel-foot', text: isTouch() ? touch : desktop });
 
 /** Simple vertical list navigation inside a panel. */
 function listNav(items, { onPick, onCancel, onMove, start = 0, cols = 1, extra, skip }: { onPick?: any; onCancel?: any; onMove?: any; start?: number; cols?: number; extra?: any; skip?: (i: number) => boolean }) {
@@ -181,9 +183,11 @@ async function pickFlight() {
   const { flyPoints, worldState } = await import('./world.ts');
   if (!state().flags[badgeOf('florida')]) { await say('El hornero no te obedece todavía. Hace falta la Medalla Florida.'); return null; }
   if (worldState.map?.indoor) { await say('Acá adentro no se puede usar.'); return null; }
+  if (worldState.map?.safari || state().contest) { await say('No podés usar el silbato durante una visita o concurso.'); return null; }
   const pts = flyPoints();
   if (!pts.length) { await say('Todavía no conocés ninguna ciudad adonde volar.'); return null; }
-  const i = await choose(pts.map((p) => p.name), { cls: 'menu-sub' });
+  const curId = worldState.map?.id;
+  const i = await choose(pts.map((p) => (p.id === curId ? `${p.name} (acá)` : p.name)), { cls: 'menu-sub', title: 'Silbato del Hornero · Elegí destino' });
   return i < 0 ? null : pts[i];
 }
 
@@ -268,13 +272,18 @@ export function openParty({ mode = 'field', active = -1, title, onUse, compat = 
       list.replaceChildren(...S.party.map((c, i) => {
         const shown = anim && anim.i === i ? { ...c, hp: anim.from } : c;
         const cp = compat ? compat(c) : null;
+        const lo = expForLevel(c.level), hi = expForLevel(c.level + 1);
+        const expPct = c.level >= 100 ? 1 : clamp((c.exp - lo) / (hi - lo), 0, 1);
         const li = h('li', { class: `party-row ${shown.hp <= 0 ? 'is-fainted' : ''} ${i === active ? 'is-current' : ''} ${swapFrom === i ? 'is-swapping' : ''} ${cp ? (cp.ok ? 'is-compat' : 'is-incompat') : ''}` },
           h('img', { src: creatureIcon(c.species), alt: '', class: 'party-icon', width: 80, height: 80 }),
           h('div', { class: 'party-main' },
             h('div', { class: 'party-name' }, h('span', { text: displayName(c) }), c.status ? h('span', { class: 'status-chip', 'data-status': c.status, text: STATUS_SHORT[c.status] }) : null),
-            h('div', { class: 'party-lv', text: `Nv${c.level}` }),
+            h('div', { class: 'party-sub' },
+              h('span', { class: 'party-lv', text: `Nv${c.level}` }),
+              c.held ? h('span', { class: 'party-held', title: ITEMS[c.held]?.name }, h('img', { src: itemIcon(c.held), alt: '' }), h('span', { text: ITEMS[c.held]?.name ?? c.held })) : null),
             hpBar(shown),
             h('div', { class: 'party-hp', text: `${shown.hp}/${maxHp(c)}` }),
+            h('div', { class: 'expbar party-expbar' }, h('div', { class: 'expbar-fill no-anim', style: { '--exp': expPct } })),
             cp ? h('div', { class: `party-compat ${cp.ok ? 'is-ok' : 'is-no'}`, text: cp.label }) : null,
           ));
         rows.push(li);
@@ -305,7 +314,7 @@ export function openParty({ mode = 'field', active = -1, title, onUse, compat = 
       num.textContent = `${c.hp}/${maxHp(c)}`;
       await wait(250);
     };
-    const foot = h('footer', { class: 'panel-foot', text: mode === 'forced' ? '' : `${keyName('b')}: volver` });
+    const foot = panelFoot(mode === 'forced' ? '' : `${keyName('b')}: volver`, mode === 'forced' ? 'Tocá una criatura sana' : 'Tocá una criatura · Volver para salir');
     el.append(head, list, foot);
     let nav;
     const makeNav = (start) => {
@@ -342,7 +351,9 @@ export function openParty({ mode = 'field', active = -1, title, onUse, compat = 
         return close(i);
       }
       const heldBag = Object.keys(S.bag).filter((k) => S.bag[k] > 0 && ITEMS[k]?.pocket === 'held');
+      const healBag = Object.keys(S.bag).filter((k) => S.bag[k] > 0 && itemUsable(k, c) && !ITEMS[k]?.tm && !ITEMS[k]?.stone && !ITEMS[k]?.rareCandy && !ITEMS[k]?.held && !ITEMS[k]?.ball);
       const actions = ['Datos', 'Mover'];
+      if (healBag.length) actions.push('Curar');
       if (heldBag.length) actions.push('Dar objeto');
       if (c.held) actions.push('Quitar objeto');
       actions.push('Cancelar');
@@ -350,7 +361,19 @@ export function openParty({ mode = 'field', active = -1, title, onUse, compat = 
       const chosen = actions[r];
       if (chosen === 'Datos') await openSummary(i);
       else if (chosen === 'Mover') { swapFrom = i; build(); makeNav(i); }
-      else if (chosen === 'Dar objeto') {
+      else if (chosen === 'Curar') {
+        const pickHeal = await choose(healBag.map((k) => ({ label: ITEMS[k].name, icon: itemIcon(k), hint: `×${S.bag[k]}` })), { cls: 'menu-sub', title: `Curar a ${displayName(c)}` });
+        if (pickHeal >= 0) {
+          const hk = healBag[pickHeal];
+          removeItem(hk, 1);
+          const from = c.hp;
+          const msg = applyItem(hk, c);
+          sfx('heal');
+          await animate(i, from);
+          toast(msg ?? 'Listo.', 1800);
+          build(); makeNav(i);
+        }
+      } else if (chosen === 'Dar objeto') {
         const pick = await choose(heldBag.map((k) => ({ label: ITEMS[k].name, hint: `×${S.bag[k]}` })), { cls: 'menu-sub', title: 'Equipar' });
         if (pick >= 0) {
           const hk = heldBag[pick];
@@ -384,38 +407,71 @@ export function openSummary(index, list = state().party) {
       const c = list[i];
       const sp = SPECIES[c.species];
       const tr = traitOf(c.species);
+      const natKey = natureOf(c);
+      const nat = NATURES[natKey];
       const st = calcStats(c);
-      const next = c.level >= 100 ? 0 : expForLevel(c.level + 1) - c.exp;
+      const lo = expForLevel(c.level), hi = expForLevel(c.level + 1);
+      const expPct = c.level >= 100 ? 1 : clamp((c.exp - lo) / (hi - lo), 0, 1);
+      const next = c.level >= 100 ? 0 : hi - c.exp;
+      const stepMon = (d: number) => { i = (i + d + list.length) % list.length; cur = -1; pick = -1; sfx('select'); render(); };
+      const btnPrev = list.length > 1 ? h('button', { type: 'button', class: 'sum-nav', 'aria-label': 'Anterior', text: '‹', onclick: () => stepMon(-1) }) : null;
+      const btnNext = list.length > 1 ? h('button', { type: 'button', class: 'sum-nav', 'aria-label': 'Siguiente', text: '›', onclick: () => stepMon(1) }) : null;
       el.replaceChildren(
-        h('header', { class: 'panel-title' }, h('span', { text: `#${pad(sp.id)} ${displayName(c)}` }), h('span', { text: `Nv${c.level}` })),
+        h('header', { class: 'panel-title' },
+          h('span', { class: 'sum-head-left' }, btnPrev, h('span', { text: `#${pad(sp.id)} ${displayName(c)}` }), btnNext),
+          h('span', { text: `Nv${c.level}` })),
         h('div', { class: 'summary-grid' },
           h('div', { class: 'summary-art' },
             h('img', { src: creatureIcon(c.species), alt: sp.name, width: 80, height: 80 }),
             h('div', { class: 'chips' }, sp.types.map(typeChip)),
             h('p', { class: 'small', text: `Especie: ${sp.name}` }),
-            h('p', { class: 'small', text: `Instinto: ${tr.name}`, title: tr.desc }),
-            h('p', { class: 'small', text: `Naturaleza: ${natureText(natureOf(c))}` }),
+            h('p', { class: 'small', text: `Instinto: ${tr.name}` }),
+            h('p', { class: 'small sum-trait-desc', text: tr.desc }),
+            h('p', { class: 'small', text: `Naturaleza: ${natureText(natKey)}` }),
             h('p', { class: 'small', text: `EO: ${c.ot ?? S.player.id}` }),
             h('p', { class: 'small', text: c.held ? `Objeto: ${ITEMS[c.held]?.name}` : 'Objeto: —' }),
+            h('div', { class: 'expbar sum-expbar' }, h('div', { class: 'expbar-fill no-anim', style: { '--exp': expPct } })),
             h('p', { class: 'small', text: next ? `EXP para Nv${c.level + 1}: ${next}` : 'Nivel máximo' }),
           ),
           h('div', { class: 'summary-stats' },
             h('div', { class: 'row' }, h('span', { text: 'PS' }), h('b', { text: `${c.hp}/${st.hp}` })),
-            ...STAT_KEYS.slice(1).map((k) => h('div', { class: 'row' }, h('span', { text: STAT_NAMES[k] }), h('b', { text: String(st[k]) }))),
+            ...STAT_KEYS.slice(1).map((k) => {
+              const up = nat.up === k, dn = nat.down === k;
+              const cls = up ? 'sum-stat-up' : dn ? 'sum-stat-down' : '';
+              return h('div', { class: `row ${cls}` },
+                h('span', { text: `${STAT_NAMES[k]}${up ? ' ▲' : dn ? ' ▼' : ''}` }),
+                h('b', { text: String(st[k]) }));
+            }),
           ),
         ),
         h('div', { class: 'mv-bar' + (cur >= 0 ? ' is-on' : '') },
           h('b', { text: 'Ataques' }),
-          h('span', { text: cur < 0 ? `[${keyName('a')}] Reordenar ataques` : pick < 0 ? `↑↓ elegí el ataque · [${keyName('a')}] tomarlo · [${keyName('b')}] listo` : `↑↓ elegí con cuál cambiarlo · [${keyName('a')}] intercambiar · [${keyName('b')}] cancelar` })),
+          h('span', { text: isTouch()
+            ? (pick >= 0 ? 'Tocá otro ataque para cambiarlo' : c.moves.length > 1 ? 'Tocá un ataque para reordenar' : '')
+            : (cur < 0 ? `[${keyName('a')}] Reordenar ataques` : pick < 0 ? `↑↓ elegí el ataque · [${keyName('a')}] tomarlo · [${keyName('b')}] listo` : `↑↓ elegí con cuál cambiarlo · [${keyName('a')}] intercambiar · [${keyName('b')}] cancelar`) })),
         h('ul', { class: 'summary-moves' }, c.moves.map((m) => {
           const d = MOVES[m.id];
           const k = c.moves.indexOf(m);
-          return h('li', { style: k === pick ? { outline: '0.6cqi solid #e0a020', background: '#fff3c4' } : k === cur ? { outline: '0.6cqi solid #2a7de1', background: '#cfe8ff' } : {} },
+          const li = h('li', { style: k === pick ? { outline: '0.6cqi solid #e0a020', background: '#fff3c4' } : k === cur ? { outline: '0.6cqi solid #2a7de1', background: '#cfe8ff' } : {} },
             h('div', { class: 'row' }, typeChip(d.type), h('b', { text: (k === pick ? '⇄ ' : '') + d.name }), h('span', { text: `PP ${m.pp}/${d.pp}` })),
             h('div', { class: 'small', text: `${d.cat === 'est' ? 'Estado' : d.cat === 'fis' ? 'Físico' : 'Especial'} · Pot. ${d.power || '—'} · Prec. ${d.acc}` }),
             h('div', { class: 'small mv-desc', text: d.desc }));
+          if (c.moves.length > 1) {
+            li.style.cursor = 'pointer';
+            li.addEventListener('click', () => {
+              sfx('select');
+              if (pick < 0) { cur = k; pick = k; }
+              else if (pick === k) { pick = -1; cur = -1; }
+              else { [c.moves[pick], c.moves[k]] = [c.moves[k], c.moves[pick]]; pick = -1; cur = -1; }
+              render();
+            });
+          }
+          return li;
         })),
-        h('footer', { class: 'panel-foot', text: cur >= 0 ? `↑↓ elegir ataque · ${keyName('a')} ${pick >= 0 ? 'intercambiar' : 'tomar'} · ${keyName('b')} salir` : `↑↓ cambiar · ${keyName('a')} reordenar ataques · ${keyName('b')} volver` }),
+        panelFoot(
+          cur >= 0 ? `↑↓ elegir ataque · ${keyName('a')} ${pick >= 0 ? 'intercambiar' : 'tomar'} · ${keyName('b')} salir` : `↑↓ cambiar · ${keyName('a')} reordenar ataques · ${keyName('b')} volver`,
+          '‹ › cambiar criatura · tocá ataques para reordenar · Volver',
+        ),
       );
     };
     render();
@@ -465,11 +521,30 @@ function itemUsable(key, c) {
 }
 
 /** mode 'field' | 'battle'. Battle returns {item, target} or null. */
-export function openBag({ mode = 'field', wild = false } = {}) {
+export function openBag({ mode = 'field', wild = false, active = -1, battler = null, foe = null }: { mode?: string; wild?: boolean; active?: number; battler?: any; foe?: any } = {}) {
   const S = state();
   const park = inSafariPark();
   const pockets = park ? SAFARI_POCKETS : POCKETS;
   let pocket = 0;
+  const itemDesc = (k: string) => {
+    const it = ITEMS[k];
+    if (!it) return '';
+    const extra: string[] = [];
+    if (it.tm && MOVES[it.tm]) {
+      const mv = MOVES[it.tm];
+      const cat = { fis: 'Físico', esp: 'Especial', est: 'Estado' }[mv.cat];
+      extra.push(`[${TYPES[mv.type]?.name ?? mv.type} · ${cat} · Pot ${mv.power || '—'} · Prec ${mv.fx?.never ? '—' : mv.acc} · PP ${mv.pp}]`);
+      const apt = S.party.filter((c) => !c.moves.some((m) => m.id === it.tm) && tmCompatible(c.species, it.tm)).map((c) => displayName(c));
+      extra.push(apt.length ? `Aptos: ${apt.join(', ')}` : 'Ninguno en tu equipo puede aprenderlo');
+    } else if (it.stone) {
+      const evos = S.party.map((c) => [c, stoneEvolution(c, k)] as const).filter(([, to]) => !!to).map(([c, to]) => `${displayName(c)} → ${SPECIES[to!].name}`);
+      extra.push(evos.length ? `Evoluciona a: ${evos.join(', ')}` : 'Sin evoluciones compatibles en tu equipo');
+    } else if (it.held) {
+      const holders = S.party.filter((c) => c.held === k).map((c) => displayName(c));
+      if (holders.length) extra.push(`Equipado en: ${holders.join(', ')}`);
+    }
+    return extra.length ? `${it.desc} ${extra.join(' · ')}` : it.desc;
+  };
   return panel('panel-bag', (el, close) => {
     const tabs = h('nav', { class: 'bag-tabs' });
     const list = h('ul', { class: 'bag-list' });
@@ -478,8 +553,10 @@ export function openBag({ mode = 'field', wild = false } = {}) {
     let keys = [];
     let nav;
     const render = (start = 0) => {
-      tabs.replaceChildren(...pockets.map(([, n], i) => {
-        const tab = h('span', { class: i === pocket ? 'is-active' : '', text: n });
+      tabs.replaceChildren(...pockets.map(([pk, n], i) => {
+        const cnt = park ? SAFARI_BAG.filter((k) => S.bag[k]).length : Object.keys(S.bag).filter((k) => ITEMS[k]?.pocket === pk).length;
+        const label = pk === 'quest' && cnt > 0 ? `${n} (${cnt})` : n;
+        const tab = h('span', { class: i === pocket ? 'is-active' : '', text: label });
         // tapping a tab switches pocket: on phones the pad can be hidden (a battle menu underneath) and ← → are out of reach
         tab.addEventListener('click', () => { if (i === pocket || el.classList.contains('is-suspended')) return; pocket = i; sfx('select'); render(); });
         return tab;
@@ -490,7 +567,7 @@ export function openBag({ mode = 'field', wild = false } = {}) {
       list.replaceChildren(...rows);
       nav = listNav(rows, {
         start,
-        onMove: (i) => (desc.textContent = keys[i] ? ITEMS[keys[i]].desc : ''),
+        onMove: (i) => (desc.textContent = keys[i] ? itemDesc(keys[i]) : ''),
         onCancel: () => close(null),
         onPick: (i) => suspend(el, () => use(keys[i], i)),
         extra: (a) => {
@@ -518,7 +595,10 @@ export function openBag({ mode = 'field', wild = false } = {}) {
         if (it.tm || it.stone) return say('Mejor usala fuera de combate.');
         if (it.rareCandy) return say('Mejor usala fuera de combate.');
         if (it.xstat || it.bait || it.focus) {
-          const act = S.party.findIndex((c) => c.hp > 0);
+          if (it.xstat && battler && (battler.stages?.[it.xstat] ?? 0) >= 6) return say('¡Esa estadística ya está al máximo!');
+          if (it.focus && battler?.focus) return say(`${displayName(battler.c)} ya está concentrado.`);
+          if (it.bait && (foe?.bait ?? 0) >= 3) return say(`${displayName(foe.c)} ya no acepta más galletas.`);
+          const act = active >= 0 ? active : S.party.findIndex((c) => c.hp > 0);
           return close({ item: key, target: act });
         }
         const compat = (c) => {
@@ -540,8 +620,16 @@ export function openBag({ mode = 'field', wild = false } = {}) {
         return;
       }
       if (r !== 0) return;
+      if (key === 'silbato') {
+        const dest = await pickFlight();
+        if (!dest) return;
+        close(null);
+        const { flyTo } = await import('./world.ts');
+        await flyTo(dest);
+        return;
+      }
       await useInField(key);
-      render(Math.min(i, Object.keys(S.bag).length));
+      render(Math.min(i, Math.max(0, keys.length - 1)));
     };
     render();
     return (a) => { if (!el.classList.contains('is-suspended')) nav(a); };
@@ -571,6 +659,10 @@ async function useInField(key) {
   if (key === 'mapa_uruguay') return openMap();
   if (key === EGG.item) return say(eggHint(EGG.steps - (S.stats.steps - (S.egg?.steps ?? S.stats.steps))));
   if (key === 'medidor_niebla') return openFogMeter();
+  if (key === 'farol') {
+    const ok = !!state().flags[badgeOf('punta')];
+    return say(ok ? `${it.desc} Ya está activo cuando entrás a una cueva oscura.` : it.desc);
+  }
   if (key === 'silbato') {
     const dest = await pickFlight();
     if (!dest) return;
@@ -604,7 +696,7 @@ async function useInField(key) {
         const msg = applyItem(key, c);
         sfx('heal');
         await animate(i, from);
-        await say(msg ?? 'No tuvo efecto.');
+        toast(msg ?? 'No tuvo efecto.', 1800);
         return !hasItem(key);
       },
     });
@@ -651,7 +743,7 @@ async function useInField(key) {
 
 // ---------------------------------------------------------------- DEX
 let HABITAT_CACHE: Record<string, { land: string[]; fish: string[] }> | null = null;
-function habitatsOf(speciesKey: string) {
+function habitatsOf(speciesKey: string, full = false) {
   if (!HABITAT_CACHE) {
     HABITAT_CACHE = {};
     for (const m of Object.values(MAPS) as any[]) {
@@ -672,8 +764,8 @@ function habitatsOf(speciesKey: string) {
   const h0 = HABITAT_CACHE[speciesKey];
   if (!h0) return SPECIES[speciesKey]?.legendary ? 'Avistamiento único (leyenda)' : 'Evolución o entrega especial';
   const parts: string[] = [];
-  if (h0.land.length) parts.push(h0.land.slice(0, 3).join(', ') + (h0.land.length > 3 ? ` (+${h0.land.length - 3})` : ''));
-  if (h0.fish.length) parts.push(`Pesca: ${h0.fish.slice(0, 2).join(', ')}${h0.fish.length > 2 ? ` (+${h0.fish.length - 2})` : ''}`);
+  if (h0.land.length) parts.push(full ? h0.land.join(', ') : h0.land.slice(0, 3).join(', ') + (h0.land.length > 3 ? ` (+${h0.land.length - 3})` : ''));
+  if (h0.fish.length) parts.push(`Pesca: ${full ? h0.fish.join(', ') : h0.fish.slice(0, 2).join(', ') + (h0.fish.length > 2 ? ` (+${h0.fish.length - 2})` : '')}`);
   return parts.join(' · ');
 }
 
@@ -717,13 +809,17 @@ export function openDex() {
       const tr = traitOf(k);
       const chain = isCaught ? evoChainText(k) : null;
       const learnTxt = isCaught && sp.learn?.length
-        ? `Ataques: ${sp.learn.slice(0, 6).map(([lv, mv]) => `Nv${lv} ${MOVES[mv]?.name ?? mv}`).join(' · ')}`
+        ? `Ataques: ${sp.learn.map(([lv, mv]) => `Nv${lv} ${MOVES[mv]?.name ?? mv}`).join(' · ')}`
         : null;
+      const playCry = () => cry(k, sp.base.reduce((a, b) => a + b, 0) / 250);
+      const art = h('img', { class: 'dex-art', src: creatureIcon(k), alt: sp.name, title: 'Oír grito', onclick: playCry });
+      art.style.cursor = 'pointer';
+      const cryBtn = h('button', { type: 'button', class: 'dex-cry-btn', 'aria-label': 'Oír grito', text: '🔊 Grito', onclick: playCry });
       left.replaceChildren(
-        h('img', { class: 'dex-art', src: creatureIcon(k), alt: sp.name }),
-        h('div', { class: 'dex-title', text: `#${pad(sp.id)} ${sp.name}` }),
+        art,
+        h('div', { class: 'dex-title-row' }, h('div', { class: 'dex-title', text: `#${pad(sp.id)} ${sp.name}` }), cryBtn),
         h('div', { class: 'chips' }, sp.types.map(typeChip)),
-        h('p', { class: 'small', text: `Hábitat: ${habitatsOf(k)}` }),
+        h('p', { class: 'small', text: `Hábitat: ${habitatsOf(k, true)}` }),
         h('p', { class: 'dex-desc', text: isCaught ? sp.desc : 'Atrapala para conocer su instinto, estadísticas y ataques.' }),
         isCaught ? h('p', { class: 'small', text: `Instinto (${tr.name}): ${tr.desc}` }) : null,
         isCaught ? h('div', { class: 'base-stats' }, STAT_KEYS.map((st, j) => h('div', { class: 'row' }, h('span', { text: STAT_NAMES[st] }), h('i', { style: { '--v': sp.base[j] / 160 } }), h('b', { text: String(sp.base[j]) })))) : null,
@@ -735,11 +831,13 @@ export function openDex() {
     const rebuild = (keepKey = null) => {
       const q = norm(search.value.trim());
       const st = status.value;
+      const tp = typeSel.value;
       keys = DEX_ORDER.filter((k) => {
         const sp = SPECIES[k];
         if (st === 'caught' && !caught.has(k)) return false;
         if (st === 'seen' && !(seen.has(k) && !caught.has(k))) return false;
         if (st === 'unseen' && seen.has(k)) return false;
+        if (tp !== 'all' && (!seen.has(k) || !sp.types.includes(tp))) return false;
         if (!q) return true;
         if (String(sp.id).padStart(3, '0').includes(q) || String(sp.id) === q.replace(/^#/, '')) return true;
         return seen.has(k) && (norm(sp.name).includes(q) || sp.types.some((t) => norm(TYPES[t].name).includes(q)));
@@ -756,10 +854,13 @@ export function openDex() {
       if (!rows.length) show(0);
     };
     const search = h('input', { type: 'search', class: 'dex-search', placeholder: 'Buscar por nombre, tipo o número  ( / )', autocomplete: 'off', spellcheck: 'false', oninput: () => rebuild() });
+    const typeSel = h('select', { class: 'dex-type', onchange: () => rebuild() },
+      h('option', { value: 'all', text: 'Todos los tipos' }),
+      ...Object.entries(TYPES).map(([k, v]) => h('option', { value: k, text: v.name })));
     const status = h('select', { class: 'dex-status', onchange: () => rebuild() },
       ...[['all', 'Todos'], ['caught', 'Atrapados'], ['seen', 'Vistos sin atrapar'], ['unseen', 'Sin ver']].map(([v, t]) => h('option', { value: v, text: t })));
-    const back = () => { search.blur(); status.blur(); };
-    for (const f of [search, status]) f.addEventListener('keydown', (e: KeyboardEvent) => {
+    const back = () => { search.blur(); typeSel.blur(); status.blur(); };
+    for (const f of [search, typeSel, status]) f.addEventListener('keydown', (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (e.key === 'Escape' && search.value) search.value = ''; e.preventDefault(); e.stopPropagation(); back(); rebuild(); }
     });
     const slash = (e: KeyboardEvent) => {
@@ -768,7 +869,8 @@ export function openDex() {
     };
     addEventListener('keydown', slash);
     rebuild();
-    el.append(head, h('div', { class: 'dex-filter' }, search, status), h('div', { class: 'dex-layout' }, left, list), h('footer', { class: 'panel-foot', text: `↑↓ recorrer · ${keyName('a')} oír su grito · / buscar · ${keyName('b')} volver` }));
+    el.append(head, h('div', { class: 'dex-filter' }, search, typeSel, status), h('div', { class: 'dex-layout' }, left, list),
+      panelFoot(`↑↓ recorrer · ${keyName('a')} oír su grito · / buscar · ${keyName('b')} volver`, 'Tocá una criatura · 🔊 Grito para oírla · Volver'));
     return (a) => nav?.(a);
   });
 }
@@ -912,7 +1014,7 @@ export function openMap() {
     el.append(
       h('header', { class: 'panel-title' }, h('span', { text: 'Mapa' }), h('span', { text: here ? `Estás en: ${here.label}` : '' })),
       h('div', { class: 'map-body' }, wrap, info),
-      h('footer', { class: 'panel-foot', text: `←→↑↓ mover el cuadrado por el mapa · ${keyName('b')} volver` }),
+      panelFoot(`←→↑↓ mover o clic en el mapa · ${keyName('b')} volver`, 'Tocá un punto del mapa para ver sus datos · Volver'),
     );
     // Free cursor: it moves over the whole map in small steps; a place shows its information when the cursor is on it,
     // anywhere else the department under it is described.
@@ -969,6 +1071,28 @@ export function openMap() {
       }
     };
     show();
+    const svgEl = wrap.querySelector('svg');
+    svgEl?.addEventListener('pointerdown', (e: PointerEvent) => {
+      const ctm = svgEl.getScreenCTM?.();
+      let vx: number, vy: number;
+      if (ctm) {
+        const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+        vx = pt.x; vy = pt.y;
+      } else {
+        const rc = svgEl.getBoundingClientRect();
+        vx = ((e.clientX - rc.left) / Math.max(1, rc.width)) * VIEW.w;
+        vy = ((e.clientY - rc.top) / Math.max(1, rc.height)) * VIEW.h;
+      }
+      let snapP = null, bestD = SNAP * 1.8;
+      for (const p of PLACES) {
+        const d = Math.hypot(pts[p.id][0] - vx, pts[p.id][1] - vy);
+        if (d <= bestD) { bestD = d; snapP = pts[p.id]; }
+      }
+      cx = clamp(snapP ? snapP[0] : vx, 0, VIEW.w);
+      cy = clamp(snapP ? snapP[1] : vy, 0, VIEW.h);
+      sfx('select');
+      show();
+    });
     const dirs = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
     return (a) => {
       if (a === 'a' || a === 'b' || a === 'start') { sfx('cancel'); close(); return; }
@@ -1015,7 +1139,7 @@ export function openCard() {
       h('div', { class: 'card-medals-title', text: 'Medallas' }),
       h('ul', { class: 'badges' }, badges.map(([f, n, col, art]) => h('li', { class: S.flags[f] ? 'is-earned' : '', style: { '--badge': col }, title: n }, S.flags[f] ? h('img', { class: 'badge-img', src: badgeIcon(art), alt: `Medalla ${n}` }) : h('i', { class: 'badge-slot' }), h('span', { text: n })))),
       S.flags.champion ? h('p', { class: 'champion-line', text: '★ Campeón de la Liga Oriental ★' }) : '',
-      h('footer', { class: 'panel-foot', text: `${keyName('b')} volver` }),
+      panelFoot(`${keyName('b')} volver`),
     );
     return (a) => { if (a === 'a' || a === 'b' || a === 'start') { sfx('cancel'); close(); } };
   });
@@ -1052,7 +1176,7 @@ export function openFogMeter() {
         h('section', {},
           h('h3', { text: 'Máquinas de niebla sueltas' }),
           h('p', { class: 'fog-none', text: `Apagaste ${R.machinesDone} de ${R.machinesTotal}. Cada una baja un poco la niebla de su zona.` }))),
-      h('footer', { class: 'panel-foot', text: `${keyName('b')} volver` }),
+      panelFoot(`${keyName('b')} volver`),
     );
     return (a) => { if (a === 'a' || a === 'b' || a === 'start') { sfx('cancel'); close(); } };
   });
@@ -1076,7 +1200,7 @@ export function openSound() {
     refresh();
     const hint = h('p', { class: 'bag-desc' });
     el.append(h('header', { class: 'panel-title', text: 'Sonido' }), h('ul', { class: 'options-list' }, items), hint,
-      h('footer', { class: 'panel-foot', text: `←→ cambiar · ${keyName('b')} volver` }));
+      panelFoot(`←→ cambiar · ${keyName('b')} volver`, 'Tocá una opción para ajustar · Volver'));
     const leave = () => { saveSettings(); setVolumes(settings); close(); };
     return listNav(items, {
       onMove: (i) => (hint.textContent = rows[i].hint ?? ''),
@@ -1102,6 +1226,7 @@ export function openOptions() {
   return panel('panel-options', (el, close) => {
     const rows = [
       { label: 'Velocidad del texto', hint: 'Qué tan rápido aparecen los diálogos.', get: () => ['Lenta', 'Normal', 'Rápida'][settings.textSpeed - 1], step: (d) => (settings.textSpeed = clamp(settings.textSpeed + d, 1, 3)) },
+      { label: 'Velocidad de combate', hint: 'Acelera las animaciones, barras y pausas durante los combates.', get: () => `×${settings.battleSpeed ?? 1}`, step: (d) => (settings.battleSpeed = clamp((settings.battleSpeed ?? 1) + d, 1, 3)) },
       { label: 'Sonido', hint: 'Panel para ajustar la música, los efectos, el combate y el clima.', get: () => 'Abrir', step: () => { openSound(); }, noArrows: true },
       { label: 'Animaciones de combate', hint: 'Sí: los ataques y golpes se animan en combate. No: el combate muestra los resultados al instante.', get: () => (settings.anims ? 'Sí' : 'No'), step: () => (settings.anims = !settings.anims) },
       { label: 'Zoom del mapa', hint: 'Normal: se ve más del mapa. Cerca: el mapa se ve el doble de grande (los píxeles siguen enteros).', get: () => (settings.mapZoom >= 2 ? 'Cerca' : 'Normal'), step: () => (settings.mapZoom = settings.mapZoom >= 2 ? 1 : 2) },
@@ -1116,7 +1241,7 @@ export function openOptions() {
     const hint = h('p', { class: 'bag-desc' });
     const showHint = (i) => (hint.textContent = rows[i].hint ?? '');
     el.append(h('header', { class: 'panel-title', text: 'Opciones' }), h('ul', { class: 'options-list' }, items), hint,
-      h('footer', { class: 'panel-foot', text: `←→ cambiar · ${keyName('b')} volver` }));
+      panelFoot(`←→ cambiar · ${keyName('b')} volver`, 'Tocá una opción para cambiar · Volver'));
     const nav = listNav(items, {
       onMove: showHint,
       onCancel: () => { saveSettings(); setVolumes(settings); close(); },
@@ -1148,6 +1273,7 @@ const CONTROLS = [
   ['H', 'Usar el Silbato del Hornero para volar (cuando lo tengas)'],
   ['C', 'Lanzar la caña de pescar frente al agua'],
   ['T', 'Abrir el Mapa de Uruguay (cuando lo tengas)'],
+  ['U / E / I', 'Abrir PokeDex / Equipo / Mochila'],
   ['V', 'Alternar entre vista 3D y 2D'],
   ['N', 'Silenciar o activar la música'],
   ['O', 'Abrir ajustes'],
@@ -1160,7 +1286,7 @@ export function openControls() {
   return panel('panel-controls', (el, close) => {
     el.append(h('header', { class: 'panel-title', text: 'Controles' }),
       h('dl', { class: 'controls-list' }, CONTROLS.flatMap(([k, d]) => [h('dt', { text: k }), h('dd', { text: d })])),
-      h('footer', { class: 'panel-foot', text: `${keyName('b')} volver` }));
+      panelFoot(`${keyName('b')} volver`));
     return (a) => { if (a === 'a' || a === 'b' || a === 'start') { sfx('cancel'); close(); } };
   });
 }
@@ -1220,8 +1346,24 @@ function qtyPicker(title, unit, max) {
     const val = h('b');
     const tot = h('span');
     const upd = () => { val.textContent = `×${pad(q, 2)}`; tot.textContent = `$${q * unit}`; };
+    const stepBtn = (label: string, fn: () => void, cls = '') => h('button', { type: 'button', class: `qty-btn ${cls}`, text: label, onclick: () => { fn(); sfx('select'); upd(); } });
     upd();
-    el.append(h('div', { class: 'menu-title', text: title }), h('div', { class: 'qty-row' }, val, tot), h('footer', { class: 'panel-foot', text: '↑↓ ±1 · ←→ ±10' }));
+    el.append(
+      h('div', { class: 'menu-title', text: title }),
+      h('div', { class: 'qty-row' }, val, tot),
+      h('div', { class: 'qty-btns' },
+        stepBtn('−10', () => { q = Math.max(1, q - 10); }),
+        stepBtn('−1', () => { q = q <= 1 ? max : q - 1; }),
+        stepBtn('+1', () => { q = q >= max ? 1 : q + 1; }),
+        stepBtn('+10', () => { q = Math.min(max, q + 10); }),
+        stepBtn('Máx', () => { q = max; }),
+      ),
+      h('div', { class: 'qty-actions' },
+        h('button', { type: 'button', class: 'qty-btn is-ok', text: 'OK', onclick: () => { sfx('confirm'); close(q); } }),
+        h('button', { type: 'button', class: 'qty-btn is-cancel', text: 'Volver', onclick: () => { sfx('cancel'); close(0); } }),
+      ),
+      panelFoot(`↑↓ ±1 · ←→ ±10 · ${keyName('a')} confirmar`, 'Tocá los botones para elegir cantidad'),
+    );
     return (a) => {
       if (a === 'up') q = q >= max ? 1 : q + 1;
       else if (a === 'down') q = q <= 1 ? max : q - 1;
@@ -1244,9 +1386,11 @@ async function buyFlow(stock) {
     if (i < 0) return;
     const k = stock[i];
     const it = ITEMS[k];
+    const room = 99 - (S.bag[k] ?? 0);
+    if (room <= 0) { await say('Ya llevás el máximo de ese objeto en la mochila.', { name: 'Almacenero' }); continue; }
     const maxAfford = Math.floor(S.player.money / it.price);
     if (maxAfford < 1) { await say('No te alcanza la plata.', { name: 'Almacenero' }); continue; }
-    const q = await qtyPicker(it.name, it.price, Math.min(99 - (S.bag[k] ?? 0), maxAfford, 99));
+    const q = await qtyPicker(it.name, it.price, Math.min(room, maxAfford, 99));
     if (!q) continue;
     if (!(await ask(`${it.name} ×${q} sale $${q * it.price}. ¿Te lo llevás?`, { name: 'Almacenero' }))) continue;
     if (!spend(q * it.price)) { await say('No te alcanza la plata.'); continue; }
@@ -1265,7 +1409,8 @@ async function sellFlow() {
   while (true) {
     const keys = Object.keys(S.bag).filter((k) => ITEMS[k].price > 0 && !isKeyItem(k));
     if (!keys.length) return say('No tenés nada para vender.', { name: 'Almacenero' });
-    const i = await choose(keys.map((k) => ({ label: `${ITEMS[k].name} ×${S.bag[k]}`, icon: itemIcon(k), hint: `$${ITEMS[k].price / 2}` })), { cls: 'menu-shop', title: 'Vender' });
+    const i = await choose(keys.map((k) => ({ label: `${ITEMS[k].name} ×${S.bag[k]}`, icon: itemIcon(k), hint: `$${ITEMS[k].price / 2}` })), { cls: 'menu-shop', title: 'Vender', onMove: (j) => descToast(keys[j]) });
+    clearDescToast();
     if (i < 0) return;
     const k = keys[i];
     const unit = ITEMS[k].price / 2;
@@ -1281,7 +1426,16 @@ async function sellFlow() {
 let descEl = null;
 function descToast(k) {
   clearDescToast();
-  descEl = h('div', { class: 'shop-desc', text: ITEMS[k].desc });
+  const S = state();
+  const it = ITEMS[k];
+  const extra: string[] = [];
+  if (!isKeyItem(k)) extra.push(`En mochila: ×${S.bag[k] ?? 0}`);
+  if (it?.tm && MOVES[it.tm]) {
+    const mv = MOVES[it.tm];
+    extra.push(`${TYPES[mv.type]?.name ?? mv.type} · Pot ${mv.power || '—'}`);
+  }
+  const txt = extra.length ? `${it.desc} (${extra.join(' · ')})` : it.desc;
+  descEl = h('div', { class: 'shop-desc', text: txt });
   document.querySelector('#ui')?.append(descEl);
 }
 function clearDescToast() {
@@ -1294,50 +1448,235 @@ export async function openPC() {
   const S = state();
   sfx('pc');
   await say('Encendiste la computadora. Se conectó a la Caja de Criaturas.', { keep: true });
-  const boxHint = (c) => {
-    const t = SPECIES[c.species].types.map((x) => TYPES[x].name).join('/');
-    return `Nv${c.level} · ${t}${c.held ? ` · ${ITEMS[c.held]?.name}` : ''}`;
-  };
-  while (true) {
-    const r = await choose(['Caja de Criaturas', 'Depositar del equipo', 'Apagar'], { cls: 'menu-sub' });
-    closeDialog();
-    if (r === 0) {
-      if (!S.box.length) { await say('La Caja está vacía.'); continue; }
-      const i = await choose(S.box.map((c) => ({ label: displayName(c), hint: boxHint(c) })), { cls: 'menu-shop', title: `Caja (${S.box.length})` });
-      if (i < 0) continue;
-      const chosen = S.box[i];
+  closeDialog();
+  return panel('panel-pc', (el, close) => {
+    let focusCol: 'party' | 'box' = S.box.length ? 'box' : 'party';
+    let partyIdx = 0;
+    let boxIdx = 0;
+    let swapParty = -1;
+    let filtered: { c: any; boxPos: number }[] = [];
+
+    const search = h('input', { type: 'search', class: 'dex-search pc-search', placeholder: 'Buscar en Caja…', autocomplete: 'off', spellcheck: 'false' });
+    const typeSel = h('select', { class: 'dex-type pc-type' },
+      h('option', { value: 'all', text: 'Todos los tipos' }),
+      ...Object.entries(TYPES).map(([k, v]) => h('option', { value: k, text: v.name })));
+    const sortSel = h('select', { class: 'dex-status pc-sort' },
+      h('option', { value: 'recent', text: 'Reciente' }),
+      h('option', { value: 'level', text: 'Nivel ↓' }),
+      h('option', { value: 'dex', text: '#Dex' }));
+    const swapBanner = h('div', { class: 'pc-swap-banner', hidden: true });
+    const partyTitle = h('h3', { class: 'pc-col-title' });
+    const boxTitle = h('h3', { class: 'pc-col-title' });
+    const partyList = h('ul', { class: 'pc-list' });
+    const boxList = h('ul', { class: 'pc-list' });
+    const headCount = h('span', { class: 'pc-count' });
+    const foot = panelFoot(
+      `←→ columna · ↑↓ elegir · ${keyName('a')} opciones · ${keyName('b')} apagar`,
+      'Tocá una criatura para mover, ver datos o cambiar',
+    );
+    el.append(
+      h('header', { class: 'panel-title' }, h('span', { text: 'Caja de Criaturas' }), headCount),
+      h('div', { class: 'pc-toolbar' }, search, typeSel, sortSel),
+      swapBanner,
+      h('div', { class: 'pc-cols' },
+        h('section', { class: 'pc-col' }, partyTitle, partyList),
+        h('section', { class: 'pc-col' }, boxTitle, boxList)),
+      foot,
+    );
+
+    const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const makeRow = (c: any, active: boolean, swapping: boolean, onClick: () => void) => {
+      const sp = SPECIES[c.species];
+      const li = h('li', { class: `pc-row${active ? ' is-active' : ''}${swapping ? ' is-swapping' : ''}${c.hp <= 0 ? ' is-fainted' : ''}` },
+        h('img', { src: creatureIcon(c.species), alt: sp.name, class: 'pc-icon', width: 48, height: 48 }),
+        h('div', { class: 'pc-row-main' },
+          h('div', { class: 'pc-row-top' },
+            h('span', { class: 'pc-name', text: displayName(c) }),
+            h('span', { class: 'pc-lv', text: `Nv${c.level}` })),
+          h('div', { class: 'pc-row-sub' },
+            ...sp.types.map((t) => h('span', { class: 'type-chip pc-type-chip', style: { '--type': TYPES[t].color }, text: TYPES[t].name })),
+            c.status ? h('span', { class: 'status-chip', 'data-status': c.status, text: STATUS_SHORT[c.status] }) : null,
+            c.held ? h('span', { class: 'pc-held', text: ITEMS[c.held]?.name ?? c.held }) : null)),
+        h('span', { class: 'pc-hp', text: `${c.hp}/${maxHp(c)}` }));
+      li.addEventListener('click', () => { if (!el.classList.contains('is-suspended')) onClick(); });
+      return li;
+    };
+
+    const render = () => {
+      const q = norm(search.value.trim());
+      const tp = typeSel.value;
+      const srt = sortSel.value;
+      filtered = S.box.map((c, boxPos) => ({ c, boxPos })).filter(({ c }) => {
+        const sp = SPECIES[c.species];
+        if (tp !== 'all' && !sp.types.includes(tp)) return false;
+        if (!q) return true;
+        return norm(displayName(c)).includes(q) || norm(sp.name).includes(q) || String(sp.id) === q.replace(/^#/, '');
+      });
+      if (srt === 'level') filtered.sort((a, b) => b.c.level - a.c.level || SPECIES[a.c.species].id - SPECIES[b.c.species].id);
+      else if (srt === 'dex') filtered.sort((a, b) => SPECIES[a.c.species].id - SPECIES[b.c.species].id || b.c.level - a.c.level);
+
+      partyIdx = clamp(partyIdx, 0, Math.max(0, S.party.length - 1));
+      boxIdx = clamp(boxIdx, 0, Math.max(0, filtered.length - 1));
+      if (focusCol === 'box' && !filtered.length && S.party.length) focusCol = 'party';
+
+      headCount.textContent = `${S.box.length}/500`;
+      partyTitle.textContent = `Equipo (${S.party.length}/${PARTY_MAX})`;
+      boxTitle.textContent = filtered.length === S.box.length ? `Caja (${S.box.length})` : `Caja (${filtered.length} de ${S.box.length})`;
+      swapBanner.hidden = swapParty < 0;
+      if (swapParty >= 0 && S.party[swapParty]) {
+        swapBanner.textContent = `Elegí una criatura de la Caja para cambiar por ${displayName(S.party[swapParty])} (Cancelar para anular)`;
+      }
+
+      const pRows = S.party.map((c, i) => makeRow(c, focusCol === 'party' && i === partyIdx, swapParty === i, () => {
+        focusCol = 'party';
+        partyIdx = i;
+        sfx('select');
+        render();
+        void suspend(el, () => actParty(i));
+      }));
+      partyList.replaceChildren(...pRows);
+
+      const bRows = filtered.map(({ c, boxPos }, i) => makeRow(c, focusCol === 'box' && i === boxIdx, false, () => {
+        focusCol = 'box';
+        boxIdx = i;
+        sfx('select');
+        render();
+        void suspend(el, () => actBox(boxPos));
+      }));
+      if (!bRows.length) boxList.replaceChildren(h('li', { class: 'pc-empty', text: S.box.length ? 'Ninguna criatura coincide con el filtro.' : 'La Caja está vacía.' }));
+      else boxList.replaceChildren(...bRows);
+
+      const activeEl = focusCol === 'party' ? pRows[partyIdx] : bRows[boxIdx];
+      activeEl?.scrollIntoView({ block: 'nearest' });
+    };
+
+    const actParty = async (pi: number) => {
+      const c = S.party[pi];
+      if (!c) return;
+      if (swapParty >= 0) {
+        swapParty = -1;
+        render();
+        return;
+      }
+      const actions = ['Datos', 'Depositar', 'Intercambiar con Caja'];
+      if (c.held) actions.push('Quitar objeto');
+      actions.push('Cancelar');
+      const r = await choose(actions, { cls: 'menu-sub', title: displayName(c) });
+      const act = actions[r];
+      if (act === 'Datos') {
+        await openSummary(pi, S.party);
+      } else if (act === 'Depositar') {
+        if (S.party.length <= 1) return say('¡No podés quedarte sin criaturas!');
+        if (!S.party.some((x, j) => j !== pi && x.hp > 0)) return say('Necesitás al menos una criatura sana en el equipo.');
+        if (S.box.length >= 500) return say('La Caja está llena.');
+        const [out] = S.party.splice(pi, 1);
+        S.box.push(out);
+        sfx('confirm');
+        toast(`Depositaste a ${displayName(out)}.`, 1800);
+      } else if (act === 'Intercambiar con Caja') {
+        if (!S.box.length) return say('La Caja está vacía.');
+        swapParty = pi;
+        focusCol = 'box';
+      } else if (act === 'Quitar objeto' && c.held) {
+        addItem(c.held, 1);
+        toast(`${displayName(c)} devolvió ${ITEMS[c.held].name} a la mochila.`, 1800);
+        c.held = null;
+        sfx('confirm');
+      }
+      render();
+    };
+
+    const actBox = async (boxPos: number) => {
+      const chosen = S.box[boxPos];
+      if (!chosen) return;
+      if (swapParty >= 0) {
+        const pi = swapParty;
+        const outgoing = S.party[pi];
+        const aliveLeft = S.party.some((pMon, j) => j !== pi && pMon.hp > 0) || chosen.hp > 0;
+        if (!aliveLeft) return say('Necesitás al menos una criatura sana en el equipo.');
+        S.party[pi] = chosen;
+        S.box[boxPos] = outgoing;
+        swapParty = -1;
+        sfx('confirm');
+        toast(`${displayName(chosen)} entró por ${displayName(outgoing)}.`, 1800);
+        render();
+        return;
+      }
       const full = S.party.length >= PARTY_MAX;
-      const act = await choose([full ? 'Intercambiar con equipo' : 'Retirar al equipo', 'Datos', 'Cancelar'], { cls: 'menu-sub' });
-      if (act === 1) {
-        await openSummary(i, S.box);
-      } else if (act === 0 && !full) {
-        S.box.splice(i, 1);
+      const actions = [full ? 'Intercambiar con equipo' : 'Retirar al equipo', 'Datos'];
+      if (chosen.held) actions.push('Quitar objeto');
+      actions.push('Liberar', 'Cancelar');
+      const r = await choose(actions, { cls: 'menu-sub', title: displayName(chosen) });
+      const act = actions[r];
+      if (act === 'Datos') {
+        await openSummary(boxPos, S.box);
+      } else if (act === 'Retirar al equipo') {
+        S.box.splice(boxPos, 1);
         S.party.push(chosen);
         sfx('confirm');
-        await say(`Retiraste a ${displayName(chosen)}.`);
-      } else if (act === 0 && full) {
+        toast(`Retiraste a ${displayName(chosen)}.`, 1800);
+      } else if (act === 'Intercambiar con equipo') {
         const pi = await openParty({ mode: 'select', title: `Cambiar por ${displayName(chosen)}` });
-        if (pi < 0) continue;
-        const aliveLeft = S.party.some((pMon, j) => j !== pi && pMon.hp > 0) || chosen.hp > 0;
-        if (!aliveLeft) { await say('Necesitás al menos una criatura sana en el equipo.'); continue; }
-        const outgoing = S.party[pi];
-        S.party[pi] = chosen;
-        S.box[i] = outgoing;
+        if (pi >= 0) {
+          const aliveLeft = S.party.some((pMon, j) => j !== pi && pMon.hp > 0) || chosen.hp > 0;
+          if (!aliveLeft) return say('Necesitás al menos una criatura sana en el equipo.');
+          const outgoing = S.party[pi];
+          S.party[pi] = chosen;
+          S.box[boxPos] = outgoing;
+          sfx('confirm');
+          toast(`${displayName(chosen)} entró por ${displayName(outgoing)}.`, 1800);
+        }
+      } else if (act === 'Quitar objeto' && chosen.held) {
+        addItem(chosen.held, 1);
+        toast(`${displayName(chosen)} devolvió ${ITEMS[chosen.held].name} a la mochila.`, 1800);
+        chosen.held = null;
         sfx('confirm');
-        await say(`${displayName(chosen)} entró al equipo por ${displayName(outgoing)}.`);
+      } else if (act === 'Liberar') {
+        if (await ask(`¿Soltar a ${displayName(chosen)}? No volverá.`)) {
+          if (chosen.held) addItem(chosen.held, 1);
+          S.box.splice(boxPos, 1);
+          sfx('cancel');
+          toast(`Soltaste a ${displayName(chosen)}.`, 1800);
+        }
       }
-    } else if (r === 1) {
-      if (S.party.length <= 1) { await say('¡No podés quedarte sin criaturas!'); continue; }
-      const i = await openParty({ mode: 'select', title: 'Depositar' });
-      if (i < 0) continue;
-      const alive = S.party.filter((c, j) => j !== i && c.hp > 0).length;
-      if (!alive) { await say('Necesitás al menos una criatura sana en el equipo.'); continue; }
-      const [c] = S.party.splice(i, 1);
-      S.box.push(c);
-      sfx('confirm');
-      await say(`Depositaste a ${displayName(c)} en la Caja.`);
-    } else return;
-  }
+      render();
+    };
+
+    const back = () => { search.blur(); typeSel.blur(); sortSel.blur(); };
+    search.addEventListener('input', render);
+    typeSel.addEventListener('change', render);
+    sortSel.addEventListener('change', render);
+    for (const f of [search, typeSel, sortSel]) f.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (e.key === 'Escape' && search.value) search.value = '';
+        e.preventDefault(); e.stopPropagation(); back(); render();
+      }
+    });
+
+    render();
+    return (a) => {
+      if (el.classList.contains('is-suspended')) return;
+      if (a === 'b' || a === 'start') {
+        if (swapParty >= 0) { swapParty = -1; sfx('cancel'); render(); return; }
+        sfx('cancel'); close(); return;
+      }
+      if (a === 'left' || a === 'right') {
+        if (a === 'left' && S.party.length) focusCol = 'party';
+        else if (a === 'right' && filtered.length) focusCol = 'box';
+        sfx('select'); render(); return;
+      }
+      if (a === 'up' || a === 'down') {
+        const d = a === 'up' ? -1 : 1;
+        if (focusCol === 'party' && S.party.length) partyIdx = (partyIdx + d + S.party.length) % S.party.length;
+        else if (focusCol === 'box' && filtered.length) boxIdx = (boxIdx + d + filtered.length) % filtered.length;
+        sfx('select'); render(); return;
+      }
+      if (a === 'a') {
+        if (focusCol === 'party' && S.party[partyIdx]) void suspend(el, () => actParty(partyIdx));
+        else if (focusCol === 'box' && filtered[boxIdx]) void suspend(el, () => actBox(filtered[boxIdx].boxPos));
+      }
+    };
+  });
 }
 
 export { hasItem, badgeCount, markCaught, fmt, toast };

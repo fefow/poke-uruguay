@@ -4,7 +4,8 @@
 // If WebGL is unavailable the plain 2D canvas stays visible.
 import 'pixi.js/unsafe-eval'; // no new Function(): the page CSP forbids eval
 import { Application, Sprite, Texture, Filter, GlProgram, Container } from 'pixi.js';
-import { W, H, skyHour } from './screen.ts';
+import { W, H, skyHour, smoothstep } from './screen.ts';
+import { settings } from '../game/state.ts';
 
 const VERT = `in vec2 aPosition;
 out vec2 vTextureCoord;
@@ -78,26 +79,28 @@ export function setFx(outdoor, night, lights) {
   fx.lights = lights;
 }
 
-/** 0 by day, 1 at night, in between at dusk and dawn (in-game clock, like the colour grade). */
+/** 0 by day, 1 at night, smooth across dusk and dawn (matching world-3d.ts). */
 export function nightLevel(hr = skyHour()) {
-  if (hr >= 20 || hr < 5.5) return 1;
-  if (hr >= 18) return 0.55;
-  if (hr < 7.5) return 0.3;
-  return 0;
+  return Math.min(1, Math.max(0, (1 - smoothstep(5.0, 7.6, hr)) + smoothstep(18.6, 21.0, hr)));
 }
+
+let activeScale = 4;
+let prevFxAt = 0;
 
 /** Create the WebGL canvas on top of the 2D one. Resolves false when WebGL is not available. */
 export async function mountPixi(source, host) {
   try {
+    const coarseTouch = typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
+    activeScale = coarseTouch || settings.perf ? 2 : 4;
     const canvas = document.createElement('canvas');
     canvas.id = 'gl';
     app = new Application();
-    await app.init({ canvas, width: W * 4, height: H * 4, antialias: false, background: '#000', autoDensity: false, preference: 'webgl' });
+    await app.init({ canvas, width: W * activeScale, height: H * activeScale, antialias: false, background: '#000', autoDensity: false, preference: 'webgl' });
     const sprite = new Sprite(Texture.from(source));
     tex = sprite.texture;
     tex.source.scaleMode = 'nearest';
-    sprite.width = W * 4;
-    sprite.height = H * 4;
+    sprite.width = W * activeScale;
+    sprite.height = H * activeScale;
     uniforms = { uWarm: { value: 0, type: 'f32' }, uVig: { value: 0.28, type: 'f32' }, uTexel: { value: [1 / W, 1 / H], type: 'vec2<f32>' } };
     const filter = new Filter({ glProgram: GlProgram.from({ vertex: VERT, fragment: FRAG }), resources: { grade: uniforms } });
     sprite.filters = [filter];
@@ -144,17 +147,20 @@ const lamp = (i) => {
 };
 
 function updateFx(now) {
+  const dt = prevFxAt ? Math.min(50, Math.max(1, now - prevFxAt)) / 16.667 : 1;
+  prevFxAt = now;
   const live = now - fx.at < 150 && fx.outdoor;
   // lights: lamps and fires, warm pools that flicker; stronger at night
   const lights = now - fx.at < 150 ? fx.lights : [];
   const glow = 0.25 + fx.night * 0.75;
+  const sc = activeScale;
   lights.forEach((l, i) => {
     const sp = lamp(i);
     const flick = 0.88 + 0.12 * Math.sin(now / 130 + l.x * 3.1 + l.y);
     sp.visible = true;
     sp.tint = l.color ?? 0xffc870;
-    sp.position.set(l.x * SC, l.y * SC);
-    sp.scale.set(((l.r ?? 34) * 2 * SC) / 128 * (0.96 + 0.04 * flick));
+    sp.position.set(l.x * sc, l.y * sc);
+    sp.scale.set(((l.r ?? 34) * 2 * sc) / 128 * (0.96 + 0.04 * flick));
     sp.alpha = (l.strength ?? 0.6) * glow * flick;
   });
   for (let i = lights.length; i < lightSprites.length; i++) lightSprites[i].visible = false;
@@ -163,13 +169,13 @@ function updateFx(now) {
   for (const p of parts) {
     p.sp.visible = live;
     if (!live) continue;
-    p.x += (Math.sin(now / 1900 + p.ph) * 0.12 + 0.05) * p.v;
-    p.y += Math.cos(now / 2300 + p.ph) * 0.1 * p.v - 0.03;
+    p.x += (Math.sin(now / 1900 + p.ph) * 0.12 + 0.05) * p.v * dt;
+    p.y += (Math.cos(now / 2300 + p.ph) * 0.1 * p.v - 0.03) * dt;
     if (p.x > 484) p.x = -4; if (p.x < -4) p.x = 484; if (p.y < -4) p.y = 274; if (p.y > 274) p.y = -4;
     const blink = Math.max(0, Math.sin(now / 700 + p.ph * 2));
-    p.sp.position.set(p.x * SC, p.y * SC);
-    if (night > 0.5) { p.sp.tint = 0xc8ff78; p.sp.scale.set(p.sz * 1.6); p.sp.alpha = 0.15 + 0.85 * blink * blink * night; }
-    else { p.sp.tint = 0xfff4c8; p.sp.scale.set(p.sz); p.sp.alpha = 0.18 + 0.12 * blink; }
+    p.sp.position.set(p.x * sc, p.y * sc);
+    if (night > 0.5) { p.sp.tint = 0xc8ff78; p.sp.scale.set(p.sz * (sc / 4) * 1.6); p.sp.alpha = 0.15 + 0.85 * blink * blink * night; }
+    else { p.sp.tint = 0xfff4c8; p.sp.scale.set(p.sz * (sc / 4)); p.sp.alpha = 0.18 + 0.12 * blink; }
   }
 }
 

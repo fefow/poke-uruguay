@@ -354,7 +354,7 @@ export function arrange(song: Song) {
 
 const noiseBufs = new WeakMap<AudioContext, AudioBuffer>();
 /** Starts a song on `out`; call the returned tick() every ~200 ms to keep scheduling ahead. */
-export function startSong(ac: AudioContext, out: AudioNode, song: Song) {
+export function startSong(ac: AudioContext, out: AudioNode, song: Song, startIdx = 0) {
   let noise = noiseBufs.get(ac);
   if (!noise) {
     noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
@@ -365,8 +365,8 @@ export function startSong(ac: AudioContext, out: AudioNode, song: Song) {
   const c: Ctx = { ac, out, noise };
   const { evs, length } = arrange(song);
   const e = 60 / song.bpm / 2;
-  let origin = ac.currentTime + 0.08;
-  let i = 0;
+  let i = ((startIdx % evs.length) + evs.length) % evs.length;
+  let origin = ac.currentTime + 0.08 - evs[i].at * e;
   const tick = () => {
     const horizon = ac.currentTime + 1.2;
     while (origin + evs[i].at * e < horizon) {
@@ -378,6 +378,7 @@ export function startSong(ac: AudioContext, out: AudioNode, song: Song) {
       }
     }
   };
+  tick.idx = () => i;
   tick();
   return tick;
 }

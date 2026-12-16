@@ -903,7 +903,7 @@ export const SCRIPTS = {
       await api.say(['La lámpara. La recuperaste.', 'Esta noche el faro de Cabo Polonio vuelve a funcionar.', 'Aceptá esto, es lo menos que puedo hacer.'], { name: 'Farero' });
       api.takeItem('lampara');
       api.setFlag('lamp_returned');
-      await api.say(['Y llevate también este farol de gaucho. Alumbra hasta el túnel más oscuro.', 'Las sierras entre Piriápolis y Minas son pura oscuridad: lo vas a necesitar.', 'Se usa desde el menú, en Destello. Eso sí: solo te va a obedecer si ganaste la Medalla Maldonado.'], { name: 'Farero' });
+      await api.say(['Y llevate también este farol de gaucho. Alumbra hasta el túnel más oscuro.', 'Las sierras entre Piriápolis y Minas son pura oscuridad: lo vas a necesitar.', 'Ilumina apenas entrás a una cueva oscura, siempre que ya hayas ganado la Medalla Maldonado.'], { name: 'Farero' });
       await api.give('farol', 1);
       api.setFlag('got_farol');
       return;

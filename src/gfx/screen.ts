@@ -54,10 +54,21 @@ export function skyHour(now = typeof performance !== 'undefined' ? performance.n
   return (START_HOUR + (now - BOOT) / MS_PER_HOUR) % 24;
 }
 
-/** Time-of-day tint from the in-game clock. */
+export const smoothstep = (e0: number, e1: number, x: number) => {
+  const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
+};
+
+/** Time-of-day tint from the in-game clock (smooth transitions across dawn, dusk and night). */
 export function dayTint(hr = skyHour()) {
-  if (hr >= 20 || hr < 5.5) return 'rgba(20,30,90,0.32)';
-  if (hr >= 18) return 'rgba(255,120,40,0.14)';
-  if (hr < 7.5) return 'rgba(255,170,120,0.12)';
-  return null;
+  const night = (1 - smoothstep(5.0, 7.6, hr)) + smoothstep(18.6, 21.0, hr);
+  const dawn = smoothstep(5.2, 6.6, hr) * (1 - smoothstep(6.6, 8.4, hr));
+  const dusk = smoothstep(17.0, 18.6, hr) * (1 - smoothstep(18.6, 20.5, hr));
+  const warm = Math.max(dawn, dusk);
+  if (night <= 0.02 && warm <= 0.02) return null;
+  const r = Math.round(255 * warm * 0.85 + 20 * night);
+  const g = Math.round((135 * dusk + 170 * dawn) * (1 - night * 0.7) + 30 * night);
+  const b = Math.round(45 * warm + 90 * night);
+  const a = Math.min(0.34, night * 0.32 + dusk * 0.14 + dawn * 0.12);
+  return `rgba(${r},${g},${b},${a.toFixed(3)})`;
 }

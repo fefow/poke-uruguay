@@ -339,14 +339,14 @@ function duck(len: number, depth = 0.4) {
   g.linearRampToValueAtTime(1, duckUntil + 0.45);
 }
 
-const BATTLE_SFX = /^(hit|super|weak|crit|faint|dash|charge|orb|aura|fx_|st_|cut|cast|bite|pc|stat_|encounter|poof|throw|shake)/;
+const BATTLE_SFX = /^(hit|super|weak|crit|faint|dash|charge|orb|aura|fx_|st_|cut|cast|bite|pc|stat_|encounter|poof|throw|shake|lowhp|expTick)/;
 // Big sounds queue one after another instead of landing together (end of a fight: faint, exp, level up, money...).
 // Each takes a slot of SLOT seconds; anything that would wait more than MAX_WAIT is dropped.
 const JINGLE_OK = /^(select|confirm|cancel|menu|bump)/;
 let nextSlot = 0;
 const SLOT = 0.28, MAX_WAIT = 1.4;
-// Only rapid per-frame exp ticks stay silent; move wind-ups, elemental FX, status and stat cues play on sfxBattle.
-const FIGHT_SILENT = /^expTick$/;
+// Rapid per-frame cues would be filtered here if needed; expTick and lowhp play on sfxBattle.
+const FIGHT_SILENT = /^$/;
 export function sfx(name) {
   if (!ctx || !SFX[name] || FIGHT_SILENT.test(name)) return;
   if (jingleBusy() && !JINGLE_OK.test(name)) return;
@@ -517,6 +517,8 @@ function parseSeq(str) {
   return out;
 }
 
+const songResumeIdx = new Map<string, number>();
+
 /** `resume`: the track this one interrupts (a short scene loop); currentTrack() keeps reporting it. */
 export function playMusic(name, { resume = null } = {}) {
   if (current?.name === name) return;
@@ -531,10 +533,16 @@ export function playMusic(name, { resume = null } = {}) {
   if (SONGS[name]) {
     // Long arranged song (the open-world theme): its own scheduler, same bus and fades as the short loops.
     const bus = ctx.createGain();
-    bus.gain.value = 1.5; // the soft instruments sit lower than the pulse loops; match their loudness
+    const startIdx = songResumeIdx.get(name) ?? 0;
+    if (startIdx > 0) {
+      bus.gain.setValueAtTime(0.01, ctx.currentTime);
+      bus.gain.linearRampToValueAtTime(1.5, ctx.currentTime + 0.35);
+    } else {
+      bus.gain.value = 1.5; // the soft instruments sit lower than the pulse loops; match their loudness
+    }
     bus.connect(musicGain);
-    const tick = startSong(ctx, bus, SONGS[name]);
-    current = { name, timer: setInterval(tick, 200), bus, resume: pendingResume };
+    const tick = startSong(ctx, bus, SONGS[name], startIdx);
+    current = { name, timer: setInterval(tick, 200), bus, resume: pendingResume, getIdx: tick.idx };
     pendingResume = null;
     return;
   }
@@ -583,6 +591,7 @@ export function playMusic(name, { resume = null } = {}) {
 }
 
 export function stopMusic() {
+  if (current?.getIdx) songResumeIdx.set(current.name, current.getIdx());
   if (current?.timer) clearInterval(current.timer);
   if (current?.bus) {
     // Short fade so a track change never clicks; notes already scheduled die with the bus.

@@ -10,13 +10,15 @@ import { fmt } from './ui.ts';
 import { charSprite } from '../gfx/characters.ts';
 import { uiIconUrl } from '../gfx/ui-icons.ts';
 import { fogReading, fogBand } from '../data/toxicity.ts';
+import { journalSections } from '../data/journal.ts';
 import { setFogLevel } from '../gfx/fx.ts';
 
-let teamCount, portrait, nameEl, card, mapBox, teamBox, teamBtn, lastFace = '';
+let teamCount, portrait, nameEl, card, mapBox, teamBox, teamBtn, goalBtn, goalText, qJournal, qMap, qBike, lastFace = '';
 let teamOpen = true;
 try { teamOpen = localStorage.getItem('hudTeam') !== '0'; } catch {}
 let fogChip, fogEl, fogBar;
 let stage, bar, placeEl, medalEl, moneyEl, teamEl, btns: Record<string, any> = {}, handlers: Record<string, any> = {}, sig = '', nextPoll = 0;
+const guard = (fn) => () => { if (!stage?.classList.contains('is-game') || input.busy) return; fn?.(); };
 
 const ICON = {
   pin: '<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/>',
@@ -61,7 +63,6 @@ export function mountSidebar(stageEl, hs = {}) {
   placeEl = h('span', { class: 'tb-place' });
   medalEl = h('b');
   moneyEl = h('b');
-  const guard = (fn) => () => { if (!stage.classList.contains('is-game') || input.busy) return; fn?.(); };
   btns = {
     journal: button('journal', 'Diario de viaje (L)', guard(() => handlers.journal?.()), 'Diario'),
     dex: button('dex', 'PokeDex', guard(() => handlers.dex?.())),
@@ -95,7 +96,7 @@ export function mountSidebar(stageEl, hs = {}) {
   // player card (top left)
   portrait = h('canvas', { class: 'hud-face', width: 16, height: 16 });
   nameEl = h('b', { class: 'hud-name' });
-  card = h('section', { class: 'hud-card', 'aria-label': 'Entrenador' },
+  card = h('section', { class: 'hud-card', 'aria-label': 'Entrenador', 'data-tip': 'Ver Ficha de Entrenador' },
     h('div', { class: 'hud-face-wrap' }, portrait),
     h('div', { class: 'hud-card-main' },
       nameEl,
@@ -103,9 +104,32 @@ export function mountSidebar(stageEl, hs = {}) {
         h('span', { class: 'tb-chip', 'data-tip': 'Medallas' }, pixelIcon('medallas'), medalEl),
         h('span', { class: 'tb-chip', 'data-tip': 'Dinero' }, pixelIcon('dinero'), moneyEl)),
       fogChip));
-  // minimap + place + tools (top right)
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', (e) => {
+    if (fogChip.contains(e.target as Node)) return;
+    guard(() => handlers.card?.())();
+  });
+  // minimap + place + goal + tools (top right)
+  const placeRow = h('div', { class: 'hud-place', 'data-tip': 'Abrir Mapa de Uruguay (T)' }, pixelIcon('ubicacion'), placeEl);
+  placeRow.style.cursor = 'pointer';
+  placeRow.addEventListener('click', guard(() => { if (state()?.bag.mapa_uruguay) handlers.map?.(); }));
+  goalText = h('span');
+  goalBtn = h('button', { type: 'button', class: 'hud-goal', 'data-tip': 'Abrir Diario de viaje (L)', hidden: true }, icon('journal'), goalText);
+  goalBtn.addEventListener('pointerdown', (e) => e.preventDefault());
+  goalBtn.addEventListener('click', guard(() => handlers.journal?.()));
+  const qPill = (key: string, label: string, fn: () => void) => {
+    const b = h('button', { type: 'button', class: 'gb-qpill', 'aria-label': label, hidden: true }, icon(key), h('span', { text: label }));
+    b.addEventListener('pointerdown', (e) => e.preventDefault());
+    b.addEventListener('click', guard(fn));
+    return b;
+  };
+  qJournal = qPill('journal', 'Diario', () => handlers.journal?.());
+  qMap = qPill('map', 'Mapa', () => handlers.map?.());
+  qBike = qPill('bike', 'Bici', () => handlers.bike?.());
   mapBox = h('section', { class: 'hud-map', 'aria-label': 'Minimapa' },
-    h('div', { class: 'hud-place', 'data-tip': 'Lugar actual' }, pixelIcon('ubicacion'), placeEl),
+    placeRow,
+    goalBtn,
+    h('div', { class: 'gb-quick' }, qJournal, qMap, qBike),
     moreBtn,
     h('nav', { class: 'tb-tools' }, ...Object.values(btns)));
   // hotbar (bottom centre)
@@ -176,10 +200,17 @@ export function updateSidebar(now, inGame) {
   const fog = fogReading(S.flags);
   setFogLevel(fog.pct); // the weather follows the country's fog, whether or not the player has the device yet
   const hasFog = !!S.bag.medidor_niebla;
-  const next = [place, S.rivalName, S.player.name, S.player.money, badgeCount(), team, hasFog, fog.pct, riding, hasRod, !!S.bag.bici, !!S.bag.silbato, !!S.flags.has_starter].join('|');
+  const goalTitle = S.flags.has_starter ? (journalSections(S).tabs[0]?.rows[0]?.title ?? '') : '';
+  const next = [place, S.rivalName, S.player.name, S.player.money, badgeCount(), team, hasFog, fog.pct, riding, hasRod, !!S.bag.bici, !!S.bag.silbato, !!S.flags.has_starter, !!S.bag.mapa_uruguay, goalTitle].join('|');
   if (next === sig) return;
   sig = next;
   placeEl.textContent = place;
+  goalBtn.hidden = !goalTitle;
+  goalText.textContent = goalTitle;
+  qJournal.hidden = !S.flags.has_starter;
+  qMap.hidden = !S.bag.mapa_uruguay;
+  qBike.hidden = !S.bag.bici;
+  qBike.classList.toggle('is-on', riding);
   nameEl.textContent = S.player.name ?? '';
   medalEl.textContent = String(badgeCount());
   teamCount.textContent = `${S.party.length}/6`;
@@ -188,13 +219,16 @@ export function updateSidebar(now, inGame) {
   fogEl.textContent = `Niebla ${fog.pct}%`;
   fogBar.style.setProperty('--fog', (fog.pct / 100).toFixed(2));
   fogChip.className = `tb-chip tb-fog ${fogBand(fog.pct)}`;
-  teamEl.replaceChildren(...S.party.map((c) => {
+  teamEl.replaceChildren(...S.party.map((c, idx) => {
     const max = maxHp(c), pct = Math.max(0, Math.min(1, c.hp / max));
-    return h('li', { class: c.hp <= 0 ? 'is-down' : '', 'data-tip': `${displayName(c)} · ${c.hp}/${max} PS${c.status ? ' · ' + c.status : ''}` },
+    const li = h('li', { class: c.hp <= 0 ? 'is-down' : '', 'data-tip': `${displayName(c)} · ${c.hp}/${max} PS${c.status ? ' · ' + c.status : ''}` },
       h('img', { src: creatureIcon(c.species), alt: '', width: 56, height: 56 }),
       h('div', { class: 'hud-team-info' },
         h('div', { class: 'hud-team-name' }, h('span', { text: displayName(c) }), h('span', { class: 'hud-lv', text: `Nv${c.level}` })),
         h('span', { class: `tb-bar${pct < 0.25 ? ' is-low' : pct < 0.5 ? ' is-mid' : ''}`, style: { '--hp': pct.toFixed(3) } }),
         h('span', { class: 'hud-hp-num', text: `${c.hp}/${max}` })));
+    li.style.cursor = 'pointer';
+    li.addEventListener('click', guard(() => handlers.summary?.(idx)));
+    return li;
   }));
 }

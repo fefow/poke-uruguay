@@ -18,7 +18,7 @@ import { SCRIPTS } from './data/story.ts';
 import { startTitle, playCinematic, newGameIntro, credits, titleRenderer } from './game/scenes.ts';
 import * as menus from './game/menus.ts';
 import * as battle from './game/battle-scene.ts';
-import { openOptions, openMap, openBag, openParty, openDex, openFogMeter, openJournal, openFlight, setSessionExitHandler, type SessionExitKind } from './game/menus.ts';
+import { openOptions, openMap, openBag, openParty, openDex, openFogMeter, openJournal, openFlight, openCard, openSummary, setSessionExitHandler, type SessionExitKind } from './game/menus.ts';
 import { createCreature } from './game/creature.ts';
 import { mountHud, updateHud, flashSaved } from './game/hud.ts';
 import { mountSidebar, updateSidebar } from './game/sidebar.ts';
@@ -108,6 +108,8 @@ async function boot() {
     map: () => runScript(() => openMap()),
     options: () => runScript(() => openOptions()),
     fog: () => runScript(() => openFogMeter()),
+    card: () => runScript(() => openCard()),
+    summary: (i) => runScript(() => openSummary(i)),
   });
   mountHud({
     screen: $('#screen'),
@@ -115,6 +117,9 @@ async function boot() {
     openSettings: () => runScript(() => openOptions()),
     openMap: () => runScript(() => openMap()),
     openJournal: () => runScript(() => openJournal()),
+    openDex: () => runScript(() => openDex()),
+    openParty: () => runScript(() => openParty({ mode: 'field' })),
+    openBag: () => runScript(() => openBag({ mode: 'field' })),
     toggleBike: () => quickToggleBike(),
     openFlight: () => runScript(() => openFlight()),
     useRod: () => { void runScript(() => useQuickRod()); },

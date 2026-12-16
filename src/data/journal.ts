@@ -67,7 +67,9 @@ function currentHorizon(f: Record<string, any>, bag: Record<string, number>): Jo
     if (f.badge3 && !f.anglo_pp) notes.push('En Fray Bentos siguen buscando qué ocurre dentro del Frigorífico Anglo.');
     if (f.anglo_pp && !f.muelle_clear && !f.v_salto) notes.push('El muelle del puerto de Paysandú permanece tomado.');
     if (f.badge4 && !f.represa_clear) notes.push('En Salto la Represa de Salto Grande sigue sin luz.');
-    if (f.badge5 && !f.quebrada_clear) notes.push('La niebla baja desde la Quebrada de los Cuervos en Treinta y Tres.');
+    if (f.badge4 && !f.torre_clear) notes.push('En Artigas la Torre de Niebla sigue cubriendo la ciudad.');
+    if (f.badge6 && !f.anima_clear) notes.push('En Melo la Torre de las Ánimas guarda un misterio en lo alto.');
+    if (f.badge7 && !f.quebrada_clear) notes.push('La niebla baja desde la Quebrada de los Cuervos en Treinta y Tres.');
     if (f.badge8 && !f.pp_clear) notes.push('Minas espera noticias de la sierra y su vieja fábrica.');
     if (!notes.length && idx > 0) notes.push(`Próximo gimnasio del recorrido: ${next.name} (Medalla ${badges + 1} de 12).`);
     return {

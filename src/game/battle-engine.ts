@@ -140,8 +140,9 @@ export class BattleEngine {
   /** action: {type:'move', index} | {type:'switch', index} | {type:'item', item, target} | {type:'ball', item} | {type:'run'} */
   turn(action) {
     if (this.over) return [];
-    // Running from a trainer is refused without spending the turn: the foe does not get a free attack.
+    // Running from a trainer (or switching while trapped) is refused without spending the turn.
     if (action.type === 'run' && !this.wild) return [{ t: 'text', msg: '¡No podés huir de un combate contra un entrenador!' }];
+    if (action.type === 'switch' && (this.p as any).trapped > 0) return [{ t: 'text', msg: `¡${this.name(0)} está atrapado y no puede cambiar!` }];
     this.#log.push({ t: this.turnNo, ...action });
     this.turnNo++;
     const ev = [];
@@ -357,7 +358,12 @@ export class BattleEngine {
     for (const side of [0, 1]) {
       const b = side === 0 ? this.p : this.f;
       if (b.c.hp <= 0) continue;
-      if ((b as any).trapped > 0) (b as any).trapped--;
+      if ((b as any).trapped > 0) {
+        (b as any).trapped--;
+        if ((b as any).trapped === 0) {
+          ev.push({ t: 'hud', php: this.p.c.hp, fhp: this.f.c.hp }, { t: 'text', msg: `¡${this.name(side)} se liberó de la trampa!` });
+        }
+      }
       if ((this.weather === 'rain' || this.weather === 'storm') && traitIdOf(b.c.species) === 'banado' && b.c.hp < maxHp(b.c)) {
         const got = Math.min(maxHp(b.c) - b.c.hp, Math.max(1, Math.floor(maxHp(b.c) / 16)));
         b.c.hp += got;
@@ -367,7 +373,7 @@ export class BattleEngine {
       if (lo && b.c.hp < maxHp(b.c)) {
         const got = Math.min(maxHp(b.c) - b.c.hp, Math.max(1, Math.floor(maxHp(b.c) * lo)));
         b.c.hp += got;
-        ev.push({ t: 'text', msg: `${this.name(side)} recuperó salud con ${ITEMS[b.c.held].name}.` }, { t: 'hud', php: this.p.c.hp, fhp: this.f.c.hp });
+        ev.push({ t: 'heal', side, hp: b.c.hp }, { t: 'text', msg: `${this.name(side)} recuperó salud con ${ITEMS[b.c.held].name}.` });
       }
       if (b.c.status === 'brn' || b.c.status === 'psn') {
         const d = Math.min(b.c.hp, Math.max(1, Math.floor(maxHp(b.c) / 8)));
@@ -382,27 +388,32 @@ export class BattleEngine {
   /** Returns true if the battle loop for this turn should stop. */
   #checkFaints(ev) {
     let stop = false;
-    if (this.f.c.hp <= 0 && !this.f.fainted) {
+    const foeFainted = this.f.c.hp <= 0 && !this.f.fainted;
+    const plyFainted = this.p.c.hp <= 0 && !this.p.fainted;
+    if (foeFainted) {
       this.f.fainted = true;
       ev.push({ t: 'faint', side: 1 }, { t: 'text', msg: `¡${this.name(1)} se debilitó!` }, { t: 'exp', foe: this.f.c });
       stop = true;
-      const next = this.#pickNextFoe();
-      if (next < 0) {
-        this.over = 'win';
-        ev.push({ t: 'end', result: 'win' });
-      } else {
-        ev.push({ t: 'foeNext', index: next });
-      }
     }
-    if (this.p.c.hp <= 0 && !this.p.fainted) {
+    if (plyFainted) {
       this.p.fainted = true;
       ev.push({ t: 'faint', side: 0 }, { t: 'text', msg: `¡${this.name(0)} se debilitó!` });
       stop = true;
-      if (!this.party.some((c) => c.hp > 0)) {
-        this.over = this.over ?? 'lose';
-        if (this.over === 'lose') ev.push({ t: 'end', result: 'lose' });
-      } else if (!this.over) ev.push({ t: 'needSwitch' });
     }
+    const next = foeFainted ? this.#pickNextFoe() : -1;
+    const plyAlive = this.party.some((c) => c.hp > 0);
+    if (foeFainted && next < 0) {
+      this.over = 'win';
+      ev.push({ t: 'end', result: 'win' });
+      return stop;
+    }
+    if (plyFainted && !plyAlive) {
+      this.over = 'lose';
+      ev.push({ t: 'end', result: 'lose' });
+      return stop;
+    }
+    if (plyFainted) ev.push({ t: 'needSwitch' });
+    if (foeFainted && next >= 0) ev.push({ t: 'foeNext', index: next });
     return stop;
   }
 
@@ -566,8 +577,12 @@ export class BattleEngine {
     const ai = this.trainer?.ai ?? (this.wild ? 'wild' : 'basic');
     const hpRatio = f.c.hp / maxHp(f.c);
     if (ai === 'smart' && hpRatio < 0.38 && this.aiItems.length && !this.usedItemThisMon) {
-      this.usedItemThisMon = true;
-      return { type: 'item', item: this.aiItems.shift() };
+      const healIdx = this.aiItems.findIndex((k) => ITEMS[k]?.heal);
+      if (healIdx >= 0) {
+        this.usedItemThisMon = true;
+        const [item] = this.aiItems.splice(healIdx, 1);
+        return { type: 'item', item };
+      }
     }
     const moves = f.c.moves.map((m, i) => ({ m, i, data: MOVES[m.id] })).filter((x) => x.m.pp > 0);
     if (!moves.length) return { type: 'move', index: 0 };
@@ -583,13 +598,24 @@ export class BattleEngine {
   #scoreMove(move, hpRatio) {
     const target = this.p;
     const defTypes = SPECIES[target.c.species].types;
+    const stormSure = this.weather === 'storm' && move.type === 'electrico';
+    const accFactor = move.fx.never || stormSure ? 1 : move.acc / 100;
     if (move.cat !== 'est') {
       const eff = effectiveness(move.type, defTypes);
       if (eff === 0) return 0;
       const stab = SPECIES[this.f.c.species].types.includes(move.type) ? 1.5 : 1;
       const phys = move.cat === 'fis';
+      const burnMult = phys && this.f.c.status === 'brn' ? 0.5 : 1;
+      const defTrait = traitIdOf(target.c.species);
+      const traitMult = defTrait === 'raiz' && (move.type === 'agua' || move.type === 'tierra') ? 0.85 : 1;
+      let wxMult = 1;
+      if (this.weather === 'rain' || this.weather === 'storm') {
+        if (move.type === 'agua') wxMult = 1.2;
+        else if (move.type === 'fuego') wxMult = 0.8;
+      } else if (this.weather === 'pampero' && move.type === 'volador') wxMult = 1.2;
+      else if (this.weather === 'fog' && (move.type === 'siniestro' || move.type === 'veneno')) wxMult = 1.15;
       const ratio = effStat(this.f, phys ? 'atk' : 'spa', this.weather) / effStat(target, phys ? 'def' : 'spd', this.weather);
-      let s = move.power * eff * stab * ratio * (move.acc / 100) * (move.fx.recoil ? 0.85 : 1);
+      let s = move.power * eff * stab * ratio * burnMult * wxMult * traitMult * accFactor * (move.fx.recoil ? 0.85 : 1);
       if ((move.fx.prio ?? 0) > 0 && target.c.hp / maxHp(target.c) <= 0.3 && effStat(this.f, 'spe', this.weather) < effStat(target, 'spe', this.weather)) {
         s *= 2.2;
       }
@@ -604,11 +630,18 @@ export class BattleEngine {
     if (move.fx.status) {
       const st = move.fx.status;
       const immune = defTypes.includes(IMMUNE[st]) || (st === 'psn' && defTypes.includes('acero'));
-      s = target.c.status || immune ? 0 : 65;
+      s = target.c.status || immune ? 0 : Math.round(65 * accFactor);
     }
     if (move.fx.self) {
-      const fresh = Object.keys(move.fx.self).every((k) => this.f.stages[k] === 0);
-      s = hpRatio > 0.72 && fresh ? 95 : hpRatio > 0.6 && Object.keys(move.fx.self).every((k) => this.f.stages[k] < 2) ? 50 : 0;
+      const needsFis = 'atk' in move.fx.self;
+      const needsEsp = 'spa' in move.fx.self;
+      const hasFis = this.f.c.moves.some((m) => m.pp > 0 && MOVES[m.id]?.cat === 'fis');
+      const hasEsp = this.f.c.moves.some((m) => m.pp > 0 && MOVES[m.id]?.cat === 'esp');
+      if ((needsFis && !hasFis) || (needsEsp && !hasEsp)) s = 0;
+      else {
+        const fresh = Object.keys(move.fx.self).every((k) => this.f.stages[k] === 0);
+        s = hpRatio > 0.72 && fresh ? 95 : hpRatio > 0.6 && Object.keys(move.fx.self).every((k) => this.f.stages[k] < 2) ? 50 : 0;
+      }
     }
     if (move.fx.foe) {
       const blockedSpe = Object.keys(move.fx.foe).every((k) => k === 'spe') && traitIdOf(target.c.species) === 'campero';

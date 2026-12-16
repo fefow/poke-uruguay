@@ -1,7 +1,7 @@
 // Lighting and ambience layered over the pixel art: soft shadows, vignette,
 // drifting motes, a lit backdrop for small interiors and multiply-style
 // time-of-day grading. Everything is pre-rendered or a handful of draw calls.
-import { W, H, skyHour } from './screen.ts';
+import { W, H, skyHour, smoothstep } from './screen.ts';
 export { skyHour };
 
 let vignetteCanvas;
@@ -145,19 +145,24 @@ export function rain(g, t, storm = false) {
 
 /** Time-of-day grading with multiply (richer than a flat alpha wash) plus a warm/cool lift. */
 export function grade(g, hr = skyHour()) {
-  let mult = null;
-  let lift = null;
-  if (hr >= 20 || hr < 5.5) { mult = '#7b86c8'; lift = 'rgba(30,40,120,0.12)'; }
-  else if (hr >= 18) { mult = '#f0b890'; lift = 'rgba(255,110,40,0.10)'; }
-  else if (hr < 7.5) { mult = '#f4d4c0'; lift = 'rgba(255,170,120,0.08)'; }
-  if (!mult) return false;
+  const night = (1 - smoothstep(5.0, 7.6, hr)) + smoothstep(18.6, 21.0, hr);
+  const dawn = smoothstep(5.2, 6.6, hr) * (1 - smoothstep(6.6, 8.4, hr));
+  const dusk = smoothstep(17.0, 18.6, hr) * (1 - smoothstep(18.6, 20.5, hr));
+  if (night <= 0.02 && dawn <= 0.02 && dusk <= 0.02) return false;
+  const mr = Math.round(255 - 132 * night - 15 * dusk - 11 * dawn);
+  const mg = Math.round(255 - 121 * night - 71 * dusk - 43 * dawn);
+  const mb = Math.round(255 - 55 * night - 111 * dusk - 63 * dawn);
   g.save();
   g.globalCompositeOperation = 'multiply';
-  g.fillStyle = mult;
+  g.fillStyle = `rgb(${mr},${mg},${mb})`;
   g.fillRect(0, 0, W, H);
   g.globalCompositeOperation = 'source-over';
-  g.fillStyle = lift;
+  const lr = Math.round(255 * Math.max(dawn, dusk) * (1 - night) + 30 * night);
+  const lg = Math.round((110 * dusk + 170 * dawn) * (1 - night) + 40 * night);
+  const lb = Math.round((40 * dusk + 120 * dawn) * (1 - night) + 120 * night);
+  const la = Math.min(0.14, night * 0.12 + dusk * 0.10 + dawn * 0.08);
+  g.fillStyle = `rgba(${lr},${lg},${lb},${la.toFixed(3)})`;
   g.fillRect(0, 0, W, H);
   g.restore();
-  return hr >= 20 || hr < 5.5;
+  return night >= 0.65;
 }

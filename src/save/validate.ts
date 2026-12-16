@@ -184,7 +184,8 @@ export function validateSave(d: any) {
   if (bag.medidor_niebla && !flags.got_medidor) e('Medidor de Niebla sin haberlo recibido');
   if (flags.got_medidor && !flags.anglo_pp) e('el Medidor de Niebla lo entrega Tabárez en el Anglo');
   if (bag.canoa && !flags.got_canoa) e('Canoa sin haberla recibido');
-  if (!(d.safari && Number.isFinite(d.safari.until))) { delete bag.safari_ball; delete bag.cebo; }
+  const validSafari = !!(d.safari && Number.isFinite(d.safari.until) && d.safari.until <= Date.now() + 30 * 60000);
+  if (!validSafari) { delete bag.safari_ball; delete bag.cebo; }
   if (bag.silbato && !flags.got_vuelo) e('Silbato del Hornero sin haberlo recibido');
   if (bag.huevo && !(flags.got_huevo && !flags.huevo_nacio)) e('Huevo imposible');
   if (flags.got_huevo && !flags.badge1) e('el Huevo se entrega después de la primera medalla');
@@ -216,7 +217,7 @@ export function validateSave(d: any) {
       lastHeal: { map: lh.map, x: lh.x | 0, y: lh.y | 0 },
       checkpoint: d.checkpoint && MAPS[d.checkpoint.map] && isInt(d.checkpoint.x, 0, MAPS[d.checkpoint.map].tiles[0].length - 1) && isInt(d.checkpoint.y, 0, MAPS[d.checkpoint.map].tiles.length - 1) ? { map: d.checkpoint.map, x: d.checkpoint.x, y: d.checkpoint.y } : null,
       repel: isInt(d.repel, 0, 250) ? d.repel : 0,
-      safari: d.safari && Number.isFinite(d.safari.until) && d.safari.until <= Date.now() + 30 * 60000 ? { until: Math.floor(d.safari.until), ...(d.safari.contest ? { contest: true } : {}) } : null,
+      safari: validSafari ? { until: Math.floor(d.safari.until), ...(d.safari.contest ? { contest: true } : {}) } : null,
       contest: d.contest && Array.isArray(d.contest.uids) ? { uids: d.contest.uids.filter((u, k, a) => box.some((c) => c.uid === u) && a.indexOf(u) === k), ...(d.contest.fish ? { fish: true, until: Number.isFinite(d.contest.until) ? Math.floor(d.contest.until) : 0 } : {}) } : null,
       fiesta: d.fiesta && Number.isFinite(d.fiesta.t0) && d.fiesta.t0 >= 0 && d.fiesta.t0 <= st.playtime ? { t0: d.fiesta.t0 } : null,
       copaWins: isInt(copaWins, 0, 1e6) ? copaWins : 0,

@@ -26,6 +26,7 @@ let baseSkyTop = new THREE.Color();
 let baseSkyBot = new THREE.Color();
 let baseFogCol = new THREE.Color();
 const time = { value: 0 };
+const waterGlintCol = { value: new THREE.Color(0x3d4d57) };
 let sun: THREE.DirectionalLight, hemi: THREE.HemisphereLight, glow: THREE.PointLight;
 const _cTop = new THREE.Color();
 const _cBot = new THREE.Color();
@@ -300,6 +301,7 @@ function build(bg: string, pal: Pal) {
     parts.push(paint(at(new THREE.CylinderGeometry(0.66, 0.72, 0.75, 8), 14, 2.6, -18), C('#d83a3a'), 0.03, 2));
     parts.push(paint(at(new THREE.ConeGeometry(0.68, 0.65, 8), 14, 4.9, -18), C('#d83a3a'), 0.04, 3));
     const lanternMat = new THREE.MeshBasicMaterial({ color: 0xfff288, toneMapped: false });
+    lanternMat.userData.kind = 'lamp';
     const lantern = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.6, 8), lanternMat);
     lantern.position.set(14, 4.35, -18);
     scene.add(lantern);
@@ -325,6 +327,7 @@ function build(bg: string, pal: Pal) {
     }
     if (winGeos.length) {
       const wMat = new THREE.MeshBasicMaterial({ color: 0x6288b8 });
+      wMat.userData.kind = 'win';
       const wm = new THREE.Mesh(mergeGeometries(winGeos), wMat);
       scene.add(wm);
       nightGlows.push(wMat);
@@ -332,6 +335,7 @@ function build(bg: string, pal: Pal) {
     // Muro de rambla + faroles con luz
     parts.push(paint(at(box(52, 0.65, 0.45), 0, 0.32, -13), C('#b8b4aa'), 0.04, 1));
     const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfff0a0, toneMapped: false });
+    bulbMat.userData.kind = 'lamp';
     nightGlows.push(bulbMat);
     for (const x of [-9.5, 9.5]) {
       parts.push(paint(at(new THREE.CylinderGeometry(0.06, 0.09, 2.6, 6), x, 1.3, -5.5), C('#2a2c38'), 0.04, x));
@@ -397,12 +401,13 @@ function build(bg: string, pal: Pal) {
     const wm = new THREE.MeshStandardMaterial({ color: bg === 'beach' ? 0x2c86d4 : 0x5c9ec2, flatShading: true, roughness: 0.2, metalness: 0.14, transparent: true, opacity: 0.92 });
     wm.onBeforeCompile = (sh) => {
       sh.uniforms.uTime = time;
+      sh.uniforms.uGlintCol = waterGlintCol;
       sh.vertexShader = 'uniform float uTime;\nvarying float vW;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
         float wv = sin(position.x * 0.9 + uTime * 1.4) * 0.12 + cos(position.z * 1.3 + uTime) * 0.1;
         transformed.y += wv;
         vW = wv;`);
-      sh.fragmentShader = 'varying float vW;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `
-        gl_FragColor.rgb += vec3(0.24, 0.3, 0.34) * smoothstep(0.12, 0.21, vW);
+      sh.fragmentShader = 'uniform vec3 uGlintCol;\nvarying float vW;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `
+        gl_FragColor.rgb += uGlintCol * smoothstep(0.12, 0.21, vW);
         #include <dithering_fragment>`);
     };
     water = new THREE.Mesh(wg, wm);
@@ -477,8 +482,12 @@ export function drawBattle3D(bg: string, pal: Pal, t: number, shake: number, tin
   if (stars) (stars.material as THREE.PointsMaterial).opacity = Math.max(0, (night - 0.35) / 0.65) * (1 - Math.max(rainDim, fogMix) * 0.85) * (0.78 + 0.22 * Math.sin(tt * 2.1));
   if (moon) (moon.material as THREE.MeshBasicMaterial).opacity = Math.max(0, (night - 0.3) / 0.7) * (1 - Math.max(rainDim, fogMix) * 0.7);
   for (const nm of nightGlows) {
-    if (bg === 'city' && nm === nightGlows[0]) nm.color.setHex(night > 0.35 ? 0xffe080 : 0x5c80b4);
+    if (nm.userData.kind === 'win') nm.color.setHex(night > 0.35 ? 0xffe080 : 0x5c80b4);
+    else nm.color.setHex(night > 0.25 ? 0xfff288 : 0x626874);
   }
+  waterGlintCol.value.setRGB(0.24, 0.3, 0.34);
+  if (dusk > 0.01) waterGlintCol.value.lerp(_sunDusk, dusk * 0.55);
+  if (night > 0.01) waterGlintCol.value.lerp(_nightBot, night * 0.72);
   if (moteMat && !dark && !indoor) {
     moteMat.color.setHex(weather === 'pampero' ? 0xb8ecff : night > 0.35 ? 0xdcff72 : dusk > 0.2 ? 0xffd080 : 0xfff8d8);
     moteMat.opacity = weather === 'pampero' ? 0.52 : night > 0.35 ? 0.55 + 0.25 * Math.sin(tt * 2.6) : 0.25 + dusk * 0.2;
@@ -487,6 +496,7 @@ export function drawBattle3D(bg: string, pal: Pal, t: number, shake: number, tin
   _cSun.copy(_sunDay).lerp(_sunDusk, dusk * 0.75).lerp(_sunNight, night);
   sun.color.copy(_cSun);
   hemi.intensity = dark ? 0.4 : (1.18 - night * 0.72) * (1 - rainDim * 0.2);
-  camera.position.x = shake ? Math.sin(t / 20) * shake * 0.02 : 0;
+  camera.position.x = shake ? Math.sin(t / 18) * shake * 0.022 : 0;
+  camera.position.y = 3.1 + (shake ? Math.cos(t / 14) * shake * 0.015 : 0);
   render3DScene(scene, camera);
 }

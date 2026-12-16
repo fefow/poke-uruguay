@@ -33,12 +33,15 @@ function syncButtons() {
   btnParty.setAttribute('aria-pressed', String(!!settings.hudParty));
 }
 
-export function mountHud({ screen, game, openSettings, openMap, openJournal, toggleBike, openFlight, useRod, isRiding }: {
+export function mountHud({ screen, game, openSettings, openMap, openJournal, openDex, openParty, openBag, toggleBike, openFlight, useRod, isRiding }: {
   screen: Element;
   game: () => boolean;
   openSettings: () => void;
   openMap: () => void;
   openJournal?: () => void;
+  openDex?: () => void;
+  openParty?: () => void;
+  openBag?: () => void;
   toggleBike?: () => void;
   openFlight?: () => void;
   useRod?: () => void;
@@ -93,6 +96,9 @@ export function mountHud({ screen, game, openSettings, openMap, openJournal, tog
     else if (e.code === 'KeyB') bikeNow();
     else if (e.code === 'KeyH') flyNow();
     else if (e.code === 'KeyC') rodNow();
+    else if (e.code === 'KeyU') { if (inWorld() && state()?.flags.dex) openDex?.(); }
+    else if (e.code === 'KeyE') { if (inWorld() && state()?.party.length) openParty?.(); }
+    else if (e.code === 'KeyI') { if (inWorld()) openBag?.(); }
   });
   syncButtons();
 }

@@ -6,7 +6,7 @@ import { MAPS, OUTDOOR, INTERIOR, refGymOrder } from '../data/maps.ts';
 import { SCRIPTS } from '../data/story.ts';
 import { SPECIES } from '../data/species.ts';
 import { encounterList, waterTable, tileBiome, parkZone } from '../data/encounters.ts';
-import { badgeOf, STOPS } from '../data/route.ts';
+import { badgeOf, STOPS, STOP_INDEX } from '../data/route.ts';
 import { TYPES } from '../data/types.ts';
 import { ITEMS, isKeyItem } from '../data/items.ts';
 import { T, TILE_INFO, tileCanvas, topCanvas, collAt, groundUnder, groundFor, drawBuildingTrim, drawElevation, themeOf, tollBoardCanvas, TOLL_BOARD_H } from '../gfx/tiles.ts';
@@ -243,6 +243,7 @@ export function loadMap(id, x, y, dir = 'down') {
   W_.wxForce = null; W_.murkTo = null; W_.seaShow = null; W_.boltAt = -1e9;
   // a park redrawn since the save (Mi Zoo grew): a visitor saved on what is now a tree or a pond goes back to the entrance
   if ((m as any).start && (TILE_INFO[m.tiles[y]?.[x]]?.solid ?? true)) ({ x, y } = (m as any).start);
+  if (!m.safari && S.safari && !S.contest) S.safari = null;
   if (W_.map?.safari && !m.safari) safariStrip();
   const changed = W_.map?.id !== id;
   if (changed) logInfo(`Entró a ${id}`);
@@ -544,7 +545,14 @@ function tryMove(d) {
   const blocker = W_.npcs.find((n) => n.visible && n.x === nx && n.y === ny && n.def.blocker);
   if (blocker) return void runScript(async () => { await say(blocker.def.text, { name: blocker.def.name }); });
   if (solidAt(nx, ny, { player: true })) {
-    if (tileAt(nx, ny) === '~' && hasItem('canoa') && !flag(badgeOf('rivera'))) hint('La Canoa no aguanta esta corriente todavía: hace falta la Medalla Rivera.');
+    const nxt = tileAt(nx, ny);
+    if (nxt === '~' && hasItem('canoa')) {
+      hint(flag(badgeOf('rivera'))
+        ? 'Parate frente al agua y apretá A para subirte a la canoa.'
+        : 'La Canoa no aguanta esta corriente todavía: hace falta la Medalla Rivera.');
+    } else if (nxt === '%') {
+      hint('Un zarzal espeso. Apretá A frente a él para cortarlo o examinarlo.');
+    }
     return bump();
   }
   p.from = { x: p.x, y: p.y };
@@ -660,17 +668,6 @@ function climbFalls(dx, dy, fx, fy) {
   });
 }
 
-/** Destello: lights up a dark map until the player leaves it. Returns what to tell the player. */
-export function useFlash() {
-  if (!hasItem('farol')) return 'No tenés con qué iluminar.';
-  if (!flag(badgeOf('punta'))) return 'El farol no alcanza todavía: hace falta la Medalla Maldonado.';
-  if (!W_.map?.dark) return 'Acá no hace falta.';
-  if (W_.lit) return 'Ya está iluminado.';
-  W_.lit = true;
-  sfx('levelup');
-  return '¡El farol ilumina todo el lugar!';
-}
-
 let bumpAt = 0;
 function bump() {
   const now = performance.now();
@@ -733,6 +730,7 @@ async function doWarp(map, x, y, dir) {
  */
 export function poisonTick() {
   const S = state();
+  if (W_.map?.safari || S.contest) { W_.psnSteps = 0; return false; }
   const sick = S.party.filter((c) => c.hp > 0 && c.status === 'psn');
   if (!sick.length) { W_.psnSteps = 0; return false; }
   W_.psnSteps = (W_.psnSteps ?? 0) + 1;
@@ -1232,12 +1230,25 @@ function interact() {
   if (tileAt(p.x + dx, p.y + dy) === 'E') return void runScript(() => sleepInBed());
   if (tileAt(p.x + dx, p.y + dy) === 'P' && !n) return void runScript(() => openPC());
   if (tileAt(p.x + dx, p.y + dy) === '%') return void runScript(() => cutBush(p.x + dx, p.y + dy));
+  if (tileAt(p.x + dx, p.y + dy) === '\\') {
+    return void runScript(() => say(
+      !hasItem('guantes') ? 'Una roca muy pesada. Haría falta algo para empujarla.'
+        : !flag(badgeOf('tacuarembo')) ? 'Una roca pesada. Los Guantes de Domador no alcanzan todavía: hace falta la Medalla Tacuarembó.'
+        : 'Una roca pesada. Con los Guantes de Domador podés empujarla caminando contra ella.'
+    ));
+  }
   if (tileAt(p.x + dx, p.y + dy) === '~') {
     // On the shore with the canoe (and a current it can take): a small question instead of sailing off by walking.
-    if (tileAt(p.x, p.y) !== '~' && hasItem('canoa') && flag(badgeOf('rivera'))) {
+    if (tileAt(p.x, p.y) !== '~' && hasItem('canoa')) {
+      if (flag(badgeOf('rivera'))) {
+        return void runScript(async () => {
+          if (await ask('¿Querés usar la canoa?')) canoeStep = p.dir;
+          else if (hasItem('cana_pescar') || hasItem('cana_buena') || hasItem('cana_super')) await fish();
+        });
+      }
       return void runScript(async () => {
-        if (await ask('¿Querés usar la canoa?')) canoeStep = p.dir;
-        else if (hasItem('cana_pescar') || hasItem('cana_buena') || hasItem('cana_super')) await fish();
+        await say('La Canoa no aguanta esta corriente todavía: hace falta la Medalla Rivera.');
+        if (hasItem('cana_pescar') || hasItem('cana_buena') || hasItem('cana_super')) await fish();
       });
     }
     return void runScript(() => fish());
@@ -1523,6 +1534,7 @@ export function flyPoints() {
     const f = poliFront(m) ?? (id === 'carmelo' ? doorFront(m, 'lab') : null);
     if (f) out.push({ id, name: m.name, ...f });
   }
+  out.sort((a, b) => (STOP_INDEX[a.id] ?? 999) - (STOP_INDEX[b.id] ?? 999));
   return out;
 }
 
@@ -1601,6 +1613,11 @@ async function wildBattle(sp, lvl) {
 
 async function blackout() {
   const S = state();
+  if (S.contest) {
+    if ((S.contest as any).fish) api.fishContestFinish(null);
+    else api.contestFinish(null);
+  }
+  if (S.safari) { S.safari = null; safariStrip(); }
   // Small penalty, comparable to a trainer prize: 10% of the money, capped by progress.
   const lost = loseMoney(Math.min(Math.floor(S.player.money / 10), 100 + 50 * badgeCount()));
   await say([`Perdiste $${lost} en la confusión…`, '…', S.checkpoint ? 'Despertaste junto al último mojón de la ruta, con tus criaturas recuperadas.' : '¡Corriste a un lugar seguro para curar a tus criaturas!']);

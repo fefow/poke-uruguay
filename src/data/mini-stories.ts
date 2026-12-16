@@ -124,7 +124,7 @@ export const MINI_STORIES: Story[] = [
           { at: 0, say: ['Vivo a orillas del río desde que nací. Tengo una canoa para el Cuareim, pero no está para usarse.', 'La semana pasada el casco se rajó contra una piedra, y la correntada se llevó los remos.'] },
           {
             at: 2, take: ['brea', 'remos'], say: ['¡Brea de la buena y mis remos! Dame un rato.', '… Listo. El casco quedó como nuevo.'],
-            grant: ['canoa', 'got_canoa'], then: ['La canoa es tuya. Caminá hacia el agua y subís sola.', 'Ojo: las corrientes de más al este son fuertes. Hace falta la Medalla Rivera para animarse.'],
+            grant: ['canoa', 'got_canoa'], then: ['La canoa es tuya. Parate frente al agua y apretá A (Z) para subirte.', 'Ojo: las corrientes de más al este son fuertes. Hace falta la Medalla Rivera para animarse.'],
           },
         ],
       },

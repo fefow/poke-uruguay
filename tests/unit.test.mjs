@@ -2028,3 +2028,112 @@ test('Isla Gorriti: piedra alta, PP en la isla, tormenta y Ballenaplata que asom
   const r = validateSave(s);
   assert.equal(r.ok, true, r.errors.join(', '));
 });
+
+test('boost v316: motor de combate (trapped, restos_asado, KO mutuo por recoil e IA)', () => {
+  // 1. trapped impide cambiar y emite aviso al liberarse
+  const p1 = createCreature('ceibito', 20, { rng: new Rng(1), moves: ['placaje'] });
+  const p2 = createCreature('carpinchito', 20, { rng: new Rng(2), moves: ['placaje'] });
+  const foeT = createCreature('teruterito', 10, { rng: new Rng(3), moves: ['grunido'] });
+  const eTrap = new BattleEngine({ party: [p1, p2], foes: [foeT], wild: true, seed: 5 });
+  eTrap.p.trapped = 1;
+  const blocked = eTrap.turn({ type: 'switch', index: 1 });
+  assert.equal(eTrap.pIndex, 0, 'no cambia mientras está atrapado');
+  assert.match(blocked[0]?.msg ?? '', /atrapado/i);
+  const released = eTrap.turn({ type: 'move', index: 0 });
+  assert.equal(eTrap.p.trapped, 0);
+  assert.ok(released.some((x) => x.t === 'text' && /liberó de la trampa/i.test(x.msg)));
+
+  // 2. restos_asado emite evento heal
+  const pHeal = createCreature('carpinchito', 20, { rng: new Rng(4), moves: ['grunido'] });
+  pHeal.held = 'restos_asado';
+  pHeal.hp = Math.max(1, pHeal.hp - 10);
+  const fDummy = createCreature('mulitin', 10, { rng: new Rng(5), moves: ['grunido'] });
+  const eLeft = new BattleEngine({ party: [pHeal], foes: [fDummy], wild: true, seed: 8 });
+  const evLeft = eLeft.turn({ type: 'move', index: 0 });
+  assert.ok(evLeft.some((x) => x.t === 'heal' && x.side === 0), 'restos_asado emite evento heal');
+
+  // 3. KO mutuo por recoil emite ambos faint antes de end
+  const kamikaze = createCreature('tejuchispa', 50, { rng: new Rng(6), moves: ['fogon'] });
+  kamikaze.hp = 1;
+  const weakFoe = createCreature('ceibito', 2, { rng: new Rng(7), moves: ['grunido'] });
+  const eKo = new BattleEngine({ party: [kamikaze], foes: [weakFoe], wild: true, seed: 9 });
+  const evKo = eKo.turn({ type: 'move', index: 0 });
+  const f1 = evKo.findIndex((x) => x.t === 'faint' && x.side === 1);
+  const f0 = evKo.findIndex((x) => x.t === 'faint' && x.side === 0);
+  const endI = evKo.findIndex((x) => x.t === 'end');
+  assert.ok(f1 >= 0 && f0 >= 0 && endI > f1 && endI > f0, 'ambos faint se emiten antes de end');
+
+  // 4. IA: elige item curativo (no esfera), descarta boost físico sin ataques fis, y penaliza quemadura en fis
+  const pTank = createCreature('carpinchon', 40, { rng: new Rng(10), moves: ['grunido'] });
+  const fSmart = createCreature('tejuchispa', 30, { rng: new Rng(11), moves: ['candombe', 'ascuas'] });
+  fSmart.hp = 5;
+  const eAiItem = new BattleEngine({
+    party: [pTank],
+    foes: [fSmart],
+    wild: false,
+    trainer: { id: 'ai_t1', name: 'T', ai: 'smart', items: ['esfera', 'mate'] },
+    seed: 12,
+  });
+  const evAi = eAiItem.turn({ type: 'move', index: 0 });
+  assert.ok(evAi.some((x) => x.t === 'text' && /usó Mate/i.test(x.msg)), 'IA smart busca un ítem curativo');
+
+  // Sin ataques físicos y quemado: candombe (atk +1) no debe ganarle a hidropulso (esp) vs placaje (fis)
+  const pTarget = createCreature('mulitin', 35, { rng: new Rng(13), moves: ['grunido'] });
+  const fBurn = createCreature('carpinchon', 35, { rng: new Rng(14), moves: ['placaje', 'hidropulso', 'candombe'] });
+  fBurn.status = 'brn';
+  const eBurn = new BattleEngine({
+    party: [pTarget],
+    foes: [fBurn],
+    wild: false,
+    trainer: { id: 'ai_t2', name: 'T2', ai: 'smart', items: [] },
+    seed: 15,
+  });
+  const evBurn = eBurn.turn({ type: 'move', index: 0 });
+  assert.ok(evBurn.some((x) => x.t === 'text' && /usó Hidropulso/i.test(x.msg)), 'IA quemada prioriza ataque especial sobre físico y sobre boost físico');
+});
+
+test('boost v316: diario sin spoiler temprano, validateSave safari, NIGHT_TALK Artigas y orden de vuelo', async () => {
+  const { journalSections } = await import('../src/data/journal.ts');
+  const { NIGHT_TALK } = await import('../src/data/night-talk.ts');
+  const { MAPS } = await import('../src/data/maps.ts');
+  const { STOP_INDEX } = await import('../src/data/route.ts');
+  const { readFileSync } = await import('node:fs');
+
+  const S = newState({ name: 'Dusi', look: 'player_m' });
+  S.flags = { has_starter: true, dex: true, badge1: true, badge2: true, badge3: true, badge4: true, badge5: true, anglo_pp: true, represa_clear: true, torre_clear: true };
+  assert.ok(!/Quebrada/.test(journalSections(S).tabs[0].rows[0].detail), 'badge5 no spoilea Quebrada de los Cuervos');
+
+  S.flags.torre_clear = false;
+  assert.match(journalSections(S).tabs[0].rows[0].detail, /Artigas/, 'badge4 sin torre_clear menciona Artigas');
+
+  S.flags.torre_clear = true;
+  S.flags.badge6 = true;
+  assert.match(journalSections(S).tabs[0].rows[0].detail, /Melo|Ánimas/, 'badge6 sin anima_clear menciona Melo');
+
+  S.flags.anima_clear = true;
+  S.flags.badge7 = true;
+  assert.match(journalSections(S).tabs[0].rows[0].detail, /Quebrada/, 'badge7 sin quebrada_clear menciona Quebrada de los Cuervos');
+
+  // validateSave limpia safari_ball y cebo cuando safari.until excede el límite
+  const badSaf = goodSave();
+  badSaf.safari = { until: Date.now() + 60 * 60000 };
+  badSaf.bag.safari_ball = 5;
+  badSaf.bag.cebo = 2;
+  const rSaf = validateSave(badSaf);
+  assert.equal(rSaf.ok, true, rSaf.errors.join(', '));
+  assert.equal(rSaf.data.safari, null);
+  assert.equal(rSaf.data.bag.safari_ball, undefined);
+  assert.equal(rSaf.data.bag.cebo, undefined);
+
+  // NIGHT_TALK cubre las líneas de la Torre en Artigas
+  const artNpcs = MAPS.artigas.npcs.filter((n) => Array.isArray(n.text) && n.text.some((l) => /Torre|Quaraí/.test(l)));
+  assert.ok(artNpcs.length >= 2);
+  for (const n of artNpcs) {
+    assert.ok(NIGHT_TALK[n.text[0]], `NIGHT_TALK debe cubrir: ${n.text[0]}`);
+  }
+
+  // flyPoints ordenados por STOP_INDEX
+  const worldSrc = readFileSync('src/game/world.ts', 'utf8');
+  assert.match(worldSrc, /STOP_INDEX\[a\.id\]/, 'flyPoints ordena destinos por STOP_INDEX');
+  assert.ok(STOP_INDEX.carmelo < STOP_INDEX.artigas && STOP_INDEX.artigas < STOP_INDEX.rivera && STOP_INDEX.rivera < STOP_INDEX.montevideo);
+});
