@@ -52,10 +52,10 @@ export function bossTeam(team, size, ace, types, seed) {
     const extra = teamOf(types, Array.from({ length: size - out.length }, () => ace - 2), seed);
     out.splice(out.length - 1, 0, ...extra);
   }
-  const step = size > 1 ? Math.min(3, Math.max(1, Math.round(ace / 12))) : 0;
+  const step = size > 1 ? 1 : 0;
   return out.map(([sp], i) => {
     const isAce = i === out.length - 1;
-    const lv = isAce ? ace : Math.max(2, ace - 3 - (out.length - 2 - i) * step * 0.7);
+    const lv = isAce ? ace : Math.max(2, ace - 2 - (out.length - 2 - i) * step);
     const n = Math.round(lv);
     return [fitSpecies(sp, n), n];
   });

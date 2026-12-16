@@ -260,11 +260,11 @@ export const NIGHT_TALK: Record<string, string[]> = {
      "Si los desalojás, hay recompensa."],
   "La aduana funciona otra vez. Gracias.":
     ["La aduana atiende otra vez, hasta de noche. Gracias."],
-  "La niebla de la Torre nos tiene sin sol desde hace días.":
-    ["La niebla de la Torre tapa hasta la luna. Hace días que no vemos el cielo.",
+  "La niebla de la Torre nos tiene sin sol desde hace días. Del puente del Cuareim no se ve Quaraí.":
+    ["La niebla de la Torre tapa hasta la luna sobre el Cuareim. Hace días que no vemos el cielo.",
      "La policía no puede entrar. Alguien tiene que subir."],
-  "El sol volvió a Rivera. Gracias.":
-    ["Esta noche se ven las estrellas en Rivera otra vez. Gracias."],
+  "Volvió el sol a Artigas. Desde el puente se ve Quaraí de nuevo.":
+    ["Esta noche se ven las estrellas sobre Artigas y el Cuareim otra vez. Gracias."],
   "Rivera y Santana do Livramento son una sola ciudad con dos banderas.":
     ["De noche Rivera y Santana do Livramento se ven como una sola ciudad con dos banderas.",
      "En el centro se habla español, portugués y el mezclado de los dos, hasta tarde."],
@@ -737,4 +737,56 @@ Object.assign(NIGHT_TALK, {
   'Entre las piedras de la serranía viven los lagartos. Salen a tomar sol en los pastizales.': ['Entre las piedras de la serranía viven los lagartos. De noche se esconden y salen los alacranes.', 'Cuidado con las tunas: pinchan, y a oscuras no se ven.'],
   '¡Vi un ñandú corriendo por la pampa! Corre más rápido que un caballo.': ['Hoy vi un ñandú corriendo por la pampa. Corre más rápido que un caballo.', 'Los horneros hacen el nido en los postes. Ahora están todos durmiendo adentro.'],
   'En las lagunas del bañado hay yacarés, mbiguáes, pejerreyes y dorados. Con la caña o en canoa los vas a encontrar.': ['De noche pican mejor. En las lagunas del bañado hay yacarés, mbiguáes, pejerreyes y dorados: con la caña o en canoa los vas a encontrar.', 'En el pastizal de la orilla andan los chajáes y las garzas.'],
+});
+
+// Regional speech (7 completed capitals) + enriched route POIs: keep complete day/night parity without daytime sun words.
+Object.assign(NIGHT_TALK, {
+  'Viste lo que es el Barrio Histórico, che. De estas calles de piedra y los faroles viejos nadie se va sin una foto.': [
+    'De noche, con los faroles prendidos, el Barrio Histórico parece detenido en el tiempo, che.',
+    'Sobre el agua oscura apenas titilan las luces de la otra orilla.'
+  ],
+  'Mire qué lindas chacras y tambos tenemos por acá, en cada camino.': [
+    'A esta hora los tambos ya cerraron el ordeñe y los caminos quedan quietos, mire.',
+    'Mañana temprano arranca la repartida de leche fresca por todo San José.'
+  ],
+  'Si anda paseando por Trinidad, dese una vuelta por la fuente de Plaza Independencia.': [
+    'De noche la fuente de Plaza Independencia queda iluminada y tranquila, mire.',
+    'Por acá en Flores todos nos conocemos de vista, así que ande confiado.'
+  ],
+  'Bo, en el Río Negro se pesca cada dorado que pelea más que un entrenador.': [
+    'De noche el Río Negro corre negro de verdad bajo los faroles de la rambla, bo.',
+    'Con la caña en la orilla, todavía se siente saltar algún dorado cerca del club de remo.'
+  ],
+  'Che, mirá lo ancho que baja el río Uruguay desde nuestra costanera.': [
+    'De noche casi ni se ve la otra orilla del río Uruguay desde nuestra costanera, che.',
+    'Con las chimeneas del Anglo recortadas contra el cielo oscuro, el muelle queda en silencio.'
+  ],
+  '¡Bo, acá en las sierras de Minas tenés arroyos y cerros para trepar de punta a punta!': [
+    '¡Bo, de noche en las sierras de Minas conviene no trepar cerros sin farol!',
+    'Cuando baja el aire fresco del Verdún y el Arequita, huele a piedra mojada y carqueja.'
+  ],
+  'Acá en Maldonado todos pasan a ver La Mano saliendo de la arena, pero tú recorrete también el puerto y la costa.': [
+    'De noche La Mano queda iluminada sobre la arena vacía, pero tú escucha cómo rompe el Atlántico en el puerto.',
+    'A esta hora los lobos marinos descansan sobre las piedras.'
+  ],
+  'A orillas del arroyo San Juan crecen ceibos jóvenes y yuyos medicinales que poca gente reconoce.': [
+    'De noche se distingue mejor el olor del monte ribereño junto al arroyo San Juan.',
+    'Entre el pasto alto cerca del bosque siempre queda algún frasco olvidado por los viajantes.'
+  ],
+  'Desde este puente se ven pasar bandadas sobre el arroyo y peces en las pozas claras.': [
+    'De noche bajo este puente solo se oye correr el agua del arroyo y el canto de las lechuzas.',
+    'Quien cruza río arriba o río abajo con una canoa suele encontrar orillas tranquilas y alguna sorpresa.'
+  ],
+  'Esta senda fronteriza cruza montes cerrados y pasos de arroyo que pocos mapas dibujan.': [
+    'De noche esta senda fronteriza pide paso lento y ojo atento cerca del arroyo.',
+    'Del otro lado del agua, en la costa oeste, dicen que los antiguos troperos dejaron piedras brillantes.'
+  ],
+  'Estos potreros de piedra tienen más de un siglo. Por el sur todavía quedan galpones y pasadas viejas.': [
+    'A oscuras estos potreros de piedra imponen respeto, como hace un siglo.',
+    'Adentro del corral sur siempre queda algo útil para el caminante que se anima a revisar.'
+  ],
+  'Las mañanas despejadas esta laguna refleja las sierras como un espejo.': [
+    'De noche esta laguna refleja la luna y las estrellas como un espejo quieto.',
+    'Hasta tarde se oye el chapoteo de los sapos y algún yacaré joven en la orilla.'
+  ],
 });

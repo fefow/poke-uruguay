@@ -27,7 +27,7 @@ const STORY_FLAGS = new Set([
   'obs_clear', 'obs_log', 'got_bici', 'ciclo_done', 'got_ticket', 'ferry_done', 'marta_help', 'marta_lost', 'parrilla_clear', 'aduana_clear', 'radio_clear', 'muelle_clear', 'refineria_clear', 'ferry_bio', 'gift_tac', 'gift_riv', 'gift_sal', 'gift_pay', 'gift_frb',
   'got_huevo', 'huevo_nacio', 'got_medidor', 'tw_e1', 'tw_e2', 'tw_e3',
 ]);
-const FLAG_PATTERN = /^(tr|it|v|cl|rq|rf|ev|rm[1-9]|open)_[a-z0-9_]{1,40}$/;
+const FLAG_PATTERN = /^(tr|it|v|cl|rq|rf|ev|rm[1-9]|rmc|open)_[a-z0-9_]{1,40}$/;
 
 const isInt = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 
@@ -117,6 +117,10 @@ export function validateSave(d: any) {
   for (let i = 2; i <= 4; i++) if (flags[`elite${i}`] && !flags[`elite${i - 1}`]) e('Alto Mando fuera de orden');
   if (flags.elite1 && !(flags.badge12 && flags.anglo_clear)) e('Alto Mando sin las doce medallas');
   if (flags.champion && !(flags.badge12 && flags.anglo_clear && flags.elite4 && flags.rival4)) e('campeón sin completar la Liga');
+  for (const k of Object.keys(flags)) if (k.startsWith('rmc_') && !flags.champion) e('revancha de campeón sin completar la Liga');
+  const copaWins = d.copaWins === undefined ? 0 : d.copaWins;
+  if (!isInt(copaWins, 0, 1e6)) e('copas inválidas');
+  else if (copaWins > 0 && !flags.champion) e('Copa Centenario sin completar la Liga');
 
   // Position
   const pos = d.pos ?? {};
@@ -180,7 +184,8 @@ export function validateSave(d: any) {
   if (bag.medidor_niebla && !flags.got_medidor) e('Medidor de Niebla sin haberlo recibido');
   if (flags.got_medidor && !flags.anglo_pp) e('el Medidor de Niebla lo entrega Tabárez en el Anglo');
   if (bag.canoa && !flags.got_canoa) e('Canoa sin haberla recibido');
-  if (!(d.safari && Number.isFinite(d.safari.until))) { delete bag.safari_ball; delete bag.cebo; }
+  const validSafari = !!(d.safari && Number.isFinite(d.safari.until) && d.safari.until <= Date.now() + 30 * 60000);
+  if (!validSafari) { delete bag.safari_ball; delete bag.cebo; }
   if (bag.silbato && !flags.got_vuelo) e('Silbato del Hornero sin haberlo recibido');
   if (bag.huevo && !(flags.got_huevo && !flags.huevo_nacio)) e('Huevo imposible');
   if (flags.got_huevo && !flags.badge1) e('el Huevo se entrega después de la primera medalla');
@@ -212,9 +217,10 @@ export function validateSave(d: any) {
       lastHeal: { map: lh.map, x: lh.x | 0, y: lh.y | 0 },
       checkpoint: d.checkpoint && MAPS[d.checkpoint.map] && isInt(d.checkpoint.x, 0, MAPS[d.checkpoint.map].tiles[0].length - 1) && isInt(d.checkpoint.y, 0, MAPS[d.checkpoint.map].tiles.length - 1) ? { map: d.checkpoint.map, x: d.checkpoint.x, y: d.checkpoint.y } : null,
       repel: isInt(d.repel, 0, 250) ? d.repel : 0,
-      safari: d.safari && Number.isFinite(d.safari.until) && d.safari.until <= Date.now() + 30 * 60000 ? { until: Math.floor(d.safari.until), ...(d.safari.contest ? { contest: true } : {}) } : null,
+      safari: validSafari ? { until: Math.floor(d.safari.until), ...(d.safari.contest ? { contest: true } : {}) } : null,
       contest: d.contest && Array.isArray(d.contest.uids) ? { uids: d.contest.uids.filter((u, k, a) => box.some((c) => c.uid === u) && a.indexOf(u) === k), ...(d.contest.fish ? { fish: true, until: Number.isFinite(d.contest.until) ? Math.floor(d.contest.until) : 0 } : {}) } : null,
       fiesta: d.fiesta && Number.isFinite(d.fiesta.t0) && d.fiesta.t0 >= 0 && d.fiesta.t0 <= st.playtime ? { t0: d.fiesta.t0 } : null,
+      copaWins: isInt(copaWins, 0, 1e6) ? copaWins : 0,
       daycare: d.daycare && box.some((c) => c.uid === d.daycare.uid) && isInt(d.daycare.steps, 0, st.steps) ? { uid: d.daycare.uid, steps: d.daycare.steps } : null,
       // Egg: counts steps from when it was received. A bag egg without a valid counter starts counting now.
       egg: bag.huevo ? { steps: isInt(d.egg?.steps, 0, st.steps) ? d.egg.steps : st.steps } : null,

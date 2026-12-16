@@ -170,6 +170,8 @@ const SAFARI_WILD = [
   ...([['yacarito', 24], ['mbigua', 20], ['pejerrey', 18], ['dorado', 12], ['mbiguazon', 5]] as [string, number][]).map(([sp, w], i) => [sp, 40 + (i % 3), w >= 8 ? 43 : 45, w, 'banado']),
 ];
 
+export const SAFARI_WILD_SPECIES: string[] = [...new Set(SAFARI_WILD.map((w) => String(w[0])))];
+
 // Wanderers you can see in each sector (their overworld sprites): they graze and do not fight.
 const critter = (x: number, y: number, sp: string, text: string) => ({ x, y, look: `animal:${sp}`, wander: true, critter: true, dir: 'down' as const, text: [text] });
 
@@ -229,6 +231,7 @@ export const SAFARI_GATE_MAP: Record<string, MapDef> = {
     },
     npcs: [
       { x: 15, y: 3, look: 'boletero', dir: 'down', script: 'safari_clerk', name: 'Boletero' },
+      { x: 11, y: 3, look: 'biologo', dir: 'down', script: 'safari_tracker', name: 'Naturalista de Mi Zoo' },
       { x: 8, y: 1, look: 'guardaparque', dir: 'down', name: 'Guardaparque', text: ['Por el molinete pasa quien tiene entrada. Las entradas se venden en la ventanilla de la derecha.', 'Adentro hay cuatro sectores: Monte nativo, Serranía, Pampa y Bañado.'] },
       { x: 2, y: 1, look: 'turista', dir: 'up', name: 'Turista', text: ['Estoy mirando el mapa. Quiero ir primero al Bañado a ver los flamencos.'] },
       { x: 6, y: 6, look: 'nino', dir: 'up', name: 'Niño', text: ['¡Mi papá dice que en la Serranía hay lagartos enormes! Yo quiero ver los yacarés.'] },

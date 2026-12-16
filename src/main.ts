@@ -13,12 +13,12 @@ import { initAudio, setVolumes, sfx } from './core/audio.ts';
 import { h, nextFrame, viewTransition, wait } from './core/util.ts';
 import { mountUI, say, closeDialog, fadeIn, fadeOut, uiRoot, toast } from './game/ui.ts';
 import { state, setState, newState, settings, badgeCount } from './game/state.ts';
-import { loadMap, resetWorld, updateWorld, worldState, runScript, poisonTick, api as scriptApi } from './game/world.ts';
+import { loadMap, resetWorld, updateWorld, worldState, runScript, poisonTick, quickToggleBike, useQuickRod, isRidingBike, api as scriptApi } from './game/world.ts';
 import { SCRIPTS } from './data/story.ts';
 import { startTitle, playCinematic, newGameIntro, credits, titleRenderer } from './game/scenes.ts';
 import * as menus from './game/menus.ts';
 import * as battle from './game/battle-scene.ts';
-import { openOptions, openMap, openBag, openParty, openDex, openFogMeter, setSessionExitHandler, type SessionExitKind } from './game/menus.ts';
+import { openOptions, openMap, openBag, openParty, openDex, openFogMeter, openJournal, openFlight, openCard, openSummary, setSessionExitHandler, type SessionExitKind } from './game/menus.ts';
 import { createCreature } from './game/creature.ts';
 import { mountHud, updateHud, flashSaved } from './game/hud.ts';
 import { mountSidebar, updateSidebar } from './game/sidebar.ts';
@@ -95,8 +95,36 @@ async function boot() {
   });
   mountUI($('#ui'));
   mountFitText();
-  mountSidebar($('#stage'), { menu: null, bag: () => runScript(() => openBag({ mode: 'field' })), party: () => runScript(() => openParty({ mode: 'field' })), dex: () => runScript(() => openDex()), map: () => runScript(() => openMap()), options: () => runScript(() => openOptions()), fog: () => runScript(() => openFogMeter()) });
-  mountHud({ screen: $('#screen'), game: () => mode === 'game', openSettings: () => runScript(() => openOptions()), openMap: () => runScript(() => openMap()) });
+  mountSidebar($('#stage'), {
+    menu: null,
+    journal: () => runScript(() => openJournal()),
+    bag: () => runScript(() => openBag({ mode: 'field' })),
+    party: () => runScript(() => openParty({ mode: 'field' })),
+    dex: () => runScript(() => openDex()),
+    bike: () => quickToggleBike(),
+    fly: () => runScript(() => openFlight()),
+    rod: () => { void runScript(() => useQuickRod()); },
+    isRiding: () => isRidingBike(),
+    map: () => runScript(() => openMap()),
+    options: () => runScript(() => openOptions()),
+    fog: () => runScript(() => openFogMeter()),
+    card: () => runScript(() => openCard()),
+    summary: (i) => runScript(() => openSummary(i)),
+  });
+  mountHud({
+    screen: $('#screen'),
+    game: () => mode === 'game',
+    openSettings: () => runScript(() => openOptions()),
+    openMap: () => runScript(() => openMap()),
+    openJournal: () => runScript(() => openJournal()),
+    openDex: () => runScript(() => openDex()),
+    openParty: () => runScript(() => openParty({ mode: 'field' })),
+    openBag: () => runScript(() => openBag({ mode: 'field' })),
+    toggleBike: () => quickToggleBike(),
+    openFlight: () => runScript(() => openFlight()),
+    useRod: () => { void runScript(() => useQuickRod()); },
+    isRiding: () => isRidingBike(),
+  });
   setSessionExitHandler((kind) => { void leaveGame(kind); });
   mountDebugPanel({ blockInput: () => input.push(() => {}), getBuild: getBuildHash });
   mountFullscreen();

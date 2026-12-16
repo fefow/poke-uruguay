@@ -1,7 +1,7 @@
 // Lighting and ambience layered over the pixel art: soft shadows, vignette,
 // drifting motes, a lit backdrop for small interiors and multiply-style
 // time-of-day grading. Everything is pre-rendered or a handful of draw calls.
-import { W, H, skyHour } from './screen.ts';
+import { W, H, skyHour, smoothstep } from './screen.ts';
 export { skyHour };
 
 let vignetteCanvas;
@@ -106,46 +106,63 @@ export function lightning(g, t) {
 }
 
 const DROPS = Array.from({ length: 130 }, (_, i) => ({ x: (i * 53) % W, y: (i * 89) % H, s: 0.8 + ((i * 7) % 5) / 8, l: 5 + (i % 4) }));
-/** Rain: slanted streaks falling at different speeds, a cool tint and a few splashes. */
-export function rain(g, t) {
+/** Rain & pampero gusts: slanted streaks falling at different speeds, a cool tint and splashes. */
+export function rain(g, t, storm = false) {
   g.save();
-  g.fillStyle = 'rgba(40,60,110,0.2)';
+  g.fillStyle = storm ? 'rgba(20,34,76,0.28)' : 'rgba(40,60,110,0.2)';
   g.fillRect(0, 0, W, H);
-  g.strokeStyle = 'rgba(210,228,255,0.75)';
+  g.strokeStyle = storm ? 'rgba(220,235,255,0.85)' : 'rgba(210,228,255,0.75)';
   g.lineWidth = 1;
   g.beginPath();
+  const slant = storm ? 2 : 1;
   for (const d of DROPS) {
-    const y = (d.y + t * 0.32 * d.s) % (H + 8) - 4;
-    const x = (((d.x - t * 0.08 * d.s) % W) + W) % W;
+    const y = (d.y + t * (storm ? 0.42 : 0.32) * d.s) % (H + 8) - 4;
+    const x = (((d.x - t * (storm ? 0.14 : 0.08) * d.s) % W) + W) % W;
     g.moveTo(Math.round(x), Math.round(y));
-    g.lineTo(Math.round(x) - 1, Math.round(y) + d.l);
+    g.lineTo(Math.round(x) - slant, Math.round(y) + d.l);
   }
   g.stroke();
   g.fillStyle = 'rgba(220,235,255,0.5)';
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < (storm ? 10 : 6); i++) {
     const ph = (t / 260 + i * 1.3) % 3;
     if (ph > 1) continue;
     const x = (i * 131 + Math.floor(t / 780) * 37) % W, y = (i * 71 + Math.floor(t / 780) * 53) % H;
     g.fillRect(x - Math.round(ph * 2), y, 1, 1); g.fillRect(x + Math.round(ph * 2), y, 1, 1);
+  }
+  if (storm) {
+    g.strokeStyle = 'rgba(200,220,255,0.28)';
+    for (let i = 0; i < 4; i++) {
+      const gx = ((W + 60) - ((t * 0.24 + i * 97) % (W + 120)));
+      const gy = 26 + ((i * 53) % (H - 48));
+      g.beginPath();
+      g.moveTo(Math.round(gx), gy);
+      g.lineTo(Math.round(gx) + 22, gy + 3);
+      g.stroke();
+    }
   }
   g.restore();
 }
 
 /** Time-of-day grading with multiply (richer than a flat alpha wash) plus a warm/cool lift. */
 export function grade(g, hr = skyHour()) {
-  let mult = null;
-  let lift = null;
-  if (hr >= 20 || hr < 5.5) { mult = '#7b86c8'; lift = 'rgba(30,40,120,0.12)'; }
-  else if (hr >= 18) { mult = '#f0b890'; lift = 'rgba(255,110,40,0.10)'; }
-  else if (hr < 7.5) { mult = '#f4d4c0'; lift = 'rgba(255,170,120,0.08)'; }
-  if (!mult) return false;
+  const night = (1 - smoothstep(5.0, 7.6, hr)) + smoothstep(18.6, 21.0, hr);
+  const dawn = smoothstep(5.2, 6.6, hr) * (1 - smoothstep(6.6, 8.4, hr));
+  const dusk = smoothstep(17.0, 18.6, hr) * (1 - smoothstep(18.6, 20.5, hr));
+  if (night <= 0.02 && dawn <= 0.02 && dusk <= 0.02) return false;
+  const mr = Math.round(255 - 132 * night - 15 * dusk - 11 * dawn);
+  const mg = Math.round(255 - 121 * night - 71 * dusk - 43 * dawn);
+  const mb = Math.round(255 - 55 * night - 111 * dusk - 63 * dawn);
   g.save();
   g.globalCompositeOperation = 'multiply';
-  g.fillStyle = mult;
+  g.fillStyle = `rgb(${mr},${mg},${mb})`;
   g.fillRect(0, 0, W, H);
   g.globalCompositeOperation = 'source-over';
-  g.fillStyle = lift;
+  const lr = Math.round(255 * Math.max(dawn, dusk) * (1 - night) + 30 * night);
+  const lg = Math.round((110 * dusk + 170 * dawn) * (1 - night) + 40 * night);
+  const lb = Math.round((40 * dusk + 120 * dawn) * (1 - night) + 120 * night);
+  const la = Math.min(0.14, night * 0.12 + dusk * 0.10 + dawn * 0.08);
+  g.fillStyle = `rgba(${lr},${lg},${lb},${la.toFixed(3)})`;
   g.fillRect(0, 0, W, H);
   g.restore();
-  return hr >= 20 || hr < 5.5;
+  return night >= 0.65;
 }

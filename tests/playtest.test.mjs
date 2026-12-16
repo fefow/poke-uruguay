@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 import { MAPS, OUTDOOR, INTERIOR } from '../src/data/maps.ts';
 import { STOPS, GYM_STOPS, CHAIN, openFlag, gymAce } from '../src/data/route.ts';
-import { LEADERS, ELITES, CHAMPION, rivalTeamFor } from '../src/data/story.ts';
+import { LEADERS, ELITES, CHAMPION, rivalTeamFor, CHAMPION_REMATCH_TEAMS, COPA_BRACKETS } from '../src/data/story.ts';
 import { MINI_STORIES } from '../src/data/mini-stories.ts';
 import { FAVORS } from '../src/data/favors.ts';
 import { LEYENDAS } from '../src/data/leyendas.ts';
@@ -932,4 +932,13 @@ test('playtest progresión de niveles: gimnasios, jefes, Liga, leyendas y combat
   const brumarioFinal = MINI_STORIES.find((s) => s.id === 'cardenal').people.find((p) => p.key === 'brumario').acts[0].trainer.team;
   winnable(ligaParty, brumarioFinal, 'Brumario («El regreso del pampero»)');
   winnable([['tucoterra', 70], ['yacaron', 68], ['ceibarbol', 68]], [['pamperon', MAPS.quebrada_cuervos.legend.level]], 'Cardenal Azul', { wild: true });
+
+  // Post-Liga: revanchas de Campeón de los 12 líderes y rondas de Copa Centenario son vencibles con equipo endgame parejo
+  const postParty = [['ceibarbol', 77], ['albatros', 76], ['yacaron', 76], ['capitan', 76], ['tucoterra', 76], ['carpinchon', 76]];
+  for (const [k, team] of Object.entries(CHAMPION_REMATCH_TEAMS)) {
+    winnable(postParty, team, `Revancha Campeón ${k}`);
+  }
+  COPA_BRACKETS.forEach((br, bi) => br.forEach((f, ri) => {
+    winnable(postParty, f.team, `Copa Centenario L${bi + 1}R${ri + 1} (${f.name})`);
+  }));
 });

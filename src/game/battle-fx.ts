@@ -1,34 +1,45 @@
 // Attack effects of the battle scene, one look per kind of move. The scene sets A.eff = { style, p, x1, y1, x2, y2, color }
 // and advances p from 0 to 1; drawEffect paints it on top of the creatures.
-export type FxStyle = 'quake' | 'wave' | 'wind' | 'flame' | 'bolt' | 'leaves' | 'rocks' | 'bubbles' | 'rings' | 'shadow' | 'swarm' | null;
+export type FxStyle = 'quake' | 'wave' | 'wind' | 'flame' | 'bolt' | 'leaves' | 'rocks' | 'bubbles' | 'rings' | 'shadow' | 'swarm' | 'metal' | 'impact' | 'slash' | null;
 
 /** Which special look a move gets, from its name first and its type second. null = the plain lunge / orb. */
 export function pickStyle(type: string, kind: string, name = ''): FxStyle {
-  if (kind === 'status') return null;
+  if (kind === 'status' || kind === 'est') return null;
   const n = name.toLowerCase();
+  if (/burbuja/.test(n)) return 'bubbles';
+  if (/pistola agua/.test(n)) return null;
+  if (/bofet[oó]n/.test(n)) return 'impact';
   if (/terremoto|temblor|sismo|aplast|pisot|avalancha|derrumbe|excav|maremoto/.test(n)) return 'quake';
   if (/tornado|vendaval|torbellino|remolino|r[aá]faga|viento|pampero|ciclon|ciclón/.test(n)) return 'wind';
-  if (/\bola\b|tsunami|marea|oleaje|cascada|diluvio|surf|hidro|chorro|pistola agua|burbuja/.test(n)) return 'wave';
+  if (/\bola\b|tsunami|marea|oleaje|cascada|diluvio|surf|hidro|chorro/.test(n)) return 'wave';
   if (/trueno|rayo|descarga|chispa|impactrueno|el[eé]ctric/.test(n)) return 'bolt';
+  if (/hoja|fac[oó]n|garra|pico|ara[nñ]|corte|aguij|colmillo|mordisc|triturar|ataque ala/.test(n)) {
+    if (type === 'planta') return 'leaves';
+    if (type === 'acero') return 'metal';
+    if (type === 'bicho') return 'swarm';
+    return 'slash';
+  }
   switch (type) {
     case 'tierra': return 'quake';
     case 'agua': return 'wave';
-    case 'volador': return kind === 'esp' ? 'wind' : null;
-    case 'fuego': return kind === 'esp' ? 'flame' : null;
+    case 'volador': return kind === 'esp' ? 'wind' : 'slash';
+    case 'fuego': return 'flame';
     case 'electrico': return 'bolt';
-    case 'planta': return kind === 'esp' ? 'leaves' : null;
+    case 'planta': return 'leaves';
     case 'roca': return 'rocks';
-    case 'veneno': return kind === 'esp' ? 'bubbles' : null;
+    case 'veneno': return 'bubbles';
     case 'psiquico': return 'rings';
-    case 'siniestro': return kind === 'esp' ? 'shadow' : null;
-    case 'bicho': return kind === 'esp' ? 'swarm' : null;
+    case 'siniestro': return 'shadow';
+    case 'bicho': return 'swarm';
+    case 'acero': return 'metal';
+    case 'lucha': return 'impact';
     case 'normal': return /gri|grito|chirrido|ruido|voz/.test(n) ? 'rings' : null;
     default: return null;
   }
 }
 
 /** Milliseconds each look lasts. */
-export const FX_MS: Record<string, number> = { quake: 720, wave: 700, wind: 760, flame: 620, bolt: 520, leaves: 660, rocks: 700, bubbles: 640, rings: 640, shadow: 640, swarm: 660 };
+export const FX_MS: Record<string, number> = { quake: 720, wave: 700, wind: 760, flame: 620, bolt: 520, leaves: 660, rocks: 700, bubbles: 640, rings: 640, shadow: 640, swarm: 660, metal: 540, impact: 520, slash: 500 };
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -200,6 +211,64 @@ export function drawEffect(g: any, e: any) {
         const r = 10 + (i % 4) * 7 + (1 - p) * 20;
         g.globalAlpha = p > 0.8 ? (1 - p) * 5 : 1;
         g.fillRect(x2 + Math.cos(a) * r, y2 + Math.sin(a * 1.2) * r * 0.6, 3, 2);
+      }
+      break;
+    }
+    case 'metal': {
+      // metallic gleam + sharp diagonal slash arcs + steel sparks
+      const q = clamp01(p * 1.35);
+      g.lineCap = 'round';
+      for (let i = 0; i < 2; i++) {
+        const k = clamp01((p - i * 0.14) * 2);
+        if (k <= 0 || k >= 1) continue;
+        g.globalAlpha = 1 - k * 0.6;
+        g.strokeStyle = i === 0 ? '#eef4ff' : '#8da2be';
+        g.lineWidth = i === 0 ? 4 : 3;
+        const s = i === 0 ? 1 : -1;
+        g.beginPath();
+        g.moveTo(x2 - 26 * s, y2 - 20);
+        g.lineTo(lerp(x2 - 26 * s, x2 + 28 * s, k), lerp(y2 - 20, y2 + 22, k));
+        g.stroke();
+      }
+      g.fillStyle = '#ffffff';
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2 + p * 2;
+        const r = q * (18 + hash(i, 6) * 22);
+        g.globalAlpha = 1 - q;
+        g.fillRect(x2 + Math.cos(a) * r - 1, y2 + Math.sin(a) * r - 1, 2, 2);
+      }
+      break;
+    }
+    case 'impact': {
+      // heavy fighting shockwave + radiating force rays
+      const fade = p > 0.75 ? (1 - p) * 4 : 1;
+      g.globalAlpha = fade;
+      g.strokeStyle = '#fff3d0';
+      g.lineWidth = 3;
+      g.beginPath(); g.arc(x2, y2, 6 + p * 38, 0, 7); g.stroke();
+      g.strokeStyle = color;
+      g.lineWidth = 2;
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const r1 = 8 + p * 14, r2 = 16 + p * 34;
+        g.beginPath(); g.moveTo(x2 + Math.cos(a) * r1, y2 + Math.sin(a) * r1); g.lineTo(x2 + Math.cos(a) * r2, y2 + Math.sin(a) * r2); g.stroke();
+      }
+      break;
+    }
+    case 'slash': {
+      // brisk triple claw / blade arcs across the defender
+      g.lineCap = 'round';
+      for (let i = 0; i < 3; i++) {
+        const k = clamp01((p - i * 0.1) * 1.9);
+        if (k <= 0 || k >= 1) continue;
+        const off = (i - 1) * 11;
+        g.globalAlpha = 1 - k * 0.65;
+        g.strokeStyle = i === 1 ? '#ffffff' : color;
+        g.lineWidth = 3;
+        g.beginPath();
+        g.moveTo(x2 - 24 + off, y2 - 20 + off * 0.4);
+        g.lineTo(lerp(x2 - 24 + off, x2 + 22 + off, k), lerp(y2 - 20 + off * 0.4, y2 + 20 + off * 0.4, k));
+        g.stroke();
       }
       break;
     }

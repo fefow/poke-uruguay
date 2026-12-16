@@ -338,6 +338,34 @@ Object.assign(EVENT_SCRIPTS, {
     await api.give('garrapinada', 1);
   },
 
+  // Mercedes / littoral river bank: aquatic fauna collector tracking caught river & coast species.
+  async ev_pesca_album(api) {
+    const who = 'Pescadora veterana';
+    const river = ['pejerrey', 'dorado', 'yacarito', 'yacaron', 'carpincho', 'carpinchon', 'lobomarino', 'franciscana', 'tonina', 'mbigua', 'mbiguazon'];
+    const S = api.state;
+    const count = river.filter((k) => S.dex.caught.includes(k)).length;
+    await api.say([`Llevo registro de las especies de río y costa en la PokeDex. Ya registraste ${count} de las principales.`], { name: who });
+    if (count >= 3 && !api.flag('ev_pesca_col3')) {
+      api.setFlag('ev_pesca_col3');
+      api.sfx('catch');
+      await api.say('Buen comienzo en la costa. Tomá estas bolas y algo caliente para la espera.', { name: who });
+      await api.give('superesfera', 3);
+      await api.give('pan_casero', 1);
+      return;
+    }
+    if (count >= 6 && !api.flag('ev_pesca_col6')) {
+      api.setFlag('ev_pesca_col6');
+      api.sfx('catch');
+      await api.say('¡Seis especies acuáticas registradas! Conocés el río mejor que muchos baqueanos.', { name: who });
+      await api.give('garrapinada', 2);
+      await api.give('piedra_basalto', 1);
+      return;
+    }
+    if (count < 3) await api.say('Probá con caña o canoa entre Mercedes, Paysandú y Rocha. Cuando juntes 3 especies distintas, volvé a verme.', { name: who });
+    else if (count < 6) await api.say('Cuando llegues a 6 especies de agua registradas en la PokeDex, tengo otro premio mayor.', { name: who });
+    else await api.say('Tenés el álbum del río completo. Que siempre tengas buen pique.', { name: who });
+  },
+
 });
 
 // ---------------------------------------------------------------- bike race (Ciclovía de Tacuarembó)
@@ -404,7 +432,10 @@ export function addCityEvents(OUTDOOR: Record<string, any>) {
     ]);
   }
   put('sanjose', [{ x: 22, y: 14, look: 'gaucho', dir: 'left', name: 'Payador', script: 'ev_payada' }]);
-  put('mercedes', [{ x: 18, y: 20, look: 'clerk', dir: 'down', name: 'Organizador del torneo', script: 'ev_torneo' }]);
+  put('mercedes', [
+    { x: 18, y: 20, look: 'clerk', dir: 'down', name: 'Organizador del torneo', script: 'ev_torneo' },
+    { x: 14, y: 11, look: 'pescador', dir: 'up', name: 'Pescadora veterana', script: 'ev_pesca_album' },
+  ]);
   put('rocha', [
     { x: 14, y: 14, look: 'pescador', dir: 'right', name: 'Pescador', script: 'ev_pista', clue: 1, text: ['Mi abuelo contaba que la caja del marinero estaba a la vista del faro, pero que nadie la vio nunca de día.'] },
     { x: 24, y: 18, look: 'oldman', dir: 'left', name: 'Abuela del almacén', script: 'ev_pista', clue: 2, text: ['Tres palmeras había en la punta, decía mi madre. Hoy queda solo una, la más chica.'] },

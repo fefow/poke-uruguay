@@ -6,7 +6,7 @@ import { MAPS, OUTDOOR, INTERIOR, refGymOrder } from '../data/maps.ts';
 import { SCRIPTS } from '../data/story.ts';
 import { SPECIES } from '../data/species.ts';
 import { encounterList, waterTable, tileBiome, parkZone } from '../data/encounters.ts';
-import { badgeOf, STOPS } from '../data/route.ts';
+import { badgeOf, STOPS, STOP_INDEX } from '../data/route.ts';
 import { TYPES } from '../data/types.ts';
 import { ITEMS, isKeyItem } from '../data/items.ts';
 import { T, TILE_INFO, tileCanvas, topCanvas, collAt, groundUnder, groundFor, drawBuildingTrim, drawElevation, themeOf, tollBoardCanvas, TOLL_BOARD_H } from '../gfx/tiles.ts';
@@ -18,6 +18,8 @@ import { overworldCreature } from '../gfx/overworld-creatures.ts';
 import { W, H, setRenderer, getRenderer, text as ctext } from '../gfx/screen.ts';
 import { CONTEST_CITY, contestScore } from '../data/events.ts';
 import { vignette, shadow, backdrop, mapGlow, motes, grade, weatherAt, rain, lightning } from '../gfx/fx.ts';
+import { fogReading } from '../data/toxicity.ts';
+import { PLACES, ROUTES, DEPARTMENTS, PLACE_DEPT } from '../data/atlas.ts';
 import { seaLegendCanvas, SEA_W, SEA_H, SEA_WL } from '../gfx/sea-legend.ts';
 import { setFx, nightLevel, pixiActive } from '../gfx/pixi-layer.ts';
 import { is3D, drawWorld3D } from '../gfx/world-3d.ts';
@@ -241,6 +243,7 @@ export function loadMap(id, x, y, dir = 'down') {
   W_.wxForce = null; W_.murkTo = null; W_.seaShow = null; W_.boltAt = -1e9;
   // a park redrawn since the save (Mi Zoo grew): a visitor saved on what is now a tree or a pond goes back to the entrance
   if ((m as any).start && (TILE_INFO[m.tiles[y]?.[x]]?.solid ?? true)) ({ x, y } = (m as any).start);
+  if (!m.safari && S.safari && !S.contest) S.safari = null;
   if (W_.map?.safari && !m.safari) safariStrip();
   const changed = W_.map?.id !== id;
   if (changed) logInfo(`Entró a ${id}`);
@@ -271,7 +274,7 @@ export function loadMap(id, x, y, dir = 'down') {
   refreshEntities();
   playMusic(musicFor(id, m));
   setRenderer(drawWorld);
-  if (changed && !m.indoor) showBanner(fmt(m.name));
+  if (changed && !m.indoor) showBanner(m);
   // A note about what is going on in town right now (e.g. the day of the fiesta)
   const note = changed && !m.indoor ? (m as any).enterNote?.() : null;
   if (note) setTimeout(() => toast(note, 3500), 2200);
@@ -297,10 +300,31 @@ export function resetWorld() {
   setAmbience({});
 }
 
-function showBanner(name) {
+function bannerSubtitle(m) {
+  const deptId = PLACE_DEPT[m.id];
+  const dept = deptId ? DEPARTMENTS.find((d) => d.id === deptId)?.name : null;
+  const place = PLACES.find((p) => p.id === m.id);
+  if (dept && place?.note) return `Departamento de ${dept} · ${place.note}`;
+  if (dept) return `Departamento de ${dept}`;
+  const link = ROUTES[m.id];
+  if (link) {
+    const pName = (id: string) => PLACES.find((p) => p.id === id)?.name ?? id;
+    return `Entre ${pName(link[0])} y ${pName(link[1])}`;
+  }
+  if (m.parkZones || m.contest) return 'Reserva y área natural';
+  if (m.bikeOnly) return 'Ciclovía panorámica';
+  return '';
+}
+
+function showBanner(mapOrName) {
   const old = uiRoot().querySelector('.map-banner');
   old?.remove();
-  const b = h('div', { class: 'map-banner', text: fmt(name) });
+  const isObj = typeof mapOrName === 'object' && mapOrName !== null;
+  const title = fmt(isObj ? mapOrName.name : mapOrName);
+  const sub = isObj ? bannerSubtitle(mapOrName) : '';
+  const b = h('div', { class: 'map-banner' },
+    h('span', { class: 'banner-title', text: title }),
+    sub ? h('span', { class: 'banner-sub', text: sub }) : null);
   uiRoot().append(b);
   clearTimeout(W_.bannerTimer);
   W_.bannerTimer = setTimeout(() => b.remove(), 2600);
@@ -521,7 +545,14 @@ function tryMove(d) {
   const blocker = W_.npcs.find((n) => n.visible && n.x === nx && n.y === ny && n.def.blocker);
   if (blocker) return void runScript(async () => { await say(blocker.def.text, { name: blocker.def.name }); });
   if (solidAt(nx, ny, { player: true })) {
-    if (tileAt(nx, ny) === '~' && hasItem('canoa') && !flag(badgeOf('rivera'))) hint('La Canoa no aguanta esta corriente todavía: hace falta la Medalla Rivera.');
+    const nxt = tileAt(nx, ny);
+    if (nxt === '~' && hasItem('canoa')) {
+      hint(flag(badgeOf('rivera'))
+        ? 'Parate frente al agua y apretá A para subirte a la canoa.'
+        : 'La Canoa no aguanta esta corriente todavía: hace falta la Medalla Rivera.');
+    } else if (nxt === '%') {
+      hint('Un zarzal espeso. Apretá A frente a él para cortarlo o examinarlo.');
+    }
     return bump();
   }
   p.from = { x: p.x, y: p.y };
@@ -637,17 +668,6 @@ function climbFalls(dx, dy, fx, fy) {
   });
 }
 
-/** Destello: lights up a dark map until the player leaves it. Returns what to tell the player. */
-export function useFlash() {
-  if (!hasItem('farol')) return 'No tenés con qué iluminar.';
-  if (!flag(badgeOf('punta'))) return 'El farol no alcanza todavía: hace falta la Medalla Maldonado.';
-  if (!W_.map?.dark) return 'Acá no hace falta.';
-  if (W_.lit) return 'Ya está iluminado.';
-  W_.lit = true;
-  sfx('levelup');
-  return '¡El farol ilumina todo el lugar!';
-}
-
 let bumpAt = 0;
 function bump() {
   const now = performance.now();
@@ -710,6 +730,7 @@ async function doWarp(map, x, y, dir) {
  */
 export function poisonTick() {
   const S = state();
+  if (W_.map?.safari || S.contest) { W_.psnSteps = 0; return false; }
   const sick = S.party.filter((c) => c.hp > 0 && c.status === 'psn');
   if (!sick.length) { W_.psnSteps = 0; return false; }
   W_.psnSteps = (W_.psnSteps ?? 0) + 1;
@@ -1209,12 +1230,25 @@ function interact() {
   if (tileAt(p.x + dx, p.y + dy) === 'E') return void runScript(() => sleepInBed());
   if (tileAt(p.x + dx, p.y + dy) === 'P' && !n) return void runScript(() => openPC());
   if (tileAt(p.x + dx, p.y + dy) === '%') return void runScript(() => cutBush(p.x + dx, p.y + dy));
+  if (tileAt(p.x + dx, p.y + dy) === '\\') {
+    return void runScript(() => say(
+      !hasItem('guantes') ? 'Una roca muy pesada. Haría falta algo para empujarla.'
+        : !flag(badgeOf('tacuarembo')) ? 'Una roca pesada. Los Guantes de Domador no alcanzan todavía: hace falta la Medalla Tacuarembó.'
+        : 'Una roca pesada. Con los Guantes de Domador podés empujarla caminando contra ella.'
+    ));
+  }
   if (tileAt(p.x + dx, p.y + dy) === '~') {
     // On the shore with the canoe (and a current it can take): a small question instead of sailing off by walking.
-    if (tileAt(p.x, p.y) !== '~' && hasItem('canoa') && flag(badgeOf('rivera'))) {
+    if (tileAt(p.x, p.y) !== '~' && hasItem('canoa')) {
+      if (flag(badgeOf('rivera'))) {
+        return void runScript(async () => {
+          if (await ask('¿Querés usar la canoa?')) canoeStep = p.dir;
+          else if (hasItem('cana_pescar') || hasItem('cana_buena') || hasItem('cana_super')) await fish();
+        });
+      }
       return void runScript(async () => {
-        if (await ask('¿Querés usar la canoa?')) canoeStep = p.dir;
-        else if (hasItem('cana_pescar') || hasItem('cana_buena') || hasItem('cana_super')) await fish();
+        await say('La Canoa no aguanta esta corriente todavía: hace falta la Medalla Rivera.');
+        if (hasItem('cana_pescar') || hasItem('cana_buena') || hasItem('cana_super')) await fish();
       });
     }
     return void runScript(() => fish());
@@ -1452,6 +1486,28 @@ export function toggleBike() {
   return 'Te subiste a la bicicleta.';
 }
 
+export const isRidingBike = () => !!W_.bike;
+
+export function quickToggleBike() {
+  const m = W_.map;
+  if (!m) return;
+  if (m.indoor) { toast('No se puede usar la bicicleta bajo techo.', 1800); return; }
+  toast(toggleBike(), 1800);
+}
+
+export async function useQuickRod() {
+  if (!W_.map || W_.scriptRunning || input.busy) return;
+  const rod = hasItem('cana_super') ? 3 : hasItem('cana_buena') ? 2 : hasItem('cana_pescar') ? 1 : 0;
+  if (!rod) return;
+  const p = W_.player;
+  const [dx, dy] = DIRS[p.dir];
+  if (tileAt(p.x + dx, p.y + dy) !== '~') {
+    toast('Parate frente al agua para lanzar la caña.', 2000);
+    return;
+  }
+  await runScript(() => fish());
+}
+
 /** The tile in front of a specific door target on an outdoor map. */
 export function doorFront(m, target) {
   const k = (m.doors ?? []).findIndex((d) => (typeof d === 'string' ? d === target : d.to === target));
@@ -1478,6 +1534,7 @@ export function flyPoints() {
     const f = poliFront(m) ?? (id === 'carmelo' ? doorFront(m, 'lab') : null);
     if (f) out.push({ id, name: m.name, ...f });
   }
+  out.sort((a, b) => (STOP_INDEX[a.id] ?? 999) - (STOP_INDEX[b.id] ?? 999));
   return out;
 }
 
@@ -1556,6 +1613,11 @@ async function wildBattle(sp, lvl) {
 
 async function blackout() {
   const S = state();
+  if (S.contest) {
+    if ((S.contest as any).fish) api.fishContestFinish(null);
+    else api.contestFinish(null);
+  }
+  if (S.safari) { S.safari = null; safariStrip(); }
   // Small penalty, comparable to a trainer prize: 10% of the money, capped by progress.
   const lost = loseMoney(Math.min(Math.floor(S.player.money / 10), 100 + 50 * badgeCount()));
   await say([`Perdiste $${lost} en la confusión…`, '…', S.checkpoint ? 'Despertaste junto al último mojón de la ruta, con tus criaturas recuperadas.' : '¡Corriste a un lugar seguro para curar a tus criaturas!']);
@@ -2428,12 +2490,22 @@ function drawWorld(g, t) {
     if (!m.dark && m.theme !== 'cueva') {
       const wx = mapWx(m);
       const murk = murkNow();
+      const pp = fogReading(state().flags).pct / 100;
       if (murk > 0.01) { g.fillStyle = `rgba(14,24,38,${0.34 * murk})`; g.fillRect(0, 0, W, H); }
-      if (wx === 'rain' || wx === 'storm') rain(g, t);
-      if (wx === 'storm') { rain(g, t * 1.7); lightning(g, t); }
-      if (wx === 'fog' || plantRunning()) { drawFog(g, t); g.fillStyle = 'rgba(205,212,222,0.22)'; g.fillRect(0, 0, W, H); }
+      if (wx === 'rain') rain(g, t, false);
+      else if (wx === 'storm') { rain(g, t * 1.4, true); lightning(g, t); }
+      if (wx === 'fog' || plantRunning()) {
+        drawFog(g, t, 0.45 + 0.55 * pp);
+        g.fillStyle = `rgba(205,212,222,${0.12 + 0.14 * pp})`; g.fillRect(0, 0, W, H);
+      } else if (pp > 0.25) {
+        g.fillStyle = `rgba(196,204,214,${(pp - 0.25) * 0.14})`; g.fillRect(0, 0, W, H);
+        if (pp >= 0.6) drawFog(g, t, (pp - 0.55) * 0.7);
+      }
     }
-    if ((m.id === 'cabo' && !flag('cabo_clear')) || ((m.id === 'quebrada' || m.id === 'quebrada_cuervos') && !flag('quebrada_clear'))) drawFog(g, t);
+    if ((m.id === 'cabo' && !flag('cabo_clear')) || ((m.id === 'quebrada' || m.id === 'quebrada_cuervos') && !flag('quebrada_clear'))) {
+      const pp = fogReading(state().flags).pct / 100;
+      drawFog(g, t, 0.5 + 0.5 * pp);
+    }
     // A PP fog machine that is still running fills its zone with thick fog: almost nothing shows except its lit panel.
     const machines = activeMachines();
     if (machines.length && !m.dark) {
@@ -2492,22 +2564,26 @@ function drawWorld3DFrame(g, t) {
   const m = W_.map;
   const wx = m.dark || m.indoor || m.theme === 'cueva' ? 'clear' : mapWx(m);
   const murk = m.indoor ? 0 : murkNow();
+  const pp = m.dark || m.indoor || m.theme === 'cueva' ? 0 : fogReading(state().flags).pct / 100;
   const machines = !m.dark && !m.indoor && activeMachines().length > 0;
   const story = (m.id === 'cabo' && !flag('cabo_clear')) || ((m.id === 'quebrada' || m.id === 'quebrada_cuervos') && !flag('quebrada_clear'));
   // the same fog as the 2D map: a running PP machine is thickest, then the story fog, then the weather
   const fog = machines ? 'machine' : story ? 'story' : wx === 'fog' || (!m.dark && !m.indoor && plantRunning()) ? 'weather' : null;
   const userZ = Math.min(3, Math.max(1, Math.round(settings.mapZoom ?? 1)));
-  drawWorld3D({ map: m, tiles: W_.tiles, npcs: W_.npcs, items: W_.items, legend: W_.seaShow ?? W_.legend, seaRise: (L) => seaRise(L), murk, player: W_.player, emote: W_.emote, lit: !!W_.lit, bike: !!W_.bike, flash: W_.flash, look: state().player.look || 'player_m', fishing: W_.fishing ?? null, fog, weather: wx as any, checkpoint: state().checkpoint?.map === m.id ? state().checkpoint : null, zoom: userZ, entityPos, tileAt, fogRing: fogRoomRing() }, t);
+  drawWorld3D({ map: m, tiles: W_.tiles, npcs: W_.npcs, items: W_.items, legend: W_.seaShow ?? W_.legend, seaRise: (L) => seaRise(L), murk, player: W_.player, emote: W_.emote, lit: !!W_.lit, bike: !!W_.bike, flash: W_.flash, look: state().player.look || 'player_m', fishing: W_.fishing ?? null, fog, weather: wx as any, ppFog: pp, checkpoint: state().checkpoint?.map === m.id ? state().checkpoint : null, zoom: userZ, entityPos, tileAt, fogRing: fogRoomRing() }, t);
   g.clearRect(0, 0, W, H);
   // La lluvia se dibuja en 3D en espacio de mundo; el rayo sigue iluminando toda la pantalla
   if (wx === 'storm') lightning(g, t);
   if (murk > 0.01) { g.fillStyle = `rgba(14,24,38,${0.2 * murk})`; g.fillRect(0, 0, W, H); }
   if (fogRoomRing()) { g.fillStyle = 'rgba(204,210,220,0.3)'; g.fillRect(0, 0, W, H); drawFog(g, t); }
   if (fog && !m.dark) {
-    // a thin veil over everything (like the 2D one) and the drifting banks on top
-    g.fillStyle = fog === 'machine' ? 'rgba(196,204,216,0.28)' : fog === 'weather' ? 'rgba(205,212,222,0.18)' : 'rgba(205,212,222,0.1)';
+    // a thin veil over everything (like the 2D one) and the drifting banks on top, easing as PP fog drops
+    const veil = fog === 'machine' ? 0.28 : fog === 'weather' ? 0.1 + 0.1 * pp : 0.06 + 0.08 * pp;
+    g.fillStyle = `rgba(205,212,222,${veil.toFixed(2)})`;
     g.fillRect(0, 0, W, H);
-    drawFog(g, t);
+    drawFog(g, t, fog === 'machine' ? 1 : 0.45 + 0.55 * pp);
+  } else if (pp > 0.5 && !m.dark && !m.indoor) {
+    drawFog(g, t, (pp - 0.5) * 0.5);
   }
   vignette(g, m.indoor ? 0.5 : 0.7);
   boltFlash(g);
@@ -2654,13 +2730,17 @@ function drawMachineGlows(g, t, cx, cy, machines) {
   }
 }
 
-function drawFog(g, t) {
+function drawFog(g, t, alphaScale = 1) {
   g.save();
+  const a1 = (0.22 * alphaScale).toFixed(3);
+  const a2 = (0.14 * alphaScale).toFixed(3);
   for (let i = 0; i < 6; i++) {
     const x = ((t / 40 + i * 80) % (W + 160)) - 120;
     const y = 30 + i * 36 + Math.sin(t / 900 + i) * 8;
-    g.fillStyle = 'rgba(220,226,235,0.22)';
+    g.fillStyle = `rgba(220,226,235,${a1})`;
     g.beginPath(); g.ellipse(x, y, 90, 20, 0, 0, 7); g.fill();
+    g.fillStyle = `rgba(232,238,244,${a2})`;
+    g.beginPath(); g.ellipse(x + 34, y - 8, 56, 12, 0, 0, 7); g.fill();
   }
   g.restore();
 }

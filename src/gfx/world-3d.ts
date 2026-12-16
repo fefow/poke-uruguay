@@ -19,6 +19,7 @@ import { creatureSprite } from './creatures.ts';
 import { seaLegendCanvas, SEA_W, SEA_H, SEA_WL } from './sea-legend.ts';
 import { overworldCreature } from './overworld-creatures.ts';
 import { skyHour } from './screen.ts';
+import { settings } from '../game/state.ts';
 import { updateFishing3D, type Fishing3D } from './fishing-3d.ts';
 import { updateCanoe3D } from './canoe-3d.ts';
 import { craneParts, cranePlatform } from './represa-3d.ts';
@@ -48,14 +49,21 @@ let scene: THREE.Scene, camera: THREE.PerspectiveCamera;
 let sun: THREE.DirectionalLight, hemi: THREE.HemisphereLight, playerLamp: THREE.PointLight;
 let staticGroup: THREE.Group | null = null;
 let waterMat: THREE.MeshStandardMaterial | null = null;
+let glowNightMat: THREE.MeshBasicMaterial | null = null;
 let waterTime = { value: 0 };
 /** Mar turbio: oscurece el agua y levanta espuma (aparición de Ballenaplata). */
 const waterMurk = { value: 0 };
+const waterGlintCol = { value: new THREE.Color(0x5a626c) };
 let windTime = { value: 0 };
 let builtKey = '';
 let drewAt = -1;
+let prevFrameAt = 0;
+let litBlend = 0;
 let lampSpots: { x: number; z: number; y: number; color: number; always: boolean }[] = [];
 let lampHalos: { sprite: THREE.Sprite; always: boolean; base: number; phase: number }[] = [];
+const topLamps: ({ x: number; z: number; y: number; color: number; always: boolean } | null)[] = new Array(8).fill(null);
+const topLampD2 = new Float64Array(8);
+const sharedTexs = new Set<THREE.Texture>();
 let spinners: { obj: THREE.Object3D; speed: number }[] = [];
 let flames: { obj: THREE.Object3D; baseY: number; phase: number }[] = [];
 let rainMesh: THREE.LineSegments | null = null;
@@ -91,6 +99,8 @@ const _want = new THREE.Vector3();
 const _look = new THREE.Vector3();
 const _delta = new THREE.Vector3();
 const _bgDark = new THREE.Color(0x0b0c16);
+const _fogObj = new THREE.Fog(0x000000, 10, 50);
+const _horizonCol = new THREE.Color();
 
 const smoothstep = (e0: number, e1: number, x: number) => {
   const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
@@ -111,6 +121,7 @@ function haloTexture() {
   g.fillRect(0, 0, 64, 64);
   _haloTex = new THREE.CanvasTexture(c);
   _haloTex.colorSpace = THREE.SRGBColorSpace;
+  sharedTexs.add(_haloTex);
   return _haloTex;
 }
 
@@ -127,6 +138,7 @@ function softBlobTexture() {
   g.fillStyle = gr;
   g.fillRect(0, 0, 64, 64);
   _softBlobTex = new THREE.CanvasTexture(c);
+  sharedTexs.add(_softBlobTex);
   return _softBlobTex;
 }
 
@@ -143,6 +155,7 @@ function moteTexture() {
   g.fillStyle = gr;
   g.fillRect(0, 0, 32, 32);
   _moteTex = new THREE.CanvasTexture(c);
+  sharedTexs.add(_moteTex);
   return _moteTex;
 }
 
@@ -216,9 +229,12 @@ export function mount3D(host: HTMLElement) {
   try {
     const canvas = document.createElement('canvas');
     canvas.id = 'three';
+    const coarseTouch = typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
+    const lowPerf = coarseTouch || settings.perf;
+    const rw = lowPerf ? 1280 : RW, rh = lowPerf ? 720 : RH;
     renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
     renderer.setPixelRatio(1);
-    renderer.setSize(RW, RH, false);
+    renderer.setSize(rw, rh, false);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -226,11 +242,12 @@ export function mount3D(host: HTMLElement) {
     renderer.toneMappingExposure = 1.05;
     host.prepend(canvas);
     scene = new THREE.Scene();
+    scene.fog = _fogObj;
     camera = new THREE.PerspectiveCamera(34, RW / RH, 0.1, 200);
     hemi = new THREE.HemisphereLight(0xcfe8ff, 0x5a7a3a, 1.1);
     sun = new THREE.DirectionalLight(0xfff2d8, 2.4);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(lowPerf ? 1024 : 2048, lowPerf ? 1024 : 2048);
     const sc = sun.shadow.camera;
     sc.left = -22; sc.right = 22; sc.top = 22; sc.bottom = -22; sc.near = 1; sc.far = 80;
     sun.shadow.bias = -0.0015;
@@ -710,6 +727,8 @@ interface WorldView {
   fogRing?: [number, number] | null;
   /** clima exterior actual para oscurecimiento, lluvia 3D y partículas */
   weather?: 'clear' | 'rain' | 'storm' | 'fog';
+  /** fracción de niebla del Equipo PP aún presente en el país (0..1, del Medidor de Niebla) */
+  ppFog?: number;
   /** punto de control guardado en este mapa (la baliza del mojón de al lado va verde) */
   checkpoint?: { x: number; y: number } | null;
   /** una leyenda del mar (legend.sea): cuánto asomó (0 bajo el agua, 1 arriba) */
@@ -810,10 +829,28 @@ function buildToll(m, parts: THREE.BufferGeometry[], glow: THREE.BufferGeometry[
 function build(v: WorldView) {
   if (staticGroup) {
     scene.remove(staticGroup);
-    staticGroup.traverse((o: any) => { if (o.geometry !== objGeo) o.geometry?.dispose(); });
-    for (const t of staticTex.splice(0)) { (t.material as any).map?.dispose(); (t.material as any).dispose(); }
+    const mats = new Set<THREE.Material>();
+    staticGroup.traverse((o: any) => {
+      if (o.geometry && o.geometry !== objGeo) o.geometry.dispose();
+      if (o.material) {
+        const arr = Array.isArray(o.material) ? o.material : [o.material];
+        for (const mt of arr) mats.add(mt);
+      }
+    });
+    for (const mt of mats) {
+      if (mt.userData?.shared) continue;
+      const mp = (mt as any).map;
+      if (mp && !sharedTexs.has(mp)) mp.dispose();
+      mt.dispose();
+    }
+    staticTex.length = 0;
   }
-  for (const sm of staticMats.splice(0)) { boardMats.delete(sm); sm.map?.dispose(); sm.dispose(); }
+  for (const sm of staticMats.splice(0)) {
+    boardMats.delete(sm);
+    if (sm.map && !sharedTexs.has(sm.map)) sm.map.dispose();
+    sm.dispose();
+  }
+  glowNightMat = null;
   bldMesh = null;
   bldWallMesh = null;
   bldFade = null;
@@ -827,6 +864,7 @@ function build(v: WorldView) {
   const metalParts: THREE.BufferGeometry[] = [];
   const glassParts: THREE.BufferGeometry[] = [];
   const glow: THREE.BufferGeometry[] = [];
+  const glowNight: THREE.BufferGeometry[] = [];
   const waterfallGeo: THREE.BufferGeometry[] = [];
   const foamGeo: THREE.BufferGeometry[] = [];
   const atlas = new Atlas();
@@ -983,7 +1021,7 @@ function build(v: WorldView) {
   // Objetos low-poly (props-3d.ts) en lugar del cartel pixel art. Si el tema del mapa redibuja ese tile como otra
   // cosa (la N de los gimnasios no es una maceta), queda el cartel.
   const propCtx: Omit<PropCtx, 'x' | 'y'> = {
-    parts, wind: windParts, metal: metalParts, glass: glassParts, glow, water: waterGeo, ch, facadeH: FACADE_H,
+    parts, wind: windParts, metal: metalParts, glass: glassParts, glow, glowNight, water: waterGeo, ch, facadeH: FACADE_H,
     bldBelow: (x, y) => { let n = 0; while (isBld(tiles, W, H, x, y + 1 + n)) n++; return n; },
     lamp: (x, y, z, color, always) => { lampSpots.push({ x, y: y + LIFT, z, color, always }); },
     spinner: (x, y, z, obj, speed = 1.6) => { pendingSpinners.push({ x, y: y + LIFT, z, obj, speed }); },
@@ -1058,7 +1096,7 @@ function build(v: WorldView) {
         if (c === 'Ӥ') parts.push(paint(at(new THREE.DodecahedronGeometry(0.32, 0), cx, -0.05, cz, x), new THREE.Color(0x7a7a84), 0.1, x));
         if (c === 'Ӣ') {
           parts.push(paint(at(new THREE.CylinderGeometry(0.14, 0.18, 0.5, 6), cx, 0.1, cz), new THREE.Color(0xe0263a), 0.05, x));
-          glow.push(paint(at(new THREE.SphereGeometry(0.07, 6, 4), cx, 0.42, cz), new THREE.Color(0xfff0a0), 0));
+          glowNight.push(paint(at(new THREE.SphereGeometry(0.07, 6, 4), cx, 0.42, cz), new THREE.Color(0xfff0a0), 0));
           lampSpots.push({ x: cx, y: 0.5, z: cz, color: 0xffe880, always: false });
         }
         if (c === 'Ϡ') {
@@ -1402,6 +1440,12 @@ function build(v: WorldView) {
     staticGroup.add(gm);
     staticTex.push(gm);
   }
+  if (glowNight.length) {
+    glowNightMat = new THREE.MeshBasicMaterial({ color: 0x383a44, vertexColors: true, toneMapped: false });
+    const gnm = new THREE.Mesh(mergeGeometries(glowNight.map((p) => (p.index ? p.toNonIndexed() : p)).map(onlyPosColor), false), glowNightMat);
+    staticGroup.add(gnm);
+    staticTex.push(gnm);
+  }
   if (waterGeo.length) {
     const wg = mergeGeometries(waterGeo.map((p) => { const q = p.toNonIndexed(); q.deleteAttribute('uv'); q.deleteAttribute('normal'); return q; }), false);
     const waterCol = theme === 'arena' ? 0x2d8fd6 : theme === 'colorada' || theme === 'seca' ? 0x4b93b8 : 0x42a2e2;
@@ -1409,15 +1453,16 @@ function build(v: WorldView) {
     waterMat.onBeforeCompile = (sh) => {
       sh.uniforms.uTime = waterTime;
       sh.uniforms.uMurk = waterMurk;
+      sh.uniforms.uGlintCol = waterGlintCol;
       sh.vertexShader = 'uniform float uTime;\nvarying vec3 vWaterW;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
         vec4 wp = modelMatrix * vec4(transformed, 1.0);
         float wv = sin(wp.x * 2.3 + uTime * 1.7) * 0.036 + cos(wp.z * 2.9 + uTime * 1.3) * 0.036;
         transformed.y += wv;
         vWaterW = vec3(wp.x, wv, wp.z);`);
-      sh.fragmentShader = 'uniform float uTime;\nuniform float uMurk;\nvarying vec3 vWaterW;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `
+      sh.fragmentShader = 'uniform float uTime;\nuniform float uMurk;\nuniform vec3 uGlintCol;\nvarying vec3 vWaterW;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `
         float crest = smoothstep(0.042, 0.072, vWaterW.y);
         float glint = smoothstep(0.86, 0.99, sin(vWaterW.x * 5.2 + uTime * 2.4) * cos(vWaterW.z * 4.7 - uTime * 1.9));
-        gl_FragColor.rgb += vec3(0.22, 0.28, 0.32) * crest + vec3(0.35, 0.38, 0.42) * glint * (1.0 - uMurk);
+        gl_FragColor.rgb += uGlintCol * (0.65 * crest + glint * (1.0 - uMurk));
         // mar turbio: gris verdoso y oscuro, con crestas de espuma que corren
         float chop = smoothstep(0.55, 0.95, sin(vWaterW.x * 3.1 - uTime * 3.4 + sin(vWaterW.z * 2.3)) * cos(vWaterW.z * 2.7 + uTime * 2.1));
         gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.13, 0.2, 0.22) + vec3(0.5, 0.55, 0.55) * chop, uMurk * 0.62);
@@ -1837,6 +1882,7 @@ function texOf(c: HTMLCanvasElement) {
     t.generateMipmaps = false;
     t.colorSpace = THREE.SRGBColorSpace;
     texCache.set(c, t);
+    sharedTexs.add(t);
   }
   return t;
 }
@@ -2056,10 +2102,13 @@ export function drawWorld3D(v: WorldView, t: number) {
   if (key !== builtKey) {
     build(v);
     builtKey = key;
+    litBlend = v.lit ? 1 : 0;
     for (const [, b] of boards) dropBoard(b);
     boards.clear();
     camReady = false;
   }
+  const dtSec = prevFrameAt ? Math.min(0.05, Math.max(0.001, (t - prevFrameAt) / 1000)) : 0.016;
+  prevFrameAt = t;
   waterTime.value = t / 1000;
   waterMurk.value = v.murk ?? 0;
   windTime.value = t / 1000;
@@ -2161,7 +2210,7 @@ export function drawWorld3D(v: WorldView, t: number) {
     const bob = p.moving ? Math.abs(Math.sin(t / 70)) * 0.03 : 0;
     bg.position.set(pb.root.position.x, pb.root.position.y + bob, pb.root.position.z + 0.02);
     bg.rotation.y = p.dir === 'right' ? 0 : p.dir === 'left' ? Math.PI : p.dir === 'up' ? Math.PI / 2 : -Math.PI / 2;
-    if (p.moving) for (const w of bikeWheels) w.rotation.z -= 0.28;
+    if (p.moving) for (const w of bikeWheels) w.rotation.z -= 16 * dtSec;
     pb.root.position.y += 0.24 + bob;
   } else if (bikeGroup) bikeGroup.visible = false;
   for (const n of v.npcs) {
@@ -2274,21 +2323,35 @@ export function drawWorld3D(v: WorldView, t: number) {
     smoothstep(16.8, 18.6, hr) * (1 - smoothstep(18.6, 20.5, hr)),
   );
   const rainDim = !m.indoor && !cave && (wx === 'rain' || wx === 'storm') ? (wx === 'storm' ? 0.55 : 0.35) : 0;
+  const targetLit = v.lit ? 1 : 0;
+  litBlend += (targetLit - litBlend) * Math.min(1, dtSec * 4.5);
   const dark = !!m.dark && !v.lit;
+  const darkK = m.dark ? 1 - litBlend : 0;
   _sky.copy(_skyDay).lerp(_skyDusk, dusk * 0.8).lerp(_skyRain, rainDim * 0.75).lerp(_skyNight, night);
   const indoor = !!m.indoor;
   scene.background = indoor || cave ? _bgDark : _sky;
   // Tinte ambiental suave en sprites 2D y fachadas para armonizar con el 3D
-  _spriteTint.copy(_white).lerp(_warmTint, indoor ? 0.06 : dusk * 0.42).lerp(_coolTint, indoor || dark ? 0 : night * 0.45);
-  const spriteDay = dark ? 0 : indoor ? 0.86 : 0.85 * (1 - night * 0.62) * (1 - dusk * 0.08) * (1 - rainDim * 0.14);
-  lightBoards(spriteDay, dark, _spriteTint);
+  _spriteTint.copy(_white).lerp(_warmTint, indoor ? 0.06 : dusk * 0.42).lerp(_coolTint, indoor || darkK > 0.5 ? 0 : night * 0.45);
+  const spriteDay = (indoor ? 0.86 : 0.85 * (1 - night * 0.62) * (1 - dusk * 0.08) * (1 - rainDim * 0.14)) * (1 - darkK);
+  lightBoards(spriteDay, darkK > 0.5, _spriteTint);
   // Rebote hemisférico adaptado al bioma del mapa
   const gCol = indoor ? 0x90806e : cave ? 0x26283a : m.theme === 'arena' ? 0xb49e72 : m.theme === 'ciudad' ? 0x7a808c : m.theme === 'colorada' ? 0x8a5838 : m.theme === 'sierra' ? 0x626a5a : 0x5a7a3a;
   hemi.groundColor.setHex(gCol);
-  hemi.intensity = dark ? 0.06 : indoor ? 1.55 : (1.18 - night * 0.76) * (1 - rainDim * 0.2);
+  const baseHemi = indoor ? 1.55 : (1.18 - night * 0.76) * (1 - rainDim * 0.2);
+  hemi.intensity = 0.06 * darkK + baseHemi * (1 - darkK);
   hemi.color.copy(_hemiDay).lerp(_hemiDusk, dusk * 0.65).lerp(_skyRain, rainDim * 0.5).lerp(_hemiNight, night);
-  sun.intensity = dark ? 0 : indoor ? 1.2 : 2.65 * (1 - night * 0.82) * (1 - rainDim * 0.5);
+  sun.intensity = (indoor ? 1.2 : 2.65 * (1 - night * 0.82) * (1 - rainDim * 0.5)) * (1 - darkK);
   sun.color.copy(_sunDay).lerp(_sunDusk, dusk * 0.85).lerp(_sunRain, rainDim * 0.45).lerp(_sunNight, night);
+  if (glowNightMat) {
+    const k = 0.24 + 0.76 * Math.max(0, Math.min(1, (night - 0.1) / 0.6));
+    glowNightMat.color.setRGB(k, k, k);
+  }
+  if (cave || darkK > 0.5) waterGlintCol.value.setRGB(0, 0, 0);
+  else {
+    waterGlintCol.value.setRGB(0.35, 0.38, 0.42);
+    if (dusk > 0.01) waterGlintCol.value.lerp(_sunDusk, dusk * 0.55);
+    if (night > 0.01) waterGlintCol.value.lerp(_fogNight, night * 0.72);
+  }
   const px = ppos.x / T + 0.5, pz = ppos.y / T + 0.5;
   // Arco solar dinámico según hora del día (mañana desde el este, mediodía alto, tarde desde el oeste)
   const dayT = Math.max(0, Math.min(1, (hr - 6) / 13));
@@ -2305,19 +2368,34 @@ export function drawWorld3D(v: WorldView, t: number) {
     if (sh) sh.position.x = shOffX;
   }
   playerLamp.position.set(px, 1.4, pz + 0.3);
-  playerLamp.intensity = dark ? 6.5 : indoor ? 0 : night * 1.6;
-  playerLamp.distance = dark ? 6.5 : 5.5;
+  playerLamp.intensity = darkK > 0 ? 1.6 + 4.9 * darkK : indoor ? 0 : night * 1.6;
+  playerLamp.distance = darkK > 0.5 ? 6.5 : 5.5;
   animateCheckpoints(t, dark ? 1 : night, v.checkpoint ?? null);
-  // faroles y fogones más cercanos (sin crear arreglos grandes innecesarios)
-  const activeLamps = lampSpots.filter((l) => l.always || night > 0.25);
-  activeLamps.sort((a, b) => (a.x - px) ** 2 + (a.z - pz) ** 2 - ((b.x - px) ** 2 + (b.z - pz) ** 2));
-  lampPool.forEach((l, i) => {
-    const s = activeLamps[i];
-    if (!s) { l.intensity = 0; return; }
+  // faroles y fogones más cercanos (top-8 en una sola pasada, sin crear arreglos)
+  let foundLamps = 0;
+  for (let i = 0; i < lampSpots.length; i++) {
+    const l = lampSpots[i];
+    if (!l.always && night <= 0.25) continue;
+    const d2 = (l.x - px) ** 2 + (l.z - pz) ** 2;
+    if (foundLamps < 8) {
+      let j = foundLamps++;
+      while (j > 0 && topLampD2[j - 1] > d2) { topLamps[j] = topLamps[j - 1]; topLampD2[j] = topLampD2[j - 1]; j--; }
+      topLamps[j] = l; topLampD2[j] = d2;
+    } else if (d2 < topLampD2[7]) {
+      let j = 7;
+      while (j > 0 && topLampD2[j - 1] > d2) { topLamps[j] = topLamps[j - 1]; topLampD2[j] = topLampD2[j - 1]; j--; }
+      topLamps[j] = l; topLampD2[j] = d2;
+    }
+  }
+  for (let i = 0; i < lampPool.length; i++) {
+    const l = lampPool[i];
+    if (i >= foundLamps) { l.intensity = 0; continue; }
+    const s = topLamps[i]!;
     l.position.set(s.x, s.y, s.z);
     l.color.setHex(s.color);
-    l.intensity = (s.always ? 3.2 : 4.2 * night) * (0.9 + 0.1 * Math.sin(t / 130 + s.x * 3));
-  });
+    const edgeFade = i >= 6 ? Math.max(0, Math.min(1, 1 - (Math.sqrt(topLampD2[i]) - 10) / 8)) : 1;
+    l.intensity = (s.always ? 3.2 : 4.2 * night) * (0.9 + 0.1 * Math.sin(t / 130 + s.x * 3)) * edgeFade;
+  }
   // Halos suaves sobre faroles, fogones, faros y cristales
   for (const h of lampHalos) {
     const pulse = 0.92 + 0.08 * Math.sin(t / 160 + h.phase);
@@ -2387,16 +2465,38 @@ export function drawWorld3D(v: WorldView, t: number) {
   const zoom = v.zoom >= 2 ? 0.8 : 1;
   const dist = (indoor ? 10 : 15) * zoom;
   const camD = Math.hypot(dist * 0.95, dist * 0.78);
-  // Niebla del PP y del clima: medida en el suelo desde el jugador (near negativo, ver fog_vertex arriba), con los
-  // mismos radios que el degradé 2D: la máquina encendida deja ver poco más de un casillero alrededor.
-  const FOG_RING = { machine: [1.1, 4.2], story: [2.5, 8], weather: [4, 12] } as const;
+  // Niebla del PP y del clima: medida en el suelo desde el jugador (near negativo, ver fog_vertex arriba),
+  // abriendo el campo visual progresivamente a medida que baja la toxicidad del Medidor de Niebla (pp: 1..0).
+  const pp = Math.max(0, Math.min(1, v.ppFog ?? 0));
+  const clr = 1 - pp;
+  const FOG_RING = {
+    machine: [1.1 + clr * 0.6, 4.2 + clr * 1.4],
+    story: [2.5 + clr * 2.5, 8 + clr * 7],
+    weather: [4 + clr * 3.5, 12 + clr * 9],
+  } as const;
   const ring = v.fogRing ?? (!dark && !cave && !indoor && v.fog ? FOG_RING[v.fog] : null);
   _fogCol.copy(_fogDay).lerp(_fogNight, night * 0.82);
-  if (dark) scene.fog = new THREE.Fog(0x05050c, camD - 1, camD + 5);
-  else if (cave) scene.fog = new THREE.Fog(0x05050c, camD - 1, camD + 10);
-  else if (ring) scene.fog = new THREE.Fog(_fogCol.getHex(), -ring[0], ring[1]);
-  else if (!indoor) scene.fog = new THREE.Fog(_sky.getHex(), camD + 10, camD + 34);
-  else scene.fog = null;
+  if (m.dark) {
+    _fogObj.color.setHex(0x05050c);
+    _fogObj.near = -(1.5 + litBlend * 1.7);
+    _fogObj.far = 4.2 + litBlend * 4.6;
+  } else if (cave) {
+    _fogObj.color.setHex(0x05050c);
+    _fogObj.near = -3.2;
+    _fogObj.far = 8.8;
+  } else if (ring) {
+    _fogObj.color.copy(_fogCol);
+    _fogObj.near = -ring[0];
+    _fogObj.far = ring[1];
+  } else if (!indoor) {
+    _horizonCol.copy(_fogCol).lerp(_sky, 1 - pp * 0.45);
+    _fogObj.color.copy(_horizonCol);
+    _fogObj.near = camD + 14 - pp * 7;
+    _fogObj.far = camD + 42 - pp * 18;
+  } else {
+    _fogObj.near = 999;
+    _fogObj.far = 1000;
+  }
   if (ring) scene.background = _fogCol;
   let tx = px, tz = pz;
   if (indoor) {

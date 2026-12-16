@@ -144,6 +144,28 @@ export const FIESTA_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<voi
     const lines = fiestaDay() === 2 && npc.text2 ? npc.text2 : npc.text;
     await api.say(lines, { name: npc.name });
   },
+
+  // Permanent practice post at the Laguna fairground once the 48h fiesta ends.
+  async fg_practica(api, npc) {
+    const who = npc?.name ?? 'Capataz del ruedo';
+    await api.say('La fiesta grande terminó, pero el ruedo de la Laguna queda abierto para practicar sortija o jineteada cuando quieras.', { name: who, keep: true });
+    const mode = await api.choose(['Correr la sortija', 'Probar la jineteada', 'Salir'], { cls: 'menu-sub' });
+    if (mode === 0) {
+      const hits = await api.sortija();
+      if (hits === 3) {
+        api.sfx('catch');
+        await api.say('¡Tres de tres en práctica! Mantenés el pulso intacto.', { name: who });
+        if (!api.flag('ev_fg_practica')) { api.setFlag('ev_fg_practica'); await api.give('torta_frita', 2); }
+      } else await api.say(`Sacaste ${hits} de 3. Volvé a practicar cuando gustes.`, { name: who });
+    } else if (mode === 1) {
+      const ok = await api.jineteada(8);
+      if (ok) {
+        api.sfx('catch');
+        await api.say('¡Aguantaste los ocho segundos hasta la campana!', { name: who });
+        if (!api.flag('ev_fg_practica')) { api.setFlag('ev_fg_practica'); await api.give('torta_frita', 2); }
+      } else await api.say('Al suelo en práctica también vale experiencia. Probá de nuevo cuando quieras.', { name: who });
+    }
+  },
 };
 
 // ---------------------------------------------------------------- the fair ground
@@ -206,6 +228,8 @@ export function addFiesta(OUTDOOR: Record<string, any>) {
     folk(23, 6, 'hincha', 'Paisano', ['Las fogatas, los caballos, la guitarra... Para mí es la mejor fiesta del año.'], ['Estoy juntando fuerzas para la última noche.'], { wander: true }),
     // the crier only walks in for the welcome and leaves
     { x: ox, y: oy + 4, look: 'cop', dir: 'down', id: 'fg_pregonero', name: 'Pregonero de la comisión', cond: (f) => !f.ev_fg_intro, arrive: true },
+    // permanent post-fiesta practice steward so players never lose access to Sortija or Jineteada
+    { x: ox + 5, y: oy + 5, look: 'gaucho', dir: 'down', name: 'Capataz del ruedo', script: 'fg_practica', cond: (f) => !!f.ev_fg_intro && !fiestaUp() },
   ];
   const taken = new Set<string>([...(m.npcs ?? []).map((o) => `${o.x},${o.y}`), ...m.condTiles.map((t) => `${t.x},${t.y}`)]);
   fitToMap(m.tiles, list, taken);

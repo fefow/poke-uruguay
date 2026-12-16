@@ -58,6 +58,7 @@ export function sortija(): Promise<number> {
     const RING = { x: 80, y: 22 };
     const SPEED = [70, 92, 116], TOL = [6, 5, 4];
     let pass = 0, x = -40, tried = false, hits = 0, flash = 0, flashText = '', got = false, raf = 0, last = performance.now(), over = false;
+    const sparks: { x: number; y: number; vx: number; vy: number; life: number; col: string }[] = [];
     const tip = () => x + 34; // the stick points forward and up from the rider's hand
     const finish = () => {
       if (over) return;
@@ -70,8 +71,13 @@ export function sortija(): Promise<number> {
     const press = () => {
       if (tried || over) return;
       tried = true;
-      if (Math.abs(tip() - RING.x) <= TOL[pass]) { hits++; got = true; flashText = '¡Sortija!'; sfx('confirm'); }
-      else { flashText = tip() < RING.x ? 'Muy pronto' : 'Muy tarde'; sfx('bump'); }
+      if (Math.abs(tip() - RING.x) <= TOL[pass]) {
+        hits++; got = true; flashText = '¡Sortija!'; sfx('confirm');
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          sparks.push({ x: RING.x, y: RING.y, vx: Math.cos(a) * 32, vy: Math.sin(a) * 24 - 8, life: 0.65, col: i % 2 ? '#ffe44a' : '#ffffff' });
+        }
+      } else { flashText = tip() < RING.x ? 'Muy pronto' : 'Muy tarde'; sfx('bump'); }
       flash = 0.9;
     };
     const pop = input.push((a) => { if (a === 'a') press(); else if (a === 'b' && pass === 0 && !tried && x < 0) finish(); });
@@ -83,7 +89,8 @@ export function sortija(): Promise<number> {
       g.fillStyle = '#9a6c40'; g.fillRect(59, 6, 3, 46); g.fillRect(98, 6, 3, 46); g.fillRect(56, 6, 48, 2);
       g.fillStyle = '#e0263a'; g.fillRect(RING.x, 9, 1, RING.y - 12);
       if (!got) { g.strokeStyle = '#2a1a10'; g.lineWidth = 2; g.beginPath(); g.arc(RING.x + 0.5, RING.y, 3, 0, 7); g.stroke(); g.strokeStyle = '#f2c02a'; g.lineWidth = 1; g.beginPath(); g.arc(RING.x + 0.5, RING.y, 3, 0, 7); g.stroke(); }
-      // horse, rider and the stick
+      // dust puffs and galloping rider
+      for (const s of sparks) { g.fillStyle = s.col; g.fillRect(Math.round(s.x), Math.round(s.y), 2, 2); }
       const step = Math.floor(performance.now() / 90) % 2;
       rider(g, x, 22, step + 1, 0, step);
       g.strokeStyle = '#3a2a1a'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + 22, 34 - step); g.lineTo(tip(), RING.y + 1); g.stroke();
@@ -99,6 +106,12 @@ export function sortija(): Promise<number> {
       last = now;
       x += SPEED[pass] * dt;
       flash -= dt;
+      if (Math.random() < 0.45 && x > -25 && x < CW) sparks.push({ x: x + 4, y: 49, vx: -18 - Math.random() * 14, vy: -8 - Math.random() * 8, life: 0.4, col: '#d4b888' });
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 45 * dt; s.life -= dt;
+        if (s.life <= 0) sparks.splice(i, 1);
+      }
       box.dataset.near = !tried && Math.abs(tip() - RING.x) <= TOL[pass] ? '1' : '0'; // read by the QA scripts
       if (x > CW + 8) {
         if (!tried) { flashText = 'Se te pasó'; flash = 0.9; }
@@ -143,6 +156,10 @@ export function jineteada(seconds = 8): Promise<boolean> {
       // the corral fence
       g.fillStyle = '#8a5a2e'; for (let x = 2; x < CW; x += 20) g.fillRect(x, 38, 3, 14); g.fillRect(0, 41, CW, 2); g.fillRect(0, 47, CW, 2);
       const hop = Math.max(0, Math.sin(t * 9)) * (3 + buck * 4);
+      if (buck > 0.3) {
+        g.fillStyle = '#c8aa7a';
+        for (const [dx, dy] of [[-4, 48], [32, 47], [14, 50]]) g.fillRect(Math.round(64 + dx + Math.sin(t * 17 + dx) * 3), dy, 3, 2);
+      }
       rider(g, 64, 22, Math.floor(t * 8) % 2 + 1, lean * 1.1, hop);
       // balance bar
       g.fillStyle = '#14141e'; g.fillRect(20, 62, 120, 7);

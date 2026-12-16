@@ -17,6 +17,8 @@ export interface PropCtx {
   glass: THREE.BufferGeometry[];
   /** piezas que brillan solas (llamas, lámparas, magma) */
   glow: THREE.BufferGeometry[];
+  /** piezas que brillan solo de noche (faroles, faros, guirnaldas) */
+  glowNight?: THREE.BufferGeometry[];
   /** láminas de agua que ondulan (bajo el Buquebus) */
   water: THREE.BufferGeometry[];
   x: number; y: number;
@@ -35,6 +37,8 @@ export interface PropCtx {
 type Gen = (c: PropCtx) => boolean | void;
 
 const C = (h: number) => new THREE.Color(h);
+const AIRPLANE_PROP_MAT = new THREE.MeshStandardMaterial({ color: 0x3a3e48, flatShading: true, roughness: 0.4, metalness: 0.6 });
+AIRPLANE_PROP_MAT.userData.shared = true;
 /** Pieza pintada de un color, puesta en (x, y, z) del mundo. */
 const put = (list: THREE.BufferGeometry[], g: THREE.BufferGeometry, x: number, y: number, z: number, col: number, jitter = 0.06, seed = 0, ry = 0) =>
   list.push(paint(at(g, x, y, z, ry), C(col), jitter, seed));
@@ -325,22 +329,22 @@ def('Ь', ({ parts, x, y }) => {
 
 // ---------------------------------------------------------------- faroles y luces
 // Farola de plaza: columna negra metálica y farol de vidrio.
-def('Σ', ({ metal, glow, x, y }) => {
+def('Σ', ({ metal, glow, glowNight, x, y }) => {
   const cx = x + 0.5, cz = y + 0.6;
   put(metal, cyl(0.12, 0.14, 0.1, 6), cx, 0.05, cz, 0x333540, 0.04);
   put(metal, cyl(0.04, 0.06, 1.25, 6), cx, 0.67, cz, 0x333540, 0.04);
   put(metal, box(0.28, 0.04, 0.28), cx, 1.27, cz, 0x333540, 0.03);
-  put(glow, box(0.22, 0.22, 0.22), cx, 1.4, cz, 0xfff2a0, 0);
+  put(glowNight ?? glow, box(0.22, 0.22, 0.22), cx, 1.4, cz, 0xfff2a0, 0);
   put(metal, cone(0.22, 0.14, 4), cx, 1.58, cz, 0x333540, 0.03, 0, Math.PI / 4);
 });
 // Farola de calle: poste alto metálico con el brazo hacia la vereda.
-def('|', ({ metal, glow, x, y }) => {
+def('|', ({ metal, glow, glowNight, x, y }) => {
   const cx = x + 0.5, cz = y + 0.6;
   put(metal, cyl(0.1, 0.12, 0.08, 6), cx, 0.04, cz, 0x2e3240, 0.04);
   put(metal, cyl(0.035, 0.055, 1.55, 6), cx, 0.78, cz, 0x2e3240, 0.04);
   put(metal, box(0.05, 0.05, 0.36), cx, 1.55, cz + 0.16, 0x2e3240, 0.03);
   put(metal, box(0.2, 0.06, 0.26), cx, 1.52, cz + 0.36, 0x2e3240, 0.03);
-  put(glow, box(0.16, 0.03, 0.2), cx, 1.48, cz + 0.36, 0xfff2a0, 0);
+  put(glowNight ?? glow, box(0.16, 0.03, 0.2), cx, 1.48, cz + 0.36, 0xfff2a0, 0);
 });
 // Lámpara de pie (interiores).
 def('Ղ', ({ parts, glow, x, y }) => {
@@ -549,19 +553,19 @@ def('z', ({ parts, glow, x, y }) => {
   put(glow, box(0.12, 0.42, 0.02), cx, 0.9, y + 1.01, 0xffd76a, 0);
 });
 // Fortaleza del Cerro: el cerro, y arriba los muros y el faro.
-def('ԏ', ({ parts, glow, x, y, lamp }) => {
+def('ԏ', ({ parts, glow, glowNight, x, y, lamp }) => {
   const cx = x + 0.5, cz = y + 0.5, h = 1.4;
   put(parts, cyl(0.38, 0.78, h, 6), cx, h / 2, cz, 0x8c8c96, 0.14, x + y);
   put(parts, box(0.62, 0.26, 0.62), cx, h + 0.13, cz, 0xb8a47e, 0.05);
   for (const [dx, dz] of [[-0.26, -0.26], [0.26, -0.26], [-0.26, 0.26], [0.26, 0.26]]) put(parts, box(0.1, 0.1, 0.1), cx + dx, h + 0.31, cz + dz, 0xb8a47e, 0.05);
   put(parts, cyl(0.08, 0.1, 0.5, 6), cx, h + 0.5, cz, 0xf4f2ec, 0.03);
   put(parts, cyl(0.105, 0.105, 0.1, 6), cx, h + 0.55, cz, 0xd8302e, 0.03);
-  put(glow, cyl(0.07, 0.07, 0.1, 6), cx, h + 0.8, cz, 0xffe060, 0);
+  put(glowNight ?? glow, cyl(0.07, 0.07, 0.1, 6), cx, h + 0.8, cz, 0xffe060, 0);
   lamp(cx, h + 0.9, cz, 0xfff2a0, false);
 });
 // Palacio Salvo: la cúpula va arriba del edificio (a la altura de la fachada que tiene adelante). La del medio
 // lleva el tambor octogonal y la aguja con su faro; las de los costados, la balaustrada.
-def('ԉ', ({ parts, glow, ch, bldBelow, facadeH, x, y }) => {
+def('ԉ', ({ parts, glow, glowNight, ch, bldBelow, facadeH, x, y }) => {
   const cx = x + 0.5, cz = y + 0.5, h = bldBelow(x, y) * facadeH;
   if (h) put(parts, box(1, h, 1), cx, h / 2, cz, 0xecdcb8, 0.03);
   const mid = ch(x, y - 1) === 'Ԋ' || (ch(x - 1, y) === 'ԉ' && ch(x + 1, y) === 'ԉ');
@@ -572,14 +576,14 @@ def('ԉ', ({ parts, glow, ch, bldBelow, facadeH, x, y }) => {
   put(parts, new THREE.SphereGeometry(0.4, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2), cx, h + 0.85, cz, 0x7a9a88, 0.06);
   if (ch(x, y - 1) === 'Ԋ') {
     put(parts, cyl(0.12, 0.17, 0.5, 8), cx, h + 1.45, cz, 0xecdcb8, 0.03);
-    put(glow, cyl(0.08, 0.08, 0.14, 8), cx, h + 1.77, cz, 0xffe060, 0);
+    put(glowNight ?? glow, cyl(0.08, 0.08, 0.14, 8), cx, h + 1.77, cz, 0xffe060, 0);
     put(parts, cone(0.1, 0.45, 8), cx, h + 2.06, cz, 0x7a9a88, 0.04);
   }
 });
 // la aguja la arma la cúpula de abajo
 def('Ԋ', ({ ch, x, y }) => ch(x, y + 1) === 'ԉ');
 // Faros: la torre la arma el casillero de la base (con la linterna si está arriba); el de arriba no dibuja nada.
-const lighthouse = (top: string, band: number): Gen => ({ parts, glow, ch, x, y, lamp }) => {
+const lighthouse = (top: string, band: number): Gen => ({ parts, glow, glowNight, ch, x, y, lamp }) => {
   const cx = x + 0.5, cz = y + 0.5;
   put(parts, cyl(0.42, 0.46, 0.12, 8), cx, 0.06, cz, 0xa89878, 0.04);
   put(parts, cyl(0.3, 0.38, 1.6, 8), cx, 0.8, cz, 0xf4f0e6, 0.03);
@@ -587,7 +591,7 @@ const lighthouse = (top: string, band: number): Gen => ({ parts, glow, ch, x, y,
   put(parts, box(0.18, 0.3, 0.02), cx, 0.27, cz + 0.37, 0x5a3a1a, 0);
   if (ch(x, y - 1) !== top) return;
   put(parts, cyl(0.42, 0.42, 0.06, 8), cx, 1.63, cz, 0x3a3a3a, 0.03);
-  put(glow, cyl(0.22, 0.22, 0.32, 8), cx, 1.82, cz, 0xfff27a, 0);
+  put(glowNight ?? glow, cyl(0.22, 0.22, 0.32, 8), cx, 1.82, cz, 0xfff27a, 0);
   put(parts, cone(0.3, 0.3, 8), cx, 2.13, cz, band, 0.04);
   lamp(cx, 1.9, cz + 0.3, 0xfff2a0, false);
 };
@@ -795,7 +799,7 @@ def('Ƌ', ({ parts, metal, spinner, x, y }) => {
   put(parts, box(0.05, 0.24, 0.18), cx, 0.54, cz + 0.42, 0xd83a3a, 0.03);
   for (const s of [-0.22, 0.22]) put(parts, cyl(0.09, 0.09, 0.05, 8).rotateZ(Math.PI / 2), cx + s, 0.1, cz - 0.12, 0x22242c, 0.02);
   put(metal, cyl(0.04, 0.06, 0.1, 6).rotateX(Math.PI / 2), cx, 0.34, cz - 0.5, 0xf2c02a, 0.02);
-  const prop = new THREE.Mesh(box(0.48, 0.04, 0.02), new THREE.MeshStandardMaterial({ color: 0x3a3e48, flatShading: true, roughness: 0.4, metalness: 0.6 }));
+  const prop = new THREE.Mesh(box(0.48, 0.04, 0.02), AIRPLANE_PROP_MAT);
   spinner(cx, 0.34, cz - 0.56, prop, 4.5);
 });
 // Barrica de roble de bodega (Canelones / Carmelo).
@@ -805,11 +809,51 @@ def('ƌ', ({ parts, metal, x, y }) => {
   for (const h of [0.16, 0.42]) put(metal, new THREE.TorusGeometry(0.262, 0.018, 4, 10).rotateX(Math.PI / 2), cx, h, cz, 0x3c404a, 0.03);
 });
 // Escenario / tablado folklórico (Olimar, Patria Gaucha, Durazno, Mercedes).
-def('ƍ', ({ parts, glow, lamp, x, y }) => {
+def('ƍ', ({ parts, glow, glowNight, lamp, x, y }) => {
   const cx = x + 0.5, cz = y + 0.5;
   put(parts, box(0.96, 0.26, 0.86), cx, 0.13, cz, 0x8e5c30, 0.06);
   for (const s of [-0.42, 0.42]) put(parts, cyl(0.035, 0.04, 1.1, 5), cx + s, 0.72, cz - 0.32, 0x4c3624, 0.04);
   put(parts, box(0.92, 0.18, 0.06), cx, 1.24, cz - 0.32, 0x2a6ab0, 0.03);
-  for (let i = 0; i < 4; i++) put(glow, sph(0.045, 5, 4), cx - 0.3 + i * 0.2, 1.12, cz - 0.28, [0xf2d030, 0xff6a4a, 0x5ae08a, 0xf2d030][i], 0);
+  for (let i = 0; i < 4; i++) put(glowNight ?? glow, sph(0.045, 5, 4), cx - 0.3 + i * 0.2, 1.12, cz - 0.28, [0xf2d030, 0xff6a4a, 0x5ae08a, 0xf2d030][i], 0);
   lamp(cx, 1.15, cz, 0xffe490, false);
+});
+// Rueda de mate (San José: ronda de bancos de madera alrededor del mate grande y caldera).
+def('Ɣ', ({ parts, metal, lamp, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2 + 0.4;
+    put(parts, cyl(0.11, 0.12, 0.22, 6), cx + Math.cos(a) * 0.34, 0.11, cz + Math.sin(a) * 0.34, 0x9a6432, 0.07, i);
+  }
+  put(parts, cyl(0.16, 0.12, 0.26, 7), cx + 0.06, 0.14, cz, 0x7a4a22, 0.05, x);
+  put(parts, cyl(0.14, 0.14, 0.04, 7), cx + 0.06, 0.27, cz, 0x4a9a2a, 0.04);
+  put(metal, cyl(0.015, 0.015, 0.24, 5).rotateZ(-0.28), cx + 0.1, 0.35, cz, 0xc8d0dc, 0.02);
+  put(parts, cyl(0.09, 0.12, 0.2, 7), cx - 0.16, 0.1, cz + 0.06, 0xb8682e, 0.04);
+  lamp(cx, 0.55, cz, 0xffd088, false);
+});
+// Carroza de carnaval (Artigas: carro violeta y oro con corona de amatistas y plumas festivas).
+def('ƕ', ({ parts, wind, glow, lamp, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.92, 0.22, 0.78), cx, 0.2, cz, 0x58208a, 0.05);
+  put(parts, box(0.94, 0.06, 0.8), cx, 0.33, cz, 0xf2c02a, 0.03);
+  for (const sx of [-0.3, 0.3]) for (const sz of [-0.28, 0.28]) put(parts, cyl(0.1, 0.1, 0.07, 8).rotateZ(Math.PI / 2), cx + sx, 0.1, cz + sz, 0x22242c, 0.02);
+  put(parts, oct(0.24), cx, 0.62, cz, 0xa664f0, 0.06);
+  put(glow, oct(0.13), cx, 0.92, cz, 0xe6c8ff, 0.04);
+  for (const [ox, col] of [[-0.28, 0xe03a5a], [0.28, 0x5ae08a], [-0.14, 0xf2d030], [0.14, 0x5ae08a]] as [number, number][]) {
+    putWind(wind, tri2([0, 0, 0], [0.1, 0.44, 0.04], [-0.08, 0.38, -0.04]), cx + ox, 0.45, cz - 0.08, col, 0.04, x);
+  }
+  lamp(cx, 1.05, cz, 0xffb8f0, false);
+});
+// Escenario del Festival del Olimar (Treinta y Tres: tarima ribereña, arco celeste, luces y guitarras).
+def('Ɩ', ({ parts, glow, lamp, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.98, 0.26, 0.88), cx, 0.13, cz, 0x7a4e28, 0.05);
+  for (const s of [-0.43, 0.43]) put(parts, cyl(0.04, 0.045, 1.18, 6), cx + s, 0.74, cz - 0.32, 0x3c2a1c, 0.04);
+  put(parts, box(0.96, 0.22, 0.08), cx, 1.28, cz - 0.32, 0x1c4d8a, 0.03);
+  put(parts, box(0.68, 0.07, 0.09), cx, 1.28, cz - 0.31, 0xf2d030, 0.02);
+  for (const gx of [-0.2, 0.2]) {
+    put(parts, cyl(0.11, 0.13, 0.1, 7).rotateX(Math.PI / 2), cx + gx, 0.42, cz + 0.08, 0xc88038, 0.04);
+    put(parts, cyl(0.02, 0.02, 0.34, 5), cx + gx, 0.62, cz + 0.08, 0x5a3414, 0.03);
+  }
+  for (let i = 0; i < 4; i++) put(glow, sph(0.045, 5, 4), cx - 0.3 + i * 0.2, 1.15, cz - 0.27, [0xffe880, 0x5ac8ff, 0xffe880, 0x5ac8ff][i], 0);
+  lamp(cx, 1.18, cz, 0xffe490, false);
 });

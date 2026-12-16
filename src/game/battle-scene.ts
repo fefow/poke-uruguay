@@ -1,9 +1,10 @@
 // Battle presentation: canvas animation + DOM HUD/menus driving BattleEngine.
-import { BattleEngine, STATUS_SHORT, WEATHER_LABELS, type BattleWeather } from './battle-engine.ts';
+import { BattleEngine, STATUS_SHORT, WEATHER_LABELS, canShowEffectiveness as engineCanShowEff, effBadgeFor as engineEffBadge, type BattleWeather } from './battle-engine.ts';
 import { SPECIES } from '../data/species.ts';
 import { MOVES } from '../data/moves.ts';
 import { TYPES, effectiveness } from '../data/types.ts';
 import { ITEMS } from '../data/items.ts';
+import { traitOf } from '../data/traits.ts';
 import { creatureSprite, SPRITE } from '../gfx/creatures.ts';
 import { charSprite } from '../gfx/characters.ts';
 import { drawPortrait, preloadPortrait } from '../gfx/trainer-portraits.ts';
@@ -107,7 +108,7 @@ function decorGround(g, t) {
 
 // Animation state read by the renderer.
 const A: any = {
-  bg: 'field', t: 0,
+  bg: 'field', weather: 'clear', t: 0,
   foe: null, ply: null, // species keys
   foeX: 0, plyX: 0, foeY: 0, plyY: 0,
   foeSX: 1, foeSY: 1, foeRot: 0, foeGlow: 0, plySX: 1, plySY: 1, plyRot: 0, plyGlow: 0, proj: null,
@@ -125,7 +126,7 @@ function drawBattle(g, t) {
   A.t = t;
   const [s1, s2, g1, g2] = BG[A.bg] ?? BG.field;
   const in3D = is3D();
-  if (in3D) { g.clearRect(0, 0, W, H); drawBattle3D(A.bg in BG ? A.bg : 'field', [s1, s2, g1, g2], t, A.shakeScreen ?? 0, !NO_TINT.has(A.bg)); }
+  if (in3D) { g.clearRect(0, 0, W, H); drawBattle3D(A.bg in BG ? A.bg : 'field', [s1, s2, g1, g2], t, A.shakeScreen ?? 0, !NO_TINT.has(A.bg), A.weather ?? 'clear'); }
   else drawBattleBackdrop(g, t, s1, s2, g1, g2);
   const sx = A.shakeScreen ? Math.round(Math.sin(t / 18) * A.shakeScreen) : 0;
   const sy = A.shakeScreen ? Math.round(Math.cos(t / 14) * A.shakeScreen * 0.65) : 0;
@@ -146,7 +147,7 @@ function drawBattle(g, t) {
 }
 
 function drawBattleWeather(g, t) {
-  const wx = engine?.weather;
+  const wx = A.weather;
   if (!wx || wx === 'clear') return;
   g.save();
   if (wx === 'rain' || wx === 'storm') {
@@ -256,20 +257,48 @@ function drawBattleActors(g, t) {
   drawBursts(g);
 }
 
+let tintScratch: HTMLCanvasElement | null = null;
+function tintedCreature(spr: HTMLCanvasElement, tint: string) {
+  if (!tintScratch) {
+    tintScratch = document.createElement('canvas');
+    tintScratch.width = tintScratch.height = SPRITE;
+  }
+  if (tintScratch.width !== spr.width || tintScratch.height !== spr.height) {
+    tintScratch.width = spr.width; tintScratch.height = spr.height;
+  }
+  const tg = tintScratch.getContext('2d')!;
+  tg.clearRect(0, 0, tintScratch.width, tintScratch.height);
+  tg.globalCompositeOperation = 'source-over';
+  tg.drawImage(spr, 0, 0);
+  tg.globalCompositeOperation = 'source-atop';
+  tg.fillStyle = tint;
+  tg.fillRect(0, 0, tintScratch.width, tintScratch.height);
+  tg.globalCompositeOperation = 'source-over';
+  return tintScratch;
+}
+
 function drawCreature(g, spr, cx, base, size, side, t, phase) {
   const breath = Math.sin(t / 650 + phase);
   const flash = A[`${side}Flash`] && Math.floor(t / 60) % 2;
+  let drawSpr = spr;
+  if (is3D() && !flash) {
+    const tint = A.bg === 'cave' ? 'rgba(18, 22, 46, 0.28)' : !NO_TINT.has(A.bg) ? dayTint() : null;
+    if (tint) drawSpr = tintedCreature(spr, tint);
+  }
   g.save();
   g.globalAlpha = A[`${side}Alpha`];
   // Idle breathing is a whole-pixel bob (a fractional scale or offset would make some art pixels wider than others).
   g.translate(Math.round(cx + A[`${side}X`]), Math.round(base + A[`${side}Y`] + (breath > 0.35 ? -1 : 0)));
   g.rotate(A[`${side}Rot`]);
   g.scale(A[`${side}SX`], A[`${side}SY`]);
-  g.drawImage(spr, -size / 2, -size, size, size);
+  g.drawImage(drawSpr, -size / 2, -size, size, size);
   const glow = A[`${side}Glow`];
-  if (flash || glow) {
+  if (flash) {
+    g.globalAlpha = A[`${side}Alpha`] * 0.85;
+    g.drawImage(whiteOf(spr), -size / 2, -size, size, size);
+  } else if (glow) {
     g.globalCompositeOperation = 'lighter';
-    g.globalAlpha = A[`${side}Alpha`] * (flash ? 1 : glow * 0.7);
+    g.globalAlpha = A[`${side}Alpha`] * glow * 0.7;
     g.drawImage(spr, -size / 2, -size, size, size);
   }
   g.restore();
@@ -305,9 +334,10 @@ function drawFx(g, fx, t) {
   g.globalAlpha = 1 - p * 0.8;
   g.fillStyle = fx.color;
   if (fx.kind === 'status') {
+    const dir = fx.down ? 1 : -1;
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2 + p * 3;
-      g.fillRect(fx.x + Math.cos(a) * 20 * p - 2, fx.y + Math.sin(a) * 14 - p * 20, 4, 4);
+      g.fillRect(fx.x + Math.cos(a) * 20 * p - 2, fx.y + Math.sin(a) * 14 + dir * p * 20, 4, 4);
     }
   } else {
     for (let i = 0; i < 10; i++) {
@@ -326,9 +356,15 @@ const easeIn = (p) => p * p;
 const easeInOut = (p) => (p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2);
 const easeOutBack = (p) => 1 + 2.70158 * (p - 1) ** 3 + 1.70158 * (p - 1) ** 2;
 
-// Holding Space doubles the pace of battle animations and waits.
-const pace = () => (input.held('run') ? 2 : 1);
+// Battle speed combines the persistent setting (×1..×3) and holding Space (×2).
+const pace = () => (settings.battleSpeed ?? 1) * (input.held('run') ? 2 : 1);
 const wait = (ms) => baseWait(ms / pace());
+function syncBarTiming() {
+  if (!hud?.layer) return;
+  const k = pace();
+  hud.layer.style.setProperty('--hp-ms', `${Math.round(700 / k)}ms`);
+  hud.layer.style.setProperty('--exp-ms', `${Math.round(900 / k)}ms`);
+}
 
 async function tween(rawMs, fn, ease = (p) => p) {
   const ms = rawMs / pace();
@@ -353,6 +389,7 @@ function buildHud() {
     const el = h('div', { class: `bhud bhud-${side}` },
       h('div', { class: 'bhud-row' }, h('span', { class: 'bhud-name' }), h('span', { class: 'bhud-status' }), h('span', { class: 'bhud-lv' })),
       h('div', { class: 'bhud-subrow' }, h('div', { class: 'bhud-types' }), h('div', { class: 'bhud-stages' })),
+      h('div', { class: 'bhud-meta' }, h('div', { class: 'bhud-trait', hidden: true }), h('div', { class: 'bhud-held', hidden: true })),
       h('div', { class: 'hpbar' }, h('span', { class: 'hpbar-label', text: 'PS' }), h('div', { class: 'hpbar-track' }, h('div', { class: 'hpbar-fill' }))),
       side === 'ply' ? h('div', { class: 'bhud-hp' }) : null,
       side === 'ply' ? h('div', { class: 'expbar' }, h('div', { class: 'expbar-fill' })) : null,
@@ -363,19 +400,33 @@ function buildHud() {
   const foe = box('foe');
   const ply = box('ply');
   const balls = h('div', { class: 'bhud-balls' });
+  const plyBalls = h('div', { class: 'bhud-balls bhud-balls-ply' });
   const weather = h('div', { class: 'bhud-weather', hidden: true });
-  const layer = h('div', { class: 'battle-layer' }, foe, ply, balls, weather);
+  const layer = h('div', { class: 'battle-layer' }, foe, ply, balls, plyBalls, weather);
   uiRoot().append(layer);
-  hud = { layer, foe, ply, balls, weather };
+  hud = { layer, foe, ply, balls, plyBalls, weather };
+  syncBarTiming();
 }
 
-function setWeatherBadge() {
+const WEATHER_HINT: Record<BattleWeather, string> = {
+  clear: '',
+  rain: '+Agua · −Fuego',
+  storm: '+Agua·Eléc. · −Fuego',
+  fog: '+Siniestro·Veneno · −Precisión',
+  pampero: '+Volador · +Vel. Pampero',
+};
+
+function setWeatherBadge(wx: BattleWeather = (A.weather ?? engine?.weather ?? 'clear') as BattleWeather) {
   if (!hud?.weather) return;
-  const wx = engine?.weather ?? 'clear';
   const label = WEATHER_LABELS[wx] ?? '';
+  const hint = WEATHER_HINT[wx] ?? '';
   hud.weather.hidden = !label;
-  hud.weather.textContent = label;
+  hud.weather.replaceChildren(
+    h('span', { text: label }),
+    hint ? h('small', { class: 'bhud-weather-sub', text: hint }) : '',
+  );
   hud.weather.dataset.wx = wx;
+  if (hint) hud.weather.title = `${label}: ${hint}`;
 }
 
 function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
@@ -385,14 +436,36 @@ function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
   el.querySelector('.bhud-name').textContent = displayName(c);
   el.querySelector('.bhud-lv').textContent = `Nv${c.level}`;
   el.querySelector('.bhud-types').replaceChildren(...SPECIES[c.species].types.map((t) => h('span', { class: 'type-chip', style: { '--type': TYPES[t].color }, text: TYPES[t].name })));
+  const traitEl = el.querySelector('.bhud-trait');
+  if (traitEl) {
+    const showTrait = which === 'ply' || canShowEffectiveness(c.species);
+    if (showTrait) {
+      const tr = traitOf(c.species);
+      traitEl.hidden = false;
+      traitEl.textContent = `Instinto: ${tr.name}`;
+      traitEl.title = tr.desc;
+    } else {
+      traitEl.hidden = true;
+      traitEl.textContent = '';
+    }
+  }
+  const heldEl = el.querySelector('.bhud-held');
+  if (heldEl) {
+    const showHeld = !!c.held && (which === 'ply' || canShowEffectiveness(c.species));
+    heldEl.hidden = !showHeld;
+    heldEl.textContent = showHeld ? (ITEMS[c.held]?.name ?? c.held) : '';
+  }
   const battler = which === 'ply' ? engine?.p : engine?.f;
   const stgEl = el.querySelector('.bhud-stages');
   if (stgEl && battler?.stages) {
     const chips = Object.entries(battler.stages)
       .filter(([, v]) => (v as number) !== 0)
       .map(([k, v]) => h('span', { class: `stage-chip ${(v as number) > 0 ? 'is-up' : 'is-down'}`, text: `${STAGE_SHORT[k] ?? k}${(v as number) > 0 ? '+' : ''}${v}` }));
+    if (battler.focus) chips.push(h('span', { class: 'stage-chip is-focus', text: 'Crítico ×4' }));
+    if ((battler as any).trapped > 0) chips.push(h('span', { class: 'stage-chip is-trap', text: `Atrapado (${(battler as any).trapped})` }));
     stgEl.replaceChildren(...chips);
   }
+  syncBarTiming();
   const st = el.querySelector('.bhud-status');
   st.textContent = c.status ? STATUS_SHORT[c.status] : '';
   st.dataset.status = c.status ?? '';
@@ -417,7 +490,8 @@ function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
   }
   // Three warning pulses when the player's active creature enters red HP.
   if (which === 'ply') lowHpAlarm(hp > 0 && ratio <= 0.2);
-  if (which === 'foe' && engine && !engine.wild) setBalls(engine.foes, true);
+  if (which === 'ply' && engine) setBalls(engine.party, true, hud.plyBalls);
+  if (which === 'foe' && engine && !engine.wild) setBalls(engine.foes, true, hud.balls);
   const caught = el.querySelector('.bhud-caught');
   if (caught) caught.hidden = !(engine?.wild && state().dex.caught.includes(c.species));
 }
@@ -436,8 +510,8 @@ function shownHp(which, c) {
   return el && el.dataset.uid === String(c.uid) && el.dataset.hp !== undefined ? Number(el.dataset.hp) : c.hp;
 }
 
-function setBalls(party, show) {
-  hud.balls.replaceChildren(...(show ? party.map((c) => h('i', { class: c.hp > 0 ? (c.status ? 'is-status' : '') : 'is-fainted' })) : []));
+function setBalls(party, show, target = hud.balls) {
+  target.replaceChildren(...(show ? party.map((c) => h('i', { class: c.hp > 0 ? (c.status ? 'is-status' : '') : 'is-fainted' })) : []));
 }
 
 // ---------------------------------------------------------------- RUN
@@ -468,7 +542,7 @@ export async function runBattle({ foes, wild, trainer = null, bg = 'field', canL
   engine = new BattleEngine({ party: S.party, foes, wild, trainer, weather });
   engine.noFlee = !!S.safari?.contest;
   logInfo(`Batalla ${wild ? 'salvaje' : `vs ${trainer?.name ?? 'entrenador'}`}: ${foes.map((f) => `${f.species} nv${f.level}`).join(', ')}`);
-  Object.assign(A, { bg, foe: null, ply: null, foeX: 0, plyX: 0, foeY: 0, plyY: 0, foeSX: 1, foeSY: 1, foeRot: 0, foeGlow: 0, plySX: 1, plySY: 1, plyRot: 0, plyGlow: 0, proj: null, foeVis: true, plyVis: true, foeAlpha: 1, plyAlpha: 1, foeFlash: 0, plyFlash: 0, foeTrainer: null, trainerX: 0, ball: null, fx: null, shakeScreen: 0, tint: null, showPlayerTrainer: true, playerTrainerX: 0 });
+  Object.assign(A, { bg, weather, foe: null, ply: null, foeX: 0, plyX: 0, foeY: 0, plyY: 0, foeSX: 1, foeSY: 1, foeRot: 0, foeGlow: 0, plySX: 1, plySY: 1, plyRot: 0, plyGlow: 0, proj: null, eff: null, parts: [], pops: [], foeVis: true, plyVis: true, foeAlpha: 1, plyAlpha: 1, foeFlash: 0, plyFlash: 0, foeTrainer: null, trainerX: 0, ball: null, fx: null, shakeScreen: 0, tint: null, showPlayerTrainer: true, playerTrainerX: 0 });
   if (trainer) preloadPortrait(trainer.look ?? 'boy');
   preloadPortrait(S.player.look, true);
   // Each kind of opponent has its own theme: wild, trainers, rival, gym leaders, PP bosses, and Champion/Alto Mando.
@@ -654,6 +728,11 @@ async function introFlash(kind = 'wild') {
 
 /** Creature appears out of the ball: grows with a little overshoot while fading in. */
 async function popIn(side) {
+  if (!settings.anims) {
+    A[`${side}SX`] = A[`${side}SY`] = A[`${side}Alpha`] = 1;
+    A[`${side}Glow`] = 0;
+    return;
+  }
   A[`${side}Alpha`] = 0;
   await tween(380, (p) => {
     A[`${side}SX`] = A[`${side}SY`] = 0.35 + 0.65 * p;
@@ -674,11 +753,13 @@ function creatureCry(c, faint = false) {
 
 async function sendOutFoe(c) {
   A.foe = c.species;
-  A.foeVis = false;
-  A.ball = { x: 236, y: 60, shake: 0 };
-  sfx('throw');
-  await tween(250, (p) => (A.ball.y = 60 + p * 30));
-  A.ball = null;
+  if (settings.anims) {
+    A.foeVis = false;
+    A.ball = { x: 236, y: 60, shake: 0 };
+    sfx('throw');
+    await tween(250, (p) => (A.ball.y = 60 + p * 30));
+    A.ball = null;
+  }
   A.foeVis = true;
   creatureCry(c);
   await popIn('foe');
@@ -688,11 +769,13 @@ async function sendOutFoe(c) {
 
 async function sendOutPlayer(c, at = null) {
   A.ply = c.species;
-  A.plyVis = false;
-  A.ball = { x: 30, y: 110, shake: 0 };
-  sfx('throw');
-  await tween(300, (p) => { A.ball.x = 30 + p * 54; A.ball.y = 110 + Math.sin(p * Math.PI) * -30 + p * 50; });
-  A.ball = null;
+  if (settings.anims) {
+    A.plyVis = false;
+    A.ball = { x: 30, y: 110, shake: 0 };
+    sfx('throw');
+    await tween(300, (p) => { A.ball.x = 30 + p * 54; A.ball.y = 110 + Math.sin(p * Math.PI) * -30 + p * 50; });
+    A.ball = null;
+  }
   A.plyVis = true;
   creatureCry(c);
   await popIn('ply');
@@ -765,12 +848,16 @@ async function chooseAction() {
   }
   if (pick === 1) {
     closeDialog();
-    const r = await openBag({ mode: 'battle', wild: engine.wild });
+    const r = await openBag({ mode: 'battle', wild: engine.wild, active: engine.pIndex, battler: engine.p, foe: engine.f });
     if (!r) return null;
     if (ITEMS[r.item].ball) return { type: 'ball', item: r.item };
     return { type: 'item', item: r.item, target: r.target };
   }
   if (pick === 2) {
+    if (engine.p.trapped > 0) {
+      await say(`¡${displayName(engine.p.c)} está atrapado y no puede cambiar!`, { battle: true });
+      return null;
+    }
     closeDialog();
     const idx = await openParty({ mode: 'battle', active: engine.pIndex });
     if (idx == null || idx < 0) return null;
@@ -779,23 +866,13 @@ async function chooseAction() {
   return { type: 'run' };
 }
 
-function effBadgeFor(d, foeSpecies: string | null) {
-  if (!foeSpecies || !SPECIES[foeSpecies]) return null;
-  const fTypes = SPECIES[foeSpecies].types;
-  if (d.cat === 'est') {
-    if ((d.fx?.status || d.fx?.foe) && effectiveness(d.type, fTypes) === 0) return { txt: '×0', cls: 'is-zero' };
-    if (d.fx?.status === 'psn' && (fTypes.includes('veneno') || fTypes.includes('acero'))) return { txt: '×0', cls: 'is-zero' };
-    if (d.fx?.status === 'brn' && fTypes.includes('fuego')) return { txt: '×0', cls: 'is-zero' };
-    if (d.fx?.status === 'par' && fTypes.includes('electrico')) return { txt: '×0', cls: 'is-zero' };
-    return null;
-  }
-  const eff = effectiveness(d.type, fTypes);
-  if (eff === 0) return { txt: '×0', cls: 'is-zero' };
-  if (eff >= 4) return { txt: '×4', cls: 'is-super' };
-  if (eff > 1) return { txt: '×2', cls: 'is-super' };
-  if (eff <= 0.25) return { txt: '×¼', cls: 'is-weak' };
-  if (eff < 1) return { txt: '×½', cls: 'is-weak' };
-  return null;
+/** Move effectiveness multipliers only unlock once that foe species has been registered (caught) in the PokeDex. */
+export function canShowEffectiveness(foeSpecies: string | null, caughtList: string[] = state()?.dex?.caught ?? []): boolean {
+  return engineCanShowEff(foeSpecies, caughtList);
+}
+
+export function effBadgeFor(d, foeSpecies: string | null, caughtList: string[] = state()?.dex?.caught ?? []) {
+  return engineEffBadge(d, foeSpecies, caughtList);
 }
 
 async function chooseMove(c, { forgetting = false, incoming = null }: { forgetting?: boolean; incoming?: string | null } = {}) {
@@ -815,28 +892,52 @@ async function chooseMove(c, { forgetting = false, incoming = null }: { forgetti
   uiRoot().append(info);
   const CAT = { fis: 'Físico', esp: 'Especial', est: 'Estado' };
   const foeSp = !forgetting && engine?.f?.c ? engine.f.c.species : null;
+  const spTypes = SPECIES[c.species]?.types ?? [];
+  const allZero = !forgetting && c.moves.every((m) => m.pp <= 0);
+  const wx = (A.weather ?? 'clear') as BattleWeather;
+  const moveTags = (d) => {
+    const tags: string[] = [];
+    if (d.cat !== 'est' && spTypes.includes(d.type)) tags.push('STAB ×1.5');
+    if ((d.fx?.prio ?? 0) > 0) tags.push(`Prioridad +${d.fx.prio}`);
+    if (d.fx?.never || (wx === 'storm' && d.type === 'electrico')) tags.push('No falla');
+    if (d.fx?.clearsFog) tags.push('Despeja niebla');
+    if (d.cat !== 'est') {
+      if ((wx === 'rain' || wx === 'storm') && d.type === 'agua') tags.push('+20% clima');
+      else if ((wx === 'rain' || wx === 'storm') && d.type === 'fuego') tags.push('−20% clima');
+      else if (wx === 'pampero' && d.type === 'volador') tags.push('+20% clima');
+      else if (wx === 'fog' && (d.type === 'siniestro' || d.type === 'veneno')) tags.push('+15% niebla');
+    }
+    return tags;
+  };
   const opts = c.moves.map((m) => {
     const d = MOVES[m.id];
     const eb = effBadgeFor(d, foeSp);
+    const stab = d.cat !== 'est' && spTypes.includes(d.type);
+    const ppCls = m.pp <= 0 ? 'mv-pp is-empty' : d.pp > 0 && m.pp / d.pp <= 0.25 ? 'mv-pp is-low' : 'mv-pp';
     const content = h('div', { class: 'mv' },
       h('span', { class: 'mv-name', text: d.name }),
       h('span', { class: 'mv-sub' },
         h('i', { class: 'mv-dot', style: { '--type': TYPES[d.type].color } }),
-        h('span', { text: `PP ${m.pp}/${d.pp}` }),
+        h('span', { class: ppCls, text: `PP ${m.pp}/${d.pp}` }),
+        stab ? h('b', { class: 'mv-stab', text: 'STAB' }) : null,
         eb ? h('b', { class: `mv-eff ${eb.cls}`, text: eb.txt }) : null));
-    return { label: d.name, content, disabled: !forgetting && m.pp <= 0 && c.moves.some((x) => x.pp > 0) };
+    return { label: d.name, content, disabled: !forgetting && m.pp <= 0 && !allZero };
   });
   const show = (i) => {
     const d = MOVES[c.moves[i].id];
     const eb = effBadgeFor(d, foeSp);
+    const knownFoe = !foeSp || canShowEffectiveness(foeSp);
+    const tags = moveTags(d);
     info.replaceChildren(
       h('div', { class: 'mi-head' },
         h('span', { class: 'type-chip', style: { '--type': TYPES[d.type].color }, text: TYPES[d.type].name }),
         h('span', { class: 'mi-cat', text: CAT[d.cat] }),
-        eb ? h('b', { class: `mv-eff ${eb.cls}`, text: eb.txt }) : null),
+        eb ? h('b', { class: `mv-eff ${eb.cls}`, text: eb.txt }) : (!knownFoe ? h('span', { class: 'mv-unreg', text: 'Sin registrar', title: 'Atrapá esta especie para ver la efectividad en la PokeDex' }) : null)),
       h('dl', { class: 'mi-stats' },
         h('dt', { text: 'Poder' }), h('dd', { text: d.cat === 'est' || !d.power ? '—' : String(d.power) }),
-        h('dt', { text: 'Precisión' }), h('dd', { text: d.fx?.never ? '—' : String(d.acc) })),
+        h('dt', { text: 'Precisión' }), h('dd', { text: d.fx?.never || (wx === 'storm' && d.type === 'electrico') ? '—' : String(d.acc) })),
+      tags.length ? h('div', { class: 'mi-tags' }, ...tags.map((tg) => h('span', { class: 'mi-tag', text: tg }))) : null,
+      allZero ? h('p', { class: 'mi-struggle', text: 'Sin PP — usará Forcejeo' }) : null,
       h('p', { class: 'mi-desc', text: d.desc }),
     );
   };
@@ -862,7 +963,7 @@ async function play(events, leveled) {
     const e = events[i];
     switch (e.t) {
       case 'text':
-        await say(e.msg, { battle: true, auto: 1100 });
+        await say(e.msg, { battle: true, auto: 900 });
         break;
       case 'anim':
         A.lastType = e.move;
@@ -875,19 +976,20 @@ async function play(events, leveled) {
         const heavy = !!(e.crit || e.eff > 1 || e.hp === 0);
         if (settings.anims && heavy && e.amount > 0) {
           A.tint = e.crit ? 'rgba(255, 224, 120, 0.36)' : 'rgba(255, 255, 255, 0.26)';
-          await baseWait(60);
+          await baseWait(50);
           A.tint = null;
         }
         if (settings.anims && e.amount > 0) burst(e.side, e.eff, e.crit, e.amount);
         rumble(heavy ? 280 : 140, heavy ? 0.92 : 0.4, e.side === 0 ? 0.65 : 0.25);
         hitReaction(side, e.side === 0 ? -1 : 1, e.eff, e.crit, e.hp === 0);
         setHud(side, e.side === 0 ? engine.p.c : engine.f.c, { hp: e.hp });
-        await wait(500);
+        await wait(380);
         A.plyFlash = A.foeFlash = 0;
         break;
       }
       case 'weather':
-        setWeatherBadge();
+        A.weather = e.weather;
+        setWeatherBadge(e.weather);
         break;
       case 'aceAura':
         sfx('aura');
@@ -896,7 +998,7 @@ async function play(events, leveled) {
           A.tint = 'rgba(255, 215, 90, 0.28)';
           setTimeout(() => { A.tint = null; }, 170);
         }
-        await wait(300);
+        await wait(260);
         break;
       case 'bark':
         if (engine?.trainer) {
@@ -913,7 +1015,7 @@ async function play(events, leveled) {
       case 'heal':
         sfx('heal');
         setHud(e.side === 0 ? 'ply' : 'foe', e.side === 0 ? engine.p.c : engine.f.c, { hp: e.hp });
-        await wait(400);
+        await wait(320);
         break;
       case 'hud':
         setHud('ply', engine.p.c, { hp: e.php });
@@ -924,30 +1026,34 @@ async function play(events, leveled) {
         // Only the stage chips change: the bars keep the HP of this moment, not the end of the turn.
         setHud('ply', engine.p.c, { hp: e.php ?? shownHp('ply', engine.p.c) });
         setHud('foe', engine.f.c, { hp: e.fhp ?? shownHp('foe', engine.f.c) });
-        A.fx = { kind: 'status', color: e.up ? '#ff8a5a' : '#5a8aff', x: e.side === 0 ? 84 : 236, y: e.side === 0 ? 140 : 70, start: performance.now(), dur: 500 };
-        await wait(450);
+        A.fx = { kind: 'status', down: !e.up, color: e.up ? '#ff8a5a' : '#5a8aff', x: e.side === 0 ? 84 : 236, y: e.side === 0 ? 140 : 70, start: performance.now(), dur: 400 };
+        await wait(340);
         A.fx = null;
         break;
       case 'statusAnim': {
         const col = { brn: '#ff6a2a', psn: '#b05ad0', par: '#f2e05c', slp: '#c8d0ff' }[e.status];
         sfx(`st_${e.status}`);
-        A.fx = { kind: 'status', color: col, x: e.side === 0 ? 84 : 236, y: e.side === 0 ? 140 : 70, start: performance.now(), dur: 500 };
-        await wait(450);
+        A.fx = { kind: 'status', color: col, x: e.side === 0 ? 84 : 236, y: e.side === 0 ? 140 : 70, start: performance.now(), dur: 400 };
+        await wait(340);
         A.fx = null;
         break;
       }
       case 'faint': {
         { const fc = e.side === 0 ? engine.p.c : engine.f.c; if (fc) creatureCry(fc, true); }
-        await wait(250);
-        sfx('faint');
-        rumble(420, 0.7, 0.9);
         const sd = e.side === 0 ? 'ply' : 'foe';
-        await tween(520, (p) => {
-          A[`${sd}Y`] = 26 * p;
-          A[`${sd}SY`] = 1 - 0.75 * p;
-          A[`${sd}SX`] = 1 + 0.12 * p;
-          A[`${sd}Alpha`] = 1 - p;
-        }, easeIn);
+        if (settings.anims) {
+          await wait(250);
+          sfx('faint');
+          rumble(420, 0.7, 0.9);
+          await tween(520, (p) => {
+            A[`${sd}Y`] = 26 * p;
+            A[`${sd}SY`] = 1 - 0.75 * p;
+            A[`${sd}SX`] = 1 + 0.12 * p;
+            A[`${sd}Alpha`] = 1 - p;
+          }, easeIn);
+        } else {
+          sfx('faint');
+        }
         A[`${sd}Vis`] = false;
         A[`${sd}Y`] = 0; A[`${sd}SX`] = A[`${sd}SY`] = 1; A[`${sd}Alpha`] = 1;
         if (e.side === 0) hud.ply.hidden = true;
@@ -1116,7 +1222,6 @@ async function attackAnim(side, type, kind, name = '') {
     for (const k of ['X', 'Y', 'Rot', 'Flash']) A[`${tgt}${k}`] = 0;
     A[`${tgt}SY`] = 1; A[`${me}Glow`] = 0;
     burst();
-    await wait(80);
     return;
   }
   if (kind === 'fis') {
@@ -1125,7 +1230,6 @@ async function attackAnim(side, type, kind, name = '') {
     sfx('dash');
     await tween(110, (p) => { A[`${me}X`] = dir * (-9 + 45 * p); A[`${me}SX`] = 1.06 - 0.12 * p; A[`${me}SY`] = 0.91 + 0.12 * p; }, easeIn);
     burst();
-    await wait(90);
     // recover while the damage reaction plays
     tween(300, (p) => { A[`${me}X`] = dir * 36 * (1 - p); A[`${me}SX`] = 0.94 + 0.06 * p; A[`${me}SY`] = 1.03 - 0.03 * p; }, easeInOut).then(() => { A[`${me}X`] = 0; A[`${me}SX`] = A[`${me}SY`] = 1; });
   } else if (kind === 'status') {
@@ -1150,13 +1254,18 @@ async function attackAnim(side, type, kind, name = '') {
     A.proj = null;
     A[`${me}X`] = 0; A[`${me}SX`] = A[`${me}SY`] = 1; A[`${me}Glow`] = 0;
     burst();
-    await wait(120);
   }
 }
 
 async function throwAnim(item = 'esfera') {
   sfx('throw');
-  A.ball = { x: 40, y: 170, shake: 0, item: ITEMS[item]?.ball ? item : 'esfera' };
+  const ballKey = ITEMS[item]?.ball ? item : 'esfera';
+  if (!settings.anims) {
+    A.ball = { x: 236, y: 96, shake: 0, item: ballKey };
+    A.foeVis = false;
+    return;
+  }
+  A.ball = { x: 40, y: 170, shake: 0, item: ballKey };
   await tween(500, (p) => { A.ball.x = 40 + p * 196; A.ball.y = 170 - Math.sin(p * Math.PI) * 100 - p * 100; A.ball.shake = p * 12; });
   A.ball.shake = 0;
   // creature gets sucked in
@@ -1167,12 +1276,16 @@ async function throwAnim(item = 'esfera') {
 }
 
 async function shakeAnim(n, caught) {
-  for (let i = 0; i < n; i++) {
-    await wait(350);
-    sfx('shake');
-    await tween(300, (p) => (A.ball.shake = Math.sin(p * Math.PI * 2) * 0.5));
+  if (settings.anims) {
+    for (let i = 0; i < n; i++) {
+      await wait(350);
+      sfx('shake');
+      await tween(300, (p) => (A.ball.shake = Math.sin(p * Math.PI * 2) * 0.5));
+    }
+    await wait(400);
+  } else {
+    await wait(120);
   }
-  await wait(400);
   if (caught) {
     const j = jingle('creature');
     sparkle(1, ['#fff', '#ffe05a', '#ff9af0']);
@@ -1189,14 +1302,18 @@ async function shakeAnim(n, caught) {
 
 /** Move the visible EXP bar to `exp` within `lvl` (the HUD shows creature `c` at that level). */
 function expBar(c, lvl, exp, instant = false) {
+  syncBarTiming();
   const el = hud.ply;
   el.querySelector('.bhud-lv').textContent = `Nv${lvl}`;
   const fill = el.querySelector('.expbar-fill');
   fill.classList.toggle('no-anim', instant);
   const lo = expForLevel(lvl), hi = expForLevel(lvl + 1);
   fill.style.setProperty('--exp', lvl >= 100 ? 1 : clamp((exp - lo) / (hi - lo), 0, 1));
-  // The bar fills with a fast ticking, like the handheld counting up the points.
-  if (!instant) for (let i = 0; i < 14; i++) setTimeout(() => sfx('expTick'), i * 50);
+  // The bar fills with a fast ticking, scaled with pace().
+  if (!instant) {
+    const stepMs = Math.max(25, Math.round(90 / pace()));
+    for (let i = 0; i < 7; i++) setTimeout(() => sfx('expTick'), i * stepMs);
+  }
 }
 
 async function awardExp(foe, leveled) {
@@ -1241,10 +1358,14 @@ async function awardExp(foe, leveled) {
 
 async function showStatGains(c, before) {
   const now = calcStats(c);
-  const box = h('div', { class: 'stat-gain' }, STAT_KEYS.map((k) => {
-    const diff = now[k] - before[k];
-    return h('div', { class: 'row' }, h('span', { text: STAT_NAMES[k] }), h('b', { text: diff > 0 ? `${now[k]} (+${diff})` : String(now[k]) }));
-  }));
+  const box = h('div', { class: 'stat-gain' },
+    ...STAT_KEYS.map((k) => {
+      const diff = now[k] - before[k];
+      return h('div', { class: 'row' },
+        h('span', { text: STAT_NAMES[k] }),
+        h('b', { class: diff > 0 ? 'is-gain' : '', text: diff > 0 ? `${now[k]} (+${diff})` : String(now[k]) }));
+    }),
+    h('div', { class: 'stat-gain-foot', text: isTouch() ? 'Tocá para seguir' : '▼ Z / X' }));
   uiRoot().append(box);
   await input.waitForTap(['a', 'b']);
   box.remove();

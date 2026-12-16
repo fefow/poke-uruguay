@@ -808,6 +808,7 @@ const BASE_INTERIOR: Record<string, MapDef> = {
       { x: 6, y: 7, look: 'cop', dir: 'down', cond: (f) => !f.rival4, text: ['Primero tenés que vencer a {rival}.'] },
       { x: 2, y: 10, look: 'nurse', dir: 'right', script: 'nurse' },
       { x: 9, y: 10, look: 'vendedor', dir: 'left', script: 'shop', stock: ['ultraesfera', 'mate_dulce', 'dulce_de_leche', 'chivito', 'alfajor', 'torta_frita'] },
+      { x: 9, y: 8, look: 'clerk', dir: 'down', cond: (f) => !!f.champion, script: 'copa_centenario', name: 'Comisionado de la Copa' },
     ],
   }),
 };
@@ -1645,7 +1646,7 @@ varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same res
   replaceChar('fraybentos', 'z', 'Ɗ', 2);
   // Rivera: Obelisco de la Plaza Internacional en la frontera seca
   replaceChar('rivera', 'Γ', 'Ɔ', 1);
-  // Helper seguro: coloca un adorno solo en una casilla de pasto libre (sin NPC, ítem ni bloqueo de paso)
+  // Helper seguro: coloca un adorno solo en una casilla caminable libre (pasto, flores o plaza empedrada, sin NPC, ítem ni bloqueo de paso)
   const placeSafe = (id: string, ch: string, candidates: [number, number][]) => {
     const m = OUTDOOR[id];
     if (!m) return;
@@ -1654,7 +1655,7 @@ varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same res
       if (y <= 1 || y >= m.tiles.length - 2 || x <= 1 || x >= m.tiles[0].length - 2) continue;
       if (busy.has(`${x},${y}`)) continue;
       const cur = m.tiles[y][x];
-      if (cur !== '.' && cur !== 'f') continue;
+      if (cur !== '.' && cur !== 'f' && cur !== 'c') continue;
       // Asegura que sus 8 vecinos no queden encerrados: al menos 6 vecinos caminables o borde
       let open = 0;
       for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
@@ -1671,9 +1672,13 @@ varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same res
   placeSafe('carmelo', 'ƌ', [[21, 15], [20, 15], [17, 15], [22, 15]]);
   const car = OUTDOOR.carmelo;
   if (car && car.tiles[14]?.[2] === '~') car.tiles[14] = car.tiles[14].slice(0, 2) + 'β' + car.tiles[14].slice(3);
-  // San José de Mayo: tablado de la Fiesta del Mate / Teatro Macció y puesto regional
-  placeSafe('sanjose', 'ƍ', [[21, 11], [23, 11], [20, 16], [24, 16]]);
+  // San José de Mayo: rueda de mate en la plaza y puesto regional (sustituye el tablado genérico si estaba)
+  replaceChar('sanjose', 'ƍ', 'Ɣ', 1);
+  if (!OUTDOOR.sanjose?.tiles.some((r) => r.includes('Ɣ'))) placeSafe('sanjose', 'Ɣ', [[22, 15], [21, 14], [23, 14], [21, 11], [23, 11]]);
   placeSafe('sanjose', 'ƈ', [[18, 11], [26, 11], [19, 16], [25, 16]]);
+  // Artigas: carroza de carnaval propia sobre la avenida; Treinta y Tres: escenario del Festival del Olimar
+  replaceChar('artigas', 'ƍ', 'ƕ', 1);
+  replaceChar('quebrada', 'ƍ', 'Ɩ', 1);
   // Colonia del Sacramento: puesto artesanal del Barrio Histórico
   placeSafe('colonia', 'ƈ', [[14, 15], [15, 15], [22, 15], [12, 18]]);
   // Mercedes: aparición temprana del Campeón Obdulio mirando el río Negro en la costanera
@@ -1683,6 +1688,39 @@ varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same res
     fitToMap(mer.tiles, [ob]);
     mer.npcs.push(ob);
   }
+})();
+// Enriquecimiento de rutas y secretos con MO (Canoa, exploración de senderos, estancias y lagunas).
+(function enrichRoutesAndPOIs() {
+  const addNpc = (id: string, npc: any) => {
+    const m = OUTDOOR[id];
+    if (!m) return;
+    const busy = new Set<string>([...(m.npcs ?? []).map((n: any) => `${n.x},${n.y}`), ...(m.items ?? []).map((it: any) => `${it.x},${it.y}`)]);
+    const taken = new Set(busy);
+    fitToMap(m.tiles, [npc], taken);
+    const ch = m.tiles[npc.y]?.[npc.x];
+    if (ch && !TILE_INFO[ch]?.solid && !busy.has(`${npc.x},${npc.y}`)) (m.npcs ??= []).push(npc);
+  };
+  const addItem = (id: string, it: any) => {
+    const m = OUTDOOR[id];
+    if (!m) return;
+    const ch = m.tiles[it.y]?.[it.x];
+    if (!ch || TILE_INFO[ch]?.solid) return;
+    const taken = new Set<string>([...(m.npcs ?? []).map((n: any) => `${n.x},${n.y}`), ...(m.items ?? []).map((o: any) => `${o.x},${o.y}`)]);
+    if (!taken.has(`${it.x},${it.y}`)) (m.items ??= []).push(it);
+  };
+  // Ruta 21 (Carmelo - Colonia): flora ribereña y frasco olvidado en el claro norte
+  addNpc('ruta1', { x: 23, y: 5, look: 'campesina', dir: 'left', name: 'Botánica Rosa', text: ['A orillas del arroyo San Juan crecen ceibos jóvenes y yuyos medicinales que poca gente reconoce.', 'Entre el pasto alto cerca del bosque siempre queda algún frasco olvidado por los viajantes.'] });
+  addItem('ruta1', { x: 13, y: 1, item: 'te_marcela', id: 'ruta1_hid_flora', hidden: true });
+  // Ruta 8 (Montevideo - Minas / Treinta y Tres): puente del arroyo y claro escondido en las sierras
+  addNpc('ruta8', { x: 10, y: 14, look: 'pescador', dir: 'up', name: 'Observador del arroyo', text: ['Desde este puente se ven pasar bandadas sobre el arroyo y peces en las pozas claras.', 'Quien cruza río arriba o río abajo con una canoa suele encontrar orillas tranquilas y alguna sorpresa.'] });
+  addItem('ruta8', { x: 19, y: 15, item: 'dulce_de_leche', id: 'ruta8_hid_sierra', hidden: true });
+  // Ruta 30 (Tacuarembó - Rivera): orilla oeste accesible con Canoa + tropero fronterizo
+  addItem('ruta30', { x: 1, y: 8, item: 'piedra_agata', id: 'ruta30_canoa0' });
+  addNpc('ruta30', { x: 6, y: 8, look: 'gaucho', dir: 'left', name: 'Tropero Leandro', text: ['Esta senda fronteriza cruza montes cerrados y pasos de arroyo que pocos mapas dibujan.', 'Del otro lado del agua, en la costa oeste, dicen que los antiguos troperos dejaron piedras brillantes.'] });
+  // Camino Casupá - Florida: casco viejo del potrero sur y laguna reflejando las sierras
+  addNpc('r_casupa_florida', { x: 30, y: 20, look: 'gaucho', dir: 'down', name: 'Capataz Néstor', text: ['Estos potreros de piedra tienen más de un siglo. Por el sur todavía quedan galpones y pasadas viejas.', 'Adentro del corral sur siempre queda algo útil para el caminante que se anima a revisar.'] });
+  addItem('r_casupa_florida', { x: 31, y: 22, item: 'pan_casero', id: 'rcf_estancia0' });
+  addNpc('r_casupa_florida', { x: 56, y: 14, look: 'pescador', dir: 'up', name: 'Pescador Fermín', text: ['Las mañanas despejadas esta laguna refleja las sierras como un espejo.', 'Siempre se oye el chapoteo de los sapos y algún yacaré joven en la orilla.'] });
 })();
 // The egg: after the first medal, Tabárez's assistant comes walking up to the player as they leave the Trinidad gym
 // (placed after the editor's patches so the gym door is where the player sees it).

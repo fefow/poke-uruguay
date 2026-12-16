@@ -201,6 +201,9 @@ const SFX = {
   fx_rings: (t) => { for (let i = 0; i < 3; i++) tone(660 * (1 + i * 0.25), t + i * 0.15, 0.3, { type: 'sine', vol: 0.3, vib: 3 }); },
   fx_shadow: (t) => { tone(160, t, 0.6, { duty: 0.5, slide: -80, vol: 0.35, vib: 4 }); tone(240, t + 0.1, 0.5, { duty: 0.125, slide: -120, vol: 0.2 }); },
   fx_swarm: (t) => { tone(220, t, 0.6, { type: 'sawtooth', vol: 0.15, vib: 6 }); tone(233, t, 0.6, { type: 'sawtooth', vol: 0.12, vib: 5 }); },
+  fx_metal: (t) => { tone(980, t, 0.08, { duty: 0.25, slide: 420, vol: 0.38 }); tone(1480, t + 0.06, 0.14, { type: 'triangle', vol: 0.35 }); noise(t + 0.04, 0.16, 0.45, sfxGain, { hp: 2200 }); },
+  fx_impact: (t) => { noise(t, 0.14, 0.65); tone(140, t, 0.18, { type: 'triangle', slide: -75, vol: 0.7 }); noise(t + 0.14, 0.16, 0.5); },
+  fx_slash: (t) => { noise(t, 0.12, 0.55, sfxGain, { hp: 2600 }); tone(1100, t, 0.1, { duty: 0.125, slide: -700, vol: 0.32 }); noise(t + 0.14, 0.1, 0.4, sfxGain, { hp: 3200 }); },
   st_brn: (t) => { noise(t, 0.4, 0.5, sfxGain, { hp: 500 }); for (let i = 0; i < 4; i++) noise(t + i * 0.08, 0.03, 0.4, sfxGain, { hp: 4500 }); },
   st_psn: (t) => [0, 1, 2].forEach((i) => tone(300 + i * 90, t + i * 0.09, 0.1, { type: 'sine', slide: 200, vol: 0.35 })),
   st_par: (t) => { for (let i = 0; i < 6; i++) tone(1200 + (i % 2) * 500, t + i * 0.035, 0.03, { duty: 0.5, vol: 0.4 }); noise(t, 0.2, 0.35, sfxGain, { hp: 3000 }); },
@@ -323,7 +326,7 @@ export function lowHpAlarm(on) {
  * so music, effect and cry never pile up at full volume. Footsteps and tiny UI blips do not duck.
  */
 const NO_DUCK = /^(select|confirm|cancel|menu|bump|step_|grass|expTick|lowhp|run|dash|charge|orb|aura|poof|stat_)/;
-const DUCK_LEN: Record<string, number> = { thunder: 1.2, whale: 2.4, faint: 0.8, heal: 0.8, evolve: 0.8, catch: 0.6, levelup: 0.45, encounter: 0.45, save: 0.35, fx_quake: 0.8, fx_wave: 0.7, fx_flame: 0.6, fx_shadow: 0.7, fx_swarm: 0.7, fx_rocks: 0.6, fx_bubbles: 0.6, st_slp: 0.75, st_brn: 0.45, boulder: 0.4 };
+const DUCK_LEN: Record<string, number> = { thunder: 1.2, whale: 2.4, faint: 0.8, heal: 0.8, evolve: 0.8, catch: 0.6, levelup: 0.45, encounter: 0.45, save: 0.35, fx_quake: 0.8, fx_wave: 0.7, fx_flame: 0.6, fx_shadow: 0.7, fx_swarm: 0.7, fx_rocks: 0.6, fx_bubbles: 0.6, fx_metal: 0.5, fx_impact: 0.5, fx_slash: 0.5, st_slp: 0.75, st_brn: 0.45, boulder: 0.4 };
 function duck(len: number, depth = 0.4) {
   if (!ctx || !duckGain) return;
   const now = ctx.currentTime;
@@ -336,14 +339,14 @@ function duck(len: number, depth = 0.4) {
   g.linearRampToValueAtTime(1, duckUntil + 0.45);
 }
 
-const BATTLE_SFX = /^(hit|super|weak|crit|faint|dash|charge|orb|aura|fx_|st_|cut|cast|bite|pc|stat_|encounter|poof|throw|shake)/;
+const BATTLE_SFX = /^(hit|super|weak|crit|faint|dash|charge|orb|aura|fx_|st_|cut|cast|bite|pc|stat_|encounter|poof|throw|shake|lowhp|expTick)/;
 // Big sounds queue one after another instead of landing together (end of a fight: faint, exp, level up, money...).
 // Each takes a slot of SLOT seconds; anything that would wait more than MAX_WAIT is dropped.
 const JINGLE_OK = /^(select|confirm|cancel|menu|bump)/;
 let nextSlot = 0;
 const SLOT = 0.28, MAX_WAIT = 1.4;
-// Only rapid per-frame exp ticks stay silent; move wind-ups, elemental FX, status and stat cues play on sfxBattle.
-const FIGHT_SILENT = /^expTick$/;
+// Rapid per-frame cues would be filtered here if needed; expTick and lowhp play on sfxBattle.
+const FIGHT_SILENT = /^$/;
 export function sfx(name) {
   if (!ctx || !SFX[name] || FIGHT_SILENT.test(name)) return;
   if (jingleBusy() && !JINGLE_OK.test(name)) return;
@@ -514,6 +517,8 @@ function parseSeq(str) {
   return out;
 }
 
+const songResumeIdx = new Map<string, number>();
+
 /** `resume`: the track this one interrupts (a short scene loop); currentTrack() keeps reporting it. */
 export function playMusic(name, { resume = null } = {}) {
   if (current?.name === name) return;
@@ -528,10 +533,16 @@ export function playMusic(name, { resume = null } = {}) {
   if (SONGS[name]) {
     // Long arranged song (the open-world theme): its own scheduler, same bus and fades as the short loops.
     const bus = ctx.createGain();
-    bus.gain.value = 1.5; // the soft instruments sit lower than the pulse loops; match their loudness
+    const startIdx = songResumeIdx.get(name) ?? 0;
+    if (startIdx > 0) {
+      bus.gain.setValueAtTime(0.01, ctx.currentTime);
+      bus.gain.linearRampToValueAtTime(1.5, ctx.currentTime + 0.35);
+    } else {
+      bus.gain.value = 1.5; // the soft instruments sit lower than the pulse loops; match their loudness
+    }
     bus.connect(musicGain);
-    const tick = startSong(ctx, bus, SONGS[name]);
-    current = { name, timer: setInterval(tick, 200), bus, resume: pendingResume };
+    const tick = startSong(ctx, bus, SONGS[name], startIdx);
+    current = { name, timer: setInterval(tick, 200), bus, resume: pendingResume, getIdx: tick.idx };
     pendingResume = null;
     return;
   }
@@ -580,6 +591,7 @@ export function playMusic(name, { resume = null } = {}) {
 }
 
 export function stopMusic() {
+  if (current?.getIdx) songResumeIdx.set(current.name, current.getIdx());
   if (current?.timer) clearInterval(current.timer);
   if (current?.bus) {
     // Short fade so a track change never clicks; notes already scheduled die with the bus.

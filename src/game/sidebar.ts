@@ -10,13 +10,15 @@ import { fmt } from './ui.ts';
 import { charSprite } from '../gfx/characters.ts';
 import { uiIconUrl } from '../gfx/ui-icons.ts';
 import { fogReading, fogBand } from '../data/toxicity.ts';
+import { journalSections } from '../data/journal.ts';
 import { setFogLevel } from '../gfx/fx.ts';
 
-let teamCount, portrait, nameEl, card, mapBox, teamBox, teamBtn, lastFace = '';
+let teamCount, portrait, nameEl, card, mapBox, teamBox, teamBtn, goalBtn, goalText, qJournal, qMap, qBike, lastFace = '';
 let teamOpen = true;
 try { teamOpen = localStorage.getItem('hudTeam') !== '0'; } catch {}
 let fogChip, fogEl, fogBar;
 let stage, bar, placeEl, medalEl, moneyEl, teamEl, btns: Record<string, any> = {}, handlers: Record<string, any> = {}, sig = '', nextPoll = 0;
+const guard = (fn) => () => { if (!stage?.classList.contains('is-game') || input.busy) return; fn?.(); };
 
 const ICON = {
   pin: '<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/>',
@@ -26,6 +28,10 @@ const ICON = {
   team: '<circle cx="12" cy="12" r="9.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.500 12h6.500a3 3 0 0 0 6 0h6.500" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" />',
   dex: '<path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3zm3 3v2h8V6z"/>',
   map: '<path d="M9 3l6 2 6-2v16l-6 2-6-2-6 2V5zm0 2v12l6 2V7z"/>',
+  journal: '<path d="M5 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z"/>',
+  bike: '<circle cx="5.5" cy="16.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="16.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 16.5 9.5 10h5l4 6.5M9.5 10l2.5 6.5M14 7h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  fly: '<path d="M21 4c-4.5.3-8.5 2.4-11.5 6L4.5 8.5 3 10l4.2 3-3 3 1.8 1.5 3-3L12 19l1.5-1.5L12 12.5c3.6-3 5.7-7 6-8.5z"/>',
+  rod: '<path d="M4 20 14.5 5l5 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19.5" cy="15.5" r="2"/>',
   music: '<path d="M9 3v12.500A3.500 3.500 0 1 0 11 18.700V8h8V3z"/>',
   gear: '<path d="M10.300 2h3.400l.5 2.600 1.700.7 2.200-1.500 2.400 2.400-1.500 2.200.7 1.700 2.600.5v3.400l-2.600.5-.7 1.700 1.500 2.200-2.400 2.400-2.200-1.500-1.700.7-.5 2.600h-3.400l-.5-2.600-1.700-.7-2.200 1.500-2.400-2.400 1.500-2.200-.7-1.700L2 13.700v-3.400l2.600-.5.7-1.700-1.500-2.200 2.400-2.400 2.200 1.500 1.700-.7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>',
   menu: '<path d="M3 5h18v2.500H3zm0 5.800h18v2.500H3zm0 5.800h18v2.500H3z"/>',
@@ -50,18 +56,21 @@ function button(key, tip, onClick, label = tip) {
 }
 let moreBtn;
 
-/** handlers: { menu, bag, party, dex, map, options, fog } — each opens that screen. */
+/** handlers: { menu, bag, party, dex, journal, bike, fly, rod, isRiding, map, options, fog } — each opens that screen. */
 export function mountSidebar(stageEl, hs = {}) {
   stage = stageEl;
   handlers = hs;
   placeEl = h('span', { class: 'tb-place' });
   medalEl = h('b');
   moneyEl = h('b');
-  const guard = (fn) => () => { if (!stage.classList.contains('is-game') || input.busy) return; fn?.(); };
   btns = {
+    journal: button('journal', 'Diario de viaje (L)', guard(() => handlers.journal?.()), 'Diario'),
     dex: button('dex', 'PokeDex', guard(() => handlers.dex?.())),
     party: button('team', 'Equipo', guard(() => handlers.party?.())),
     bag: button('bag', 'Mochila', guard(() => handlers.bag?.())),
+    bike: button('bike', 'Bicicleta (B)', guard(() => handlers.bike?.()), 'Bici'),
+    fly: button('fly', 'Silbato del Hornero (H)', guard(() => handlers.fly?.()), 'Volar'),
+    rod: button('rod', 'Caña de pescar (C)', guard(() => handlers.rod?.()), 'Pescar'),
     map: button('map', 'Mapa de Uruguay (T)', guard(() => handlers.map?.()), 'Mapa'),
     music: button('music', 'Música (N)', () => dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyN' })), 'Música'),
     options: button('gear', 'Ajustes (O)', guard(() => handlers.options?.()), 'Ajustes'),
@@ -87,7 +96,7 @@ export function mountSidebar(stageEl, hs = {}) {
   // player card (top left)
   portrait = h('canvas', { class: 'hud-face', width: 16, height: 16 });
   nameEl = h('b', { class: 'hud-name' });
-  card = h('section', { class: 'hud-card', 'aria-label': 'Entrenador' },
+  card = h('section', { class: 'hud-card', 'aria-label': 'Entrenador', 'data-tip': 'Ver Ficha de Entrenador' },
     h('div', { class: 'hud-face-wrap' }, portrait),
     h('div', { class: 'hud-card-main' },
       nameEl,
@@ -95,9 +104,32 @@ export function mountSidebar(stageEl, hs = {}) {
         h('span', { class: 'tb-chip', 'data-tip': 'Medallas' }, pixelIcon('medallas'), medalEl),
         h('span', { class: 'tb-chip', 'data-tip': 'Dinero' }, pixelIcon('dinero'), moneyEl)),
       fogChip));
-  // minimap + place + tools (top right)
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', (e) => {
+    if (fogChip.contains(e.target as Node)) return;
+    guard(() => handlers.card?.())();
+  });
+  // minimap + place + goal + tools (top right)
+  const placeRow = h('div', { class: 'hud-place', 'data-tip': 'Abrir Mapa de Uruguay (T)' }, pixelIcon('ubicacion'), placeEl);
+  placeRow.style.cursor = 'pointer';
+  placeRow.addEventListener('click', guard(() => { if (state()?.bag.mapa_uruguay) handlers.map?.(); }));
+  goalText = h('span');
+  goalBtn = h('button', { type: 'button', class: 'hud-goal', 'data-tip': 'Abrir Diario de viaje (L)', hidden: true }, icon('journal'), goalText);
+  goalBtn.addEventListener('pointerdown', (e) => e.preventDefault());
+  goalBtn.addEventListener('click', guard(() => handlers.journal?.()));
+  const qPill = (key: string, label: string, fn: () => void) => {
+    const b = h('button', { type: 'button', class: 'gb-qpill', 'aria-label': label, hidden: true }, icon(key), h('span', { text: label }));
+    b.addEventListener('pointerdown', (e) => e.preventDefault());
+    b.addEventListener('click', guard(fn));
+    return b;
+  };
+  qJournal = qPill('journal', 'Diario', () => handlers.journal?.());
+  qMap = qPill('map', 'Mapa', () => handlers.map?.());
+  qBike = qPill('bike', 'Bici', () => handlers.bike?.());
   mapBox = h('section', { class: 'hud-map', 'aria-label': 'Minimapa' },
-    h('div', { class: 'hud-place', 'data-tip': 'Lugar actual' }, pixelIcon('ubicacion'), placeEl),
+    placeRow,
+    goalBtn,
+    h('div', { class: 'gb-quick' }, qJournal, qMap, qBike),
     moreBtn,
     h('nav', { class: 'tb-tools' }, ...Object.values(btns)));
   // hotbar (bottom centre)
@@ -150,8 +182,16 @@ export function updateSidebar(now, inGame) {
   nextPoll = now + 250;
   const S = show ? state() : null;
   if (!S) { sig = ''; return; }
+  const riding = !!handlers.isRiding?.();
+  const hasRod = !!(S.bag.cana_pescar || S.bag.cana_buena || S.bag.cana_super);
+  btns.journal.hidden = !S.flags.has_starter;
   btns.dex.hidden = !S.flags.dex;
   btns.party.hidden = !S.party.length;
+  btns.bike.hidden = !S.bag.bici;
+  btns.bike.classList.toggle('is-on', riding);
+  btns.bike.setAttribute('aria-pressed', String(riding));
+  btns.fly.hidden = !S.bag.silbato;
+  btns.rod.hidden = !hasRod;
   btns.map.hidden = !S.bag.mapa_uruguay;
   teamBox.hidden = !S.party.length;
   drawFace(S.player.look);
@@ -160,10 +200,17 @@ export function updateSidebar(now, inGame) {
   const fog = fogReading(S.flags);
   setFogLevel(fog.pct); // the weather follows the country's fog, whether or not the player has the device yet
   const hasFog = !!S.bag.medidor_niebla;
-  const next = [place, S.rivalName, S.player.name, S.player.money, badgeCount(), team, hasFog, fog.pct].join('|');
+  const goalTitle = S.flags.has_starter ? (journalSections(S).tabs[0]?.rows[0]?.title ?? '') : '';
+  const next = [place, S.rivalName, S.player.name, S.player.money, badgeCount(), team, hasFog, fog.pct, riding, hasRod, !!S.bag.bici, !!S.bag.silbato, !!S.flags.has_starter, !!S.bag.mapa_uruguay, goalTitle].join('|');
   if (next === sig) return;
   sig = next;
   placeEl.textContent = place;
+  goalBtn.hidden = !goalTitle;
+  goalText.textContent = goalTitle;
+  qJournal.hidden = !S.flags.has_starter;
+  qMap.hidden = !S.bag.mapa_uruguay;
+  qBike.hidden = !S.bag.bici;
+  qBike.classList.toggle('is-on', riding);
   nameEl.textContent = S.player.name ?? '';
   medalEl.textContent = String(badgeCount());
   teamCount.textContent = `${S.party.length}/6`;
@@ -172,13 +219,16 @@ export function updateSidebar(now, inGame) {
   fogEl.textContent = `Niebla ${fog.pct}%`;
   fogBar.style.setProperty('--fog', (fog.pct / 100).toFixed(2));
   fogChip.className = `tb-chip tb-fog ${fogBand(fog.pct)}`;
-  teamEl.replaceChildren(...S.party.map((c) => {
+  teamEl.replaceChildren(...S.party.map((c, idx) => {
     const max = maxHp(c), pct = Math.max(0, Math.min(1, c.hp / max));
-    return h('li', { class: c.hp <= 0 ? 'is-down' : '', 'data-tip': `${displayName(c)} · ${c.hp}/${max} PS${c.status ? ' · ' + c.status : ''}` },
+    const li = h('li', { class: c.hp <= 0 ? 'is-down' : '', 'data-tip': `${displayName(c)} · ${c.hp}/${max} PS${c.status ? ' · ' + c.status : ''}` },
       h('img', { src: creatureIcon(c.species), alt: '', width: 56, height: 56 }),
       h('div', { class: 'hud-team-info' },
         h('div', { class: 'hud-team-name' }, h('span', { text: displayName(c) }), h('span', { class: 'hud-lv', text: `Nv${c.level}` })),
         h('span', { class: `tb-bar${pct < 0.25 ? ' is-low' : pct < 0.5 ? ' is-mid' : ''}`, style: { '--hp': pct.toFixed(3) } }),
         h('span', { class: 'hud-hp-num', text: `${c.hp}/${max}` })));
+    li.style.cursor = 'pointer';
+    li.addEventListener('click', guard(() => handlers.summary?.(idx)));
+    return li;
   }));
 }
