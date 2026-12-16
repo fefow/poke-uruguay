@@ -1,21 +1,51 @@
-// The single game canvas (480x270 logical pixels), scaled with CSS.
+// The single game canvas, scaled with CSS. W x H (480x270) is the safe area in the middle of the window, where
+// every scene and the 1920x1080 UI are laid out; the canvas itself is FW x FH and fills the whole window, so on
+// wider or taller windows the world shows more around the safe area (no black bars).
 export const W = 480;
 export const H = 270;
+/** Full canvas size in logical pixels (>= W x H) and where the safe area starts inside it. */
+export let FW = W;
+export let FH = H;
+export let OX = 0;
+export let OY = 0;
+let viewRev = 0;
+/** Changes every time the canvas size changes (3D and WebGL layers resize when it does). */
+export const viewRevision = () => viewRev;
 
 let canvas, ctx;
 let renderer = null;
 
 export function mountScreen(el) {
   canvas = el;
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = FW;
+  canvas.height = FH;
   ctx = canvas.getContext('2d', { alpha: true });
   ctx.imageSmoothingEnabled = false;
   return ctx;
 }
 
+/** Resize the canvas to fill the window (fw x fh logical pixels, both even so the safe area stays on whole pixels). */
+export function setViewSize(fw: number, fh: number) {
+  fw = Math.max(W, Math.ceil(fw / 2) * 2);
+  fh = Math.max(H, Math.ceil(fh / 2) * 2);
+  if (fw === FW && fh === FH) return;
+  FW = fw; FH = fh;
+  OX = (FW - W) / 2; OY = (FH - H) / 2;
+  viewRev++;
+  if (canvas) {
+    canvas.width = FW;
+    canvas.height = FH;
+    ctx.imageSmoothingEnabled = false;
+  }
+}
+
+/** Vertical field of view (degrees) that keeps the safe area framed as `base` frames 480x270, showing more around it. */
+export const fullFov = (base: number) => (2 * Math.atan(Math.tan((base * Math.PI) / 360) * (FH / H)) * 180) / Math.PI;
+
 export const getCtx = () => ctx;
 export const setRenderer = (fn) => (renderer = fn);
+/** Mark a renderer that draws the whole FW x FH canvas itself (no translate to the safe area). */
+export const fullView = <F extends Function>(fn: F): F => { (fn as any).fullView = true; return fn; };
 export const getRenderer = () => renderer;
 
 let after = null;
@@ -24,7 +54,19 @@ export const setAfterRender = (fn) => (after = fn);
 export function render(t) {
   if (!ctx) return;
   ctx.imageSmoothingEnabled = false;
-  if (renderer) renderer(ctx, t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (renderer) {
+    // full-view renderers (the overworld) draw the whole canvas; the rest draw the 480x270 safe area in the middle
+    if (!renderer.fullView && (OX || OY)) {
+      ctx.clearRect(0, 0, FW, FH);
+      ctx.save();
+      ctx.translate(OX, OY);
+      ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); // art drawn past 480x270 stays hidden, as before
+      renderer(ctx, t);
+      ctx.restore();
+    } else renderer(ctx, t);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
   if (after) after();
 }
 

@@ -12,6 +12,7 @@ import { uiIconUrl } from '../gfx/ui-icons.ts';
 import { fogReading, fogBand } from '../data/toxicity.ts';
 import { journalSections } from '../data/journal.ts';
 import { setFogLevel } from '../gfx/fx.ts';
+import { setViewSize, FW, FH } from '../gfx/screen.ts';
 
 let teamCount, portrait, nameEl, card, mapBox, teamBox, teamBtn, goalBtn, goalText, qJournal, qMap, qBike, lastFace = '';
 let teamOpen = true;
@@ -153,14 +154,21 @@ export function mountSidebar(stageEl, hs = {}) {
   new ResizeObserver(fit).observe(document.documentElement);
 }
 
-/** Scale the fixed 1920x1080 stage to the window (letterboxed). */
+/**
+ * Fit the stage to the window with no bars: the 1920x1080 safe area (menus, dialogs, battle HUD) is scaled to fit
+ * and centred, while the stage itself, the canvases and the HUD corners grow to cover the whole window.
+ */
 function fit() {
-  // 4% margin: the window never shows the game edge to edge, so browser bars and scrollbars cannot cut it
   const w = document.documentElement.clientWidth || innerWidth, h = Math.min(innerHeight, document.documentElement.clientHeight || innerHeight);
-  // handheld pad (touch devices): the game fills the whole screen and the controls float over it
-  const gb = document.body.classList.contains('gb');
-  const k = gb ? Math.min(w / 1920, h / 1080) : Math.min(w / 1920, h / 1080) * 0.96;
+  const k = Math.min(w / 1920, h / 1080);
+  // the canvas works in 4x4 logical pixels; it is rounded up so the window is always covered (the excess is cut off)
+  setViewSize(Math.ceil(w / k / 4), Math.ceil(h / k / 4));
+  const sw = FW * 4, sh = FH * 4;
   stage.style.setProperty('--k', k.toFixed(4));
+  stage.style.setProperty('--sw', `${sw}px`);
+  stage.style.setProperty('--sh', `${sh}px`);
+  stage.style.setProperty('--bx', `${(sw - 1920) / 2}px`);
+  stage.style.setProperty('--by', `${(sh - 1080) / 2}px`);
 }
 
 function drawFace(look) {

@@ -923,7 +923,7 @@ body {
 }
 .fs-btn {
   position: fixed;
-  top: 10px;
+  bottom: 10px; /* the game fills the window: the top corners belong to the HUD */
   right: 10px;
   z-index: 1000;
   inline-size: 38px;
@@ -997,8 +997,13 @@ body {
 .screen.has-gl > #view { visibility: hidden; }
 
 /* ------------------------------------------------ 1920x1080 stage */
-.stage { --k: 1; width: 1920px; height: 1080px; position: absolute; left: 50%; top: 50%; margin: -540px 0 0 -960px; transform: scale(var(--k)); transform-origin: center; }
-.stage > .screen { width: 1920px; height: 1080px; aspect-ratio: auto; max-height: none; }
+/* The stage covers the whole window (--sw x --sh, set by sidebar.ts fit()); the 1920x1080 .screen in its middle is the
+   safe area where menus, dialogs and the battle HUD are laid out. The canvases and full-screen layers bleed out of it
+   by --bx/--by on each side, so the game fills the window with no bars. */
+.stage { --k: 1; --sw: 1920px; --sh: 1080px; --bx: 0px; --by: 0px; width: var(--sw); height: var(--sh); position: absolute; left: 50%; top: 50%; margin: calc(var(--sh) / -2) 0 0 calc(var(--sw) / -2); transform: scale(var(--k)); transform-origin: center; background: #000; }
+.stage > .screen { position: absolute; left: var(--bx); top: var(--by); width: 1920px; height: 1080px; aspect-ratio: auto; max-height: none; overflow: visible; box-shadow: none; }
+.stage > .screen > :is(#view, #gl, #three) { inset: auto; left: calc(var(--bx) * -1); top: calc(var(--by) * -1); width: var(--sw); height: var(--sh); }
+.stage > .screen::after, .stage > .screen > .acct { inset: calc(var(--by) * -1) calc(var(--bx) * -1); }
 /* the old in-canvas buttons and team strip are replaced by the top bar */
 .stage .hud-tools, .stage .hud-party { display: none !important; }
 

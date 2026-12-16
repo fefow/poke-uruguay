@@ -4,7 +4,7 @@
 // If WebGL is unavailable the plain 2D canvas stays visible.
 import 'pixi.js/unsafe-eval'; // no new Function(): the page CSP forbids eval
 import { Application, Sprite, Texture, Filter, GlProgram, Container } from 'pixi.js';
-import { W, H, skyHour, smoothstep } from './screen.ts';
+import { W, H, FW, FH, viewRevision, skyHour, smoothstep } from './screen.ts';
 import { settings } from '../game/state.ts';
 
 const VERT = `in vec2 aPosition;
@@ -85,6 +85,8 @@ export function nightLevel(hr = skyHour()) {
 }
 
 let activeScale = 4;
+let mainSprite: Sprite | null = null;
+let sizeRev = 0;
 let prevFxAt = 0;
 
 /** Create the WebGL canvas on top of the 2D one. Resolves false when WebGL is not available. */
@@ -101,6 +103,7 @@ export async function mountPixi(source, host) {
     tex.source.scaleMode = 'nearest';
     sprite.width = W * activeScale;
     sprite.height = H * activeScale;
+    mainSprite = sprite;
     uniforms = { uWarm: { value: 0, type: 'f32' }, uVig: { value: 0.28, type: 'f32' }, uTexel: { value: [1 / W, 1 / H], type: 'vec2<f32>' } };
     const filter = new Filter({ glProgram: GlProgram.from({ vertex: VERT, fragment: FRAG }), resources: { grade: uniforms } });
     sprite.filters = [filter];
@@ -171,7 +174,7 @@ function updateFx(now) {
     if (!live) continue;
     p.x += (Math.sin(now / 1900 + p.ph) * 0.12 + 0.05) * p.v * dt;
     p.y += (Math.cos(now / 2300 + p.ph) * 0.1 * p.v - 0.03) * dt;
-    if (p.x > 484) p.x = -4; if (p.x < -4) p.x = 484; if (p.y < -4) p.y = 274; if (p.y > 274) p.y = -4;
+    if (p.x > FW + 4) p.x = -4; if (p.x < -4) p.x = FW + 4; if (p.y < -4) p.y = FH + 4; if (p.y > FH + 4) p.y = -4;
     const blink = Math.max(0, Math.sin(now / 700 + p.ph * 2));
     p.sp.position.set(p.x * sc, p.y * sc);
     if (night > 0.5) { p.sp.tint = 0xc8ff78; p.sp.scale.set(p.sz * (sc / 4) * 1.6); p.sp.alpha = 0.15 + 0.85 * blink * blink * night; }
@@ -179,8 +182,23 @@ function updateFx(now) {
   }
 }
 
+/** The 2D canvas grew or shrank with the window: the WebGL layer follows it (same pixels, whole window). */
+function syncSize() {
+  if (sizeRev === viewRevision() || !mainSprite) return;
+  sizeRev = viewRevision();
+  app.renderer.resize(FW * activeScale, FH * activeScale);
+  tex.source.resize(FW, FH);
+  tex.frame.width = FW; // the texture shows the whole canvas, not the old 480x270 corner
+  tex.frame.height = FH;
+  tex.update();
+  mainSprite.width = FW * activeScale;
+  mainSprite.height = FH * activeScale;
+  live.uTexel = [1 / FW, 1 / FH];
+}
+
 export function renderPixi() {
   if (!app) return;
+  syncSize();
   updateFx(performance.now());
   tex.source.update();
   app.renderer.render(app.stage);
