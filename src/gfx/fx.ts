@@ -1,13 +1,14 @@
 // Lighting and ambience layered over the pixel art: soft shadows, vignette,
 // drifting motes, a lit backdrop for small interiors and multiply-style
 // time-of-day grading. Everything is pre-rendered or a handful of draw calls.
-import { W, H, skyHour, smoothstep } from './screen.ts';
+// Everything here covers the whole canvas (FW x FH), which fills the window around the 480x270 safe area.
+import { FW as W, FH as H, skyHour, smoothstep } from './screen.ts';
 export { skyHour };
 
 let vignetteCanvas;
 function vignetteImg() {
-  if (vignetteCanvas) return vignetteCanvas;
-  vignetteCanvas = document.createElement('canvas');
+  if (vignetteCanvas && vignetteCanvas.width === W && vignetteCanvas.height === H) return vignetteCanvas;
+  vignetteCanvas ??= document.createElement('canvas');
   vignetteCanvas.width = W;
   vignetteCanvas.height = H;
   const g = vignetteCanvas.getContext('2d');
@@ -37,8 +38,8 @@ export function shadow(g, cx, cy, rx = 6, ry = 2.5, a = 0.28) {
 /** Dark gradient backdrop (used when the map is smaller than the screen). */
 let bgCanvas;
 export function backdrop(g) {
-  if (!bgCanvas) {
-    bgCanvas = document.createElement('canvas');
+  if (!bgCanvas || bgCanvas.width !== W || bgCanvas.height !== H) {
+    bgCanvas ??= document.createElement('canvas');
     bgCanvas.width = W;
     bgCanvas.height = H;
     const b = bgCanvas.getContext('2d');

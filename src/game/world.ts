@@ -15,7 +15,8 @@ import { cellCanvas } from '../gfx/edges.ts';
 import { charSprite, protestSprite, SIGN_ROWS } from '../gfx/characters.ts';
 import { creatureSprite, creatureIcon } from '../gfx/creatures.ts';
 import { overworldCreature } from '../gfx/overworld-creatures.ts';
-import { W, H, setRenderer, getRenderer, text as ctext } from '../gfx/screen.ts';
+// the overworld draws the whole canvas (FW x FH fills the window), not only the 480x270 safe area
+import { FW as W, FH as H, setRenderer, getRenderer, fullView, text as ctext } from '../gfx/screen.ts';
 import { CONTEST_CITY, contestScore } from '../data/events.ts';
 import { vignette, shadow, backdrop, mapGlow, motes, grade, weatherAt, rain, lightning } from '../gfx/fx.ts';
 import { fogReading } from '../data/toxicity.ts';
@@ -273,7 +274,7 @@ export function loadMap(id, x, y, dir = 'down') {
   W_.parkZone = (m as any).parkZones ? parkZone(m, x, y)?.id ?? null : null;
   refreshEntities();
   playMusic(musicFor(id, m));
-  setRenderer(drawWorld);
+  setRenderer(fullView(drawWorld));
   if (changed && !m.indoor) showBanner(m);
   // A note about what is going on in town right now (e.g. the day of the fiesta)
   const note = changed && !m.indoor ? (m as any).enterNote?.() : null;
@@ -1879,7 +1880,7 @@ export const api = {
       const prev = getRenderer();
       const t0 = performance.now();
       const n = party.length;
-      setRenderer((g, t) => {
+      setRenderer(fullView((g, t) => {
         prev?.(g, t);
         const age = performance.now() - t0;
         g.fillStyle = `rgba(6,8,24,${Math.min(0.7, age / 300)})`;
@@ -1896,7 +1897,7 @@ export const api = {
             drawBallIcon(g, x, y);
           }
         }
-      });
+      }));
       await wait(500);
       const j = jingle('heal');
       await skippableWait(Math.max(900, n * 260 + 700));

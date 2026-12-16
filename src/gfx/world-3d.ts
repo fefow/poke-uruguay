@@ -18,7 +18,7 @@ import { drawGroundBall } from './items.ts';
 import { creatureSprite } from './creatures.ts';
 import { seaLegendCanvas, SEA_W, SEA_H, SEA_WL } from './sea-legend.ts';
 import { overworldCreature } from './overworld-creatures.ts';
-import { skyHour } from './screen.ts';
+import { skyHour, FW, FH, fullFov, viewRevision } from './screen.ts';
 import { settings } from '../game/state.ts';
 import { updateFishing3D, type Fishing3D } from './fishing-3d.ts';
 import { updateCanoe3D } from './canoe-3d.ts';
@@ -27,6 +27,9 @@ import { CRANE_DOCK, CRANE_EMPTY, CRANE_MOVING } from '../data/represa.ts';
 
 const PHI_CAM = Math.atan2(0.95, 0.78); // inclinación de la cámara
 const RW = 1920, RH = 1080; // resolución completa: los sprites pixel art quedan nítidos
+const FOV = 34; // campo vertical para el área segura de 480x270; la ventana más alta o más ancha muestra más mundo alrededor
+let renderScale = 4; // píxeles del renderizador por píxel lógico (8/3 en equipos lentos)
+let sizeRev = -1;
 let renderer: THREE.WebGLRenderer | null = null;
 // Niebla alrededor del jugador (como el degradé del mapa 2D): un THREE.Fog con `near` negativo no se mide desde la
 // cámara sino en el suelo, desde el punto que la cámara mira (el jugador). Así la niebla del PP tapa todo a unos
@@ -232,6 +235,7 @@ export function mount3D(host: HTMLElement) {
     const coarseTouch = typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
     const lowPerf = coarseTouch || settings.perf;
     const rw = lowPerf ? 1280 : RW, rh = lowPerf ? 720 : RH;
+    renderScale = rw / 480;
     renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
     renderer.setPixelRatio(1);
     renderer.setSize(rw, rh, false);
@@ -243,7 +247,7 @@ export function mount3D(host: HTMLElement) {
     host.prepend(canvas);
     scene = new THREE.Scene();
     scene.fog = _fogObj;
-    camera = new THREE.PerspectiveCamera(34, RW / RH, 0.1, 200);
+    camera = new THREE.PerspectiveCamera(FOV, RW / RH, 0.1, 200);
     hemi = new THREE.HemisphereLight(0xcfe8ff, 0x5a7a3a, 1.1);
     sun = new THREE.DirectionalLight(0xfff2d8, 2.4);
     sun.castShadow = true;
@@ -291,10 +295,31 @@ function badge(text: string) {
 /** Otra escena 3D (los combates) con el mismo renderizador; cuenta como cuadro 3D para mostrar su canvas. */
 export function render3DScene(sc: THREE.Scene, cam: THREE.Camera) {
   if (!renderer) return;
+  syncSize();
   renderer.render(sc, cam);
   drewAt = performance.now();
 }
 export const RENDER_SIZE = { w: 1920, h: 1080 };
+
+/** El canvas 3D llena toda la ventana como el 2D (FW x FH): mismo encuadre en el área segura, más mundo alrededor. */
+function syncSize() {
+  if (!renderer || sizeRev === viewRevision()) return;
+  sizeRev = viewRevision();
+  renderer.setSize(Math.round(FW * renderScale), Math.round(FH * renderScale), false);
+  RENDER_SIZE.w = Math.round(FW * renderScale);
+  RENDER_SIZE.h = Math.round(FH * renderScale);
+  fitCamera(camera, FOV);
+}
+
+/** Encuadre de una cámara para el tamaño actual del canvas: `base` es el campo vertical pensado para 480x270. */
+export function fitCamera(cam: THREE.PerspectiveCamera, base: number) {
+  if (!cam) return;
+  const aspect = FW / FH, fov = fullFov(base);
+  if (cam.aspect === aspect && cam.fov === fov) return;
+  cam.aspect = aspect;
+  cam.fov = fov;
+  cam.updateProjectionMatrix();
+}
 
 export function drew3DThisFrame(now: number) {
   return now - drewAt < 40;
@@ -2097,6 +2122,7 @@ function seatedSprite(look: string, dir: string) {
 // ---------------------------------------------------------------- cuadro
 export function drawWorld3D(v: WorldView, t: number) {
   if (!renderer) return;
+  syncSize();
   const m = v.map;
   const key = m.id + '|' + craneless(m, (v.tiles as any[]).map(unplow)).join('/');
   if (key !== builtKey) {

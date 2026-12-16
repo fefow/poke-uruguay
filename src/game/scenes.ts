@@ -1,5 +1,5 @@
 // Title screen, new-game intro, hall of fame and credits.
-import { W, H, W as CW, H as CH, setRenderer, text } from '../gfx/screen.ts';
+import { W, H, W as CW, H as CH, FW, FH, OX, OY, setRenderer, fullView, text } from '../gfx/screen.ts';
 import { creatureSprite, SPRITE } from '../gfx/creatures.ts';
 import { pamperoAt, PAMPERO_W, PAMPERO_H } from '../gfx/pampero.ts';
 import { charSprite } from '../gfx/characters.ts';
@@ -16,6 +16,15 @@ import { displayName } from './creature.ts';
 function drawSky(g, t) {
   // drawn on the original 320x240 canvas and stretched to the 16:9 one (vector shapes only, so no pixel art gets resampled)
   const W = 320, H = 240;
+  // the same sky behind the safe area reaches the edges of the window
+  const wide = g.createLinearGradient(0, 0, 0, CH);
+  wide.addColorStop(0, '#1d2a5c');
+  wide.addColorStop(0.45, '#e86a4a');
+  wide.addColorStop(0.62, '#f8c070');
+  wide.addColorStop(0.63, '#7a5a6a');
+  wide.addColorStop(1, '#2a1a3a');
+  g.fillStyle = wide;
+  g.fillRect(-OX, -OY, FW, FH);
   g.save();
   g.scale(CW / 320, CH / 240);
   const grd = g.createLinearGradient(0, 0, 0, H);
@@ -123,7 +132,8 @@ export function titleRenderer(g, t) {
 }
 
 export function startTitle() {
-  setRenderer(titleRenderer);
+  // the title fills the window: the sky reaches the edges, the scene itself stays in the 480x270 safe area
+  setRenderer(fullView((g, t) => { g.save(); g.translate(OX, OY); titleRenderer(g, t); g.restore(); }));
   playMusic('title');
 }
 

@@ -3,11 +3,12 @@
 // el paisaje uruguayo low-poly y las dos plataformas ubicadas debajo de cada criatura.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { render3DScene, paint, at, box, hostTree, palm, rnd } from './world-3d.ts';
-import { skyHour } from './screen.ts';
+import { render3DScene, fitCamera, paint, at, box, hostTree, palm, rnd } from './world-3d.ts';
+import { skyHour, FW, FH, OX, OY } from './screen.ts';
 
 type Pal = [string, string, string, string]; // cielo arriba, cielo abajo, suelo lejos, suelo cerca
-const SW = 480, SH = 270; // coordenadas del canvas 2D del combate
+const SW = 480, SH = 270; // coordenadas del canvas 2D del combate (el área segura en el medio del canvas completo)
+const FOV = 38;
 const FOE = { x: 236, y: 104 }, PLY = { x: 84, y: 178 };
 
 let scene: THREE.Scene | null = null;
@@ -79,7 +80,8 @@ function dotTex() {
 
 /** Punto del suelo (y = 0) que se ve en el píxel (px, py) del canvas 2D. */
 function groundAt(px: number, py: number) {
-  const ndc = new THREE.Vector3((px / SW) * 2 - 1, -((py / SH) * 2 - 1), 0.5);
+  fitCamera(camera, FOV);
+  const ndc = new THREE.Vector3(((px + OX) / FW) * 2 - 1, -(((py + OY) / FH) * 2 - 1), 0.5);
   ndc.unproject(camera);
   const dir = ndc.sub(camera.position).normalize();
   const k = -camera.position.y / dir.y;
@@ -116,7 +118,8 @@ function disposeScene() {
 function build(bg: string, pal: Pal) {
   disposeScene();
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(38, SW / SH, 0.1, 220);
+  camera = new THREE.PerspectiveCamera(FOV, SW / SH, 0.1, 220);
+  fitCamera(camera, FOV);
   camera.position.set(0, 3.1, 9.5);
   camera.lookAt(0, 0.9, 0);
   camera.updateMatrixWorld();
@@ -449,6 +452,7 @@ export function drawBattle3D(bg: string, pal: Pal, t: number, shake: number, tin
   const key = `${bg}|${pal.join()}`;
   if (key !== builtFor || !scene) { build(bg, pal); builtFor = key; }
   if (!scene) return;
+  fitCamera(camera, FOV);
   const tt = t / 1000;
   time.value = tt;
   const windRate = weather === 'pampero' ? 0.022 : weather === 'storm' ? 0.014 : 0.004;

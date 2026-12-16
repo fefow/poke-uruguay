@@ -9,7 +9,7 @@ import { creatureSprite, SPRITE } from '../gfx/creatures.ts';
 import { charSprite } from '../gfx/characters.ts';
 import { drawPortrait, preloadPortrait } from '../gfx/trainer-portraits.ts';
 import { uiIconCanvas } from '../gfx/ui-icons.ts';
-import { setRenderer, getRenderer, W, H, dayTint, skyHour } from '../gfx/screen.ts';
+import { setRenderer, getRenderer, W, H, FW, FH, OX, OY, fullView, dayTint, skyHour } from '../gfx/screen.ts';
 import { is3D } from '../gfx/world-3d.ts';
 import { drawBattle3D } from '../gfx/battle-3d.ts';
 import { vignette } from '../gfx/fx.ts';
@@ -126,24 +126,25 @@ function drawBattle(g, t) {
   A.t = t;
   const [s1, s2, g1, g2] = BG[A.bg] ?? BG.field;
   const in3D = is3D();
-  if (in3D) { g.clearRect(0, 0, W, H); drawBattle3D(A.bg in BG ? A.bg : 'field', [s1, s2, g1, g2], t, A.shakeScreen ?? 0, !NO_TINT.has(A.bg), A.weather ?? 'clear'); }
-  else drawBattleBackdrop(g, t, s1, s2, g1, g2);
+  // The battle fills the whole canvas (FW x FH); the creatures and platforms stay in the 480x270 safe area, under the HUD.
+  if (in3D) { g.clearRect(0, 0, FW, FH); drawBattle3D(A.bg in BG ? A.bg : 'field', [s1, s2, g1, g2], t, A.shakeScreen ?? 0, !NO_TINT.has(A.bg), A.weather ?? 'clear'); }
+  else { g.save(); g.translate(OX, OY); drawBattleBackdrop(g, t, s1, s2, g1, g2); g.restore(); }
   const sx = A.shakeScreen ? Math.round(Math.sin(t / 18) * A.shakeScreen) : 0;
   const sy = A.shakeScreen ? Math.round(Math.cos(t / 14) * A.shakeScreen * 0.65) : 0;
   // Always a translate (never back to none): switching the transform on and off made phones rebuild the panel layer,
   // and some left half of it unpainted (panels cut off or gone after several switches).
   if (hud?.layer) { const tr = `translate3d(${sx}px, ${sy}px, 0)`; if (hud.layer.style.transform !== tr) hud.layer.style.transform = tr; }
   g.save();
-  g.translate(sx, sy);
+  g.translate(OX + sx, OY + sy);
   // platforms (in 3D they are part of the scene)
   if (!in3D) drawPlatforms(g);
   drawBattleActors(g, t);
   g.restore();
   drawBattleWeather(g, t);
   const tint = dayTint();
-  if (tint && !NO_TINT.has(A.bg) && !in3D) { g.fillStyle = tint; g.fillRect(0, 0, W, H); }
+  if (tint && !NO_TINT.has(A.bg) && !in3D) { g.fillStyle = tint; g.fillRect(0, 0, FW, FH); }
   vignette(g, in3D ? 0.6 : 0.9);
-  if (A.tint) { g.fillStyle = A.tint; g.fillRect(0, 0, W, H); }
+  if (A.tint) { g.fillStyle = A.tint; g.fillRect(0, 0, FW, FH); }
 }
 
 function drawBattleWeather(g, t) {
@@ -155,8 +156,8 @@ function drawBattleWeather(g, t) {
     g.lineWidth = 1;
     g.beginPath();
     for (let i = 0; i < (wx === 'storm' ? 46 : 28); i++) {
-      const x = ((i * 53 + t * 0.28) % (W + 40)) - 20;
-      const y = ((i * 37 + t * 0.55) % (H + 20)) - 10;
+      const x = ((i * 53 + t * 0.28) % (FW + 40)) - 20;
+      const y = ((i * 37 + t * 0.55) % (FH + 20)) - 10;
       g.moveTo(x, y);
       g.lineTo(x - 5, y + 12);
     }
@@ -169,15 +170,15 @@ function drawBattleWeather(g, t) {
       grd.addColorStop(0.5, 'rgba(210, 220, 232, 0.24)');
       grd.addColorStop(1, 'rgba(210, 220, 232, 0)');
       g.fillStyle = grd;
-      g.fillRect(0, y - 18, W, 36);
+      g.fillRect(0, y - 18, FW, 36);
     }
   } else if (wx === 'pampero') {
     g.strokeStyle = 'rgba(235, 248, 255, 0.38)';
     g.lineWidth = 1;
     g.beginPath();
     for (let i = 0; i < 16; i++) {
-      const x = ((i * 67 + t * 0.42) % (W + 60)) - 30;
-      const y = 22 + ((i * 43) % (H - 50)) + Math.sin(t / 240 + i) * 3;
+      const x = ((i * 67 + t * 0.42) % (FW + 60)) - 30;
+      const y = 22 + ((i * 43) % (FH - 50)) + Math.sin(t / 240 + i) * 3;
       g.moveTo(x, y);
       g.lineTo(x + 22, y - 3);
     }
@@ -195,7 +196,7 @@ function drawBattleBackdrop(g, t, bs1, bs2, g1, g2) {
   const [s1, s2] = night ? ['#0a1030', '#26346a'] : dusk ? ['#5a5a9a', '#f0905a'] : dawn ? ['#8a96c8', '#f4b890'] : [bs1, bs2];
   let grd = g.createLinearGradient(0, 0, 0, 120);
   grd.addColorStop(0, s1); grd.addColorStop(1, s2);
-  g.fillStyle = grd; g.fillRect(0, 0, W, 120);
+  g.fillStyle = grd; g.fillRect(-OX, -OY, FW, 120 + OY); // the sky and the ground reach the edges of the window
   if (night) {
     g.fillStyle = '#fff';
     for (let i = 0; i < 40; i++) {
@@ -207,13 +208,13 @@ function drawBattleBackdrop(g, t, bs1, bs2, g1, g2) {
     g.fillStyle = '#f4f0d0'; g.beginPath(); g.arc(W - 70, 28, 9, 0, 7); g.fill();
     g.fillStyle = s1; g.beginPath(); g.arc(W - 65, 25, 8, 0, 7); g.fill();
   }
-  if (A.bg === 'beach') { g.fillStyle = '#3a8fd8'; g.fillRect(0, 96, W, 30); g.fillStyle = '#7ab8f0'; for (let x = (t / 40) % 24; x < W; x += 24) g.fillRect(x, 104, 10, 1); }
+  if (A.bg === 'beach') { g.fillStyle = '#3a8fd8'; g.fillRect(-OX, 96, FW, 30); g.fillStyle = '#7ab8f0'; for (let x = (t / 40) % 24; x < W; x += 24) g.fillRect(x, 104, 10, 1); }
   if (A.bg === 'city') { g.fillStyle = '#8a96aa'; for (const [x, w, hh] of [[0, 30, 50], [34, 22, 70], [60, 40, 40], [210, 24, 80], [238, 40, 55], [282, 38, 66], [330, 34, 72], [372, 44, 48], [424, 56, 62]]) g.fillRect(x, 120 - hh, w, hh); }
   if (A.bg === 'canyon') { g.fillStyle = '#8a6a4a'; g.beginPath(); g.moveTo(0, 120); g.lineTo(0, 40); g.lineTo(60, 70); g.lineTo(110, 30); g.lineTo(170, 80); g.lineTo(240, 20); g.lineTo(320, 60); g.lineTo(395, 28); g.lineTo(W, 56); g.lineTo(W, 120); g.fill(); }
   g.save(); g.translate((W - 320) / 2, 0); decorSky(g, t); g.restore();
   grd = g.createLinearGradient(0, 120, 0, H);
   grd.addColorStop(0, g1); grd.addColorStop(1, g2);
-  g.fillStyle = grd; g.fillRect(0, 120, W, H - 120);
+  g.fillStyle = grd; g.fillRect(-OX, 120, FW, H - 120 + OY);
   g.save(); g.translate((W - 320) / 2, 0); decorGround(g, t); g.restore();
 }
 
@@ -563,7 +564,7 @@ export async function runBattle({ foes, wild, trainer = null, bg = 'field', canL
   setAmbience({});
   sfx('encounter');
   await introFlash(!trainer ? 'wild' : isBoss(trainer) || /^rival/.test(String(trainer.id ?? '')) ? 'boss' : 'trainer');
-  setRenderer(drawBattle);
+  setRenderer(fullView(drawBattle));
   buildHud();
   setWeatherBadge();
   hud.foe.hidden = hud.ply.hidden = true;
@@ -669,19 +670,20 @@ export async function runBattle({ foes, wild, trainer = null, bg = 'field', canL
  * Wild creatures get horizontal blinds, trainers a spiral of blocks, leaders and bosses an iris that shrinks.
  */
 async function introFlash(kind = 'wild') {
+  const W = FW, H = FH; // the transition covers the whole canvas, like the world under it
   const prev = getRenderer();
   if (!settings.anims) {
-    setRenderer((g) => { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); });
+    setRenderer(fullView((g) => { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); }));
     await wait(150);
     return;
   }
   const t0 = performance.now();
-  setRenderer((g, t) => {
+  setRenderer(fullView((g, t) => {
     prev?.(g, t);
     const k = Math.floor((t - t0) / 75);
     if (k < 6 && k % 2 === 0) { g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(0, 0, W, H); }
     else if (k < 6) { g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, 0, W, H); }
-  });
+  }));
   await wait(450);
   // The wipe draws over a frozen copy of the world, so nothing moves underneath it.
   const snap = document.createElement('canvas');
@@ -700,7 +702,7 @@ async function introFlash(kind = 'wild') {
     }
   }
   const w0 = performance.now(), dur = 620;
-  setRenderer((g) => {
+  setRenderer(fullView((g) => {
     const p = Math.min(1, (performance.now() - w0) / dur);
     g.drawImage(snap, 0, 0);
     g.fillStyle = '#000';
@@ -720,9 +722,9 @@ async function introFlash(kind = 'wild') {
         g.fillRect(i % 2 ? W - w : 0, i * bh, w, bh);
       }
     }
-  });
+  }));
   await wait(dur + 40);
-  setRenderer((g) => { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); });
+  setRenderer(fullView((g) => { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); }));
   await wait(120);
 }
 
@@ -1456,7 +1458,7 @@ export async function evolutionScene(c, forcedTo = null) {
   let glow = 0;
   setRenderer((g, t) => {
     g.fillStyle = '#101020';
-    g.fillRect(0, 0, W, H);
+    g.fillRect(-OX, -OY, FW, FH);
     for (let i = 0; i < 40; i++) {
       const a = i * 0.7 + t / 900;
       g.fillStyle = i % 2 ? '#f2e05c' : '#7ac8f0';
