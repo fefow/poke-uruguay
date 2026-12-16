@@ -32,10 +32,13 @@ for (const [id, m] of Object.entries(MAPS)) {
   const signs = m.tiles.join('').split('').filter((c) => c === 'S').length;
   if (!m.indoor && (m.signs?.length ?? 0) !== signs) bad(`${id} has ${signs} signs but ${m.signs?.length ?? 0} texts`);
 }
-// Silbato del Hornero lands below each Policlínica door: it must be walkable.
+// Silbato del Hornero lands below each Policlínica door (and Tabárez's lab in Carmelo): it must be walkable.
 for (const [id, m] of Object.entries(OUTDOOR)) {
   const pos = []; m.tiles.forEach((r, y) => [...r].forEach((c, x) => { if (c === 'D') pos.push([x, y]); }));
-  (m.doors ?? []).forEach((d, k) => { const to = typeof d === 'string' ? d : d.to; if (/^poli_/.test(to) && pos[k] && SOLID.has(m.tiles[pos[k][1] + 1]?.[pos[k][0]] ?? '#')) bad(`${id} fly point blocked`); });
+  (m.doors ?? []).forEach((d, k) => {
+    const to = typeof d === 'string' ? d : d.to;
+    if ((/^poli_/.test(to) || (id === 'carmelo' && to === 'lab')) && pos[k] && SOLID.has(m.tiles[pos[k][1] + 1]?.[pos[k][0]] ?? '#')) bad(`${id} fly point blocked`);
+  });
 }
 // door variety (door-variety.ts): houses, almacenes and Policlínicas must not all have the door in the middle again
 {
@@ -244,6 +247,35 @@ for (const f of sources) {
     if (!STAIR_CHARS.has(t)) bad(`${id} escalera ${c.x},${c.y}: el tile '${t}' no es de escalera`);
     if (c.kind === 'top' ? !(m.warps ?? []).some((w) => w.x === c.x && w.y === c.y) : SOLID.has(t)) bad(`${id} escalera ${c.x},${c.y} (${c.kind}) mal armada`);
     if (i === 0) { const [dx, dy] = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }[c.dir]; const t0 = m.tiles[c.y - dy]?.[c.x - dx]; if (t0 === undefined || (SOLID.has(t0) && !m.puzzle)) bad(`${id} escalera sin pie libre en ${c.x - dx},${c.y - dy}`); }
+  }
+}
+// Unique trainer/item IDs and no co-active stacked NPCs at the same coordinates
+{
+  const seenTrainers = new Map();
+  const seenItems = new Map();
+  const sampleFlags = [{}, { dex: true, champion: true, anglo_clear: true, pp_clear: true, quebrada_clear: true, cabo_clear: true, obs_clear: true }];
+  for (const [id, m] of Object.entries(MAPS)) {
+    for (const n of m.npcs ?? []) {
+      if (n.trainer?.id) {
+        if (seenTrainers.has(n.trainer.id)) bad(`duplicate trainer id '${n.trainer.id}' (${seenTrainers.get(n.trainer.id)} & ${id})`);
+        else seenTrainers.set(n.trainer.id, id);
+      }
+    }
+    for (const it of m.items ?? []) {
+      if (it.id) {
+        if (seenItems.has(it.id)) bad(`duplicate item id '${it.id}' (${seenItems.get(it.id)} & ${id})`);
+        else seenItems.set(it.id, id);
+      }
+    }
+    const visible = (m.npcs ?? []).filter((n) => n.look !== null && !n.arrive);
+    for (let i = 0; i < visible.length; i++) {
+      for (let j = i + 1; j < visible.length; j++) {
+        const a = visible[i], b = visible[j];
+        if (a.x !== b.x || a.y !== b.y) continue;
+        const coactive = sampleFlags.some((f) => (!a.cond || a.cond(f)) && (!b.cond || b.cond(f)));
+        if (coactive) bad(`${id} overlapping NPCs at ${a.x},${a.y} (${a.id ?? a.name ?? a.look} & ${b.id ?? b.name ?? b.look})`);
+      }
+    }
   }
 }
 console.log(problems ? `${problems} problem(s)` : 'maps OK');

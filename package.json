@@ -8,7 +8,7 @@
     "dev": "node build.mjs && python3 -m http.server 8080 -d dist",
     "typecheck": "tsc --noEmit",
     "build": "node build.mjs",
-    "test": "node --test tests/unit.test.mjs && node tests/check-maps.mjs"
+    "test": "node --test tests/unit.test.mjs && node tests/check-maps.mjs && node --test tests/playtest.test.mjs"
   },
   "devDependencies": {
     "esbuild": "0.24.0",

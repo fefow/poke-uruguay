@@ -555,7 +555,7 @@ export const MINI_STORIES: Story[] = [
           fight: 'cuervon', lv: 65, fled: ['El Cuervo vuelve a posarse sobre la antena y grazna.'],
           shoo: ['cuervo', ['El Cuervo grazna, se sacude y se aleja hacia las sierras.']],
           then: ['Garúa abre el tablero, gira una llave y baja una palanca.', 'Listo. Es la última máquina del PP que apago. Me queda raro.'],
-          off: ['antena', ['La antena deja de zumbar y la luz azul se apaga.']],
+          off: ['antena_m', ['La antena deja de zumbar y la luz azul se apaga.']],
         }],
       },
       {

@@ -494,6 +494,7 @@ function tryMove(d) {
   const warp = m.warps?.find((w) => w.x === nx && w.y === ny);
   if (warp) {
     if (warp.needs && !hasItem(warp.needs) && !(warp.unless && [].concat(warp.unless).some((f) => flag(f)))) return void runScript(async () => { await say(warp.deny ?? 'Está cerrado con llave.'); });
+    if (warp.req && !req(warp.req)) return void runScript(async () => { await say(warp.deny ?? 'No podés pasar todavía.'); });
     return void runScript(async () => { if (warp.sfx) sfx(warp.sfx); await doWarp(warp.to, warp.tx, warp.ty, warp.dir ?? 'up'); });
   }
   const door = m.doorWarps?.[`${nx},${ny}`];
@@ -1451,6 +1452,15 @@ export function toggleBike() {
   return 'Te subiste a la bicicleta.';
 }
 
+/** The tile in front of a specific door target on an outdoor map. */
+export function doorFront(m, target) {
+  const k = (m.doors ?? []).findIndex((d) => (typeof d === 'string' ? d === target : d.to === target));
+  if (k < 0) return null;
+  let n = 0;
+  for (let y = 0; y < m.tiles.length; y++) for (let x = 0; x < m.tiles[y].length; x++) if (m.tiles[y][x] === 'D' && n++ === k) return { x, y: y + 1 };
+  return null;
+}
+
 /** The tile in front of the Policlínica door of an outdoor map (its door may be anywhere on the facade). */
 export function poliFront(m) {
   const k = (m.doors ?? []).findIndex((d) => /^poli_/.test(typeof d === 'string' ? d : d.to));
@@ -1465,7 +1475,7 @@ export function flyPoints() {
   const out = [];
   for (const [id, m] of Object.entries(OUTDOOR)) {
     if (!flag(`v_${id}`)) continue;
-    const f = poliFront(m);
+    const f = poliFront(m) ?? (id === 'carmelo' ? doorFront(m, 'lab') : null);
     if (f) out.push({ id, name: m.name, ...f });
   }
   return out;

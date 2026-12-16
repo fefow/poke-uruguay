@@ -325,7 +325,7 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
     npcs: [
       { x: 15, y: 15, look: 'gaucho', dir: 'left', sight: 4, trainer: TR('r8_a', 'Don Ceferino', 'Gaucho', [['nanduro', 25], ['venadito', 24]], 500, 'Por la Ruta 8 solo pasan los que tienen coraje.', 'Está bien, pasaste.', 'Que te vaya bien en el camino.', 'gaucho') },
       { x: 18, y: 7, look: 'girl', dir: 'down', sight: 3, trainer: TR('r8_b', 'Lucía B.', 'Naturalista', [['luciernito', 24], ['picaflorin', 25]], 480, 'Estudio a las criaturas luminosas de la zona.', 'Tenés mucha energía.', 'En la Quebrada viven Cuervos. Son de tipo Siniestro y Volador.', 'girl') },
-      { x: 7, y: 3, look: 'grunt', dir: 'right', sight: 5, trainer: TR('r8_g', 'Recluta PP', 'Equipo PP', [['yarara', 27], ['cuervon', 26]], 540, 'El jefe Brumario está por capturar al Cardenal Azul.', 'No.', 'Ya es tarde. Con el Cardenal Azul capturado, la niebla no se va a ir.', 'grunt') },
+      { x: 7, y: 3, look: 'grunt', dir: 'right', sight: 5, trainer: TR('r8_g', 'Recluta PP', 'Equipo PP', [['yarara', 28], ['cuervon', 26]], 540, 'El jefe Brumario está por capturar al Cardenal Azul.', 'No.', 'Ya es tarde. Con el Cardenal Azul capturado, la niebla no se va a ir.', 'grunt') },
       { x: 4, y: 14, look: 'oldman', text: ['Cuando sopla el pampero, el cielo queda despejado.', 'Dicen que lo trae una criatura enorme con alas de tormenta.'] },
     ],
     items: [{ x: 24, y: 1, item: 'mate_dulce', id: 'r8_item1' }],
@@ -1782,6 +1782,12 @@ addRegionalSpeech(OUTDOOR);
 // Plain, everyday Uruguayan first names for the trainers on the road (after the looks above are final: the name follows the person drawn).
 import { nameTrainers } from './trainer-names.ts';
 nameTrainers(MAPS);
+
+// Avoid a generic exit blocker stacked onto the exact tile of a story gate NPC (e.g. Colonia after map-overrides).
+for (const m of Object.values(OUTDOOR) as any[]) {
+  const gates = new Set((m.npcs ?? []).filter((n: any) => n.script === 'town_gate').map((n: any) => `${n.x},${n.y}`));
+  if (gates.size) m.npcs = (m.npcs ?? []).filter((n: any) => !(n.blocker && gates.has(`${n.x},${n.y}`)));
+}
 
 // Last of all: nobody added along the way (stories, festivals, swimmers...) stands on the edge of a plateau.
 for (const m of Object.values(OUTDOOR)) offCliffs(m);

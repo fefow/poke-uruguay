@@ -25,7 +25,7 @@ const LINE = {
 const RIVAL_MAPS = [null, 'fraybentos', 'ruta3', 'r_lascano_rocha', 'r_sarandi_durazno'];
 const rivalLevels = (stage) => {
   if (stage === 0) return null;
-  if (stage === 5) { const a = gymAce('montevideo'); return [a - 1, a + 1]; }
+  if (stage === 5) { const a = gymAce('montevideo'); return [a + 4, a + 6]; }
   const [, hi] = mapBand(RIVAL_MAPS[stage]);
   return [hi, hi + 2];
 };

@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-12-04 (v312)
+> Última actualización: 2026-12-16 (v314)
 >
 > Entrenadores: cada entrenador usa en batalla un retrato grande dibujado a partir de su sprite del mapa, y su nombre, título y sprite corresponden a la misma persona (mujer con nombre y título de mujer, hombre con nombre y título de hombre; Don/Doña solo para gente mayor o de campo).
 
@@ -53,9 +53,9 @@ Después de elegir Nueva partida sigue la presentación de Tabárez en el labora
 
 | Personaje | Rol | Dónde | Notas |
 |---|---|---|---|
-| **Bruma** | Administradora | Frigorífico Anglo (Fray Bentos), Torre de Niebla (Artigas), Cabo Polonio | Tres combates |
-| **Garúa** | Comandante | Represa (Salto), Fábrica de Minas | Dos combates |
-| **Brumario** | Jefe del este | Quebrada de los Cuervos (Treinta y Tres) | Tiene al Cardenal Azul entre dos máquinas de niebla |
+| **Bruma** | Administradora | Frigorífico Anglo (Fray Bentos), Torre de Niebla (Artigas), Cabo Polonio, Torre del puerto (Montevideo) | Cuatro combates en la historia principal + duelo final en Cabo Polonio durante «El regreso del pampero» |
+| **Garúa** | Comandante | Represa (Salto), Fábrica de Minas, Torre del puerto (Montevideo) | Tres combates |
+| **Brumario** | Jefe del este | Quebrada de los Cuervos (Treinta y Tres), Torre del puerto (Montevideo) | Tiene al Cardenal Azul entre dos máquinas de niebla en la Quebrada; vuelve después de la Liga en «El regreso del pampero» |
 | **Almada** | Investigador, ex alumno de Tabárez | Observatorio del Cerro (Piriápolis) | Deja el PP al perder y lleva el registro a Tabárez |
 | **Dr. Díaz** | Fundador | Radio de Salto (transmisión al aire), Observatorio del Cerro (confrontación cara a cara), Montevideo (Torre del puerto) | Jefe final del PP; requiere las 12 medallas |
 | Capataces (Ferreira, Rondeau, Bianchi, Cáceres, Vidal) | Jefes de edificio | Refinería, Parrilla, Aduana, Radio, Muelle | Ver misiones |
@@ -104,9 +104,9 @@ El Ticket del Buquebus llega de la mano del obrero del Anglo. En el barco (amarr
 ### Final
 
 1. En la Rambla de Montevideo aparece **Obdulio** (`ev_obdulio_mvd`, antes de ser Campeón), entrega un Chivito y señala el cielo pesado sobre el puerto.
-2. Con las 12 medallas y la Fábrica de Minas liberada (`pp_clear`), en Montevideo se abre la **Torre del puerto** (sede del PP, 3 pisos diseñados a medida de 16×10: `sede_1`, `sede_2`, `sede_3` en `maps-act2.ts`). Piso 1: **Bruma** (flag `ev_sede_1`); los reclutas confirman los cortes de UTE, frontera y combustible hechos por los Líderes. Piso 2: **Brumario** y **Garúa** en dos tandas (`ev_sede_2a`, `ev_sede_2`, premio Pan casero ×2); al vencerla llega **Facu**, frena a los refuerzos y cura al equipo antes de subir. Cúpula: **Dr. Díaz**; aparecen caminando Facu, Tabárez y el Cardenal Azul, y se apaga la niebla (flag `anglo_clear`, el Medidor baja a 0 %). Hasta entonces el Estadio Centenario está cerrado y la gente de Montevideo lo explica.
-3. **Liga en el Estadio Centenario:** Estela (aire), Teófilo (roca y tierra), Dolores (veneno y bicho), Federico (lucha y normal), duelo final con Facu y el Campeón **Obdulio** (reconoce al jugador de los encuentros previos, con revancha).
-4. Epílogo: semanas después, en Carmelo, se habla de legendarias (viento helado en la Quebrada, un canto en Maldonado) y Tabárez deja dicho que el jugador pase por el laboratorio. Ahí empieza el capítulo final, **El regreso del pampero** (ver Las cinco leyendas).
+2. Con las 12 medallas y la Fábrica de Minas liberada (`pp_clear`), en Montevideo se abre la **Torre del puerto** (sede del PP, 3 pisos diseñados a medida de 16×10: `sede_1`, `sede_2`, `sede_3` en `maps-act2.ts`; sus reclutas escalan al nivel de Montevideo y las escaleras exigen haber vencido a los jefes de cada piso). Piso 1: **Bruma** (flag `ev_sede_1`); los reclutas confirman los cortes de UTE, frontera y combustible hechos por los Líderes. Piso 2: **Brumario** y **Garúa** en dos tandas (`ev_sede_2a`, `ev_sede_2`, premio Pan casero ×2); al vencerla llega **Facu**, frena a los refuerzos y cura al equipo antes de subir. Cúpula: **Dr. Díaz**; aparecen caminando Facu, Tabárez y el Cardenal Azul, y se apaga la niebla (flag `anglo_clear`, el Medidor baja a 0 %). Hasta entonces el Estadio Centenario está cerrado y la gente de Montevideo lo explica.
+3. **Liga en el Estadio Centenario:** Estela (aire), Teófilo (roca y tierra), Dolores (veneno y bicho), Federico (lucha y normal), duelo final con **Facu** (Nv 66–68, a la altura del Alto Mando y Obdulio) y el Campeón **Obdulio** (reconoce al jugador de los encuentros previos, con revancha).
+4. Epílogo: semanas después, en Carmelo (accesible también con el Silbato del Hornero aterrizando frente al laboratorio), se habla de legendarias (viento helado en la Quebrada, un canto en Maldonado) y Tabárez deja dicho que el jugador pase por el laboratorio. Ahí empieza el capítulo final, **El regreso del pampero** (ver Las cinco leyendas).
 
 ## Mecanismos de los gimnasios (`gym-puzzles.ts`, `gym-layouts.ts`)
 

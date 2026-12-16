@@ -5,7 +5,7 @@ import { TR, room, HOUSE, GYM, poli, shop, casaNpc } from './map-kit.ts';
 import { city, route, wildList, fishList, teamOf, fitToMap } from './map-gen.ts';
 import { iceRoom, ICE_START, ICE_STAIRS } from './ice-room.ts';
 import { parkTiles, PARK, CONTEST_CITY } from './events.ts';
-import { mapBand } from './route.ts';
+import { mapBand, gymAce } from './route.ts';
 
 // ---------------------------------------------------------------- helpers
 export const tr = (spot, look, id, name, cls, types, levels, [intro, lose, after], opts: any = {}) => ({
@@ -18,7 +18,7 @@ const wander = (x, y, look, text) => npc(x, y, look, text, { wander: true });
 const house = (name, ...npcs) => room(HOUSE, { name, npcs });
 
 const FOREST = ['planta', 'bicho', 'veneno'];
-const SEDE_LV = mapBand('montevideo')[1] - 2;
+const SEDE_LV = gymAce('montevideo');
 
 // ---------------------------------------------------------------- DURAZNO (gym 4, fire)
 const DUR = city({
@@ -646,7 +646,7 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
       tr({ x: 8, y: 6 }, 'girl', 'an_b', 'Lorena', 'Curiosa', ['siniestro', 'veneno'], [26, 27], ['Subí a ver las luces y me quedé.', 'Qué susto.', 'El piso de arriba es más frío.'], { dir: 'left', sight: 4 }),
       npc(6, 2, 'boy', ['La torre era el vigía del Cabildo. De noche se ven luces en las ventanas.', 'Dicen que son las ánimas del pueblo: las Luces Malas de Cerro Largo.'], { dir: 'down' }),
     ],
-    items: [{ x: 10, y: 7, item: 'mate_dulce', id: 'an_item1' }],
+    items: [{ x: 10, y: 7, item: 'mate_dulce', id: 'ani_item1' }],
   }),
   anima_2: room(ANIMA_2, {
     name: 'Torre de las Ánimas: sala del vigía', music: 'cave',
@@ -654,7 +654,7 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
     warps: [{ x: 3, y: 0, to: 'anima_3', tx: 3, ty: 6 }],
     npcs: [
       tr({ x: 3, y: 5 }, 'clerk', 'an_c', 'Escribano Olivera', 'Archivista', ['siniestro', 'psiquico'], [27, 28], ['Acá guardaban las actas del Cabildo.', 'Se borró la tinta.', 'Más arriba hay algo que no es del pueblo.'], { dir: 'right', sight: 4 }),
-      grunt({ x: 8, y: 3 }, 'an_g1', [27, 28], 'Esta torre nos sirve para esconder una pieza de la máquina de niebla.', 'Nadie me avisó que subía alguien.', 'El Ánima no nos deja subir. Pero vos vas a intentar, ¿no?', { dir: 'down', sight: 3 }),
+      grunt({ x: 8, y: 3 }, 'ani_g1', [27, 28], 'Esta torre nos sirve para esconder una pieza de la máquina de niebla.', 'Nadie me avisó que subía alguien.', 'El Ánima no nos deja subir. Pero vos vas a intentar, ¿no?', { dir: 'down', sight: 3 }),
       npc(9, 5, 'oldman', ['Cuando era chico, mi abuelo subía a prender el farol del vigía.', 'Una noche el farol no se prendió. Desde entonces las luces andan por su cuenta.'], { dir: 'left' }),
     ],
   }),
@@ -680,7 +680,7 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
     'xxxxxxxmmxxxxxxx',
   ], {
     name: 'Torre del puerto: planta baja', music: 'cave',
-    warps: [{ x: 2, y: 0, to: 'sede_2', tx: 2, ty: 8 }],
+    warps: [{ x: 2, y: 0, to: 'sede_2', tx: 2, ty: 8, req: 'ev_sede_1', deny: 'Bruma bloquea el paso a la escalera.' }],
     triggers: [{ x: 0, y: 1, w: 16, h: 1, script: 'sede_f1', cond: (f) => !f.ev_sede_1 }],
     npcs: [
       grunt({ x: 3, y: 5 }, 'sd_g1', [SEDE_LV - 4, SEDE_LV - 3], 'La torre es nuestra. Sofía nos cortó la red de UTE, pero los generadores aguantan.', 'Qué mala suerte.', 'Arriba trabajan con la última carga de combustible.', { dir: 'right', sight: 4 }),
@@ -705,7 +705,7 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
   ], {
     name: 'Torre del puerto: sala de máquinas', music: 'cave',
     exitTo: { map: 'sede_1', x: 2, y: 1 },
-    warps: [{ x: 8, y: 0, to: 'sede_3', tx: 8, ty: 8 }],
+    warps: [{ x: 8, y: 0, to: 'sede_3', tx: 8, ty: 8, req: 'ev_sede_2', deny: 'Brumario y Garúa bloquean el paso a la cúpula.' }],
     triggers: [{ x: 0, y: 1, w: 16, h: 1, script: 'sede_f2', cond: (f) => !f.ev_sede_2 }],
     npcs: [
       grunt({ x: 3, y: 6 }, 'sd_g4', [SEDE_LV - 3, SEDE_LV - 2], 'Las máquinas de niebla se prenden desde acá, con lo que quedó de combustible de Durazno.', 'No era tan difícil.', 'Brumario y Garúa guardan la escalera.', { dir: 'right', sight: 4 }),
