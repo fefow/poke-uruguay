@@ -1541,6 +1541,55 @@ body.gb .bag-tabs span { cursor: pointer; pointer-events: auto; padding: 1.4cqi 
 @keyframes acct-pop { from { opacity: 0; transform: scale(.94) translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { .acct, .acct * { animation: none !important; transition: none !important; } }
 
+/* touch devices: the login / save hub is laid out in real screen pixels (the stage scale is undone) so fields and buttons
+   are finger-sized; inputs are >=16px so iOS does not zoom on focus */
+body.gb .stage > .screen > .acct {
+  inset: auto; left: 50%; top: 50%; translate: -50% -50%; transform-origin: center;
+  width: calc(var(--sw) * var(--k)); height: calc(var(--sh) * var(--k)); scale: calc(1 / var(--k));
+  font-size: 17px; align-items: start; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  & .acct-auth-grid { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 520px; margin: auto; gap: 18px; }
+  & .acct-hero { gap: 0; }
+  & .acct-features { display: none; }
+  & .acct-brand { gap: 12px; & h1 { font-size: 26px; } & p { font-size: 15px; } }
+  & .acct-flag { width: 46px; height: 34px; border-radius: 6px; }
+  & .acct-card { padding: 22px 18px; gap: 12px; border-radius: 20px; &.is-register { padding-block: 20px; gap: 10px; } }
+  & .acct-card-title { font-size: 26px; margin: 4px 0 0; }
+  & .acct-card-sub { font-size: 16px; margin: 0 0 4px; }
+  & .acct-seg { border-radius: 14px; } & .acct-seg-btn { font-size: 17px; padding: 0; min-height: 46px; }
+  & .acct-fields, & .is-register .acct-fields { gap: 12px; }
+  & .acct-field { gap: 6px; font-size: 15px; }
+  & .acct-input { height: 52px; font-size: 17px; padding: 0 56px 0 46px; border-radius: 12px; }
+  & .acct-ico-lead { left: 14px; font-size: 20px; }
+  & .acct-eye { width: 44px; height: 44px; right: 4px; font-size: 20px; }
+  & .acct-hint { font-size: 14px; } & .acct-alert { font-size: 15px; padding: 10px 12px; } & .acct-fine { font-size: 14px; } & .acct-or { font-size: 14px; }
+  & .acct-btn { height: 54px; font-size: 17px; padding: 0 20px; border-radius: 12px; & .acct-ico { font-size: 20px; } }
+  & .acct-hub-wrap { width: 100%; height: auto; min-height: 100%; padding: 4px 0 10px; gap: 14px; grid-template-rows: none; }
+  & .acct-hub .acct-brand h1 { font-size: 24px; } & .acct-hub .acct-brand p { font-size: 14px; } & .acct-hub .acct-flag { width: 40px; height: 30px; }
+  & .acct-top { flex-wrap: wrap; gap: 10px; } & .acct-top-r { flex-wrap: wrap; gap: 10px; }
+  & .acct-chip { padding: 5px 14px 5px 5px; gap: 8px; font-size: 15px; } & .acct-chip-av { width: 36px; height: 36px; font-size: 17px !important; }
+  & .acct-nav-btn { height: 46px; padding: 0 14px; font-size: 15px; border-radius: 12px; & .acct-ico { font-size: 18px; } }
+  & .acct-hub-head h2 { font-size: 22px; } & .acct-hub-head .acct-count { font-size: 15px; }
+  & .acct-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(220px, auto); gap: 12px; }
+  & .acct-slot-num { font-size: 13px; top: 10px; left: 12px; }
+  & .acct-slot-main { padding: 34px 10px 12px; }
+  & .acct-avatar { width: 72px; height: 72px; & img { width: 56px; height: 56px; } }
+  & .acct-slot-name { font-size: 18px; } & .acct-slot-loc { font-size: 14px; } & .acct-slot-stats, & .acct-slot-sub { font-size: 13px; }
+  & .acct-champ { font-size: 12px; right: 56px; top: 8px; }
+  & .acct-slot-del { width: 44px; height: 44px; top: 4px; right: 4px; }
+  & .acct-slot.is-empty b { font-size: 16px; } & .acct-slot-plus { width: 48px; height: 48px; font-size: 24px; }
+  & .acct-foot { font-size: 13px; flex-wrap: wrap; gap: 10px 18px; } & .acct-foot kbd { font-size: 12px; }
+  & .acct-scrim { padding: 14px; overflow-y: auto; }
+  & .acct-modal { width: 100%; max-width: 440px; padding: 22px 20px; gap: 12px; border-radius: 20px; & h3 { font-size: 22px; } & > p { font-size: 16px; } }
+  & .acct-modal-detail b { font-size: 17px; } & .acct-modal-detail span { font-size: 14px; }
+  & .acct-modal-actions { flex-wrap: wrap; & .acct-btn { flex: 1 1 140px; } }
+}
+@media (max-height: 480px) { body.gb .stage > .screen > .acct {
+  & .acct-card-sub, & .acct-brand p { display: none; } & .acct-card-title { font-size: 22px; margin: 0; }
+  & .acct-card { padding: 14px 16px; gap: 8px; } & .acct-fields, & .is-register .acct-fields { gap: 8px; }
+  & .acct-input { height: 48px; } & .acct-btn { height: 50px; } & .acct-auth-grid { gap: 8px; }
+  & .acct-grid { grid-auto-rows: minmax(190px, auto); } } }
+
 /* phones: panels opened where the pad is hidden (title, login) get their own "Volver" in place of the X button */
 .panel-back { display: none; }
 body.gb.gb-off .panel-back,
