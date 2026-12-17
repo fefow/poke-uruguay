@@ -224,6 +224,11 @@ export const TILE_INFO = {
   'ҡ': { name: 'emblema radio', solid: true },
   'Ң': { name: 'fachada radio', solid: true },
   'ң': { name: 'fachada radio con ventana', solid: true },
+  'Ҫ': { name: 'techo control ciclovía', solid: true },
+  'ҫ': { name: 'techo control ciclovía con baliza', solid: true },
+  'Ҭ': { name: 'emblema control ciclovía', solid: true },
+  'ҭ': { name: 'fachada control ciclovía', solid: true },
+  'Ү': { name: 'fachada control ciclovía con ventanilla', solid: true },
   'ѱ': { name: 'techo cubierta ferry', solid: true },
   'Ѵ': { name: 'techo chimenea ferry', solid: true },
   'ѵ': { name: 'fachada casco ferry', solid: true },
@@ -1028,7 +1033,7 @@ const [BOLT_L, BOLT_R] = banner('bolt', (g) => {
 const hazard = (g, y) => { for (let x = -16; x < 32; x += 8) { g.fillStyle = '#f2c02a'; g.beginPath(); g.moveTo(x, y + 4); g.lineTo(x + 4, y); g.lineTo(x + 8, y); g.lineTo(x + 4, y + 4); g.fill(); } };
 
 // ---- Sites held by the PP (Depósito de la refinería, parrilla, aduana, radio): each building has its own look ----
-const SITE = { dep: ['Ґ', 'ґ', 'Ғ', 'ғ', 'Ҕ'], par: ['ҕ', 'Җ', 'җ', 'Ҙ', 'ҙ'], adu: ['Қ', 'қ', 'Ҝ', 'ҝ', 'Ҟ'], rad: ['ҟ', 'Ҡ', 'ҡ', 'Ң', 'ң'] };
+const SITE = { dep: ['Ґ', 'ґ', 'Ғ', 'ғ', 'Ҕ'], par: ['ҕ', 'Җ', 'җ', 'Ҙ', 'ҙ'], adu: ['Қ', 'қ', 'Ҝ', 'ҝ', 'Ҟ'], rad: ['ҟ', 'Ҡ', 'ҡ', 'Ң', 'ң'], cic: ['Ҫ', 'ҫ', 'Ҭ', 'ҭ', 'Ү'] };
 (() => {
   const [dR, dT, dE, dW, dV] = SITE.dep;
   // Depósito: a row of storage silos over a pipework roof, concrete wall with an orange band and vents
@@ -1154,6 +1159,42 @@ const SITE = { dep: ['Ґ', 'ґ', 'Ғ', 'ғ', 'Ҕ'], par: ['ҕ', 'Җ', 'җ', 'Ҙ'
     px(g, 2, 2, OUTLINE, 12, 9); px(g, 3, 3, '#2a3a54', 10, 7);
     g.fillStyle = '#5a7aa8'; g.beginPath(); g.arc(8, 6.5, 2.6, 0, 7); g.fill(); g.fillStyle = '#2a3a54'; g.beginPath(); g.arc(8, 6.5, 1.2, 0, 7); g.fill();
     px(g, 4, 4, '#8ab0e0', 1, 1); px(g, 11, 4, '#8ab0e0', 1, 1); px(g, 4, 9, '#8ab0e0', 1, 1); px(g, 11, 9, '#8ab0e0', 1, 1);
+  };
+
+  const [cR, cB, cE, cW, cV] = SITE.cic;
+  // Control de la Ciclovía: techo metálico celeste/azul vial, baliza de tránsito, señal circular de bicicleta y cabina blanca con franja azul-amarilla
+  const cicRoof = (g) => shingles(g, ['#8fd4f8', '#4a98d8', '#2c6eaa', '#1b4876'], 8);
+  DRAW[cR] = cicRoof;
+  DRAW[cB] = (g) => {
+    cicRoof(g);
+    px(g, 5, 11, OUTLINE, 6, 3); px(g, 6, 11, '#788494', 4, 2);
+    px(g, 6, 2, OUTLINE, 4, 9); px(g, 7, 3, '#d8dee8', 2, 7);
+    px(g, 5, 1, OUTLINE, 6, 5); px(g, 6, 2, '#f2c02a', 2, 3); px(g, 8, 2, '#3a86e0', 2, 3);
+    px(g, 6, 2, '#fff6a8', 1, 1);
+  };
+  DRAW[cE] = (g) => {
+    cicRoof(g);
+    g.fillStyle = OUTLINE; g.beginPath(); g.arc(8, 8, 7.2, 0, 7); g.fill();
+    g.fillStyle = '#2d76c8'; g.beginPath(); g.arc(8, 8, 6, 0, 7); g.fill();
+    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(8, 8, 5.2, 0, 7); g.fill();
+    g.fillStyle = '#2d76c8'; g.beginPath(); g.arc(8, 8, 4.4, 0, 7); g.fill();
+    // bicicleta blanca pixel art (dos ruedas, cuadro y manubrio)
+    g.strokeStyle = '#ffffff'; g.lineWidth = 1.2;
+    g.beginPath(); g.arc(5.2, 9.6, 1.6, 0, 7); g.stroke();
+    g.beginPath(); g.arc(10.8, 9.6, 1.6, 0, 7); g.stroke();
+    px(g, 5, 8, '#ffffff', 4, 1); px(g, 7, 6, '#ffffff', 2, 3); px(g, 9, 6, '#ffffff', 2, 1); px(g, 10, 7, '#ffffff', 1, 2);
+  };
+  DRAW[cW] = (g) => {
+    px(g, 0, 0, '#f2f0e8', T, 12); px(g, 0, 0, '#ffffff', T, 1);
+    px(g, 0, 7, '#2d76c8', T, 2); px(g, 0, 9, '#f2c02a', T, 1);
+    px(g, 0, 12, '#4a525e', T, 4); px(g, 0, 12, '#788290', T, 1); px(g, 0, 15, OUTLINE, T, 1);
+  };
+  DRAW[cV] = (g) => {
+    DRAW[cW](g);
+    px(g, 1, 2, OUTLINE, 10, 7); px(g, 2, 3, '#5cb8e8', 8, 5); px(g, 2, 3, '#aee4ff', 8, 1);
+    px(g, 1, 9, '#2e343e', 10, 2); px(g, 2, 9, '#d8d4c8', 8, 1);
+    // semáforo compacto al costado derecho de la ventanilla
+    px(g, 12, 2, OUTLINE, 3, 7); px(g, 13, 3, '#e23a3a', 1, 2); px(g, 13, 6, '#5ae08a', 1, 2);
   };
 })();
 const GYM_ELEC = {

@@ -172,17 +172,19 @@ export const FIESTA_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<voi
 };
 
 // ---------------------------------------------------------------- the fair ground
-// '.' keeps the ground. Banderines (ϐ) with poles (ϑ), stalls (ϒ ϓ), stage (ϔ), sortija arch (ϕ ϖ Ϸ), fires (П),
-// a cart (ב), hay bales (א) and firewood (τ). The ground is 26 x 8 tiles.
+// '.' keeps the ground. Banderines (ϐ) with poles (ϑ), stalls (ϒ ϓ), sortija arch (ϕ ϖ Ϸ). The fiesta ground is 16 x 10
+// tiles; la Yerra Criolla y el Escenario principal quedan permanentes en el sector este del predio despejado.
 const GROUND = [
-  'ϑϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϑ',
-  '..........................',
-  '.ϒϒ..ϓϒ.....ϔϔϔϔ.....П..ב.',
-  '..........................',
-  '..........................',
-  '.ϕϖϷ......א.......τП..ϓϒ..',
-  '..........................',
-  'ϑϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϐϑ',
+  'ϑϐϐϐϐϐϐϐϐϐϐϐϐϐϐϑ',
+  '.ϒϒ..ϓϒ.........',
+  '................',
+  '................',
+  '.ϕϖϷ............',
+  '................',
+  '................',
+  '................',
+  '................',
+  'ϑϐϐϐϐϐϐϐϐϐϐϐϐϐϐϑ',
 ];
 const GW = GROUND[0].length, GH = GROUND.length;
 
@@ -205,11 +207,16 @@ export function addFiesta(OUTDOOR: Record<string, any>) {
   const g = findGround(m.tiles);
   if (!g) return;
   const { x: ox, y: oy } = g;
-  // Yerra criolla al aire libre: mesas, fogones, leña y puestos permanentes sobre el pasto del sector este del predio.
+  // Yerra criolla al aire libre y Escenario principal al fondo del recorrido (permanentes sobre el predio despejado).
   const yerraTiles: [number, number, string][] = [
-    [36, 4, 'З'], [41, 4, 'З'], [36, 7, 'З'], [41, 7, 'З'],
-    [44, 4, 'П'], [45, 4, 'τ'], [44, 7, 'П'], [45, 7, 'τ'],
-    [47, 3, 'ƈ'], [48, 3, 'ƈ'], [47, 5, 'א'], [48, 5, 'ב'],
+    // Escenario principal (final del recorrido)
+    [42, 2, 'ϔ'], [43, 2, 'ϔ'], [44, 2, 'ƍ'], [45, 2, 'ϔ'], [46, 2, 'ϔ'],
+    // Mesas criollas con sillas bien espaciadas
+    [39, 5, 'З'], [43, 5, 'З'], [39, 8, 'З'], [43, 8, 'З'],
+    // Fogones y leña
+    [46, 5, 'П'], [47, 5, 'τ'], [46, 8, 'П'], [47, 8, 'τ'],
+    // Puestos, fardo y carreta
+    [48, 2, 'ƈ'], [48, 3, 'ƈ'], [47, 9, 'א'], [48, 9, 'ב'],
   ];
   const grid: string[][] = m.tiles.map((r: string) => [...r]);
   for (const [tx, ty, ch] of yerraTiles) if (grid[ty]?.[tx] === '.') grid[ty][tx] = ch;
@@ -228,39 +235,48 @@ export function addFiesta(OUTDOOR: Record<string, any>) {
     x, y, look: 'grunt', dir, sight: 3, cond: (f: Record<string, any>) => !f.parrilla_clear,
     trainer: TR(id, 'Recluta PP', 'Equipo PP', teamOf(['veneno', 'siniestro'], ppLv, id), Math.round(ppLv[ppLv.length - 1] * 20), lines[0], lines[1], lines[2], 'grunt'),
   });
-  const list: any[] = [
-    { x: ox, y: oy + 3, look: 'clerk', dir: 'right', name: 'Comisión de la fiesta', script: 'fg_comision', cond: up },
+  const fiestaFolk: any[] = [
+    { x: ox, y: oy + 2, look: 'clerk', dir: 'right', name: 'Comisión de la fiesta', script: 'fg_comision', cond: up },
     { x: ox, y: oy + 5, look: 'gaucho', dir: 'right', name: 'Juez de la sortija', script: 'fg_sortija', cond: up },
-    { x: ox + 2, y: oy + 6, look: 'animal:criollo', dir: 'right', cond: up },
-    { x: ox + 9, y: oy + 3, look: 'oldman', dir: 'down', name: 'Tabero', script: 'fg_taba', cond: up },
-    { x: ox + 18, y: oy + 4, look: 'gaucho', dir: 'down', name: 'Juez de la jineteada', script: 'fg_jineteada', cond: up },
-    { x: ox + 17, y: oy + 6, look: 'animal:criollo', dir: 'left', cond: up },
-    { x: ox + 19, y: oy + 6, look: 'animal:criollo', dir: 'right', wander: true, cond: up },
-    folk(13, 1, 'gaucho', 'Payador del tablado', ['Esta noche hay payada de contrapunto en el tablado. El que pierde el verso paga el asado.'], ['Ayer canté hasta que se hizo de día. Hoy la voz me sale a medias, pero sale.']),
-    folk(14, 1, 'murguero', 'Guitarrero', ['Afino la guitarra para la milonga de la noche. Una cuerda nueva y ya está.'], ['Segundo día de fiesta: las cuerdas ya saben solas lo que hay que tocar.']),
-    folk(3, 3, 'artesana', 'Artesana', ['Tejo ponchos y fajas en el telar. Para la fiesta traje los colores de siempre: celeste, blanco y un poco de rojo.'], ['Quedan pocas fajas. La gente del interior compra temprano.']),
-    folk(6, 3, 'cocinero', 'Vendedor de tortas fritas', ['Tortas fritas recién hechas. Acá no se venden: el que gana en la taba se lleva una.'], ['La masa la hacemos a la madrugada. Ayer se acabaron antes de la medianoche.']),
-    folk(21, 3, 'campesina', 'Asadora', ['Hay costillar al fuego desde el mediodía. A la noche se arma la ronda alrededor del fogón.'], ['Último día de fogón. El humo se ve desde la ruta.']),
-    folk(24, 3, 'nino', 'Nene', ['¡Mirá los caballos! Cuando sea grande quiero correr la sortija.'], ['Ayer vi a uno que aguantó toda la jineteada. ¡Fue increíble!'], { wander: true }),
-    folk(11, 6, 'abuela', 'Abuela', ['Vengo a la Patria Gaucha desde que era chica. Antes se venía a caballo desde las estancias.'], ['Mañana ya no queda nada de esto. Hay que aprovechar.']),
-    folk(23, 6, 'hincha', 'Paisano', ['Las fogatas, los caballos, la guitarra... Para mí es la mejor fiesta del año.'], ['Estoy juntando fuerzas para la última noche.'], { wander: true }),
-    // Campaña falsa del Equipo PP en la yerra (permanece hasta vencer al Capataz Rondeau)
-    ppGrunt(34, 5, 'right', 'pa_g1', ['¡Vecinos, acérquense! La niebla del Equipo PP cuida las pasturas y hace engordar el ganado. ¡Eh, vos! No arruines la charla.', 'Se me volaron los folletos.', 'El Capataz Rondeau está dando el discurso allá, junto a los fogones.']),
-    ppGrunt(37, 4, 'down', 'pa_g2', ['Con una máquina de niebla en cada potrero se terminan las sequías. ¡Firmá acá! ¿Qué mirás?', 'Mal argumento…', 'Si querés discutir el proyecto, hablá con el Capataz Rondeau.']),
-    ppGrunt(43, 5, 'left', 'pa_g3', ['¡Mirá qué limpia y pareja sale la niebla! Nadie en el norte se quejó jamás. ¡Callate y peleá!', 'Qué mala publicidad.', 'Andá a ver al Capataz Rondeau, si te animás.']),
-    { x: 43, y: 2, look: 'machine', dir: 'down', id: 'pp_demo_machine', name: 'Máquina de niebla', cond: (f: Record<string, any>) => !f.parrilla_clear, text: ['Una máquina de niebla del Equipo PP con un cartel prolijo: «Clima a medida para su estancia».', 'De cerca huele a humo gris y deja el pasto quemado alrededor.'] },
-    { x: 44, y: 2, look: 'pp_capataz', dir: 'down', id: 'boss_parrilla', name: 'Capataz Rondeau', script: 'event_boss', event: 'parrilla', reqTrainers: ['pa_g1', 'pa_g2', 'pa_g3'], cond: (f: Record<string, any>) => !f.parrilla_clear },
-    { x: 44, y: 3, look: 'gaucho', dir: 'down', name: 'Asador de la Patria Gaucha', script: 'event_owner', event: 'parrilla', cond: (f: Record<string, any>) => !!f.parrilla_clear },
-    { x: 39, y: 4, look: 'campesina', dir: 'down', name: 'Paisana', cond: (f: Record<string, any>) => !f.parrilla_clear, text: ['Esos de gris se metieron en plena yerra a hacer campaña por sus máquinas de niebla.', 'Prometen maravillas, pero cualquiera que viene del norte sabe que arruinan el campo.'] },
-    { x: 39, y: 5, look: 'campesina', dir: 'down', name: 'Paisana', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['¡Se fueron los de gris! Ahora sí se puede compartir el asado tranquilo en las mesas de la yerra.'] },
+    { x: ox + 1, y: oy + 6, look: 'animal:criollo', dir: 'right', cond: up },
+    { x: ox + 4, y: oy + 2, look: 'oldman', dir: 'down', name: 'Tabero', script: 'fg_taba', cond: up },
+    { x: ox + 3, y: oy + 8, look: 'gaucho', dir: 'down', name: 'Juez de la jineteada', script: 'fg_jineteada', cond: up },
+    { x: ox + 1, y: oy + 8, look: 'animal:criollo', dir: 'left', cond: up },
+    { x: ox + 4, y: oy + 7, look: 'animal:criollo', dir: 'right', wander: true, cond: up },
+    folk(1, 2, 'artesana', 'Artesana', ['Tejo ponchos y fajas en el telar. Para la fiesta traje los colores de siempre: celeste, blanco y un poco de rojo.'], ['Quedan pocas fajas. La gente del interior compra temprano.']),
+    folk(3, 2, 'cocinero', 'Vendedor de tortas fritas', ['Tortas fritas recién hechas. Acá no se venden: el que gana en la taba se lleva una.'], ['La masa la hacemos a la madrugada. Ayer se acabaron antes de la medianoche.']),
+    folk(13, 5, 'campesina', 'Asadora', ['Hay costillar al fuego desde el mediodía. A la noche se arma la ronda alrededor del fogón.'], ['Último día de fogón. El humo se ve desde la ruta.']),
+    folk(2, 6, 'nino', 'Nene', ['¡Mirá los caballos! Cuando sea grande quiero correr la sortija.'], ['Ayer vi a uno que aguantó toda la jineteada. ¡Fue increíble!'], { wander: true }),
+    folk(4, 5, 'abuela', 'Abuela', ['Vengo a la Patria Gaucha desde que era chica. Antes se venía a caballo desde las estancias.'], ['Mañana ya no queda nada de esto. Hay que aprovechar.']),
+    folk(5, 8, 'hincha', 'Paisano', ['Las fogatas, los caballos, la guitarra... Para mí es la mejor fiesta del año.'], ['Estoy juntando fuerzas para la última noche.'], { wander: true }),
     // the crier only walks in for the welcome and leaves
-    { x: ox, y: oy + 4, look: 'cop', dir: 'down', id: 'fg_pregonero', name: 'Pregonero de la comisión', cond: (f) => !f.ev_fg_intro, arrive: true },
+    { x: ox, y: oy + 3, look: 'cop', dir: 'down', id: 'fg_pregonero', name: 'Pregonero de la comisión', cond: (f) => !f.ev_fg_intro, arrive: true },
     // permanent post-fiesta practice steward so players never lose access to Sortija or Jineteada
-    { x: ox + 5, y: oy + 5, look: 'gaucho', dir: 'down', name: 'Capataz del ruedo', script: 'fg_practica', cond: (f) => !!f.ev_fg_intro && !fiestaUp() },
+    { x: ox + 2, y: oy + 4, look: 'gaucho', dir: 'down', name: 'Capataz del ruedo', script: 'fg_practica', cond: (f) => !!f.ev_fg_intro && !fiestaUp() },
   ];
-  const taken = new Set<string>([...(m.npcs ?? []).map((o) => `${o.x},${o.y}`), ...m.condTiles.map((t) => `${t.x},${t.y}`)]);
-  fitToMap(m.tiles, list, taken);
-  (m.npcs ??= []).push(...list);
+  const ppCampaign: any[] = [
+    // Recorrido escalonado de la campaña falsa del PP hasta el Escenario principal
+    ppGrunt(41, 9, 'down', 'pa_g1', ['¡Vecinos, acérquense! La niebla del Equipo PP cuida las pasturas y hace engordar el ganado. ¡Eh, vos! No arruines la charla.', 'Se me volaron los folletos.', 'El Capataz Rondeau está dando el discurso allá arriba, en el escenario.']),
+    ppGrunt(41, 6, 'down', 'pa_g2', ['Con una máquina de niebla en cada potrero se terminan las sequías. ¡Firmá acá! ¿Qué mirás?', 'Mal argumento…', 'Si querés discutir el proyecto, subí hasta el escenario con el Capataz Rondeau.']),
+    ppGrunt(44, 4, 'down', 'pa_g3', ['¡Mirá qué limpia y pareja sale la niebla! Nadie se acerca al escenario sin hablar con nosotros.', 'Qué mala publicidad.', 'El Capataz Rondeau te espera justo detrás, en el escenario.']),
+    { x: 43, y: 3, look: 'machine', dir: 'down', id: 'pp_demo_machine', name: 'Máquina de niebla', cond: (f: Record<string, any>) => !f.parrilla_clear, text: ['Una máquina de niebla del Equipo PP con un cartel prolijo: «Clima a medida para su estancia».', 'De cerca huele a humo gris y deja el pasto quemado alrededor.'] },
+    { x: 44, y: 3, look: 'pp_capataz', dir: 'down', id: 'boss_parrilla', name: 'Capataz Rondeau', script: 'event_boss', event: 'parrilla', reqTrainers: ['pa_g1', 'pa_g2', 'pa_g3'], cond: (f: Record<string, any>) => !f.parrilla_clear },
+    { x: 38, y: 6, look: 'campesina', dir: 'right', name: 'Paisana', cond: (f: Record<string, any>) => !f.parrilla_clear, text: ['Esos de gris se metieron en plena yerra y coparon el escenario para hacer campaña por sus máquinas de niebla.', 'Prometen maravillas, pero cualquiera que viene del norte sabe que arruinan el campo.'] },
+  ];
+  const postClearBand: any[] = [
+    // Banda de músicos que toma el escenario después de vencer al Equipo PP
+    { x: 43, y: 3, look: 'murguero', dir: 'down', name: 'Guitarrero de la banda', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['Afinamos las seis cuerdas apenas sacaron esa máquina ruidosa.', '¡Que suene la milonga en el escenario hasta la madrugada!'] },
+    { x: 44, y: 3, look: 'gaucho', dir: 'down', name: 'Cantor de la banda', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['¡Ahora sí vuelve la música al escenario de la Patria Gaucha!', 'Esta zamba va dedicada a quien echó al Equipo PP de la yerra.'] },
+    { x: 45, y: 3, look: 'artesana', dir: 'down', name: 'Acordeonista de la banda', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['Con el acordeón y el bombo recuperamos la fiesta.', '¡Pasá por las mesas que el asado está a punto!'] },
+    { x: 45, y: 5, look: 'gaucho', dir: 'down', name: 'Asador de la Patria Gaucha', script: 'event_owner', event: 'parrilla', cond: (f: Record<string, any>) => !!f.parrilla_clear },
+    { x: 38, y: 7, look: 'campesina', dir: 'right', name: 'Paisana', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['¡Se fueron los de gris! Ahora la banda toca en el escenario y se comparte el asado tranquilo en la yerra.'] },
+  ];
+  const baseTaken = new Set<string>([...(m.npcs ?? []).map((o) => `${o.x},${o.y}`), ...m.condTiles.map((t) => `${t.x},${t.y}`)]);
+  const takenPre = new Set(baseTaken);
+  fitToMap(m.tiles, [...fiestaFolk, ...ppCampaign], takenPre);
+  const takenPost = new Set([...baseTaken, ...fiestaFolk.map((o) => `${o.x},${o.y}`)]);
+  fitToMap(m.tiles, postClearBand, takenPost);
+  (m.npcs ??= []).push(...fiestaFolk, ...ppCampaign, ...postClearBand);
   // the welcome: anywhere in town, the first step
   (m.triggers ??= []).push({ x: 0, y: 0, w: m.tiles[0].length, h: m.tiles.length, script: 'fg_intro', cond: (f) => !f.ev_fg_intro });
 }

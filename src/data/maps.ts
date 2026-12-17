@@ -1411,7 +1411,7 @@ for (const caveId of ['r_palmitas_mercedes', 'r_piriapolis_minas']) {
   const cic = OUTDOOR.ciclovia;
   if (tac && cic) {
     delete tac.exits?.n;
-    const pat = ['ҚҚқҚҚ', 'ҚҚҜҚҚ', 'ιҞDҞι'];
+    const pat = ['ҪҪҫҪҪ', 'ҪҪҬҪҪ', 'ҭҮDҮҭ'];
     const gx = 28, gy = 0;
     const g = tac.tiles.map((r) => [...r]);
     for (let dy = 0; dy < pat.length; dy++) for (let dx = 0; dx < pat[dy].length; dx++) g[gy + dy][gx + dx] = pat[dy][dx];

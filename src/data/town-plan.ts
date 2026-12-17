@@ -114,7 +114,10 @@ export function planTown(spec, buildings, { seed = 'town', signs = 1, edges = []
   for (const [ch, x, y] of spec.props ?? []) if (g[y]?.[x] !== undefined && g[y][x] !== road) g[y][x] = ch;
 
   // 4. buildings
-  const keep = new Set(); // door fronts and the paths that reach them stay free
+  const keep = new Set(); // door fronts, reserved zones (clear) and the paths that reach them stay free
+  for (const [cx, cy, cw, ch] of spec.clear ?? []) {
+    for (let yy = cy; yy < cy + ch; yy++) for (let xx = cx; xx < cx + cw; xx++) keep.add(`${xx},${yy}`);
+  }
   const placed = [];
   const doors = [];
   const isRoad = (x, y) => g[y]?.[x] === road || g[y]?.[x] === 'b';

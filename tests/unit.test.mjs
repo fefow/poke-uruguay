@@ -2278,6 +2278,8 @@ test('v328: Control de la Ciclovía en Tacuarembó con policía en lugar de recl
   assert.equal(tac.npcs.some((n) => n.blocker && n.look === 'grunt'), false, 'no hay recluta PP bloqueando en Tacuarembó');
   assert.equal(tac.tiles[2][30], 'D', 'puerta del control en (30, 2)');
   assert.equal(tac.tiles[3][30], '=', 'calle frente al control');
+  assert.match(tac.tiles[0].slice(28, 33), /^ҪҪҫҪҪ$/, 'Control de la Ciclovía usa techo propio distinto al de la Aduana');
+  assert.equal(/[ҚқҜҝҞ]/.test(tac.tiles.slice(0, 3).map((r) => r.slice(28, 33)).join('')), false, 'Control de la Ciclovía no usa tiles de Aduana');
   let doorIdx = 0;
   for (let y = 0; y < tac.tiles.length; y++) {
     for (let x = 0; x < tac.tiles[y].length; x++) {
@@ -2325,20 +2327,26 @@ test('v329: Yerra criolla al aire libre en la Patria Gaucha (sin edificio parril
   const tac = OUTDOOR.tacuarembo;
   assert.ok(tac.tiles.some((r) => r.includes('З')), 'yerra tiene mesas con sillas al aire libre');
   assert.ok(tac.tiles.some((r) => r.includes('П')), 'yerra tiene fogones al aire libre');
+  assert.ok(tac.tiles[2].slice(42, 47).includes('ƍ') && tac.tiles[2].slice(42, 47).includes('ϔ'), 'escenario principal en el fondo del predio');
+  const clearedArea = tac.tiles.slice(1, 11).map((r) => r.slice(33, 50)).join('');
+  assert.equal(/[rugovHw]/.test(clearedArea), false, 'el predio de la fiesta no tiene casas en el medio');
 
   const boss = tac.npcs.find((n) => n.id === 'boss_parrilla');
   const machine = tac.npcs.find((n) => n.id === 'pp_demo_machine');
   const grunts = ['pa_g1', 'pa_g2', 'pa_g3'].map((gid) => tac.npcs.find((n) => n.trainer?.id === gid));
   const owner = tac.npcs.find((n) => n.script === 'event_owner' && n.event === 'parrilla');
-  assert.ok(boss && machine && owner && grunts.every(Boolean));
+  const band = ['Guitarrero de la banda', 'Cantor de la banda', 'Acordeonista de la banda'].map((name) => tac.npcs.find((n) => n.name === name));
+  assert.ok(boss && machine && owner && grunts.every(Boolean) && band.every(Boolean));
 
-  // Visibles antes de liberar, desaparecen todos juntos cuando parrilla_clear es true
+  // Visibles antes de liberar, desaparecen todos juntos cuando parrilla_clear es true; luego aparece la banda en el escenario
   for (const n of [boss, machine, ...grunts]) {
     assert.equal(n.cond({}), true);
     assert.equal(n.cond({ parrilla_clear: true }), false);
   }
-  assert.equal(owner.cond({}), false);
-  assert.equal(owner.cond({ parrilla_clear: true }), true);
+  for (const n of [owner, ...band]) {
+    assert.equal(n.cond({}), false);
+    assert.equal(n.cond({ parrilla_clear: true }), true);
+  }
 
   // Rondeau no pelea hasta derrotar a los 3 reclutas; luego sí y entrega MT + Chapa de Acero
   const flags = { tr_pa_g1: true };

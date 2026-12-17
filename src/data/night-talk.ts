@@ -253,11 +253,20 @@ export const NIGHT_TALK: Record<string, string[]> = {
   "Una máquina de niebla del Equipo PP con un cartel prolijo: «Clima a medida para su estancia».":
     ["De noche la máquina de niebla zumba bajo entre las mesas de la yerra.",
      "De cerca huele a humo gris y deja el pasto quemado alrededor."],
-  "Esos de gris se metieron en plena yerra a hacer campaña por sus máquinas de niebla.":
-    ["Hasta de noche siguen esos de gris en la yerra haciendo campaña por sus máquinas de niebla.",
+  "Esos de gris se metieron en plena yerra y coparon el escenario para hacer campaña por sus máquinas de niebla.":
+    ["Hasta de noche siguen esos de gris copando el escenario de la yerra con sus máquinas de niebla.",
      "Prometen maravillas, pero cualquiera que viene del norte sabe que arruinan el campo."],
-  "¡Se fueron los de gris! Ahora sí se puede compartir el asado tranquilo en las mesas de la yerra.":
-    ["¡Se fueron los de gris! Con las brasas prendidas, da gusto compartir el asado en la yerra."],
+  "¡Se fueron los de gris! Ahora la banda toca en el escenario y se comparte el asado tranquilo en la yerra.":
+    ["¡Se fueron los de gris! De noche la banda sigue tocando en el escenario y el fogón no se apaga."],
+  "Afinamos las seis cuerdas apenas sacaron esa máquina ruidosa.":
+    ["¡Que suene la milonga en el escenario bajo las estrellas!",
+     "Afinamos las seis cuerdas apenas sacaron esa máquina ruidosa."],
+  "¡Ahora sí vuelve la música al escenario de la Patria Gaucha!":
+    ["¡De noche suena todavía mejor la música en el escenario de la Patria Gaucha!",
+     "Esta zamba va dedicada a quien echó al Equipo PP de la yerra."],
+  "Con el acordeón y el bombo recuperamos la fiesta.":
+    ["¡De noche el acordeón y el bombo no paran en el escenario!",
+     "Pasá por las mesas que el asado está a punto."],
   "Dicen que el paso al sur lo cuida quien mejor conoce la tierra. Y esa es la del gimnasio.":
     ["Dicen que el paso al sur lo cuida quien mejor conoce la tierra, de día y de noche. Y esa es la del gimnasio."],
   "Bah, tchê. Acá en Rivera cruzás la calle y ya tá no Brasil.":
