@@ -23,6 +23,9 @@ type Place = {
 type Act = {
   at: number;                   // stage at which this person moves the story on
   part?: string;                // a step that can be done in any order with the other parts
+  early?: boolean;              // allows completing this part even at stage 0 (before talking to the owner)
+  earlySay?: string[];          // alternative lines when this part is triggered at stage 0
+  blueprint?: string;           // blueprint id unlocked in the Diario when this step completes
   say: string[];
   fight?: string;               // a wild creature to beat first (level: top of the map's band)
   fled?: string[];              // said when the fight was not won
@@ -68,7 +71,7 @@ export const MINI_STORIES: Story[] = [
         key: 'escalador', at: { map: 'casa_frb', replace: 'gift_soga' }, look: 'gaucho', name: 'Escalador',
         lines: [[1, ['La soga quedó colgada en la boca de la cueva. Con este tobillo no vuelvo a buscarla.']], [5, ['En las cuevas, las cascadas esconden cornisas. Subí con la soga y fijate qué guardan.']]],
         acts: [
-          { at: 0, say: ['Trepé cuanta pared hay entre Fray Bentos y Rivera. En la Cueva de Palmitas me torcí el tobillo y salí como pude.', 'La soga quedó colgada en la entrada. Sin ella no subo ni una escalera.'] },
+          { at: 0, blueprint: 'soga', say: ['Trepé cuanta pared hay entre Fray Bentos y Rivera. En la Cueva de Palmitas me torcí el tobillo y salí como pude.', 'La soga quedó colgada en la entrada. Sin ella no subo ni una escalera.'] },
           {
             at: 4, take: ['soga_mojada'], say: ['¡Mi soga! Está mojada y con olor a río, pero entera.'],
             grant: ['soga', 'got_soga'], then: ['Yo ya no tengo fuerzas para más. Llevátela vos.', 'En las cuevas hay cascadas que caen sobre cornisas escondidas. Caminá contra la cascada y subís; para bajar, caminá hacia abajo desde la cornisa.'],
@@ -115,31 +118,45 @@ export const MINI_STORIES: Story[] = [
     ],
   },
   {
-    id: 'canoa', title: 'La canoa del Cuareim', done: 3, parts: ['brea', 'remos'], owned: (f) => !!f.got_canoa,
+    id: 'canoa', title: 'La canoa del Cuareim', done: 3, parts: ['brea', 'remos', 'tablas', 'clavos'], owned: (f) => !!f.got_canoa,
     people: [
       {
         key: 'pescador', at: { map: 'casa_artigas', replace: 'gift_surf' }, look: 'pescador', name: 'Pescador',
-        lines: [[1, ['Con el casco rajado se llena de agua en dos remadas. Y sin remos, ni hablar.']], [3, ['El Cuareim es manso, pero hay que respetarlo. La Canoa solo resiste con la Medalla Rivera.']]],
+        lines: [
+          [1, ['Sin tablas de ceibo, clavos de bronce, brea y los remos, la canoa no sale al agua.', 'Podés ver lo que falta en el plano del Diario.']],
+          [2, ['Ya juntaste todo para la canoa. Entregame las piezas y la armamos enseguida.']],
+          [3, ['El Cuareim es manso, pero hay que respetarlo. La Canoa solo resiste con la Medalla Rivera.']],
+        ],
         acts: [
-          { at: 0, say: ['Vivo a orillas del río desde que nací. Tengo una canoa para el Cuareim, pero no está para usarse.', 'La semana pasada el casco se rajó contra una piedra, y la correntada se llevó los remos.'] },
+          { at: 0, blueprint: 'canoa', say: ['Vivo a orillas del río desde que nací. Tengo una canoa para el Cuareim, pero quedó hecha pedazos.', 'La semana pasada se rajó contra una piedra y la correntada se llevó los remos. Para recomponerla entera hacen falta tablas de ceibo, clavos de bronce que no se oxiden, brea para calafatear y un par de remos.', 'Anotate el plano en el Diario así vas viendo qué falta.'] },
           {
-            at: 2, take: ['brea', 'remos'], say: ['¡Brea de la buena y mis remos! Dame un rato.', '… Listo. El casco quedó como nuevo.'],
+            at: 2, take: ['brea', 'remos', 'tablas_ceibo', 'clavos_bronce'], say: ['¡Las tablas, los clavos, la brea y mis remos! Dame un rato.', '… Listo. El casco quedó como nuevo.'],
             grant: ['canoa', 'got_canoa'], then: ['La canoa es tuya. Parate frente al agua y apretá A (Z) para subirte.', 'Ojo: las corrientes de más al este son fuertes. Hace falta la Medalla Rivera para animarse.'],
           },
         ],
       },
       {
         key: 'carpintero', at: { map: 'baltasar', near: [20, 8] }, look: 'obrero', name: 'Carpintero de ribera',
-        lines: [[0, ['Calafateo cascos desde chico. Brea nunca me falta.']]],
-        acts: [{ at: 1, part: 'brea', say: ['¿Un casco rajado en Artigas? Eso se arregla con brea caliente.', 'Llevate este tarro. Que no se enfríe en el camino.'], give: 'brea' }],
+        lines: [[0, ['Calafateo cascos desde chico. Brea nunca me falta.']], [1, ['Calafateo cascos desde chico. Brea nunca me falta.']]],
+        acts: [{ at: 1, part: 'brea', early: true, earlySay: ['Calafateo cascos desde chico y me sobra un tarro de brea caliente.', 'Llevátelo: si alguien anda arreglando un bote por el norte, le va a hacer falta.'], say: ['¿Un casco rajado en Artigas? Eso se arregla con brea caliente.', 'Llevate este tarro. Que no se enfríe en el camino.'], give: 'brea' }],
       },
       {
         key: 'remera', at: { map: 'belen', near: [8, 14] }, look: 'girl', name: 'Muchacha de la costa',
         lines: [[0, ['Esta mañana la corriente trajo unos remos hasta la orilla. Los guardé por si aparece el dueño.']]],
-        acts: [{ at: 1, part: 'remos', say: ['¿Son de un pescador de Artigas? Tienen las iniciales talladas en el mango.', 'Llevaselos. Acá no los usa nadie.'], give: 'remos' }],
+        acts: [{ at: 1, part: 'remos', early: true, earlySay: ['Esta mañana la corriente trajo unos remos con iniciales talladas en el mango.', 'Llevátelos por si encontrás al dueño río arriba. Acá no los usa nadie.'], say: ['¿Son de un pescador de Artigas? Tienen las iniciales talladas en el mango.', 'Llevaselos. Acá no los usa nadie.'], give: 'remos' }],
       },
-      { key: 'vecino_art', at: { map: 'artigas', near: [20, 20] }, look: 'gaucho', name: 'Vecino', lines: [[0, ['Lo que se lleva el río aparece días después en la costa de Belén.']]] },
-      { key: 'vecina_art', at: { map: 'artigas', near: [40, 14] }, look: 'campesina', name: 'Vecina', lines: [[0, ['Los cascos de madera se tapan con brea. En Tranqueras hay carpinteros de ribera que la preparan.']]] },
+      {
+        key: 'aserrador', at: { map: 'r_belen_artigas', from: 'artigas', frac: 0.35 }, look: 'obrero', name: 'Aserrador',
+        lines: [[0, ['Corto madera de ceibo curado para botes y tranqueras de toda la zona.']]],
+        acts: [{ at: 1, part: 'tablas', early: true, earlySay: ['¿Tablas de ceibo curado? Justo saqué un par livianas para cascos de río.', 'Llevátelas, seguro te sirven si armás una embarcación.'], say: ['¿Tablas livianas para recomponer una canoa en Artigas? Tengo estas de ceibo curado.', 'Con dos de estas el casco queda firme. Llevátelas.'], give: 'tablas_ceibo' }],
+      },
+      {
+        key: 'herrero', at: { map: 'rivera', near: [18, 22] }, look: 'oldman', name: 'Herrero fronterizo',
+        lines: [[0, ['Forjo herrajes y clavos de bronce para los botes del norte. El bronce no se pudre en el río.']]],
+        acts: [{ at: 1, part: 'clavos', early: true, earlySay: ['¿Clavos de bronce? Son los mejores para madera que va al agua, no se oxidan nunca.', 'Tomá este puñado por si te toca armar algo más adelante.'], say: ['¿Clavos para el casco de una canoa en Artigas? Para el agua solo sirve el bronce.', 'Llevate estos, están recién templados.'], give: 'clavos_bronce' }],
+      },
+      { key: 'vecino_art', at: { map: 'artigas', near: [20, 20] }, look: 'gaucho', name: 'Vecino', lines: [[0, ['Lo que se lleva el río aparece días después en la costa de Belén. Y la madera buena la aserran en el camino hacia allá.']]] },
+      { key: 'vecina_art', at: { map: 'artigas', near: [40, 14] }, look: 'campesina', name: 'Vecina', lines: [[0, ['Los cascos de madera se tapan con brea de Tranqueras y se clavan con bronce del herrero de Rivera.']]] },
     ],
   },
   {
@@ -149,7 +166,7 @@ export const MINI_STORIES: Story[] = [
         key: 'duena', at: { map: 'bici_tac', replace: 'gift_tac' }, look: 'mom', name: 'Dueña',
         lines: [[1, ['El local sin bicicletas parece un galpón. Ojalá aparezca ese camión.']], [5, ['Al norte de la ciudad empieza la Ciclovía. Solo se entra en bicicleta. Usala desde el menú.']]],
         acts: [
-          { at: 0, say: ['Bienvenido a El Pedal. Hace veinte años que armo bicicletas para el norte.', 'El camión que trae las bicicletas desde Rivera tenía que llegar ayer, y no apareció. No tengo una sola para mostrar.'] },
+          { at: 0, blueprint: 'bici', say: ['Bienvenido a El Pedal. Hace veinte años que armo bicicletas para el norte.', 'El camión que trae las bicicletas desde Rivera tenía que llegar ayer, y no apareció. No tengo una sola para mostrar.'] },
           {
             at: 4, say: ['¡Llegó el camión! El chofer me contó lo que hiciste.', 'Esta quedó para vos: va cuatro veces más rápido que caminando.'],
             grant: ['bici', 'got_bici'], then: ['Se usa desde el menú. Bajo techo no se puede, y en combate no cambia nada.', 'Al norte de la ciudad hay una Ciclovía. Solo se entra en bicicleta.'],
@@ -180,7 +197,7 @@ export const MINI_STORIES: Story[] = [
         key: 'domador', at: { map: 'casa_tac', replace: 'gift_fuerza' }, look: 'gaucho', name: 'Domador',
         lines: [[1, ['Sin el moro no me puedo ir a la doma de Melo.']], [3, ['Con esos guantes movés lo que quieras. Pero la Medalla Tacuarembó es la que te da el derecho.']]],
         acts: [
-          { at: 0, say: ['Domo potros hace años y no hay animal que me gane de fuerza. Salvo el moro.', 'Anoche rompió el palenque y salió al galope. Este es su cabestro: sin él no se deja tocar por nadie.'], give: 'cabestro' },
+          { at: 0, blueprint: 'guantes', say: ['Domo potros hace años y no hay animal que me gane de fuerza. Salvo el moro.', 'Anoche rompió el palenque y salió al galope. Este es su cabestro: sin él no se deja tocar por nadie.'], give: 'cabestro' },
           {
             at: 2, say: ['¡Volvió el moro! Llegó solo al trote, con el cabestro puesto.', 'Tomá: estos guantes son los que uso para la doma. Con ellos podés empujar rocas pesadas, caminando contra ellas.'],
             grant: ['guantes', 'got_guantes'], then: ['Solo te van a servir si ganás la Medalla Tacuarembó.'],
@@ -620,13 +637,13 @@ export const MS_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> 
     const st = stageOf(s, (k) => api.flag(k));
     const name = p.name ? { name: p.name } : {};
     if (s.opens && !api.flag(s.opens)) { await api.say(p.closed ?? p.lines[0]?.[1] ?? [], name); return; }
-    const act = (p.acts ?? []).find((a) => a.at === st && !(a.part && api.flag(partFlag(s, a.part))) && (!a.need || api.flag(a.need)));
+    const act = (p.acts ?? []).find((a) => (a.at === st || (a.early && st === 0)) && !(a.part && api.flag(partFlag(s, a.part))) && (!a.need || api.flag(a.need)));
     if (!act) {
       const line = [...p.lines].reverse().find(([from]) => from <= st);
       if (line) await api.say(line[1], name);
       return;
     }
-    await api.say(act.say, name);
+    await api.say(st === 0 && act.earlySay ? act.earlySay : act.say, name);
     if (act.scene && !(await SCENES[act.scene]?.(api, npc))) return;
     if (act.fight) {
       const hi = act.lv ?? (mapBand(npc.map) ?? [20, 24])[1];
@@ -646,18 +663,22 @@ export const MS_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> 
       await away(`ms_${s.id}_${act.shoo[0]}`);
     }
     if (act.heal) api.healParty();
-    for (const k of act.take ?? []) api.takeItem(k, 1);
+    for (const k of act.take ?? []) if (!api.hasItem || api.hasItem(k)) api.takeItem(k, 1);
     if (act.give) await api.give(act.give, 1);
     if (act.grant) { await api.give(act.grant[0], 1); api.setFlag(act.grant[1]); }
     if (act.sfx) api.sfx(act.sfx);
     for (const [k, n] of act.prize ?? []) await api.give(k, n);
     if (act.part) {
       api.setFlag(partFlag(s, act.part));
-      if ((s.parts ?? []).every((q) => api.flag(partFlag(s, q)))) api.setFlag(stageFlag(s, st + 1));
-    } else api.setFlag(stageFlag(s, st + 1));
+      if (st >= act.at && (s.parts ?? []).every((q) => api.flag(partFlag(s, q)))) api.setFlag(stageFlag(s, st + 1));
+    } else {
+      api.setFlag(stageFlag(s, st + 1));
+      if (s.parts && st === 0 && s.parts.every((q) => api.flag(partFlag(s, q)))) api.setFlag(stageFlag(s, st + 2));
+    }
     if (act.off) { api.sfx('cancel'); api.npcHide?.(`ms_${s.id}_${act.off[0]}`); await api.say(act.off[1]); }
     api.applyFlagTiles?.(); // scenery that changes with this step (a net pulled out of the water)
     if (act.then) await api.say(act.then, name);
+    if (act.blueprint) { api.setFlag(`ev_bp_${act.blueprint}`); await api.unlockBlueprint?.(act.blueprint); }
     if (act.leave) await api.npcWalkOff(npc.id);
   },
 };

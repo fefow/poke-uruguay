@@ -30,6 +30,7 @@ import { isDev } from '../core/devauth.ts';
 import { SAVE_CONFIG } from '../save/config.ts';
 import { fogReading, fogBand } from '../data/toxicity.ts';
 import { journalSections } from '../data/journal.ts';
+import type { ResolvedBlueprint, ResolvedNode } from '../data/blueprints.ts';
 
 // ---------------------------------------------------------------- helpers
 function hpBar(c) {
@@ -198,7 +199,53 @@ export async function openFlight() {
   await flyTo(pt);
 }
 
-/** Diario de viaje: seguimiento de misiones activas, encargos, favores, festivales y leyendas sin spoilers. */
+/** Árbol visual de piezas para la pestaña Planos del Diario de viaje. */
+function renderBlueprintTree(bp: ResolvedBlueprint) {
+  const buildNodes = (nodes: ResolvedNode[]): HTMLElement => {
+    const ul = h('ul', { class: 'bp-nodes' });
+    for (const n of nodes) {
+      const cls = n.unknown ? 'is-unknown' : n.have ? 'is-have' : 'is-miss';
+      const mark = n.unknown ? '?' : n.have ? '✓' : '○';
+      const statusText = n.unknown
+        ? 'Por descubrir'
+        : n.have
+          ? (n.group ? 'Completo' : n.item ? 'Listo' : 'Listo')
+          : n.hint;
+      const line = h('div', { class: `bp-node-row ${cls}${n.group ? ' is-group' : ''}` },
+        h('span', { class: `bp-mark ${cls}`, text: mark }),
+        n.item && !n.unknown ? h('img', { class: 'bp-item-icon', src: itemIcon(n.item), alt: '' }) : null,
+        h('span', { class: 'bp-node-name', text: n.label }),
+        h('span', { class: 'bp-node-hint', text: statusText }),
+      );
+      const li = h('li', { class: 'bp-node' }, line);
+      if (n.children?.length) li.append(buildNodes(n.children));
+      ul.append(li);
+    }
+    return ul;
+  };
+
+  const footText = bp.status === 'ready'
+    ? `¡Tenés todas las piezas! Lleváselas a: ${bp.craftPlace}.`
+    : bp.status === 'completed'
+      ? 'Ya completaste y tenés esta herramienta.'
+      : bp.summary;
+
+  return h('div', { class: `bp-card is-${bp.status}` },
+    h('div', { class: 'bp-head' },
+      bp.status === 'partial'
+        ? h('span', { class: 'bp-head-q', text: '?' })
+        : h('img', { class: 'bp-head-icon', src: itemIcon(bp.resultItem), alt: '' }),
+      h('div', { class: 'bp-head-text' },
+        h('strong', { class: 'bp-title', text: bp.title }),
+        h('span', { class: 'bp-place', text: bp.craftPlace }),
+      ),
+    ),
+    h('div', { class: 'bp-tree' }, buildNodes(bp.nodes)),
+    h('p', { class: 'bp-note', text: footText }),
+  );
+}
+
+/** Diario de viaje: seguimiento de misiones activas, planos, favores, festivales y leyendas sin spoilers. */
 export function openJournal() {
   const S = state();
   const report = journalSections(S);
@@ -208,16 +255,31 @@ export function openJournal() {
     const tabs = h('nav', { class: 'bag-tabs' });
     const list = h('ul', { class: 'bag-list journal-list' });
     const desc = h('p', { class: 'bag-desc' });
+    const bpBox = h('div', { class: 'bp-box', hidden: true });
     const summary = h('div', { class: 'journal-summary', text: report.summary });
     el.append(
       h('header', { class: 'panel-title', text: 'Diario de viaje' }),
       summary,
       tabs,
       list,
+      bpBox,
       desc,
       h('footer', { class: 'panel-foot', text: isTouch() ? 'Tocá una pestaña para cambiar de sección' : `←→ sección · ↑↓ detalle · ${keyName('b')} volver` }),
     );
     let nav;
+    const showDetail = (cur, i) => {
+      const row = cur.rows[i];
+      if (row?.blueprint) {
+        desc.hidden = true;
+        bpBox.hidden = false;
+        bpBox.replaceChildren(renderBlueprintTree(row.blueprint));
+      } else {
+        bpBox.hidden = true;
+        bpBox.replaceChildren();
+        desc.hidden = false;
+        desc.textContent = row?.detail ?? cur.empty;
+      }
+    };
     const render = (start = 0) => {
       const cur = report.tabs[tabIdx];
       tabs.replaceChildren(...report.tabs.map((t, i) => {
@@ -226,15 +288,20 @@ export function openJournal() {
         return tab;
       }));
       const rows = cur.rows.map((r) => h('li', { class: `journal-row is-${r.tone ?? 'active'}` },
+        r.icon
+          ? h('img', { class: 'journal-icon', src: itemIcon(r.icon), alt: '' })
+          : r.blueprint?.status === 'partial'
+            ? h('span', { class: 'journal-icon-q', text: '?' })
+            : null,
         h('span', { class: 'item-name', text: r.title }),
         h('b', { class: `journal-tag is-${r.tone ?? 'active'}`, text: r.tag }),
       ));
-      if (!rows.length) desc.textContent = cur.empty;
+      if (!rows.length) showDetail(cur, -1);
       list.replaceChildren(...rows);
       nav = listNav(rows, {
         start,
-        onMove: (i) => (desc.textContent = cur.rows[i]?.detail ?? cur.empty),
-        onPick: (i) => { desc.textContent = cur.rows[i]?.detail ?? cur.empty; sfx('select'); },
+        onMove: (i) => showDetail(cur, i),
+        onPick: (i) => { showDetail(cur, i); sfx('select'); },
         onCancel: () => close(null),
         extra: (a) => {
           if (a === 'left' || a === 'right') {

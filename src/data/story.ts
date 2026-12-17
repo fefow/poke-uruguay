@@ -498,6 +498,7 @@ export const SCRIPTS = {
 
   async gift_ros(api) {
     await api.say(['Pesqué en estos arroyos toda la vida.', 'Somos tres hermanos pescadores: uno pesca en el muelle de Paysandú, otro vive en Minas y el menor tiene casa en Paysandú.', 'Cada uno te da una caña mejor, pero hay que ganársela con medallas.'], { name: 'Pescador retirado' });
+    if (!api.flag('got_cana3') && !api.flag('ev_bp_canas')) { api.setFlag('ev_bp_canas'); await api.unlockBlueprint?.('canas'); }
   },
 
   // Three rods: Vieja (muelle de Paysandú), Buena (Minas), Súper (casa en Paysandú).
@@ -507,6 +508,7 @@ export const SCRIPTS = {
     await api.give('cana_pescar', 1);
     api.setFlag('got_cana');
     await api.say('Parate frente al agua y apretá el botón A. Con esta caña solo pican las criaturas más comunes. Más adelante, mi hermano de Minas te dará una mejor.', { name: 'Pescador del muelle' });
+    if (!api.flag('got_cana3') && !api.flag('ev_bp_canas')) { api.setFlag('ev_bp_canas'); await api.unlockBlueprint?.('canas'); }
   },
 
   async gift_cana2(api) {
@@ -896,6 +898,7 @@ export const SCRIPTS = {
     api.setFlag('cabo_clear');
     await api.say(['La niebla del cabo empieza a abrirse.', 'Después de tanto tiempo, el mar vuelve a verse.']); // seen in the world itself: only winning the Liga gets a full-screen scene
     await api.say('Deberías devolverle la lámpara al farero. Está dentro del faro.');
+    if (!api.flag('got_farol') && !api.flag('ev_bp_farol')) { api.setFlag('ev_bp_farol'); await api.unlockBlueprint?.('farol'); }
   },
 
   async keeper(api) {
@@ -910,6 +913,7 @@ export const SCRIPTS = {
     }
     if (api.flag('lamp_returned')) return api.say('Gracias a vos, los barcos navegan seguros.', { name: 'Farero' });
     await api.say(['Se llevaron la lámpara. Fue una mujer vestida de gris, con capa.', 'Sigue afuera, del lado de las rocas.'], { name: 'Farero' });
+    if (!api.flag('got_farol') && !api.flag('ev_bp_farol')) { api.setFlag('ev_bp_farol'); await api.unlockBlueprint?.('farol'); }
   },
 
   /** Fray Bentos' history teacher: the Anglo, its museum, the toxicology centre (the gym), then the PP, as the player advances. */
@@ -997,6 +1001,7 @@ export const SCRIPTS = {
     if (api.flag('ferry_done')) return api.say('Mi hermano ya no está mareado. Gracias por el favor.', { name: 'Farero' });
     if (api.flag('got_ticket')) return api.say(['El Buquebus "China Zorrilla" está en la terminal, al lado del muelle.', 'Mi hermano, el capitán, está en su camarote. Llevale un Mate: en el almacén venden.'], { name: 'Farero' });
     await api.say(['Soy el farero de Fray Bentos. Hace cuarenta años que miro el río desde acá arriba.', 'Mi hermano es el capitán del Buquebus "China Zorrilla", el ferry nuevo que lleva el nombre de la actriz. Está atracado en la terminal.', 'Desde la prueba de mar anda mareado, y no hay nada que lo calme como un Mate bien cebado.', 'Para subir hace falta un ticket, y los reparte alguien de la empresa. Yo solo sé que hay gente de la planta que trabaja en el frigorífico a la fuerza.'], { name: 'Farero' });
+    if (!api.flag('ferry_done') && !api.flag('ev_bp_machete')) { api.setFlag('ev_bp_machete'); await api.unlockBlueprint?.('machete'); }
   },
 
   /** A neutral worker kept inside the Anglo by the PP: returns his lost badge, gives the Buquebus ticket. */
@@ -1013,7 +1018,8 @@ export const SCRIPTS = {
       api.setFlag('got_ticket');
       return api.say('Si el capitán anda mareado, llevale un Mate. Dicen que es lo único que lo calma.', { name: 'Operario' });
     }
-    return api.say(['Yo trabajo en el Anglo desde antes de que llegaran estos del PP. Me tienen encerrado en esta oficina, un piso abajo de la jefa.', 'Perdí mi credencial de operario al cruzar la cámara de frío y sin ella no puedo ni salir a cobrar.', 'Si la encontrás, hablamos. Yo despacho los pasajes del Buquebus.'], { name: 'Operario' });
+    await api.say(['Yo trabajo en el Anglo desde antes de que llegaran estos del PP. Me tienen encerrado en esta oficina, un piso abajo de la jefa.', 'Perdí mi credencial de operario al cruzar la cámara de frío y sin ella no puedo ni salir a cobrar.', 'Si la encontrás, hablamos. Yo despacho los pasajes del Buquebus.'], { name: 'Operario' });
+    if (!api.flag('ferry_done') && !api.flag('ev_bp_machete')) { api.setFlag('ev_bp_machete'); await api.unlockBlueprint?.('machete'); }
   },
 
   async ferry_captain(api) {

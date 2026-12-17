@@ -43,6 +43,7 @@ import { runBattle, learnFlow } from './battle-scene.ts';
 import { openPauseMenu, openShop, openPC, openParty } from './menus.ts';
 import { drawGroundBall, drawPickBall, itemIcon } from '../gfx/items.ts';
 import { EGG } from '../data/egg.ts';
+import { blueprintById, findBlueprintForItem, resolveBlueprint } from '../data/blueprints.ts';
 import { CRANE_DOCK, CRANE_EMPTY, CRANE_MOVING } from '../data/represa.ts';
 import { SCANNER_ON } from '../data/aduana.ts';
 import { canoeCanvas } from '../gfx/ui-icons.ts';
@@ -1439,6 +1440,7 @@ async function pickItem(it) {
   jingle(isKeyItem(it.item) ? 'key' : 'item'); // plays while the text is up; nothing waits for it afterwards
   await say(it.hidden ? `¡Había algo escondido! Obtuviste ${ITEMS[it.item].name}.` : `¡Obtuviste ${ITEMS[it.item].name}!`);
   await questTabHint(it.item);
+  await blueprintPieceHint(it.item);
 }
 
 /** The first errand object explains where it went: the Misión tab of the bag lists what is still to be handed over. */
@@ -1446,6 +1448,24 @@ async function questTabHint(item) {
   if (ITEMS[item].pocket !== 'quest' || flag('ev_quest_tab')) return;
   setFlag('ev_quest_tab');
   await say('Es un encargo: quedó en la pestaña Misión de la mochila, y desaparece cuando lo entregás.');
+}
+
+async function blueprintPieceHint(item: string) {
+  const bp = findBlueprintForItem(item);
+  if (!bp) return;
+  const res = resolveBlueprint(bp, state());
+  if (res.status === 'partial' && !flag(`ev_bp_hint_${bp.id}`)) {
+    setFlag(`ev_bp_hint_${bp.id}`);
+    if (!flag('ev_bp_intro')) {
+      setFlag('ev_bp_intro');
+      await say('Esta pieza parece ser parte de un objeto más grande. Se anotó un plano incompleto en el Diario (pestaña Planos).');
+    } else {
+      toast('Pieza anotada en Diario → Planos (???)', 2400);
+    }
+  } else if (res.status === 'ready' && !flag(`ev_bp_ready_${bp.id}`)) {
+    setFlag(`ev_bp_ready_${bp.id}`);
+    toast(`¡Tenés todas las piezas de ${bp.title}!`, 2600);
+  }
 }
 
 async function legendEncounter(L) {
@@ -1709,6 +1729,19 @@ export const api = {
     jingle(isKeyItem(item) ? 'key' : 'item'); // plays while the text is up; nothing waits for it afterwards
     await say(`¡{player} recibió ${ITEMS[item].name}${qty > 1 ? ` ×${qty}` : ''}!`);
     await questTabHint(item);
+    await blueprintPieceHint(item);
+  },
+  async unlockBlueprint(id: string) {
+    const bp = blueprintById(id);
+    if (!bp || flag(`ev_bp_notified_${id}`)) return;
+    setFlag(`ev_bp_${id}`);
+    setFlag(`ev_bp_notified_${id}`);
+    if (!flag('ev_bp_intro')) {
+      setFlag('ev_bp_intro');
+      await say(`¡Anotaste el plano de ${bp.title}! Podés ver el árbol de piezas que faltan en el Diario (pestaña Planos).`);
+    } else {
+      toast(`Plano anotado en Diario: ${bp.title}`, 2400);
+    }
   },
   giveCreature(sp, lvl) {
     const S = state();

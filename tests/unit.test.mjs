@@ -1906,15 +1906,17 @@ test('boost v315: efectividad PokeDex solo tras captura, Diario de viaje y sprit
   S.flags.has_starter = true;
   S.flags.badge1 = true;
   const rep = journalSections(S);
-  assert.equal(rep.tabs.length, 4, 'Diario tiene 4 secciones');
+  assert.equal(rep.tabs.length, 5, 'Diario tiene 5 secciones');
+  assert.equal(rep.tabs[1].id, 'blueprints', 'segunda pestaña es Planos');
   assert.ok(rep.tabs[0].rows.some((r) => /Mercedes/i.test(r.title)), 'guía siguiente gimnasio sin spoilers');
   assert.ok(rep.summary.includes('Medallas: 1/12'), 'resumen del Diario cuenta medallas');
   S.flags.champion = true;
   S.flags.rmc_inc = true;
   S.copaWins = 2;
   const repPost = journalSections(S);
-  assert.ok(repPost.tabs[3].rows.some((r) => /Revanchas de Líderes/.test(r.title) && r.tag === '1/12'), 'Diario sigue revanchas post-Liga');
-  assert.ok(repPost.tabs[3].rows.some((r) => /Copa Centenario/.test(r.title) && /2 títulos/.test(r.tag)), 'Diario sigue Copa Centenario');
+  const legTab = repPost.tabs.find((t) => t.id === 'legends');
+  assert.ok(legTab.rows.some((r) => /Revanchas de Líderes/.test(r.title) && r.tag === '1/12'), 'Diario sigue revanchas post-Liga');
+  assert.ok(legTab.rows.some((r) => /Copa Centenario/.test(r.title) && /2 títulos/.test(r.tag)), 'Diario sigue Copa Centenario');
 
   for (const ch of ['Ɣ', 'ƕ', 'Ɩ']) {
     assert.ok(TILE_INFO[ch]?.solid && TILE_INFO[ch]?.over, `tile ${ch} sólido con profundidad`);
@@ -2136,4 +2138,133 @@ test('boost v316: diario sin spoiler temprano, validateSave safari, NIGHT_TALK A
   const worldSrc = readFileSync('src/game/world.ts', 'utf8');
   assert.match(worldSrc, /STOP_INDEX\[a\.id\]/, 'flyPoints ordena destinos por STOP_INDEX');
   assert.ok(STOP_INDEX.carmelo < STOP_INDEX.artigas && STOP_INDEX.artigas < STOP_INDEX.rivera && STOP_INDEX.rivera < STOP_INDEX.montevideo);
+});
+
+test('v327: Planos / árbol de creación en el Diario y Canoa de 4 piezas con descubrimiento híbrido', async () => {
+  const { BLUEPRINTS, blueprintById, resolveBlueprint, findBlueprintForItem } = await import('../src/data/blueprints.ts');
+  const { MINI_STORIES, MS_SCRIPTS, stageOf } = await import('../src/data/mini-stories.ts');
+  const { journalSections } = await import('../src/data/journal.ts');
+  const { ITEMS } = await import('../src/data/items.ts');
+  const { MAPS } = await import('../src/data/maps.ts');
+
+  // 1. Validación estructural de todos los planos y save
+  const collect = (nodes) => nodes.flatMap((n) => [n, ...(n.children ? collect(n.children) : [])]);
+  for (const bp of BLUEPRINTS) {
+    assert.ok(ITEMS[bp.resultItem], `plano ${bp.id}: resultItem ${bp.resultItem} existe`);
+    for (const n of collect(bp.nodes)) {
+      if (n.item) assert.ok(ITEMS[n.item], `plano ${bp.id}/${n.id}: item ${n.item} existe`);
+      assert.ok(n.hint && n.hint.length > 3, `plano ${bp.id}/${n.id}: tiene pista`);
+    }
+  }
+  assert.equal(findBlueprintForItem('tablas_ceibo')?.id, 'canoa');
+  assert.equal(findBlueprintForItem('clavos_bronce')?.id, 'canoa');
+
+  const saveBp = goodSave();
+  saveBp.flags.ev_bp_canoa = true;
+  saveBp.flags.ev_ms_canoa_p_tablas = true;
+  saveBp.bag.tablas_ceibo = 1;
+  saveBp.bag.clavos_bronce = 1;
+  const val = validateSave(saveBp);
+  assert.equal(val.ok, true, val.errors.join(', '));
+
+  // 2. Flujo híbrido de la Canoa (pieza temprana -> plano completo -> 4/4 -> Canoa)
+  const canoaStory = MINI_STORIES.find((m) => m.id === 'canoa');
+  const canoaBp = blueprintById('canoa');
+  const S = newState({ name: 'Dusi', look: 'player_m' });
+  S.flags.has_starter = true;
+  assert.equal(resolveBlueprint(canoaBp, S).status, 'hidden', 'inicialmente oculto');
+
+  const unlocked = [];
+  const api = {
+    flag: (k) => !!S.flags[k],
+    setFlag: (k) => { S.flags[k] = true; },
+    hasItem: (k) => !!S.bag[k],
+    say: async () => {},
+    sfx() {},
+    give: async (k) => { S.bag[k] = 1; },
+    takeItem: (k) => { delete S.bag[k]; },
+    unlockBlueprint: async (id) => { unlocked.push(id); },
+  };
+  const npcOf = (key) => (MAPS[canoaStory.people.find((p) => p.key === key).at.map].npcs ?? []).find((n) => n.ms === 'canoa' && n.msKey === key);
+
+  // Recoge Remos antes de hablar con el Pescador
+  await MS_SCRIPTS.ms_step(api, npcOf('remera'));
+  assert.equal(stageOf(canoaStory, (k) => !!S.flags[k]), 0, 'stage sigue en 0 tras pieza temprana');
+  let res = resolveBlueprint(canoaBp, S);
+  assert.equal(res.status, 'partial', 'pasa a partial (???)');
+  assert.match(res.title, /\?\?\?/);
+  assert.equal(res.haveCount, 1);
+  assert.equal(res.totalCount, 4);
+  const flatPartial = collect(res.nodes);
+  assert.equal(flatPartial.find((n) => n.id === 'remos').have, true);
+  assert.equal(flatPartial.filter((n) => n.unknown).length, 3, 'las otras 3 piezas siguen ???');
+
+  // Habla con el Pescador: desbloquea plano completo
+  await MS_SCRIPTS.ms_step(api, npcOf('pescador'));
+  assert.deepEqual(unlocked, ['canoa']);
+  assert.equal(stageOf(canoaStory, (k) => !!S.flags[k]), 1);
+  res = resolveBlueprint(canoaBp, S);
+  assert.equal(res.status, 'known');
+  assert.equal(res.title, 'Canoa del Cuareim');
+  assert.equal(res.haveCount, 1);
+  assert.equal(collect(res.nodes).filter((n) => n.unknown).length, 0, 'ninguna pieza oculta al tener el plano');
+
+  // Recoge las 3 piezas restantes (aserrador, carpintero, herrero)
+  await MS_SCRIPTS.ms_step(api, npcOf('aserrador'));
+  await MS_SCRIPTS.ms_step(api, npcOf('carpintero'));
+  await MS_SCRIPTS.ms_step(api, npcOf('herrero'));
+  assert.equal(stageOf(canoaStory, (k) => !!S.flags[k]), 2);
+  res = resolveBlueprint(canoaBp, S);
+  assert.equal(res.status, 'ready', '4/4 listo para armar');
+  assert.equal(res.haveCount, 4);
+
+  const repReady = journalSections(S);
+  const bpTab = repReady.tabs[1];
+  assert.equal(bpTab.id, 'blueprints');
+  assert.equal(bpTab.rows[0].tag, 'Listo para armar');
+
+  // Entrega todo al Pescador y recibe Canoa
+  await MS_SCRIPTS.ms_step(api, npcOf('pescador'));
+  assert.equal(S.flags.got_canoa, true);
+  assert.equal(S.bag.canoa, 1);
+  for (const k of ['brea', 'remos', 'tablas_ceibo', 'clavos_bronce']) assert.equal(S.bag[k], undefined);
+  assert.equal(resolveBlueprint(canoaBp, S).status, 'completed');
+
+  // 3. Caso extremo: juntar las 4 piezas antes de hablar con el Pescador
+  const S2 = newState({ name: 'Sofía', look: 'player_f' });
+  const api2 = {
+    flag: (k) => !!S2.flags[k],
+    setFlag: (k) => { S2.flags[k] = true; },
+    hasItem: (k) => !!S2.bag[k],
+    say: async () => {},
+    sfx() {},
+    give: async (k) => { S2.bag[k] = 1; },
+    takeItem: (k) => { delete S2.bag[k]; },
+    unlockBlueprint: async () => {},
+  };
+  for (const k of ['remera', 'aserrador', 'carpintero', 'herrero']) await MS_SCRIPTS.ms_step(api2, npcOf(k));
+  assert.equal(resolveBlueprint(canoaBp, S2).status, 'partial');
+  assert.equal(resolveBlueprint(canoaBp, S2).haveCount, 4);
+  await MS_SCRIPTS.ms_step(api2, npcOf('pescador'));
+  assert.equal(stageOf(canoaStory, (k) => !!S2.flags[k]), 2, 'salta directo a stage 2 si ya juntó las 4');
+  await MS_SCRIPTS.ms_step(api2, npcOf('pescador'));
+  assert.equal(S2.flags.got_canoa, true);
+
+  // 4. Compatibilidad con partidas viejas (ev_ms_canoa_2 con solo brea + remos)
+  const S3 = newState({ name: 'Dusi', look: 'player_m' });
+  S3.flags.ev_ms_canoa_1 = true;
+  S3.flags.ev_ms_canoa_2 = true;
+  S3.bag = { brea: 1, remos: 1 };
+  const api3 = {
+    flag: (k) => !!S3.flags[k],
+    setFlag: (k) => { S3.flags[k] = true; },
+    hasItem: (k) => !!S3.bag[k],
+    say: async () => {},
+    sfx() {},
+    give: async (k) => { S3.bag[k] = 1; },
+    takeItem: (k) => { delete S3.bag[k]; },
+  };
+  await MS_SCRIPTS.ms_step(api3, npcOf('pescador'));
+  assert.equal(S3.flags.got_canoa, true);
+  assert.equal(S3.bag.canoa, 1);
 });

@@ -7,11 +7,14 @@ import { LEYENDAS } from './leyendas.ts';
 import { STOPS, GYM_STOPS, badgeOf } from './route.ts';
 import { fogReading } from './toxicity.ts';
 import { FIESTA_NAME, fiestaDay } from './fiesta.ts';
+import { resolveBlueprints, type ResolvedBlueprint } from './blueprints.ts';
 
 export interface JournalItem {
   title: string;
   tag: string;
-  tone?: 'ok' | 'active' | 'muted';
+  tone?: 'ok' | 'active' | 'muted' | 'ready' | 'partial';
+  icon?: string;
+  blueprint?: ResolvedBlueprint;
   detail: string;
 }
 
@@ -141,7 +144,37 @@ export function journalSections(S: any): JournalReport {
     });
   }
 
-  // 2. Favores entre pueblos
+  // 2. Planos y árbol de creación
+  const resolvedBps = resolveBlueprints(S);
+  const ORDER: Record<string, number> = { ready: 0, known: 1, partial: 2, completed: 3 };
+  const visibleBps = resolvedBps
+    .filter((b) => b.status !== 'hidden')
+    .sort((a, b) => (ORDER[a.status] ?? 9) - (ORDER[b.status] ?? 9));
+  const blueprintRows: JournalItem[] = visibleBps.map((b) => ({
+    title: b.title,
+    tag: b.status === 'completed'
+      ? 'Armado'
+      : b.status === 'ready'
+        ? 'Listo para armar'
+        : b.status === 'partial'
+          ? `??? · ${b.haveCount}/${b.totalCount}`
+          : `${b.haveCount}/${b.totalCount} piezas`,
+    tone: b.status === 'completed' ? 'ok' : b.status === 'ready' ? 'ready' : b.status === 'partial' ? 'partial' : 'active',
+    icon: b.status === 'partial' ? undefined : b.resultItem,
+    blueprint: b,
+    detail: b.summary,
+  }));
+  const hiddenCount = resolvedBps.length - visibleBps.length;
+  if (hiddenCount > 0) {
+    blueprintRows.push({
+      title: `Otros ${hiddenCount} planos por descubrir`,
+      tag: 'Por descubrir',
+      tone: 'muted',
+      detail: 'Conversá con los artesanos y vecinos del viaje o juntá piezas sueltas para descubrir nuevos planos.',
+    });
+  }
+
+  // 3. Favores entre pueblos
   const favorRows: JournalItem[] = [];
   let favDone = 0;
   for (const c of FAVORS) {
@@ -266,6 +299,7 @@ export function journalSections(S: any): JournalReport {
     summary: `Medallas: ${badges}/12 · PokeDex: ${caught.length} · Niebla del país: ${fog.pct}%`,
     tabs: [
       { id: 'mission', label: 'Misión', rows: missionRows, empty: 'Sin objetivos activos.' },
+      { id: 'blueprints', label: 'Planos', rows: blueprintRows, empty: 'Todavía no registraste planos.' },
       { id: 'favors', label: 'Favores', rows: favorRows, empty: 'No hay favores registrados.' },
       { id: 'festivals', label: 'Festivales', rows: festRows, empty: 'Sin festivales registrados.' },
       { id: 'legends', label: 'Leyendas', rows: legRows, empty: 'Sin leyendas conocidas todavía.' },

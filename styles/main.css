@@ -1749,10 +1749,62 @@ body.gb:has(.panel) .panel-back { display: block; position: absolute; top: 1.2cq
 
 /* --- Diario de viaje --- */
 .panel-journal .journal-summary { font-size: 2.7cqi; color: var(--ink-soft); font-weight: 600; margin: 0.2cqi 0; }
+.panel-journal .bag-tabs { flex-wrap: wrap; gap: 0.7cqi; }
+.panel-journal .bag-tabs span { padding: 0.5cqi 1.5cqi; font-size: 2.9cqi; }
 .journal-list li { align-items: center; gap: 1.4cqi; font-size: 3.3cqi; }
+.journal-icon { width: 3.6cqi; height: 3.6cqi; image-rendering: pixelated; flex: 0 0 auto; }
+.journal-icon-q {
+  width: 3.6cqi; height: 3.6cqi; border-radius: 0.8cqi; flex: 0 0 auto;
+  display: grid; place-items: center; font-weight: 800; font-size: 2.5cqi;
+  background: oklch(0.86 0.06 285); color: oklch(0.32 0.1 285);
+}
 .journal-tag { padding: 0.3cqi 1.2cqi; border-radius: 99px; font-size: 2.2cqi; font-weight: 700; white-space: nowrap; background: oklch(0.88 0.06 235); color: var(--ink); }
-.journal-tag.is-done { background: oklch(0.85 0.12 145); color: oklch(0.2 0.08 145); }
-.journal-tag.is-pending { background: oklch(0.92 0.02 255); color: var(--ink-soft); }
+.journal-tag.is-ok, .journal-tag.is-done { background: oklch(0.85 0.12 145); color: oklch(0.2 0.08 145); }
+.journal-tag.is-ready { background: oklch(0.88 0.14 85); color: oklch(0.28 0.09 70); }
+.journal-tag.is-partial { background: oklch(0.89 0.07 285); color: oklch(0.28 0.1 285); }
+.journal-tag.is-muted, .journal-tag.is-pending { background: oklch(0.92 0.02 255); color: var(--ink-soft); }
+
+/* --- Árbol de Planos --- */
+.bp-box {
+  padding: 1.2cqi 1.6cqi; border-radius: 1.1cqi; background: var(--night-2); color: var(--paper);
+  max-height: 29cqi; overflow-y: auto; font-size: 2.7cqi;
+}
+.bp-head { display: flex; align-items: center; gap: 1.2cqi; padding-bottom: 0.9cqi; border-bottom: 1px solid oklch(1 0 0 / 0.14); }
+.bp-head-icon { width: 4.4cqi; height: 4.4cqi; image-rendering: pixelated; flex: 0 0 auto; }
+.bp-head-q {
+  width: 4.4cqi; height: 4.4cqi; border-radius: 0.9cqi; flex: 0 0 auto;
+  display: grid; place-items: center; font-weight: 800; font-size: 3cqi;
+  background: oklch(0.45 0.1 285); color: #fff;
+}
+.bp-head-text { display: flex; flex-direction: column; min-width: 0; }
+.bp-title { font-size: 3.1cqi; color: #fff; line-height: 1.15; }
+.bp-place { font-size: 2.2cqi; color: oklch(0.82 0.05 235); }
+.bp-tree { margin: 0.8cqi 0; }
+.bp-nodes { list-style: none; margin: 0; padding: 0; }
+.bp-nodes .bp-nodes { margin-left: 1.8cqi; padding-left: 1.5cqi; border-left: 2px solid oklch(1 0 0 / 0.22); }
+.bp-node { position: relative; margin-top: 0.45cqi; }
+.bp-nodes .bp-nodes > .bp-node::before {
+  content: ''; position: absolute; left: -1.5cqi; top: 1.5cqi; width: 1.2cqi; height: 0;
+  border-top: 2px solid oklch(1 0 0 / 0.22);
+}
+.bp-node-row { display: flex; align-items: center; gap: 0.8cqi; flex-wrap: wrap; line-height: 1.25; }
+.bp-node-row.is-group > .bp-node-name { font-weight: 700; color: oklch(0.92 0.04 95); }
+.bp-mark {
+  width: 2.4cqi; height: 2.4cqi; border-radius: 99px; flex: 0 0 auto;
+  display: grid; place-items: center; font-size: 1.8cqi; font-weight: 800;
+}
+.bp-mark.is-have { background: oklch(0.68 0.16 145); color: oklch(0.16 0.05 145); }
+.bp-mark.is-miss { background: oklch(0.76 0.14 80); color: oklch(0.2 0.05 70); }
+.bp-mark.is-unknown { background: oklch(0.55 0.04 260); color: #fff; }
+.bp-item-icon { width: 2.8cqi; height: 2.8cqi; image-rendering: pixelated; flex: 0 0 auto; }
+.bp-node-name { font-weight: 600; color: #fff; }
+.bp-node-row.is-have > .bp-node-name { color: oklch(0.87 0.1 145); }
+.bp-node-row.is-unknown > .bp-node-name { color: oklch(0.78 0.03 260); font-style: italic; }
+.bp-node-hint { margin-left: auto; font-size: 2.1cqi; color: oklch(0.82 0.04 240); }
+.bp-node-row.is-have > .bp-node-hint { color: oklch(0.78 0.12 145); }
+.bp-node-row.is-miss > .bp-node-hint { color: oklch(0.86 0.12 80); }
+.bp-note { margin: 0.7cqi 0 0; padding-top: 0.7cqi; border-top: 1px solid oklch(1 0 0 / 0.14); font-size: 2.35cqi; color: oklch(0.88 0.03 230); }
+body.gb .panel-journal .bag-tabs span { padding: 1.1cqi 1.9cqi; }
 
 /* --- v316 Polish: Battle HUD, Party, Summary, Dex, Qty, PC, Sidebar & Mobile Quick --- */
 .bhud-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5cqi; margin-top: 0.2cqi; }
