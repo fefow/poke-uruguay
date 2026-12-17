@@ -1584,11 +1584,50 @@ body.gb .stage > .screen > .acct {
   & .acct-modal-detail b { font-size: 17px; } & .acct-modal-detail span { font-size: 14px; }
   & .acct-modal-actions { flex-wrap: wrap; & .acct-btn { flex: 1 1 140px; } }
 }
-@media (max-height: 480px) { body.gb .stage > .screen > .acct {
-  & .acct-card-sub, & .acct-brand p { display: none; } & .acct-card-title { font-size: 22px; margin: 0; }
-  & .acct-card { padding: 14px 16px; gap: 8px; } & .acct-fields, & .is-register .acct-fields { gap: 8px; }
-  & .acct-input { height: 48px; } & .acct-btn { height: 50px; } & .acct-auth-grid { gap: 8px; }
-  & .acct-grid { grid-auto-rows: minmax(190px, auto); } } }
+/* phone in landscape (the only way it is played): two-column login, compact hub, everything fits 844x390 / 667x375 */
+@media (max-height: 480px) and (orientation: landscape) { body.gb .stage > .screen > .acct {
+  padding-block: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-bottom)); align-items: center;
+  & .acct-auth-grid { grid-template-columns: minmax(130px, 0.4fr) minmax(0, 1fr); max-width: 760px; gap: 22px; align-items: center; margin: 0 auto; }
+  & .acct-brand { flex-direction: column; align-items: flex-start; gap: 10px; & h1 { font-size: 24px; line-height: 1.1; } & p { display: block; font-size: 14px; } }
+  & .acct-flag { width: 56px; height: 42px; }
+  & .acct-card { grid-template-columns: 1fr 1fr; gap: 8px 10px; padding: 12px 14px; border-radius: 16px; &.is-register { padding-block: 12px; gap: 8px 10px; } }
+  & .acct-card > * { grid-column: 1 / -1; margin: 0; }
+  & .acct-card-title, & .acct-card-sub, & .acct-or, & .acct-card > .acct-fine:not(.acct-fine-warn) { display: none; }
+  & .acct-card > .acct-fine-warn { font-size: 13px; line-height: 1.25; text-align: left; }
+  & .acct-card > .acct-btn { grid-column: auto; }
+  & .acct-fields { grid-template-columns: 1fr 1fr; gap: 8px 10px; } & .is-register .acct-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  & .acct-card > .acct-fine-warn { order: 2; }
+  & .acct-field { gap: 3px; font-size: 14px; min-width: 0; }
+  & .acct-hint, & .acct-meter { display: none; }
+  & .acct-input { height: 46px; font-size: 16px; }
+  & .acct-seg-btn { min-height: 42px; font-size: 16px; }
+  & .acct-btn { height: 48px; font-size: 16px; }
+  & .acct-alert { font-size: 14px; padding: 6px 10px; line-height: 1.2; }
+  & .acct-hub-wrap { height: 100%; min-height: 0; padding: 0; gap: 6px; grid-template-rows: auto auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
+  & .acct-hub-wrap > .acct-alert { margin: 0; }
+  & .acct-hub-head { gap: 12px; & h2 { font-size: 18px; } }
+  & .acct-brand p, & .acct-top .acct-brand p, & .acct-foot { display: none; }
+  & .acct-top .acct-brand { flex-direction: row; align-items: center; }
+  & .acct-top .acct-brand h1 { font-size: 20px; white-space: nowrap; } & .acct-top .acct-flag { display: none; }
+  & .acct-chip { gap: 8px; & div span { display: none; } & b { font-size: 15px; white-space: nowrap; } }
+  & .acct-nav-btn { white-space: nowrap; font-size: 15px; }
+  & .acct-top { flex-wrap: nowrap; } & .acct-top .acct-brand { display: none; } & .acct-top-r { flex-wrap: nowrap; gap: 8px; width: 100%; justify-content: space-between; }
+  & .acct-chip { padding: 3px 12px 3px 3px; } & .acct-chip-av { width: 32px; height: 32px; }
+  & .acct-nav-btn { height: 40px; padding: 0 12px; }
+  & .acct-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(104px, 1fr)); grid-auto-rows: auto; gap: 8px; }
+  & .acct-slot-main { padding: 22px 6px 8px; gap: 2px; justify-content: center; }
+  & .acct-avatar { width: 46px; height: 46px; margin: 0; & img { width: 36px; height: 36px; } }
+  & .acct-slot-name { font-size: 15px; } & .acct-slot-loc { font-size: 12px; }
+  & .acct-pips, & .acct-slot-stats, & .acct-slot-sub { display: none; }
+  & .acct-slot-num { top: 6px; left: 8px; font-size: 11px; }
+  & .acct-slot-del { top: 0; right: 0; width: 44px; height: 44px; }
+  & .acct-champ { display: none; }
+  & .acct-slot.is-empty { gap: 4px; & b { font-size: 13px; } } & .acct-slot-plus { width: 36px; height: 36px; font-size: 20px; }
+  & .acct-modal { max-width: 560px; padding: 14px 18px; gap: 8px; }
+  & .acct-modal-ico { display: none; } & .acct-modal h3 { font-size: 19px; } & .acct-modal > p { font-size: 15px; }
+  & .acct-modal-detail { padding: 8px 12px; & .acct-avatar { width: 48px; height: 48px; & img { width: 36px; height: 36px; } } }
+  & .acct-modal-actions { flex-wrap: nowrap; margin: 0; & .acct-btn { flex: 1; } }
+} }
 
 /* phones: panels opened where the pad is hidden (title, login) get their own "Volver" in place of the X button */
 .panel-back { display: none; }
