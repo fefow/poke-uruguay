@@ -31,7 +31,10 @@
 }
 
 * { box-sizing: border-box; }
-html, body { height: 100%; }
+/* overflow hidden: the stage is a little larger than the window (it is cut off at the edges); without this the
+   browser shows scrollbars, the window gets narrower, fit() shrinks the stage, the scrollbars go away and it loops
+   (the image zoomed in and out non-stop on any window that is not exactly 1920x1080) */
+html, body { height: 100%; overflow: hidden; }
 body {
   margin: 0;
   background:
@@ -49,6 +52,8 @@ button { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 
 .app {
+  position: fixed;
+  inset: 0;
   height: 100dvh;
   overflow: hidden;
   display: grid;
@@ -1141,7 +1146,6 @@ body {
 
 /* ------------------------------------------------ handheld pad (touch devices only: body.gb) */
 body.gb { background: #0b0a1a; overflow: hidden; }
-body.gb .app { position: relative; }
 body.gb .stage > .screen { border-radius: 0; }
 body.gb .fs-btn { display: none; }
 .gb-pad { position: fixed; inset: 0; z-index: 900; display: flex; justify-content: space-between; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); touch-action: none; }
@@ -1176,8 +1180,9 @@ body.gb .fs-btn { display: none; }
 }
 @media (max-width: 699px) and (orientation: landscape) { .gb-side { width: 120px; } .gb-dpad, .gb-ab { transform: scale(0.85); } }
 /* mobile HUD: compact, bigger than the scaled-down desktop one, team list left to the menu */
-body.gb .hud-left { top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); width: 280px; transform: scale(1.5); transform-origin: top left; }
-body.gb .hud-map { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); width: max-content; max-width: 280px; padding: 6px 10px; transform: scale(1.5); transform-origin: top right; }
+/* the HUD lives in the stage, scaled by --k: the notch insets (screen pixels) are divided by it to clear the notch */
+body.gb .hud-left { top: calc(12px + env(safe-area-inset-top) / var(--k)); left: calc(12px + env(safe-area-inset-left) / var(--k)); width: 280px; transform: scale(1.5); transform-origin: top left; }
+body.gb .hud-map { top: calc(12px + env(safe-area-inset-top) / var(--k)); right: calc(12px + env(safe-area-inset-right) / var(--k)); width: max-content; max-width: 280px; padding: 6px 10px; transform: scale(1.5); transform-origin: top right; }
 body.gb .hud-team { display: none; }
 body.gb .hud-face-wrap { width: 58px; height: 58px; } body.gb .hud-face { width: 48px; height: 48px; }
 body.gb .hud-name { font-size: 20px; }

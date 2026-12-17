@@ -13,7 +13,6 @@ import { fogReading, fogBand } from '../data/toxicity.ts';
 import { journalSections } from '../data/journal.ts';
 import { setFogLevel } from '../gfx/fx.ts';
 import { setViewSize, FW, FH, W, H } from '../gfx/screen.ts';
-import { TOUCH } from '../core/touchpad.ts';
 
 let teamCount, portrait, nameEl, card, mapBox, teamBox, teamBtn, goalBtn, goalText, qJournal, qMap, qBike, lastFace = '';
 let teamOpen = true;
@@ -159,15 +158,17 @@ export function mountSidebar(stageEl, hs = {}) {
  * Fit the stage to the window with no bars: the 1920x1080 safe area (menus, dialogs, battle HUD) is scaled to fit
  * and centred, while the stage itself, the canvases and the HUD corners grow to cover the whole window.
  */
+let lastFit = '';
 function fit() {
   const w = document.documentElement.clientWidth || innerWidth, h = Math.min(innerHeight, document.documentElement.clientHeight || innerHeight);
+  // the observers fire several times per resize (and on the stage's own changes): same window, nothing to do
+  const key = `${w}x${h}`;
+  if (key === lastFit) return;
+  lastFit = key;
   const k = Math.min(w / 1920, h / 1080);
-  // phones and tablets keep the 16:9 game scaled to fit (as before v317): the touch pad and the HUD are laid out
-  // for that frame, so the canvas does not bleed past it. Checked here with the same media query as the touch pad,
-  // because the first fit() runs before the pad is mounted.
-  if (matchMedia(TOUCH).matches) setViewSize(W, H);
-  // the canvas works in 4x4 logical pixels; it is rounded up so the window is always covered (the excess is cut off)
-  else setViewSize(Math.ceil(w / k / 4), Math.ceil(h / k / 4));
+  // the canvas works in 4x4 logical pixels; it is rounded up so the window is always covered (the excess is cut off).
+  // Phones and tablets too: the game fills the whole screen, the pad and the HUD float over it.
+  setViewSize(Math.ceil(w / k / 4), Math.ceil(h / k / 4));
   const sw = FW * 4, sh = FH * 4;
   stage.style.setProperty('--k', k.toFixed(4));
   stage.style.setProperty('--sw', `${sw}px`);

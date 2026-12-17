@@ -98,8 +98,11 @@ export async function mountPixi(source, host) {
     canvas.id = 'gl';
     app = new Application();
     await app.init({ canvas, width: W * activeScale, height: H * activeScale, antialias: false, background: '#000', autoDensity: false, preference: 'webgl' });
-    const sprite = new Sprite(Texture.from(source));
-    tex = sprite.texture;
+    tex = Texture.from(source);
+    // dynamic: the sprite listens to tex.update(), so its bounds (and the filter area cut from them) follow the canvas
+    // when the window is resized; otherwise the filter kept the first size and the rest of the 2D view stayed black
+    tex.dynamic = true;
+    const sprite = new Sprite(tex);
     tex.source.scaleMode = 'nearest';
     sprite.width = W * activeScale;
     sprite.height = H * activeScale;
