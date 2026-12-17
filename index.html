@@ -29,22 +29,12 @@
     <canvas id="view" width="480" height="270"></canvas>
     <div id="ui" class="ui"></div>
     <div id="loader" class="loader">
-      <!-- Logo de Zernux (el estudio). Para usar el logo definitivo, reemplazar solo este <svg>:
-           los trazos con class="zx-draw" se dibujan con la carga y el grupo .zx-fill se descubre de izquierda a derecha. -->
-      <svg class="zx-logo" viewBox="0 0 132 74" role="img" aria-label="Zernux">
-        <g class="zx-mark" transform="translate(46 2)" fill="none" stroke-linecap="square" stroke-linejoin="miter">
-          <path class="zx-ghost" d="M4 2 H32 L36 6 V34 H8 L4 30 Z" stroke-width="2"/>
-          <path class="zx-ghost" d="M10 9 H28 L10 27 H28" stroke-width="4"/>
-          <path class="zx-draw" pathLength="1" d="M4 2 H32 L36 6 V34 H8 L4 30 Z" stroke-width="2"/>
-          <path class="zx-draw" pathLength="1" d="M10 9 H28 L10 27 H28" stroke-width="4"/>
-          <path class="zx-slash" pathLength="1" d="M28 9 L10 27" stroke-width="4" stroke-linecap="butt"/>
-        </g>
-        <g class="zx-word" transform="translate(9 48)" fill="none" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2.5">
-          <path class="zx-ghost" d="M0 0 H14 L0 20 H14 M38 0 H24 V20 H38 M24 10 H35 M48 20 V0 H59 L62 3 V8 L59 11 H48 M55 11 L62 20 M72 20 V0 L86 20 V0 M96 0 V17 L99 20 H107 L110 17 V0 M120 0 L134 20 M134 0 L120 20" transform="scale(.82 1)"/>
-          <g class="zx-fill"><path d="M0 0 H14 L0 20 H14 M38 0 H24 V20 H38 M24 10 H35 M48 20 V0 H59 L62 3 V8 L59 11 H48 M55 11 L62 20 M72 20 V0 L86 20 V0 M96 0 V17 L99 20 H107 L110 17 V0 M120 0 L134 20 M134 0 L120 20" transform="scale(.82 1)"/></g>
-          <rect class="zx-edge" x="-2" y="-3" width="2" height="26"/>
-        </g>
-      </svg>
+      <!-- Logo de Zernux (el estudio), armado con la carga real (--p): primero caen las letras, después el control se
+           "carga" de abajo hacia arriba y al final se prenden sus botones. Las imágenes están en styles/main.css (--zx-pad, --zx-text). -->
+      <div class="zx-logo" role="img" aria-label="Zernux">
+        <i class="zx-pad zx-pad-dim"></i><i class="zx-pad zx-pad-color"></i><i class="zx-btn" style="--x:65.69%;--y:17.24%;--c:#ffd23f;--i:0"></i><i class="zx-btn" style="--x:61.7%;--y:24.92%;--c:#3fb5f5;--i:1"></i><i class="zx-btn" style="--x:69.68%;--y:25.26%;--c:#ff6347;--i:2"></i><i class="zx-btn" style="--x:65.69%;--y:33.45%;--c:#4fd07a;--i:3"></i>
+        <span class="zx-word"><i class="zx-l" style="--i:0;--l:0.73%;--r:81.91%"></i><i class="zx-l" style="--i:1;--l:18.58%;--r:65.22%"></i><i class="zx-l" style="--i:2;--l:36.49%;--r:52.63%"></i><i class="zx-l" style="--i:3;--l:48.59%;--r:35.64%"></i><i class="zx-l" style="--i:4;--l:66.5%;--r:17.79%"></i><i class="zx-l" style="--i:5;--l:83.8%;--r:0.67%"></i></span>
+      </div>
       <p class="loader-meta" role="progressbar" aria-label="Cargando"><span id="loader-label">Calentando el agua…</span> <span id="loader-pct">0%</span></p>
       <button id="loader-start" class="btn loader-start" type="button" hidden>Presioná una tecla para empezar</button>
     </div>
