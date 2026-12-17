@@ -106,34 +106,78 @@ function glitter(g, t, at, count = 36, gap = 36) {
   g.globalAlpha = 1;
 }
 
-/** Draws a sprite with its wings beating: columns away from the body swing up and down with the flap phase. */
-export function titleRenderer(g, t) {
-  drawSky(g, t);
-  text(g, 'Poke Uruguay', W / 2, 52, { size: 20, align: 'center', color: '#fff', shadow: '#1d2a5c' });
-  text(g, 'La tierra de los charrúas', W / 2, 92, { size: 10, align: 'center', color: '#f8d040', shadow: '#2a1830' });
-  // The Pampero crosses in front of the title from left to right, facing where it is going, leaving glitter behind.
-  const pos = (tt) => ({ x: ((tt / 14) % (W + 260)) - 130, y: 24 + Math.sin(tt / 500) * 8 });
-  const here = pos(t);
-  const tw = PAMPERO_W, th = PAMPERO_H; // native size: no resampling
-  glitter(g, t, (tt) => { const q = pos(tt); return q.x <= here.x ? { x: q.x + 8, y: q.y + th * 0.52 } : null; });
-  g.globalAlpha = 0.9;
-  g.save();
-  g.translate(here.x + tw, here.y);
-  g.scale(-1, 1); // the sprite faces left; flip it to face right
-  g.drawImage(pamperoAt(t, 620), 0, 0, tw, th);
-  g.restore();
+// The title picks up where the intro's last shot ends: the PixelLab sunset over the hills, the Sol de Mayo
+// behind them, the three starters on the near hill and the Cardenal Azul crossing the sky now and then.
+// The canvas only draws the scene; the logo, the "press start" button and the version are DOM (main.ts).
+const TITLE_BG_W = 256, TITLE_BG_H = 136;
+/** Warm motes drifting up from the grass, in canvas pixels of the full view. */
+function motes(g, t, fw, fh) {
+  for (let i = 0; i < 26; i++) {
+    const n = Math.sin(i * 91.7) * 4375.85, r = n - Math.floor(n);
+    const life = 9000 + r * 7000;
+    const k = ((t + i * 1733) % life) / life;
+    const x = Math.round(((i * 0.618 * fw) % fw) + Math.sin(t / 1400 + i) * 10);
+    const y = Math.round(fh - 10 - k * fh * 0.55);
+    g.globalAlpha = Math.sin(k * Math.PI) * (0.45 + 0.45 * Math.sin(t / 200 + i * 2.3));
+    g.fillStyle = i % 3 ? '#ffd27a' : '#fff4c8';
+    g.fillRect(x, y, i % 4 ? 1 : 2, i % 4 ? 1 : 2);
+  }
   g.globalAlpha = 1;
-  // starters parade on the shore
-  const keys = ['ceibito', 'tejuchispa', 'carpinchito'];
-  keys.forEach((k, i) => {
-    const bob = Math.round(Math.sin(t / 260 + i) * 2);
-    g.drawImage(creatureSprite(k), Math.round(W / 2 - 40 + (i - 1) * 96), 162 + bob, 80, 80); // native 80x80, centred
+}
+
+/** The title scene over the whole canvas (full view: the background covers any window shape). */
+export function titleRenderer(g, t) {
+  g.imageSmoothingEnabled = false;
+  // whole-number zoom that covers the window, anchored on the ground so only sky is cropped on tall windows
+  const s = Math.max(2, Math.ceil(Math.max(FW / TITLE_BG_W, FH / TITLE_BG_H)));
+  const bw = TITLE_BG_W * s, bh = TITLE_BG_H * s;
+  const room = Math.max(0, (bw - FW) / 2);
+  const sway = Math.sin(t / 9000);
+  const bx = (FW - bw) / 2, by = Math.min(0, FH - bh + Math.round(s * 2));
+  g.fillStyle = '#2b2350'; g.fillRect(0, 0, FW, FH);
+  drawIntroBg(g, 'titulo', bx + Math.round(sway * Math.min(room, 6)), by, 1, s);
+  // Sol de Mayo behind the hills, breathing slowly
+  const cx = FW / 2, sy = by + Math.round(102 * s);
+  const R = Math.round(19 * s);
+  const halo = g.createRadialGradient(cx, sy, R * 0.6, cx, sy, R * 4.2);
+  halo.addColorStop(0, 'rgba(255,214,120,0.55)'); halo.addColorStop(1, 'rgba(255,170,90,0)');
+  g.fillStyle = halo; g.fillRect(cx - R * 5, sy - R * 5, R * 10, R * 10);
+  g.save(); g.translate(cx, sy); g.rotate(t / 14000);
+  for (let i = 0; i < 16; i++) {
+    g.rotate(Math.PI / 8);
+    const long = i % 2 ? 1 : 0.8;
+    g.fillStyle = i % 2 ? 'rgba(255,224,110,0.42)' : 'rgba(255,200,90,0.3)';
+    g.beginPath(); g.moveTo(-R * 0.16, -R * 1.05); g.lineTo(0, -R * (2.6 + 0.25 * Math.sin(t / 700 + i)) * long); g.lineTo(R * 0.16, -R * 1.05); g.fill();
+  }
+  g.restore();
+  g.fillStyle = '#ffe070'; g.beginPath(); g.arc(cx, sy, R, 0, 7); g.fill();
+  g.fillStyle = '#fff3b0'; g.beginPath(); g.arc(cx - R * 0.25, sy - R * 0.25, R * 0.55, 0, 7); g.fill();
+  drawIntroBg(g, 'titulo_front', bx + Math.round(sway * Math.min(room, 14)), by, 1, s);
+  // the Cardenal Azul crosses the sky every 18 s, just under the logo and above the starters, leaving glitter behind
+  const span = FW + 260, period = 18000;
+  const fly = (tt) => { const k = ((tt % period) + period) % period; const x = k / 10 - 130; return x > span - 130 ? null : { x, y: Math.round(OY + 104 + Math.sin(tt / 420) * 6) }; };
+  cardenalFlight(g, t, fly);
+  // the starters stand on the near hill, each breathing on its own beat
+  const feet = OY + H - 36; // inside the safe area, above the button
+  const gap = Math.min(128, FW / 4.2);
+  STARTERS.forEach((k, i) => {
+    const x = Math.round(FW / 2 + (i - 1) * gap);
+    g.fillStyle = 'rgba(12,8,30,0.55)'; g.beginPath(); g.ellipse(x, feet, 24, 5, 0, 0, 7); g.fill();
+    drawVfx(g, `anim_${k}`, x, feet + 2, t + i * 333);
   });
+  motes(g, t, FW, FH);
+  // shade the top and bottom so the logo and the button read over the sky and the grass
+  const top = g.createLinearGradient(0, 0, 0, FH * 0.45);
+  top.addColorStop(0, 'rgba(14,16,48,0.55)'); top.addColorStop(1, 'rgba(14,16,48,0)');
+  g.fillStyle = top; g.fillRect(0, 0, FW, FH * 0.45);
+  const bot = g.createLinearGradient(0, FH * 0.8, 0, FH);
+  bot.addColorStop(0, 'rgba(10,6,24,0)'); bot.addColorStop(1, 'rgba(10,6,24,0.6)');
+  g.fillStyle = bot; g.fillRect(0, FH * 0.8, FW, FH * 0.2);
 }
 
 export function startTitle() {
-  // the title fills the window: the sky reaches the edges, the scene itself stays in the 480x270 safe area
-  setRenderer(fullView((g, t) => { g.save(); g.translate(OX, OY); titleRenderer(g, t); g.restore(); }));
+  preloadIntroVfx();
+  setRenderer(fullView(titleRenderer));
   playMusic('title');
 }
 
