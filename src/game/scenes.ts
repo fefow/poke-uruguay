@@ -1,7 +1,6 @@
 // Title screen, new-game intro, hall of fame and credits.
 import { W, H, W as CW, H as CH, FW, FH, OX, OY, setRenderer, fullView, text } from '../gfx/screen.ts';
 import { creatureSprite, SPRITE } from '../gfx/creatures.ts';
-import { pamperoAt, PAMPERO_W, PAMPERO_H } from '../gfx/pampero.ts';
 import { charSprite } from '../gfx/characters.ts';
 import { DEX_ORDER, SPECIES, STARTERS } from '../data/species.ts';
 import { preloadIntroVfx, drawVfx, drawIntroBg } from '../gfx/intro-vfx.ts';
@@ -153,9 +152,9 @@ export function titleRenderer(g, t) {
   g.fillStyle = '#ffe070'; g.beginPath(); g.arc(cx, sy, R, 0, 7); g.fill();
   g.fillStyle = '#fff3b0'; g.beginPath(); g.arc(cx - R * 0.25, sy - R * 0.25, R * 0.55, 0, 7); g.fill();
   drawIntroBg(g, 'titulo_front', bx + Math.round(sway * Math.min(room, 14)), by, 1, s);
-  // the Cardenal Azul crosses the sky every 18 s, just under the logo and above the starters, leaving glitter behind
-  const span = FW + 260, period = 18000;
-  const fly = (tt) => { const k = ((tt % period) + period) % period; const x = k / 10 - 130; return x > span - 130 ? null : { x, y: Math.round(OY + 104 + Math.sin(tt / 420) * 6) }; };
+  // the Cardenal Azul crosses the sky every 20 s, right to left, just under the logo and above the starters, leaving glitter behind
+  const span = FW + 200, period = 20000;
+  const fly = (tt) => { const k = ((tt % period) + period) % period; const x = FW + 100 - k * 0.07; return x < FW + 100 - span ? null : { x, y: Math.round(OY + 184 - Math.sin(Math.PI * (FW + 100 - x) / span) * 8 + Math.sin(tt / 420) * 4) }; };
   cardenalFlight(g, t, fly);
   // the starters stand on the near hill, each breathing on its own beat
   const feet = OY + H - 36; // inside the safe area, above the button
@@ -188,16 +187,16 @@ export function startTitle() {
 // the splash, lightning, light beam and title burst (VFX). Camera pans, cuts, shake and light are code.
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const ease = (v) => { const k = clamp01(v); return k * k * (3 - 2 * k); };
-/** The Cardenal Azul's flight frames, flying to the right with glitter behind (title shot). */
+/**
+ * The Cardenal Azul crossing the sky from right to left: its PixelLab wing-beat frames (the same art as its
+ * Dex sprite and the intro's storm shot), facing where it goes, leaving glitter behind its tail.
+ * `path(time)` gives the bird's anchor (its feet line) at that time, or null while it is off stage.
+ */
 function cardenalFlight(g, t, path) {
   const here = path(t);
   if (!here) return;
-  glitter(g, t, (tt) => { const q = path(tt); return q && q.x <= here.x ? { x: q.x + 8, y: q.y + PAMPERO_H * 0.52 } : null; }, 30, 45);
-  g.save();
-  g.translate(Math.round(here.x) + PAMPERO_W, Math.round(here.y));
-  g.scale(-1, 1); // the sprite faces left; flip it to face right
-  g.drawImage(pamperoAt(t, 620), 0, 0, PAMPERO_W, PAMPERO_H);
-  g.restore();
+  glitter(g, t, (tt) => { const q = path(tt); return q && q.x >= here.x ? { x: q.x + 18, y: q.y - 22 } : null; }, 30, 45);
+  drawVfx(g, 'anim_pamperon', Math.round(here.x), Math.round(here.y), t);
 }
 
 type Cue = [number, () => void];
@@ -293,7 +292,7 @@ const SHOTS: Shot[] = [
       text(g, 'Poke Uruguay', W / 2, 62, { size: 20, align: 'center', color: '#fff', shadow: '#1d2a5c' });
       text(g, 'La tierra de los charrúas', W / 2, 98, { size: 10, align: 'center', color: '#fff6c0', shadow: '#2a1830' });
       g.globalAlpha = 1;
-      cardenalFlight(g, t, (tt) => { const q = e - (t - tt); if (q < 0) return null; return { x: -120 + q / 4.5, y: 120 + Math.sin(tt / 400) * 6 }; });
+      cardenalFlight(g, t, (tt) => { const q = e - (t - tt); if (q < 0) return null; return { x: W + 60 - q / 4.5, y: 196 + Math.sin(tt / 400) * 6 }; });
     },
   },
 ];
