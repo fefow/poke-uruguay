@@ -196,7 +196,7 @@ const ease = (v) => { const k = clamp01(v); return k * k * (3 - 2 * k); };
 function cardenalFlight(g, t, path) {
   const here = path(t);
   if (!here) return;
-  glitter(g, t, (tt) => { const q = path(tt); return q && q.x >= here.x ? { x: q.x + 40, y: q.y + 2 } : null; }, 34, 40);
+  glitter(g, t, (tt) => { const q = path(tt); return q && q.x >= here.x ? { x: q.x + 56, y: q.y + 12 } : null; }, 34, 40);
   g.drawImage(pamperoAt(t), Math.round(here.x - PAMPERO_W / 2), Math.round(here.y - PAMPERO_H / 2 - 4));
 }
 
