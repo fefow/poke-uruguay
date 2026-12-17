@@ -11,7 +11,7 @@ export const PP_PLANTS: [string, string, number][] = [
   ['radio_clear', 'Radio de Salto', 3],
   ['torre_clear', 'Torre de Niebla · Artigas', 8],
   ['aduana_clear', 'Aduana de Rivera', 3],
-  ['parrilla_clear', 'Parrilla de la Patria Gaucha · Tacuarembó', 3],
+  ['parrilla_clear', 'Yerra de la Patria Gaucha · Tacuarembó', 3],
   ['anima_clear', 'Torre de las Ánimas · Melo', 5],
   ['quebrada_clear', 'Quebrada de los Cuervos', 8],
   ['open_rocha', 'Laguna de Rocha', 3],

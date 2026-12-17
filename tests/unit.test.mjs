@@ -2268,3 +2268,104 @@ test('v327: Planos / árbol de creación en el Diario y Canoa de 4 piezas con de
   assert.equal(S3.flags.got_canoa, true);
   assert.equal(S3.bag.canoa, 1);
 });
+
+test('v328: Control de la Ciclovía en Tacuarembó con policía en lugar de recluta PP', async () => {
+  const { OUTDOOR, INTERIOR } = await import('../src/data/maps.ts');
+  const { SCRIPTS } = await import('../src/data/story.ts');
+
+  const tac = OUTDOOR.tacuarembo;
+  assert.equal(tac.exits.n, undefined, 'Tacuarembó ya no tiene salida norte directa sin control');
+  assert.equal(tac.npcs.some((n) => n.blocker && n.look === 'grunt'), false, 'no hay recluta PP bloqueando en Tacuarembó');
+  assert.equal(tac.tiles[2][30], 'D', 'puerta del control en (30, 2)');
+  assert.equal(tac.tiles[3][30], '=', 'calle frente al control');
+  let doorIdx = 0;
+  for (let y = 0; y < tac.tiles.length; y++) {
+    for (let x = 0; x < tac.tiles[y].length; x++) {
+      if (x === 30 && y === 2) {
+        assert.equal(tac.doors[doorIdx], 'control_ciclovia', 'la puerta (30, 2) apunta a control_ciclovia');
+      }
+      if (tac.tiles[y][x] === 'D') doorIdx++;
+    }
+  }
+
+  const ctrl = INTERIOR.control_ciclovia;
+  assert.ok(ctrl, 'existe el interior control_ciclovia');
+  const cop = ctrl.npcs.find((n) => n.script === 'ciclovia_guard');
+  assert.ok(cop && cop.look === 'cop' && cop.name === 'Policía de tránsito');
+  const trig = ctrl.triggers.find((t) => t.script === 'ciclovia_check');
+  assert.ok(trig && trig.cond({ got_bici: false }) && !trig.cond({ got_bici: true }));
+  assert.equal(ctrl.warps.filter((w) => w.to === 'ciclovia' && w.req === 'got_bici').length, 2);
+
+  const cic = OUTDOOR.ciclovia;
+  assert.equal(cic.exits.s, undefined);
+  assert.ok(cic.warps.some((w) => w.x === 8 && w.y === 61 && w.to === 'control_ciclovia' && w.tx === 5 && w.ty === 1));
+
+  const said = [];
+  let steppedBack = null;
+  await SCRIPTS.ciclovia_check({
+    say: async (lines, opts) => said.push({ lines, name: opts?.name }),
+    stepBack: async (dir) => { steppedBack = dir; },
+  });
+  assert.equal(said[0].name, 'Policía de tránsito');
+  assert.match(said[0].lines.join(' '), /bicicleta/i);
+  assert.equal(steppedBack, 'down');
+});
+
+test('v329: Yerra criolla al aire libre en la Patria Gaucha (sin edificio parrilla_tac) y campaña falsa del PP', async () => {
+  const { MAPS, OUTDOOR, INTERIOR } = await import('../src/data/maps.ts');
+  const { SCRIPTS, EVENTS } = await import('../src/data/story.ts');
+
+  assert.equal(INTERIOR.parrilla_tac, undefined, 'no existe interior parrilla_tac');
+  assert.equal(MAPS.parrilla_tac, undefined, 'no existe mapa parrilla_tac');
+  for (const [id, m] of Object.entries(OUTDOOR)) {
+    assert.equal((m.doors ?? []).some((d) => (typeof d === 'string' ? d : d.to) === 'parrilla_tac'), false, `${id}: sin puerta a parrilla_tac`);
+    assert.equal(m.tiles.some((r) => /[ҕҖҗҘҙ]/.test(r)), false, `${id}: sin edificio de parrilla`);
+  }
+
+  const tac = OUTDOOR.tacuarembo;
+  assert.ok(tac.tiles.some((r) => r.includes('З')), 'yerra tiene mesas con sillas al aire libre');
+  assert.ok(tac.tiles.some((r) => r.includes('П')), 'yerra tiene fogones al aire libre');
+
+  const boss = tac.npcs.find((n) => n.id === 'boss_parrilla');
+  const machine = tac.npcs.find((n) => n.id === 'pp_demo_machine');
+  const grunts = ['pa_g1', 'pa_g2', 'pa_g3'].map((gid) => tac.npcs.find((n) => n.trainer?.id === gid));
+  const owner = tac.npcs.find((n) => n.script === 'event_owner' && n.event === 'parrilla');
+  assert.ok(boss && machine && owner && grunts.every(Boolean));
+
+  // Visibles antes de liberar, desaparecen todos juntos cuando parrilla_clear es true
+  for (const n of [boss, machine, ...grunts]) {
+    assert.equal(n.cond({}), true);
+    assert.equal(n.cond({ parrilla_clear: true }), false);
+  }
+  assert.equal(owner.cond({}), false);
+  assert.equal(owner.cond({ parrilla_clear: true }), true);
+
+  // Rondeau no pelea hasta derrotar a los 3 reclutas; luego sí y entrega MT + Chapa de Acero
+  const flags = { tr_pa_g1: true };
+  const bag = {};
+  let fought = false;
+  let leftId = null;
+  let arrivedEv = null;
+  const api = {
+    flag: (k) => !!flags[k],
+    setFlag: (k) => { flags[k] = true; },
+    hasItem: (k) => !!bag[k],
+    say: async () => {},
+    flash: async () => {},
+    battle: async () => { fought = true; return 'win'; },
+    npcLeave: async (id) => { leftId = id; },
+    ownerArrives: async (ev) => { arrivedEv = ev; },
+    give: async (k) => { bag[k] = (bag[k] ?? 0) + 1; },
+  };
+  await SCRIPTS.event_boss(api, boss);
+  assert.equal(fought, false, 'Rondeau pide vencer primero a los reclutas en la fiesta');
+  flags.tr_pa_g2 = true;
+  flags.tr_pa_g3 = true;
+  await SCRIPTS.event_boss(api, boss);
+  assert.equal(fought, true);
+  assert.equal(flags.parrilla_clear, true);
+  assert.equal(leftId, 'boss_parrilla');
+  assert.equal(arrivedEv, 'parrilla');
+  assert.equal(bag[EVENTS.parrilla.mt], 1);
+  assert.equal(bag[EVENTS.parrilla.held], 1);
+});

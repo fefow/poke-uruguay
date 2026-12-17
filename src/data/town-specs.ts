@@ -178,7 +178,7 @@ export const CITY_SPECS = {
       scatter: [['ö', 8, 'away'], ['Ω', 6, 'road'], ['Ь', 3, 'road']],
       animals: [{ sp: 'criollo', n: 4, rect: [34, 14, 24, 5] }, { sp: 'oveja', n: 3, rect: [34, 14, 24, 5] }],
     },
-    bld: [['planta', 'gym_tac', [36, 16]], ['poli', 'poli_tac', [20, 20]], ['shop', 'shop_tac', [46, 28]], ['houseG', 'casa_tac', [8, 20]], ['houseO', 'casa_tac2', [54, 28]], ['houseB', 'bici_tac', [22, 28]], ['parrilla', 'parrilla_tac', [16, 30]]],
+    bld: [['planta', 'gym_tac', [36, 16]], ['poli', 'poli_tac', [20, 20]], ['shop', 'shop_tac', [46, 28]], ['houseG', 'casa_tac', [8, 20]], ['houseO', 'casa_tac2', [54, 28]], ['houseB', 'bici_tac', [22, 28]]],
     fill: 14,
   },
   // Melo (64x42): stepped avenue across the cuchilla, ombú plazas, Carnaval de Melo stage, Posta del Chuy stone feel,

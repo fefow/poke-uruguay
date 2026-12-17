@@ -39,7 +39,7 @@ const R5 = route({ seed: 'ruta5', w: 30, h: 30, axis: 'v', from: 14, to: 9, gras
 const TAC = city({
   seed: 'tacuarembo', sa: 6, sb: 15,
   a: [['houseG', 2, 'casa_tac'], ['planta', 8, 'gym_tac'], ['poli', 17, 'poli_tac'], ['shop', 23, 'shop_tac']],
-  b: [['houseO', 4, 'casa_tac2'], ['houseB', 10, 'bici_tac'], ['parrilla', 17, 'parrilla_tac']],
+  b: [['houseO', 4, 'casa_tac2'], ['houseB', 10, 'bici_tac']],
   vroads: [14], nroads: [14], sroads: [14], decor: { '#': 14, q: 6, f: 14 },
   signs: [[26, 7], [7, 16]],
   exits: { w: 6, e: 6, s: 14, n: 14 },
@@ -172,8 +172,8 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
       wander(10, 8, 'gaucho', ['En Tacuarembó se hizo el primer asado de la Patria Gaucha.', 'Si te gusta el campo, andá a ver el desfile.']),
       npc(20, 9, 'girl', ['Dicen que Gardel nació acá. Otros dicen que en Toulouse.', 'En Tacuarembó nadie se pone de acuerdo.'], { dir: 'down' }),
       tr({ x: 12, y: 8, dir: 'right' }, 'oldman', 'tac_a', 'Segundo', 'Baqueano', FOREST, [37, 38], ['Conozco este monte como a mi casa.', 'Me ganaste de visitante.', 'El ministro Ramón es duro pero justo.']),
-      npc(19, 16, 'gaucho', ['La parrilla de la Patria Gaucha fue tomada por el Equipo PP. Hay reclutas adentro.', 'Si los sacás, el dueño te va a agradecer.'], { dir: 'up', cond: (f) => !f.parrilla_clear }),
-      npc(19, 16, 'gaucho', ['La parrilla vuelve a abrir. Se huele el asado hasta acá.'], { dir: 'up', cond: (f) => f.parrilla_clear }),
+      npc(19, 16, 'gaucho', ['El Equipo PP se metió en la yerra criolla de la Patria Gaucha a hacer campaña falsa por sus máquinas de niebla.', 'Si los sacás del predio del noreste, toda la fiesta te lo va a agradecer.'], { dir: 'up', cond: (f) => !f.parrilla_clear }),
+      npc(19, 16, 'gaucho', ['Echaron a los de gris de la yerra. Vuelve a oler a leña y asado en las mesas del predio.'], { dir: 'up', cond: (f) => f.parrilla_clear }),
       npc(24, 9, 'cop', ['Hay movimiento raro en el norte. Los camiones del Equipo PP no paran.'], { dir: 'left' }),
       npc(5, 13, 'clerk', ['La Policlínica y el almacén están sobre la calle principal. Nunca se equivocan: siempre están en el mismo lugar.']),
     ],
@@ -543,7 +543,7 @@ const eventRoom = (ev, name, prefix, levels, ownerLook) => {
 
 export const ACT2_INTERIOR: Record<string, MapDef> = {
   // --- Side missions: buildings taken over by the Equipo PP
-  parrilla_tac: eventRoom('parrilla', 'Parrilla de la Patria Gaucha', 'pa', [[38, 39], [39, 40], [39, 40]], 'gaucho'),
+  // (la yerra de Tacuarembó ahora es al aire libre en fiesta.ts)
   // (la Aduana de Rivera tiene plantas propias: aduana.ts)
   // (la Radio de Salto tiene plantas propias: radio.ts)
   refineria_dur: eventRoom('refineria', 'Depósito de la refinería', 're', [[47, 48], [48, 49], [48, 49]], 'clerk'),

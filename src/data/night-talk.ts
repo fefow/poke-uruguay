@@ -239,17 +239,25 @@ export const NIGHT_TALK: Record<string, string[]> = {
   "Dicen que Gardel nació acá. Otros dicen que en Toulouse.":
     ["Esta noche alguien cantaba un tango de Gardel en la esquina. Dicen que nació acá. Otros dicen que en Toulouse.",
      "En Tacuarembó nadie se pone de acuerdo."],
-  "La parrilla de la Patria Gaucha fue tomada por el Equipo PP. Hay reclutas adentro.":
-    ["La parrilla de la Patria Gaucha sigue tomada por el Equipo PP. Los reclutas no duermen.",
-     "Si los sacás, el dueño te va a agradecer."],
-  "La parrilla vuelve a abrir. Se huele el asado hasta acá.":
-    ["La parrilla trabaja hasta tarde. Se huele el asado hasta acá."],
+  "El Equipo PP se metió en la yerra criolla de la Patria Gaucha a hacer campaña falsa por sus máquinas de niebla.":
+    ["De noche el Equipo PP sigue en la yerra criolla de la Patria Gaucha con sus máquinas de niebla.",
+     "Si los sacás del predio del noreste, toda la fiesta te lo va a agradecer."],
+  "Echaron a los de gris de la yerra. Vuelve a oler a leña y asado en las mesas del predio.":
+    ["De noche las brasas de la yerra no se apagan. Vuelve a oler a leña y asado en las mesas del predio."],
   "Hay movimiento raro en el norte. Los camiones del Equipo PP no paran.":
     ["De noche se ven los faroles de los camiones del Equipo PP subiendo al norte. No paran."],
   "La Policlínica y el almacén están sobre la calle principal. Nunca se equivocan: siempre están en el mismo lugar.":
     ["La Policlínica está sobre la calle principal y atiende toda la noche. El almacén abre temprano."],
-  "La Parrilla de la Patria Gaucha lleva días cerrada y nadie cuenta por qué.":
-    ["La Parrilla de la Patria Gaucha lleva días cerrada. De noche se ve una luz adentro y nadie cuenta por qué."],
+  "En el predio de la Patria Gaucha se instaló gente de gris repartiendo folletos de sus máquinas de niebla.":
+    ["En el predio de la Patria Gaucha se quedó gente de gris hasta entrada la noche, repartiendo folletos de sus máquinas."],
+  "Una máquina de niebla del Equipo PP con un cartel prolijo: «Clima a medida para su estancia».":
+    ["De noche la máquina de niebla zumba bajo entre las mesas de la yerra.",
+     "De cerca huele a humo gris y deja el pasto quemado alrededor."],
+  "Esos de gris se metieron en plena yerra a hacer campaña por sus máquinas de niebla.":
+    ["Hasta de noche siguen esos de gris en la yerra haciendo campaña por sus máquinas de niebla.",
+     "Prometen maravillas, pero cualquiera que viene del norte sabe que arruinan el campo."],
+  "¡Se fueron los de gris! Ahora sí se puede compartir el asado tranquilo en las mesas de la yerra.":
+    ["¡Se fueron los de gris! Con las brasas prendidas, da gusto compartir el asado en la yerra."],
   "Dicen que el paso al sur lo cuida quien mejor conoce la tierra. Y esa es la del gimnasio.":
     ["Dicen que el paso al sur lo cuida quien mejor conoce la tierra, de día y de noche. Y esa es la del gimnasio."],
   "Bah, tchê. Acá en Rivera cruzás la calle y ya tá no Brasil.":

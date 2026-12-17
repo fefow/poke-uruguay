@@ -939,7 +939,7 @@ const PLACES = {
   salto: ['gym_sal', 'radio_sal', 'radio_sal2', 'radio_sal3', 'radio_sal4', 'represa_ext', 'represa_1', 'represa_2'],
   artigas: ['torre_1', 'torre_2', 'torre_3'],
   rivera: ['gym_riv', 'aduana_riv', 'aduana_riv2', 'safari'],
-  tacuarembo: ['gym_tac', 'parrilla_tac', 'ciclovia'],
+  tacuarembo: ['gym_tac', 'control_ciclovia', 'ciclovia'],
   quebrada: ['gym_tyt', 'quebrada_cuervos'],
   paloma: ['cabo'],
   punta: ['gym_pde'],
@@ -980,6 +980,30 @@ export function refGymOrder(mapId, maxLevel = 0) {
 }
 
 addMuelleStory(OUTDOOR.paysandu);
+INTERIOR.control_ciclovia = MAPS.control_ciclovia = room([
+  'xXႩxxᎫᎫxxXxx',
+  'xNYYYAAYYYNx',
+  'xxxnnAAႣႣႣxx',
+  'xYYYnAAYYYYx',
+  'xYnnnAAYՌՌYx',
+  'xYYYYAAYYYYx',
+  'xNYYYAAYYYNx',
+  'xՌՌYYAAYYBBx',
+  'xxxxxmmxxxxx',
+], {
+  name: 'Control de la Ciclovía',
+  theme: 'aduana',
+  warps: [
+    { x: 5, y: 0, to: 'ciclovia', tx: 8, ty: 60, dir: 'up', req: 'got_bici', sfx: 'door', deny: ['Por la Ciclovía solo se circula en bicicleta.'] },
+    { x: 6, y: 0, to: 'ciclovia', tx: 8, ty: 60, dir: 'up', req: 'got_bici', sfx: 'door', deny: ['Por la Ciclovía solo se circula en bicicleta.'] },
+  ],
+  triggers: [{ x: 5, y: 2, w: 2, h: 1, script: 'ciclovia_check', cond: (f) => !f.got_bici }],
+  reads: { '2,0': ['Escudo de Tránsito de Tacuarembó. «Ciclovía Norte: acceso exclusivo para bicicletas.»'] },
+  npcs: [
+    { x: 3, y: 3, look: 'cop', dir: 'right', name: 'Policía de tránsito', script: 'ciclovia_guard' },
+    { x: 9, y: 5, look: 'ciclista', dir: 'left', name: 'Ciclista', text: ['La Ciclovía es larguísima y siempre hay ciclistas buscando carrera.', 'En cuanto cruzás el portón del norte con bicicleta, salís pedaleando automático.'] },
+  ],
+});
 (function retuneBuildings() {
   for (const [stop, ids] of Object.entries(PLACES)) {
     const [lo, hi] = stopBand(STOP_INDEX[stop]);
@@ -1381,6 +1405,39 @@ for (const caveId of ['r_palmitas_mercedes', 'r_piriapolis_minas']) {
   const side = Object.keys(m.exits).find((k) => m.exits[k].to === 'lascano');
   if (side) m.exits[side] = { ...m.exits[side], req: (f) => !!f[openFlag('quebrada')] && !!f.quebrada_clear, deny: ['El camino a Lascano está cerrado.', 'Desde la Quebrada de los Cuervos bajó una niebla espesa y tapó la ruta. No se ve ni la banquina.'] };
 }
+// Tacuarembó norte: puesto de control policial de la Ciclovía (reemplaza al bloqueador de ruta del Equipo PP).
+{
+  const tac = OUTDOOR.tacuarembo;
+  const cic = OUTDOOR.ciclovia;
+  if (tac && cic) {
+    delete tac.exits?.n;
+    const pat = ['ҚҚқҚҚ', 'ҚҚҜҚҚ', 'ιҞDҞι'];
+    const gx = 28, gy = 0;
+    const g = tac.tiles.map((r) => [...r]);
+    for (let dy = 0; dy < pat.length; dy++) for (let dx = 0; dx < pat[dy].length; dx++) g[gy + dy][gx + dx] = pat[dy][dx];
+    const hasSignSpot = g[3]?.[31] === '.';
+    if (hasSignSpot) g[3][31] = 'S';
+    tac.tiles = g.map((r) => r.join(''));
+    // Insert 'control_ciclovia' at the exact row-major index of (30, 2) among all 'D' tiles.
+    let doorIdx = 0;
+    outerD: for (let y = 0; y < tac.tiles.length; y++) for (let x = 0; x < tac.tiles[y].length; x++) {
+      if (x === 30 && y === 2) break outerD;
+      if (tac.tiles[y][x] === 'D') doorIdx++;
+    }
+    (tac.doors ??= []).splice(doorIdx, 0, 'control_ciclovia');
+    if (hasSignSpot) {
+      let signIdx = 0;
+      outerS: for (let y = 0; y < tac.tiles.length; y++) for (let x = 0; x < tac.tiles[y].length; x++) {
+        if (x === 31 && y === 3) break outerS;
+        if (tac.tiles[y][x] === 'S') signIdx++;
+      }
+      (tac.signs ??= []).splice(signIdx, 0, 'CONTROL DE LA CICLOVÍA\nAcceso exclusivo para bicicletas.\nNorte ↑ Ciclovía de Tacuarembó');
+    }
+    delete cic.exits?.s;
+    cic.warps = [...(cic.warps ?? []), { x: 8, y: 61, to: 'control_ciclovia', tx: 5, ty: 1, dir: 'down', sfx: 'door' }];
+  }
+}
+
 // A road that is closed has someone standing in it (a police officer, or PP once they are around) who says why.
 for (const [mapId, m] of Object.entries(OUTDOOR)) {
   for (const [side, ex] of Object.entries(m.exits ?? {})) {

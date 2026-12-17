@@ -2061,6 +2061,14 @@ export const api = {
     await fadeOut(150);
     n.gone = true;
     n.visible = false;
+    for (const o of W_.npcs) {
+      if (o.def.script === 'event_owner' || o === n) continue;
+      if (o.def.cond) {
+        const show = cond(o.def.cond);
+        o.visible = show;
+        o.gone = !show;
+      }
+    }
     await fadeIn(150);
   },
   /**

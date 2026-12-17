@@ -316,12 +316,12 @@ export const EVENTS = {
     thanks: ['El depósito vuelve a ser de ANCAP. Gracias, {player}.', 'Candelaria te espera en el gimnasio. Y llevate esta MT, la usamos para las chispas de los motores.'],
   },
   parrilla: {
-    flag: 'parrilla_clear', name: 'Capataz Rondeau', mt: 'mt_parrillada', held: 'chapa_acero', prize: 2800,
+    flag: 'parrilla_clear', name: 'Capataz Rondeau', owner: 'Asador de la Patria Gaucha', mt: 'mt_parrillada', held: 'chapa_acero', prize: 2800,
     team: [['yarara', 40], ['escorpio', 40], ['pombero', 41], ['jotereal', 42]],
-    intro: ['Esta parrilla es ahora cuartel del Equipo PP. Sin asado, la gente no se junta; y sin gente, nadie nos molesta.', 'No te voy a dejar arruinar el plan.'],
-    lose: 'Me quedé sin brasas.',
-    after: ['Está bien. Nos vamos. Que sigan con su asado.'],
-    thanks: ['La parrilla de la Patria Gaucha vuelve a abrir. Gracias, {player}.', 'Tomá esta MT: es la receta de mi abuelo, el fuego justo para cada corte.'],
+    intro: ['¡Vecinos de Tacuarembó! Con una máquina de niebla del Equipo PP en su campo, no pierden una sola cosecha. Todo humo sano y natural…', '¿Y vos? Ya sacaste a mis reclutas de la yerra, ¿no? Si querés frenar nuestra campaña, vas a tener que pasar por mí.'],
+    lose: 'Se me apagó el discurso… y las brasas.',
+    after: ['Está bien… apaguen la máquina de muestra y junten los folletos. Vámonos de acá antes de que nos echen a rebenque.'],
+    thanks: ['¡Los sacaste de la yerra! Vinieron a engañar a la gente en plena Patria Gaucha con esa máquina de niebla.', 'Ahora sí vuelve a mandar el fuego y el asado en las mesas. Tomá esta MT, {player}: el calor justo de nuestra parrilla.'],
   },
   aduana: {
     flag: 'aduana_clear', name: 'Inspector Bianchi', owner: 'Administrador Núñez', mt: 'mt_punio_gaucho', held: 'alpargatas', prize: 3000,
@@ -950,6 +950,15 @@ export const SCRIPTS = {
   async event_boss(api, npc) {
     const E = EVENTS[npc.event];
     if (api.flag(E.flag)) return api.say(E.thanks, { name: E.owner ?? 'Dueño' });
+    if (npc.reqTrainers?.length) {
+      const left = npc.reqTrainers.filter((id) => !api.flag(`tr_${id}`)).length;
+      if (left > 0) {
+        return api.say([
+          '¡Vecinos de la Patria Gaucha! Con las máquinas de niebla del Equipo PP nunca más van a perder una cosecha.',
+          `¿Vos querés discutir conmigo? Todavía hay ${left === 1 ? 'un recluta mío' : `${left} reclutas míos`} dando charlas por la fiesta. Pasá primero por ${left === 1 ? 'él' : 'ellos'}.`,
+        ], { name: E.name });
+      }
+    }
     await api.say(E.intro, { name: E.name });
     const res = await api.battle({ id: `ev_${npc.event}`, name: E.name, cls: 'Capataz PP', look: 'pp_capataz', ai: 'smart', team: E.team, prize: E.prize, lose: E.lose, items: ['mate_dulce'] });
     if (res !== 'win') return;
@@ -1393,6 +1402,29 @@ export const SCRIPTS = {
     await api.say(E.after, { name: E.name });
   },
 
+
+  async ciclovia_guard(api) {
+    if (api.flag('got_bici')) {
+      return api.say([
+        'Bicicleta en regla. Adelante, el portón del norte te lleva directo a la Ciclovía.',
+        'Buen viaje y cuidado con los ciclistas de la pista.',
+      ], { name: 'Policía de tránsito' });
+    }
+    await api.say([
+      'Buenas. Este es el puesto de control de la Ciclovía de Tacuarembó.',
+      'Por reglamento de tránsito, hacia el norte solo se puede cruzar en bicicleta.',
+      'Si todavía no tenés una, pasá por Bicicletería El Pedal, acá mismo en la ciudad.',
+    ], { name: 'Policía de tránsito' });
+  },
+
+  async ciclovia_check(api) {
+    await api.say([
+      '¡Alto ahí! Por este control solo pasan bicicletas.',
+      'Al norte empieza la Ciclovía de Tacuarembó: es de uso exclusivo para ciclistas.',
+      'Cuando consigas bicicleta en El Pedal, podés cruzar sin problema.',
+    ], { name: 'Policía de tránsito' });
+    await api.stepBack('down');
+  },
 
   async gift_ciclovia(api) {
     if (api.flag('ciclo_done')) return api.say('Cada vez que bajo por la ciclovía me siento joven.', { name: 'Ciclista veterano' });

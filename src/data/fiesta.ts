@@ -6,7 +6,9 @@
 // State: S.fiesta = { t0 } (playtime in seconds when it started). Flags use the `ev_fg_` prefix.
 import { state } from '../game/state.ts';
 import { MS_PER_HOUR } from '../gfx/screen.ts';
-import { fitToMap } from './map-gen.ts';
+import { fitToMap, teamOf } from './map-gen.ts';
+import { TR } from './map-kit.ts';
+import { stopBand, STOP_INDEX, gymAce } from './route.ts';
 import { SPECIES } from './species.ts';
 
 export const FIESTA_MAP = 'tacuarembo';
@@ -50,6 +52,7 @@ export const FIESTA_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<voi
     await api.say([
       `¡Llegaste justo! Hoy arranca la ${FIESTA_NAME}: dos días de fiesta en el predio del norte del pueblo.`,
       'Hay sortija, jineteada y taba, con premios para los que se animen. También hay música, fogones y tortas fritas.',
+      ...(api.flag('parrilla_clear') ? [] : ['Ojo en el fondo del predio, por las mesas de la yerra: cayó gente de gris del Equipo PP a hacer campaña por sus máquinas de niebla.']),
       'Cuando se termine el segundo día levantamos todo, así que no te duermas.',
     ], { name: who });
     await api.npcWalkOff('fg_pregonero', 12);
@@ -202,6 +205,15 @@ export function addFiesta(OUTDOOR: Record<string, any>) {
   const g = findGround(m.tiles);
   if (!g) return;
   const { x: ox, y: oy } = g;
+  // Yerra criolla al aire libre: mesas, fogones, leña y puestos permanentes sobre el pasto del sector este del predio.
+  const yerraTiles: [number, number, string][] = [
+    [36, 4, 'З'], [41, 4, 'З'], [36, 7, 'З'], [41, 7, 'З'],
+    [44, 4, 'П'], [45, 4, 'τ'], [44, 7, 'П'], [45, 7, 'τ'],
+    [47, 3, 'ƈ'], [48, 3, 'ƈ'], [47, 5, 'א'], [48, 5, 'ב'],
+  ];
+  const grid: string[][] = m.tiles.map((r: string) => [...r]);
+  for (const [tx, ty, ch] of yerraTiles) if (grid[ty]?.[tx] === '.') grid[ty][tx] = ch;
+  m.tiles = grid.map((r) => r.join(''));
   // decorations: only on plain grass, and only while the fiesta lasts (applied by the world when the map loads)
   m.condTiles ??= [];
   GROUND.forEach((row, dy) => [...row].forEach((ch, dx) => {
@@ -210,6 +222,12 @@ export function addFiesta(OUTDOOR: Record<string, any>) {
   m.enterNote = fiestaBanner;
   const up = () => fiestaUp();
   const folk = (x, y, look, name, text, text2 = null, extra = {}) => ({ x: ox + x, y: oy + y, look, dir: 'down', name, script: 'fg_folk', text, text2, cond: up, ...extra });
+  const [, tacHi] = stopBand(STOP_INDEX.tacuarembo);
+  const ppLv = [tacHi - 1, Math.min(tacHi, gymAce('tacuarembo') - 2)];
+  const ppGrunt = (x: number, y: number, dir: string, id: string, lines: [string, string, string]) => ({
+    x, y, look: 'grunt', dir, sight: 3, cond: (f: Record<string, any>) => !f.parrilla_clear,
+    trainer: TR(id, 'Recluta PP', 'Equipo PP', teamOf(['veneno', 'siniestro'], ppLv, id), Math.round(ppLv[ppLv.length - 1] * 20), lines[0], lines[1], lines[2], 'grunt'),
+  });
   const list: any[] = [
     { x: ox, y: oy + 3, look: 'clerk', dir: 'right', name: 'Comisión de la fiesta', script: 'fg_comision', cond: up },
     { x: ox, y: oy + 5, look: 'gaucho', dir: 'right', name: 'Juez de la sortija', script: 'fg_sortija', cond: up },
@@ -226,6 +244,15 @@ export function addFiesta(OUTDOOR: Record<string, any>) {
     folk(24, 3, 'nino', 'Nene', ['¡Mirá los caballos! Cuando sea grande quiero correr la sortija.'], ['Ayer vi a uno que aguantó toda la jineteada. ¡Fue increíble!'], { wander: true }),
     folk(11, 6, 'abuela', 'Abuela', ['Vengo a la Patria Gaucha desde que era chica. Antes se venía a caballo desde las estancias.'], ['Mañana ya no queda nada de esto. Hay que aprovechar.']),
     folk(23, 6, 'hincha', 'Paisano', ['Las fogatas, los caballos, la guitarra... Para mí es la mejor fiesta del año.'], ['Estoy juntando fuerzas para la última noche.'], { wander: true }),
+    // Campaña falsa del Equipo PP en la yerra (permanece hasta vencer al Capataz Rondeau)
+    ppGrunt(34, 5, 'right', 'pa_g1', ['¡Vecinos, acérquense! La niebla del Equipo PP cuida las pasturas y hace engordar el ganado. ¡Eh, vos! No arruines la charla.', 'Se me volaron los folletos.', 'El Capataz Rondeau está dando el discurso allá, junto a los fogones.']),
+    ppGrunt(37, 4, 'down', 'pa_g2', ['Con una máquina de niebla en cada potrero se terminan las sequías. ¡Firmá acá! ¿Qué mirás?', 'Mal argumento…', 'Si querés discutir el proyecto, hablá con el Capataz Rondeau.']),
+    ppGrunt(43, 5, 'left', 'pa_g3', ['¡Mirá qué limpia y pareja sale la niebla! Nadie en el norte se quejó jamás. ¡Callate y peleá!', 'Qué mala publicidad.', 'Andá a ver al Capataz Rondeau, si te animás.']),
+    { x: 43, y: 2, look: 'machine', dir: 'down', id: 'pp_demo_machine', name: 'Máquina de niebla', cond: (f: Record<string, any>) => !f.parrilla_clear, text: ['Una máquina de niebla del Equipo PP con un cartel prolijo: «Clima a medida para su estancia».', 'De cerca huele a humo gris y deja el pasto quemado alrededor.'] },
+    { x: 44, y: 2, look: 'pp_capataz', dir: 'down', id: 'boss_parrilla', name: 'Capataz Rondeau', script: 'event_boss', event: 'parrilla', reqTrainers: ['pa_g1', 'pa_g2', 'pa_g3'], cond: (f: Record<string, any>) => !f.parrilla_clear },
+    { x: 44, y: 3, look: 'gaucho', dir: 'down', name: 'Asador de la Patria Gaucha', script: 'event_owner', event: 'parrilla', cond: (f: Record<string, any>) => !!f.parrilla_clear },
+    { x: 39, y: 4, look: 'campesina', dir: 'down', name: 'Paisana', cond: (f: Record<string, any>) => !f.parrilla_clear, text: ['Esos de gris se metieron en plena yerra a hacer campaña por sus máquinas de niebla.', 'Prometen maravillas, pero cualquiera que viene del norte sabe que arruinan el campo.'] },
+    { x: 39, y: 5, look: 'campesina', dir: 'down', name: 'Paisana', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['¡Se fueron los de gris! Ahora sí se puede compartir el asado tranquilo en las mesas de la yerra.'] },
     // the crier only walks in for the welcome and leaves
     { x: ox, y: oy + 4, look: 'cop', dir: 'down', id: 'fg_pregonero', name: 'Pregonero de la comisión', cond: (f) => !f.ev_fg_intro, arrive: true },
     // permanent post-fiesta practice steward so players never lose access to Sortija or Jineteada
