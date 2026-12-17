@@ -4,7 +4,7 @@
 import { input } from './input.ts';
 import { has3D, view3DOn, switchView, onViewChange } from '../gfx/world-3d.ts';
 
-const TOUCH = '(hover: none) and (pointer: coarse)';
+export const TOUCH = '(hover: none) and (pointer: coarse)';
 
 /** True on phones and tablets (the on-screen pad is showing): hints talk about tapping instead of keys. */
 export const isTouch = () => document.body.classList.contains('gb');

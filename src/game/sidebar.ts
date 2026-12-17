@@ -12,7 +12,8 @@ import { uiIconUrl } from '../gfx/ui-icons.ts';
 import { fogReading, fogBand } from '../data/toxicity.ts';
 import { journalSections } from '../data/journal.ts';
 import { setFogLevel } from '../gfx/fx.ts';
-import { setViewSize, FW, FH } from '../gfx/screen.ts';
+import { setViewSize, FW, FH, W, H } from '../gfx/screen.ts';
+import { TOUCH } from '../core/touchpad.ts';
 
 let teamCount, portrait, nameEl, card, mapBox, teamBox, teamBtn, goalBtn, goalText, qJournal, qMap, qBike, lastFace = '';
 let teamOpen = true;
@@ -161,8 +162,12 @@ export function mountSidebar(stageEl, hs = {}) {
 function fit() {
   const w = document.documentElement.clientWidth || innerWidth, h = Math.min(innerHeight, document.documentElement.clientHeight || innerHeight);
   const k = Math.min(w / 1920, h / 1080);
+  // phones and tablets keep the 16:9 game scaled to fit (as before v317): the touch pad and the HUD are laid out
+  // for that frame, so the canvas does not bleed past it. Checked here with the same media query as the touch pad,
+  // because the first fit() runs before the pad is mounted.
+  if (matchMedia(TOUCH).matches) setViewSize(W, H);
   // the canvas works in 4x4 logical pixels; it is rounded up so the window is always covered (the excess is cut off)
-  setViewSize(Math.ceil(w / k / 4), Math.ceil(h / k / 4));
+  else setViewSize(Math.ceil(w / k / 4), Math.ceil(h / k / 4));
   const sw = FW * 4, sh = FH * 4;
   stage.style.setProperty('--k', k.toFixed(4));
   stage.style.setProperty('--sw', `${sw}px`);
