@@ -113,7 +113,29 @@ function mountLayer(cls: string, onBack: () => void) {
   });
   screen.append(el);
   requestAnimationFrame(() => el.classList.add('is-in'));
-  const close = () => { pop(); el.remove(); };
+  // Touch keyboard: it covers most of a landscape phone, so while a field is focused the layer shrinks to the visible
+  // part of the screen (visualViewport) and shows only the fields and the submit button, so what is typed stays in view.
+  const vv = window.visualViewport;
+  let base = window.innerHeight;
+  const typingNow = () => document.activeElement instanceof HTMLInputElement && el.contains(document.activeElement);
+  const syncKb = () => {
+    if (!vv || !document.body.classList.contains('gb')) return;
+    if (!typingNow()) base = Math.max(window.innerHeight, vv.height);
+    const open = typingNow() && vv.height < base - 80;
+    el.classList.toggle('is-kb', open);
+    el.style.setProperty('--kbh', `${vv.height}px`);
+    el.style.setProperty('--kbo', `${vv.offsetTop + vv.height / 2 - window.innerHeight / 2}px`);
+    if (open) (document.activeElement as HTMLElement).scrollIntoView({ block: 'center', inline: 'nearest' });
+  };
+  const kbLater = () => { for (const ms of [0, 150, 400, 800]) setTimeout(syncKb, ms); };
+  vv?.addEventListener('resize', syncKb);
+  vv?.addEventListener('scroll', syncKb);
+  el.addEventListener('focusin', kbLater);
+  el.addEventListener('focusout', kbLater);
+  const close = () => {
+    vv?.removeEventListener('resize', syncKb); vv?.removeEventListener('scroll', syncKb);
+    pop(); el.remove();
+  };
   return { el, close, focusFirst: (sel?: string) => setTimeout(() => (el.querySelector<HTMLElement>(sel ?? FOCUSABLE))?.focus({ preventScroll: true }), 60) };
 }
 

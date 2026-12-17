@@ -1628,6 +1628,16 @@ body.gb .stage > .screen > .acct {
   & .acct-modal-detail { padding: 8px 12px; & .acct-avatar { width: 48px; height: 48px; & img { width: 36px; height: 36px; } } }
   & .acct-modal-actions { flex-wrap: nowrap; margin: 0; & .acct-btn { flex: 1; } }
 } }
+/* keyboard open (class set by account-screens.ts): fit the visible area, only fields + submit */
+body.gb .stage > .screen > .acct.is-kb {
+  height: var(--kbh); translate: -50% calc(-50% + var(--kbo) / var(--k)); align-items: center; padding-block: 6px;
+  & .acct-hero, & .acct-seg, & .acct-card-title, & .acct-card-sub, & .acct-or, & .acct-hint, & .acct-meter, & .acct-card > .acct-fine, & .acct-card > .acct-btn-ghost { display: none !important; }
+  & .acct-auth-grid { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+  & .acct-card { padding: 10px 14px; gap: 8px; }
+  & .acct-card > .acct-btn-primary { grid-column: 1 / -1; }
+  & .acct-field label { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  & .acct-input { height: 44px; }
+}
 
 /* phones: panels opened where the pad is hidden (title, login) get their own "Volver" in place of the X button */
 .panel-back { display: none; }
