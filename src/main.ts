@@ -137,7 +137,7 @@ async function boot() {
   const loader = $('#loader');
   const label = $('#loader-label');
   const setP = (p, msg?) => {
-    loader.style.setProperty('--p', p.toFixed(3)); // revela el logo de Zernux
+    loader.style.setProperty('--p', p.toFixed(3)); // arma el logo de Zernux (control + nombre)
     $('#loader-pct').textContent = `${Math.round(p * 100)}%`;
     if (msg) label.textContent = msg;
   };
