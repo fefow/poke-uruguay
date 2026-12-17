@@ -29,20 +29,46 @@
     <canvas id="view" width="480" height="270"></canvas>
     <div id="ui" class="ui"></div>
     <div id="loader" class="loader">
-      <!-- Logo de Zernux (el estudio). Para usar el logo definitivo, reemplazar solo este <svg>:
-           los trazos con class="zx-draw" se dibujan con la carga y el grupo .zx-fill se descubre de izquierda a derecha. -->
-      <svg class="zx-logo" viewBox="0 0 132 74" role="img" aria-label="Zernux">
-        <g class="zx-mark" transform="translate(46 2)" fill="none" stroke-linecap="square" stroke-linejoin="miter">
-          <path class="zx-ghost" d="M4 2 H32 L36 6 V34 H8 L4 30 Z" stroke-width="2"/>
-          <path class="zx-ghost" d="M10 9 H28 L10 27 H28" stroke-width="4"/>
-          <path class="zx-draw" pathLength="1" d="M4 2 H32 L36 6 V34 H8 L4 30 Z" stroke-width="2"/>
-          <path class="zx-draw" pathLength="1" d="M10 9 H28 L10 27 H28" stroke-width="4"/>
-          <path class="zx-slash" pathLength="1" d="M28 9 L10 27" stroke-width="4" stroke-linecap="butt"/>
+      <!-- Logo de Zernux (el estudio), redibujado en vector desde zernux_games.png: control sonriente + nombre.
+           Se arma con la carga real (--p): el contorno se traza, el cuerpo se llena desde abajo, los botones se
+           prenden de a uno (--t = umbral de cada pieza), las letras suben una por una y al terminar el control sonríe. -->
+      <svg class="zx-logo" viewBox="390 255 1220 600" role="img" aria-label="Zernux">
+        <g class="zx-pad" stroke="#3b1f5e" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="zx-btn" style="--t:.18" x="748" y="268" width="114" height="50" rx="24" fill="#3fa9f5"/>
+          <rect class="zx-btn" style="--t:.22" x="1138" y="268" width="114" height="50" rx="24" fill="#8a4fd0"/>
+          <path class="zx-ghost" d="M760 300 H1240 Q1292 304 1300 365 L1336 585 Q1344 690 1288 692 Q1250 692 1218 645 L1172 572 H828 L782 645 Q750 692 712 692 Q656 690 664 585 L700 365 Q708 304 760 300 Z" fill="#1d1630"/>
+          <g class="zx-fillup">
+            <path d="M760 300 H1240 Q1292 304 1300 365 L1336 585 Q1344 690 1288 692 Q1250 692 1218 645 L1172 572 H828 L782 645 Q750 692 712 692 Q656 690 664 585 L700 365 Q708 304 760 300 Z" fill="#ff6a3d"/>
+            <path d="M1300 430 L1336 585 Q1344 690 1288 692 Q1250 692 1218 645 L1172 572 L1240 540 Z M700 430 L664 585 Q656 690 712 692 Q750 692 782 645 L828 572 L760 540 Z" fill="#e84f33" stroke="none" opacity=".55"/>
+            <path d="M690 520 Q684 560 686 600" stroke="#ffb59a" stroke-width="12" fill="none"/>
+            <path d="M760 304 H1240 Q1286 308 1292 380 Q1298 470 1242 522 Q1196 562 1146 562 Q1100 592 1056 562 H944 Q900 592 854 562 Q804 562 758 522 Q702 470 708 380 Q714 308 760 304 Z" fill="#f7a92c"/>
+            <path d="M760 304 H1240 Q1286 308 1292 380 Q1296 452 1250 500 Q1200 540 1146 540 H854 Q800 540 750 500 Q704 452 708 380 Q714 308 760 304 Z" fill="#ffcf3a" stroke="none"/>
+            <path d="M760 300 H1240 Q1292 304 1300 365 L1336 585 Q1344 690 1288 692 Q1250 692 1218 645 L1172 572 H828 L782 645 Q750 692 712 692 Q656 690 664 585 L700 365 Q708 304 760 300 Z" fill="none"/>
+          </g>
+          <path class="zx-draw" pathLength="1" d="M760 300 H1240 Q1292 304 1300 365 L1336 585 Q1344 690 1288 692 Q1250 692 1218 645 L1172 572 H828 L782 645 Q750 692 712 692 Q656 690 664 585 L700 365 Q708 304 760 300 Z" fill="none"/>
+          <path class="zx-btn" style="--t:.3" d="M878 304 H1122 L1090 370 Q1086 380 1074 380 H926 Q914 380 910 370 Z" fill="#40b4f0"/>
+          <circle class="zx-btn" style="--t:.36" cx="812" cy="412" r="66" fill="#f7a92c" stroke="none"/>
+          <path class="zx-btn" style="--t:.4" d="M796 362 H828 Q834 362 834 368 V396 H862 Q868 396 868 402 V422 Q868 428 862 428 H834 V456 Q834 462 828 462 H796 Q790 462 790 456 V428 H762 Q756 428 756 422 V402 Q756 396 762 396 H790 V368 Q790 362 796 362 Z" fill="#7b3fc4"/>
+          <circle class="zx-btn" style="--t:.46" cx="1188" cy="364" r="21" fill="#ffd23f"/>
+          <circle class="zx-btn" style="--t:.5" cx="1236" cy="412" r="21" fill="#f2593a"/>
+          <circle class="zx-btn" style="--t:.54" cx="1188" cy="460" r="21" fill="#5cc77a"/>
+          <circle class="zx-btn" style="--t:.58" cx="1140" cy="412" r="21" fill="#3fa9f5"/>
+          <circle class="zx-btn" style="--t:.62" cx="900" cy="508" r="42" fill="#7b3fc4"/>
+          <circle class="zx-btn" style="--t:.66" cx="1100" cy="508" r="42" fill="#7b3fc4"/>
+          <g class="zx-btn zx-eyes" style="--t:.7">
+            <rect x="926" y="410" width="40" height="20" rx="10" fill="#7b3fc4" stroke-width="9"/>
+            <rect x="1034" y="410" width="40" height="20" rx="10" fill="#7b3fc4" stroke-width="9"/>
+          </g>
+          <path class="zx-smile" pathLength="1" d="M974 458 Q1000 484 1026 458" fill="none" stroke-width="8"/>
         </g>
-        <g class="zx-word" transform="translate(9 48)" fill="none" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2.5">
-          <path class="zx-ghost" d="M0 0 H14 L0 20 H14 M38 0 H24 V20 H38 M24 10 H35 M48 20 V0 H59 L62 3 V8 L59 11 H48 M55 11 L62 20 M72 20 V0 L86 20 V0 M96 0 V17 L99 20 H107 L110 17 V0 M120 0 L134 20 M134 0 L120 20" transform="scale(.82 1)"/>
-          <g class="zx-fill"><path d="M0 0 H14 L0 20 H14 M38 0 H24 V20 H38 M24 10 H35 M48 20 V0 H59 L62 3 V8 L59 11 H48 M55 11 L62 20 M72 20 V0 L86 20 V0 M96 0 V17 L99 20 H107 L110 17 V0 M120 0 L134 20 M134 0 L120 20" transform="scale(.82 1)"/></g>
-          <rect class="zx-edge" x="-2" y="-3" width="2" height="26"/>
+        <g class="zx-word" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round">
+          <g class="zx-ghost"><path d="M437 601 H583 L441 809 H585 M869 809 V679 M869 742 Q872 679 931 679 M1014 809 V679 M1014 742 A63.5 63.5 0 0 1 1141 742 V809 M1229 679 V746 A63.5 63.5 0 0 0 1356 746 M1356 679 V809 M1424 679 L1561 809 M1561 679 L1424 809"/><path d="M652 748 H788" stroke-width="34"/><path d="M788 748 A68 68 0 1 0 765.5 794.5" stroke-width="54"/></g>
+          <path class="zx-ltr" style="--t:.5" d="M437 601 H583 L441 809 H585"/>
+          <g class="zx-ltr" style="--t:.58"><path d="M652 748 H788" stroke-width="34"/><path d="M788 748 A68 68 0 1 0 765.5 794.5" stroke-width="54"/></g>
+          <path class="zx-ltr" style="--t:.66" d="M869 809 V679 M869 742 Q872 679 931 679"/>
+          <path class="zx-ltr" style="--t:.74" d="M1014 809 V679 M1014 742 A63.5 63.5 0 0 1 1141 742 V809"/>
+          <path class="zx-ltr" style="--t:.82" d="M1229 679 V746 A63.5 63.5 0 0 0 1356 746 M1356 679 V809"/>
+          <path class="zx-ltr" style="--t:.9" d="M1424 679 L1561 809 M1561 679 L1424 809"/>
         </g>
       </svg>
       <p class="loader-meta" role="progressbar" aria-label="Cargando"><span id="loader-label">Calentando el agua…</span> <span id="loader-pct">0%</span></p>

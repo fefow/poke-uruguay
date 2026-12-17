@@ -550,11 +550,12 @@ button { font: inherit; color: inherit; }
 .slot-card { display: grid; gap: 0.6cqi; font-size: 3.2cqi; & .champ { color: oklch(0.6 0.15 80); } }
 
 /* ---------------------------------------------------------------- loader (Zernux) */
-/* El logo del estudio se arma con la carga real (--p, 0..1): primero se dibuja la marca, después se descubre el nombre. */
+/* El logo del estudio (control + «Zernux») se arma con la carga real (--p, 0..1):
+   el contorno se traza y el cuerpo se llena desde abajo, los botones se prenden según su umbral --t,
+   las letras suben de a una y al terminar (.done) el control sonríe. */
 .loader {
-  --zx-white: #f4f4f4; --zx-accent: #ff2d55; /* color fuerte del estudio: cambiar solo acá */
-  --zx-a: clamp(0, calc(var(--p) / 0.6), 1); /* marca: 0% a 60% */
-  --zx-b: clamp(0, calc((var(--p) - 0.35) / 0.65), 1); /* nombre: 35% a 100% */
+  --zx-white: #f4f4f4; --zx-accent: #ffc933; /* amarillo del logo: cambiar solo acá */
+  --zx-a: clamp(0, calc(var(--p) / 0.7), 1); /* cuerpo del control: 0% a 70% */
   position: absolute; inset: 0 12.5%; container-type: inline-size; z-index: 100;
   display: grid; place-content: center; justify-items: center; gap: 3.6cqi;
   background: #000; box-shadow: 0 0 0 100vmax #000;
@@ -562,19 +563,29 @@ button { font: inherit; color: inherit; }
   view-transition-name: loader;
   transition: --p 0.25s;
 }
-.zx-logo { width: 46cqi; overflow: visible; }
-.zx-ghost { stroke: var(--zx-white); opacity: 0.09; }
-.zx-draw { stroke: var(--zx-white); stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--zx-a)); }
-.zx-slash { stroke: var(--zx-accent); stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - clamp(0, calc((var(--p) - 0.9) / 0.1), 1)); }
-.zx-fill { stroke: var(--zx-white); clip-path: inset(-4px calc((1 - var(--zx-b)) * 100%) -4px -4px); }
-.zx-edge {
-  fill: var(--zx-accent); translate: calc(var(--zx-b) * 112px) 0;
-  opacity: calc(min(var(--zx-b) * 20, 1) * (1 - var(--zx-done, 0)));
-  filter: drop-shadow(0 0 2px var(--zx-accent));
+.zx-logo { width: 52cqi; overflow: visible; }
+.zx-pad .zx-ghost { opacity: 0.7; }
+.zx-fillup { clip-path: inset(calc((1 - var(--zx-a)) * 100%) -20px -20px -20px); }
+.zx-draw {
+  stroke: var(--zx-accent); stroke-width: 6; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--zx-a));
+  filter: drop-shadow(0 0 6px var(--zx-accent)); transition: opacity 0.6s; opacity: calc(1 - var(--zx-done, 0));
 }
-.loader.done { --zx-done: 1; & .zx-mark { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--zx-accent) 70%, transparent)); animation: zx-pop 0.5s ease-out; } }
-@keyframes zx-pop { 40% { scale: 1.06; } }
-.zx-mark { transform-box: fill-box; transform-origin: center; }
+.zx-btn, .zx-ltr {
+  --k: clamp(0, calc((var(--p) - var(--t)) * 12), 1);
+  opacity: var(--k); transform-box: fill-box; transform-origin: center;
+}
+.zx-btn { scale: calc(0.4 + 0.6 * var(--k)); }
+.zx-ltr { stroke: var(--zx-accent); translate: 0 calc((1 - var(--k)) * 60px); }
+.zx-word .zx-ghost { stroke: var(--zx-accent); opacity: 0.08; }
+.zx-smile { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.5s 0.2s ease-out; }
+.loader.done {
+  --zx-done: 1;
+  & .zx-smile { stroke-dashoffset: 0; }
+  & .zx-eyes { animation: zx-blink 0.35s 0.75s; }
+  & .zx-logo { animation: zx-pop 0.5s ease-out; filter: drop-shadow(0 0 1.2cqi color-mix(in srgb, var(--zx-accent) 35%, transparent)); }
+}
+@keyframes zx-pop { 40% { scale: 1.05; } }
+@keyframes zx-blink { 50% { scale: 1 0.15; } }
 .loader-meta { margin: 0; font-size: 3.2cqi; color: oklch(0.82 0 0); display: flex; gap: 3cqi; font-variant-numeric: tabular-nums; & #loader-pct { color: var(--zx-accent); } }
 .loader-start {
   justify-self: center; font-size: 2.4cqi; animation: blink 1.8s ease-in-out infinite;
@@ -584,7 +595,7 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
   /* Stop looping decoration but let one-shot animations (banner, toasts) play normally. */
-  .zx-mark, .loader-start, .title-press, .dialog-arrow { animation: none !important; }
+  .zx-logo, .zx-eyes, .loader-start, .title-press, .dialog-arrow { animation: none !important; }
 }
 
 ::view-transition-old(loader) { animation: 0.4s ease both fade-out; }
