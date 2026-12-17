@@ -599,14 +599,17 @@ async function pullLever(l) {
   const on = W_.gp.on;
   const pz = W_.map.puzzle;
   if (pz.keep) {
-    // valves that stay shut (Torre de Niebla): one turn, for good
+    // valves/diffusers that stay shut (Torre de Niebla, Criolla): one turn, for good
     if (on.has(l.id)) return say(pz.use?.[1] ?? 'Ya está cerrada.');
     on.add(l.id);
     setFlag(l.id);
     sfx('hiss');
     applyGp();
-    const left = fogLeft();
-    return say([pz.use?.[0] ?? 'Cerraste la válvula.', left ? `El Medidor de Niebla marca menos. ${left === 1 ? 'Queda un difusor soplando' : `Quedan ${left} difusores soplando`} en la sala.` : 'El último difusor se apaga. La cortina de niebla de la escalera se deshace.']);
+    const left = pz.keepMsg ? pz.levers.filter((x) => !on.has(x.id)).length : fogLeft();
+    const msg2 = pz.keepMsg
+      ? (left === 0 ? pz.keepMsg[2] : left === 1 ? pz.keepMsg[0] : pz.keepMsg[1].replace('{n}', String(left)))
+      : (left ? `El Medidor de Niebla marca menos. ${left === 1 ? 'Queda un difusor soplando' : `Quedan ${left} difusores soplando`} en la sala.` : 'El último difusor se apaga. La cortina de niebla de la escalera se deshace.');
+    return say([pz.use?.[0] ?? 'Cerraste la válvula.', msg2]);
   }
   const now = !on.has(l.id);
   if (now) on.add(l.id); else on.delete(l.id);
@@ -1212,7 +1215,7 @@ function interact() {
   // talk across counters (and across the Mi Zoo turnstiles and its ticket window)
   if (TALK_ACROSS.has(tileAt(tx, ty))) { tx += dx; ty += dy; }
   const lever = W_.map.puzzle?.levers.find((l) => l.x === tx && l.y === ty);
-  if (lever && W_.gp) return void runScript(() => pullLever(lever));
+  if (lever && W_.gp && !(W_.map.puzzle?.openFlag && flag(W_.map.puzzle.openFlag))) return void runScript(() => pullLever(lever));
   const panel = (W_.map.cranes ?? []).flatMap((c) => c.panels.map((pn) => ({ c, pn }))).find((o) => o.pn[0] === tx && o.pn[1] === ty);
   if (panel) return void runScript(() => callCrane(panel.c, panel.pn[2]));
   const n = W_.npcs.find((o) => o.visible && o.x === tx && o.y === ty);

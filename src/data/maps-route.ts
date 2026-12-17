@@ -34,7 +34,7 @@ const LOC_FOLK = {
   baltasar: [['gaucho', 'Rolando', 'Forestal', 'Planto pinos, corto pinos. Y peleo entre pinos.', 'Me tiraste como a un tronco.', 'Las piedras de Artigas tienen colores que no ves en otro lado.'],
     ['girl', 'Jimena', 'Sandiera', 'Tranqueras es tierra de sandías. Probá una y después peleamos.', 'Te comiste todo.', 'Llevé sandías a Rivera y me hicieron pasar por un control del PP.'],
     ['Pasaron unos de gris con bolsas pesadas. Iban hacia Rivera.', 'Se les cayó una piedra violeta: una amatista.']],
-  tranqueras: [['gaucho', 'Carmelo', 'Arriero', 'Llevo ganado por estos campos desde chico.', 'Se me dispersó la tropa.', 'En Tacuarembó los del Equipo PP se metieron en la yerra de la Patria Gaucha a hacer campaña por sus máquinas. Raro.'],
+  tranqueras: [['gaucho', 'Carmelo', 'Arriero', 'Llevo ganado por estos campos desde chico.', 'Se me dispersó la tropa.', 'En Tacuarembó los del Equipo PP se metieron en la criolla de la Patria Gaucha a hacer campaña por sus máquinas. Raro.'],
     ['girl', 'Florencia', 'Caminante', 'Recorro el norte a pie. Y peleo en el camino.', 'Me cansé.', 'El río viene crecido. Del otro lado ya es Tacuarembó.'],
     ['En la frontera el PP pone controles como si fuera la aduana.', 'A los que no pagan les dicen que la niebla los va a perder.']],
   tupambae: [['gaucho', 'Bruno', 'Esquilador', 'Esquilo cien ovejas por día. Una pelea más no me cansa.', 'Me trasquilaste.', 'En Melo hay una torre con luces que nadie entiende.'],

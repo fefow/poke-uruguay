@@ -314,15 +314,20 @@ test('playtest ruta completa: todas las ciudades (Carmelo + 19 destinos), locali
       const boss = m.npcs.find((n) => n.id === 'boss_parrilla');
       const cd = doorPos(m, 'casa_tac');
       assert.ok(seen.has(`${gd[0]},${gd[1] + 1}`), 'Tacuarembó: gimnasio alcanzable');
-      assert.ok(boss, 'Tacuarembó: Capataz Rondeau presente en la yerra');
-      checkReach(id, seen, boss.x, boss.y, 'Capataz Rondeau en la yerra');
-      for (const gid of ['pa_g1', 'pa_g2', 'pa_g3']) {
+      assert.ok(boss, 'Tacuarembó: Capataz Rondeau presente en la Criolla');
+      checkReach(id, seen, boss.x, boss.y, 'Capataz Rondeau en la Criolla');
+      for (const gid of ['pa_g1', 'pa_g2', 'pa_g3', 'pa_g4']) {
         const g = m.npcs.find((n) => n.trainer?.id === gid);
-        assert.ok(g, `Tacuarembó: recluta ${gid} en la fiesta`);
-        checkReach(id, seen, g.x, g.y, `recluta ${gid} en la yerra`);
+        assert.ok(g, `Tacuarembó: entrenador PP ${gid} en la Criolla`);
+        checkReach(id, seen, g.x, g.y, `entrenador ${gid} en la Criolla`);
       }
       assert.ok(seen.has(`${cd[0]},${cd[1] + 1}`), 'Tacuarembó: casa del domador alcanzable');
       flags.parrilla_clear = true;
+      flags.ev_cr_d1 = true;
+      flags.ev_cr_d2 = true;
+      flags.ev_cr_d3 = true;
+      flags.ev_cr_torta = true;
+      flags.it_criolla_mate = true;
       flags.got_bici = true;
       flags.badge6 = true;
       flags.open_tacuarembo = true;

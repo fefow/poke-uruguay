@@ -318,10 +318,10 @@ export const EVENTS = {
   parrilla: {
     flag: 'parrilla_clear', name: 'Capataz Rondeau', owner: 'Asador de la Patria Gaucha', mt: 'mt_parrillada', held: 'chapa_acero', prize: 2800,
     team: [['yarara', 40], ['escorpio', 40], ['pombero', 41], ['jotereal', 42]],
-    intro: ['¡Vecinos de Tacuarembó! Con una máquina de niebla del Equipo PP en su campo, no pierden una sola cosecha. Todo humo sano y natural…', '¿Y vos? Ya sacaste a mis reclutas de la yerra, ¿no? Si querés frenar nuestra campaña, vas a tener que pasar por mí.'],
+    intro: ['¡Vecinos de Tacuarembó! Con una máquina de niebla del Equipo PP en su campo, no pierden una sola cosecha. Todo humo sano y natural…', '¿Y vos? Ya sacaste a mis reclutas y apagaste los difusores de la Criolla, ¿no? Si querés frenar nuestra campaña, vas a tener que pasar por mí.'],
     lose: 'Se me apagó el discurso… y las brasas.',
-    after: ['Está bien… apaguen la máquina de muestra y junten los folletos. Vámonos de acá antes de que nos echen a rebenque.'],
-    thanks: ['¡Los sacaste de la yerra! Vinieron a engañar a la gente en plena Patria Gaucha con esa máquina de niebla.', 'Ahora sí vuelve a mandar el fuego y el asado en las mesas. Tomá esta MT, {player}: el calor justo de nuestra parrilla.'],
+    after: ['Está bien… apaguen los difusores, junten los folletos y desarmen la máquina de muestra. Vámonos de la Criolla antes de que nos echen a rebenque.'],
+    thanks: ['¡Los sacaste de la Criolla! Vinieron a engañar a la gente en plena Patria Gaucha con esa máquina de niebla.', 'Ahora sí vuelve a mandar el fuego, la música y el asado en las mesas. Tomá esta MT, {player}: el calor justo de nuestra parrilla.'],
   },
   aduana: {
     flag: 'aduana_clear', name: 'Inspector Bianchi', owner: 'Administrador Núñez', mt: 'mt_punio_gaucho', held: 'alpargatas', prize: 3000,
@@ -955,7 +955,7 @@ export const SCRIPTS = {
       if (left > 0) {
         return api.say([
           '¡Vecinos de la Patria Gaucha! Con las máquinas de niebla del Equipo PP nunca más van a perder una cosecha.',
-          `¿Vos querés discutir conmigo? Todavía hay ${left === 1 ? 'un recluta mío' : `${left} reclutas míos`} dando charlas por la fiesta. Pasá primero por ${left === 1 ? 'él' : 'ellos'}.`,
+          `¿Vos querés discutir conmigo? Todavía ${left === 1 ? 'queda un integrante mío' : `quedan ${left} integrantes míos`} dando charlas por la Criolla. Pasá primero por ${left === 1 ? 'él' : 'ellos'}.`,
         ], { name: E.name });
       }
     }
@@ -963,6 +963,7 @@ export const SCRIPTS = {
     const res = await api.battle({ id: `ev_${npc.event}`, name: E.name, cls: 'Capataz PP', look: 'pp_capataz', ai: 'smart', team: E.team, prize: E.prize, lose: E.lose, items: ['mate_dulce'] });
     if (res !== 'win') return;
     api.setFlag(E.flag);
+    api.applyFlagTiles?.();
     if (E.opens) api.setFlag(E.opens); // clearing the dock opens the road out of Paysandú (the city has no gate guard)
     await api.flash();
     await api.say(E.after, { name: E.name });

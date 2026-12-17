@@ -239,34 +239,40 @@ export const NIGHT_TALK: Record<string, string[]> = {
   "Dicen que Gardel nació acá. Otros dicen que en Toulouse.":
     ["Esta noche alguien cantaba un tango de Gardel en la esquina. Dicen que nació acá. Otros dicen que en Toulouse.",
      "En Tacuarembó nadie se pone de acuerdo."],
-  "El Equipo PP se metió en la yerra criolla de la Patria Gaucha a hacer campaña falsa por sus máquinas de niebla.":
-    ["De noche el Equipo PP sigue en la yerra criolla de la Patria Gaucha con sus máquinas de niebla.",
+  "El Equipo PP se metió en la criolla de la Patria Gaucha a hacer campaña falsa por sus máquinas de niebla.":
+    ["De noche el Equipo PP sigue en la criolla de la Patria Gaucha con sus máquinas de niebla.",
      "Si los sacás del predio del noreste, toda la fiesta te lo va a agradecer."],
-  "Echaron a los de gris de la yerra. Vuelve a oler a leña y asado en las mesas del predio.":
-    ["De noche las brasas de la yerra no se apagan. Vuelve a oler a leña y asado en las mesas del predio."],
+  "Echaron a los de gris de la Criolla. Vuelve a oler a leña y asado en las mesas del predio.":
+    ["De noche las brasas de la Criolla no se apagan. Vuelve a oler a leña y asado en las mesas del predio."],
   "Hay movimiento raro en el norte. Los camiones del Equipo PP no paran.":
     ["De noche se ven los faroles de los camiones del Equipo PP subiendo al norte. No paran."],
   "La Policlínica y el almacén están sobre la calle principal. Nunca se equivocan: siempre están en el mismo lugar.":
     ["La Policlínica está sobre la calle principal y atiende toda la noche. El almacén abre temprano."],
   "En el predio de la Patria Gaucha se instaló gente de gris repartiendo folletos de sus máquinas de niebla.":
     ["En el predio de la Patria Gaucha se quedó gente de gris hasta entrada la noche, repartiendo folletos de sus máquinas."],
+  "Me dieron un folleto que promete «lluvia a pedido», pero en la letra chica cobra por cada litro de agua.":
+    ["De noche me puse a leer la letra chica de ese folleto de la Criolla: cobra por cada litro de agua.",
+     "Además dejaron esa cortina de niebla frente al escenario."],
   "Una máquina de niebla del Equipo PP con un cartel prolijo: «Clima a medida para su estancia».":
-    ["De noche la máquina de niebla zumba bajo entre las mesas de la yerra.",
+    ["De noche la máquina de niebla zumba bajo entre las mesas de la Criolla.",
      "De cerca huele a humo gris y deja el pasto quemado alrededor."],
-  "Esos de gris se metieron en plena yerra y coparon el escenario para hacer campaña por sus máquinas de niebla.":
-    ["Hasta de noche siguen esos de gris copando el escenario de la yerra con sus máquinas de niebla.",
-     "Prometen maravillas, pero cualquiera que viene del norte sabe que arruinan el campo."],
-  "¡Se fueron los de gris! Ahora la banda toca en el escenario y se comparte el asado tranquilo en la yerra.":
-    ["¡Se fueron los de gris! De noche la banda sigue tocando en el escenario y el fogón no se apaga."],
+  "Esos de gris cerraron la Criolla con tranqueras, cintas y difusores para hacer campaña por sus máquinas de niebla.":
+    ["Hasta de noche siguen esos de gris cerrando la Criolla con tranqueras y difusores de niebla.",
+     "Primero hay que vencer a los dos del patio y después apagar los tres difusores para llegar al escenario."],
+  "¡Se fueron los de gris! Ahora la banda toca en el escenario y se comparte el asado tranquilo en la Criolla.":
+    ["¡Se fueron los de gris! De noche la banda sigue tocando en el escenario y el fogón de la Criolla no se apaga."],
   "Afinamos las seis cuerdas apenas sacaron esa máquina ruidosa.":
     ["¡Que suene la milonga en el escenario bajo las estrellas!",
      "Afinamos las seis cuerdas apenas sacaron esa máquina ruidosa."],
-  "¡Ahora sí vuelve la música al escenario de la Patria Gaucha!":
-    ["¡De noche suena todavía mejor la música en el escenario de la Patria Gaucha!",
-     "Esta zamba va dedicada a quien echó al Equipo PP de la yerra."],
   "Con el acordeón y el bombo recuperamos la fiesta.":
     ["¡De noche el acordeón y el bombo no paran en el escenario!",
      "Pasá por las mesas que el asado está a punto."],
+  "¡Qué gusto ver el escenario lleno de música y sin humo gris!":
+    ["¡Qué gusto escuchar guitarras y payada bajo el cielo limpio de Tacuarembó!",
+     "Volvió el alma de la Criolla."],
+  "Nos sentamos en familia en las mesas de la Criolla a comer asado y escuchar música.":
+    ["De noche las brasas de la Criolla juntan a todo el barrio alrededor del fogón.",
+     "Gracias por devolverle la tranquilidad a Tacuarembó."],
   "Dicen que el paso al sur lo cuida quien mejor conoce la tierra. Y esa es la del gimnasio.":
     ["Dicen que el paso al sur lo cuida quien mejor conoce la tierra, de día y de noche. Y esa es la del gimnasio."],
   "Bah, tchê. Acá en Rivera cruzás la calle y ya tá no Brasil.":

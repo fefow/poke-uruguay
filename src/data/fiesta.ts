@@ -52,7 +52,7 @@ export const FIESTA_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<voi
     await api.say([
       `¡Llegaste justo! Hoy arranca la ${FIESTA_NAME}: dos días de fiesta en el predio del norte del pueblo.`,
       'Hay sortija, jineteada y taba, con premios para los que se animen. También hay música, fogones y tortas fritas.',
-      ...(api.flag('parrilla_clear') ? [] : ['Ojo en el fondo del predio, por las mesas de la yerra: cayó gente de gris del Equipo PP a hacer campaña por sus máquinas de niebla.']),
+      ...(api.flag('parrilla_clear') ? [] : ['Ojo en el fondo del predio, por los fogones de la Criolla: el Equipo PP cerró el paso con tranqueras y difusores de niebla.']),
       'Cuando se termine el segundo día levantamos todo, así que no te duermas.',
     ], { name: who });
     await api.npcWalkOff('fg_pregonero', 12);
@@ -169,11 +169,55 @@ export const FIESTA_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<voi
       } else await api.say('Al suelo en práctica también vale experiencia. Probá de nuevo cuando quieras.', { name: who });
     }
   },
+
+  // Fogonero de la Criolla: avisa de los difusores de niebla, entrega una torta frita antes de liberar el predio y cura al equipo con mate.
+  async fg_fogatero(api, npc) {
+    const who = npc?.name ?? 'Fogonero criollo';
+    if (!api.flag('parrilla_clear')) {
+      if (!api.flag('ev_cr_torta')) {
+        await api.say([
+          '¡Qué atropello! Con esos tres difusores de niebla el humo gris tapa hasta el asado del fogón.',
+          'Si querés llegar al escenario vas a tener que voltear a los de gris de la tranquera y apagar las tres válvulas.',
+          'Tomá una torta frita caliente para aguantar el tirón.',
+        ], { name: who });
+        api.setFlag('ev_cr_torta');
+        await api.give('torta_frita', 1);
+      } else {
+        await api.say('Seguí apagando los difusores de niebla en las esquinas del predio para despejar la cortina del escenario.', { name: who });
+      }
+      if (await api.ask('¿Querés arrimarte al fogón a tomar unos mates y curar a tus criaturas?', { name: who })) {
+        await api.healParty();
+        await api.say('Mate cebado y brasas parejas. ¡A sacar a esa gente de la Criolla!', { name: who });
+      }
+      return;
+    }
+    await api.say('¡Ahora sí huele a coronilla y espinillo como corresponde en la Criolla!', { name: who });
+    if (await api.ask('¿Te arrimás al fogón para curar a tus criaturas?', { name: who })) {
+      await api.healParty();
+      await api.say('Tu equipo quedó listo para seguir viaje por Tacuarembó.', { name: who });
+    }
+  },
+
+  // Cantor de la banda en el escenario mayor tras liberar la Criolla.
+  async fg_payada(api, npc) {
+    const who = npc?.name ?? 'Cantor de la banda';
+    await api.say([
+      '¡Ahora sí volvió la música al escenario de la Patria Gaucha!',
+      'Todo el predio de la Criolla celebra que sacaron al Equipo PP.',
+    ], { name: who });
+    if (await api.ask('¿Querés escuchar una payada por Tacuarembó?', { name: who })) {
+      await api.say([
+        '«En suelo colorado suena firme la bordona,',
+        'se fue la niebla gris y volvió la gente buena;',
+        'con {player} al frente hoy la Criolla se corona.»',
+      ], { name: who });
+    }
+  },
 };
 
 // ---------------------------------------------------------------- the fair ground
-// '.' keeps the ground. Banderines (ϐ) with poles (ϑ), stalls (ϒ ϓ), sortija arch (ϕ ϖ Ϸ). The fiesta ground is 16 x 10
-// tiles; la Yerra Criolla y el Escenario principal quedan permanentes en el sector este del predio despejado.
+// '.' keeps the ground. Banderines (ϐ) with poles (ϑ), stalls (ϒ ϓ), sortija arch (ϕ ϖ Ϸ). The fiesta ground starts at
+// (32, 1) (west sector x=32..38 for the 48h Fiesta games); el Predio de la Criolla cercado queda permanente en x=39..51, y=1..11.
 const GROUND = [
   'ϑϐϐϐϐϐϐϐϐϐϐϐϐϐϐϑ',
   '.ϒϒ..ϓϒ.........',
@@ -204,23 +248,72 @@ function findGround(tiles: string[]) {
 export function addFiesta(OUTDOOR: Record<string, any>) {
   const m = OUTDOOR[FIESTA_MAP];
   if (!m) return;
-  const g = findGround(m.tiles);
+  // Anclar los juegos temporales en (32, 1) para dejar las paradas al oeste (x=32..38) y los banderines cruzando hasta x=47.
+  const canAnchor = m.tiles[1]?.slice(32, 39) === '.......' && m.tiles[10]?.slice(32, 39) === '.......';
+  const g = canAnchor ? { x: 32, y: 1 } : findGround(m.tiles);
   if (!g) return;
   const { x: ox, y: oy } = g;
-  // Yerra criolla al aire libre y Escenario principal al fondo del recorrido (permanentes sobre el predio despejado).
-  const yerraTiles: [number, number, string][] = [
-    // Escenario principal (final del recorrido)
-    [42, 2, 'ϔ'], [43, 2, 'ϔ'], [44, 2, 'ƍ'], [45, 2, 'ϔ'], [46, 2, 'ϔ'],
-    // Mesas criollas con sillas bien espaciadas
-    [39, 5, 'З'], [43, 5, 'З'], [39, 8, 'З'], [43, 8, 'З'],
-    // Fogones y leña
-    [46, 5, 'П'], [47, 5, 'τ'], [46, 8, 'П'], [47, 8, 'τ'],
-    // Puestos, fardo y carreta
-    [48, 2, 'ƈ'], [48, 3, 'ƈ'], [47, 9, 'א'], [48, 9, 'ב'],
-  ];
+  // Predio permanente de la Criolla (x=39..51, y=1..11): cercado con F, suelo de tierra colorada (η), dos barreras (tranquera
+  // cerrada por reclutas en y=7 y cortina de niebla alimentada por tres difusores en y=4) y Escenario Mayor de 7 casillas al norte.
   const grid: string[][] = m.tiles.map((r: string) => [...r]);
-  for (const [tx, ty, ch] of yerraTiles) if (grid[ty]?.[tx] === '.') grid[ty][tx] = ch;
+  const put = (x: number, y: number, ch: string) => { if (grid[y]?.[x] !== undefined) grid[y][x] = ch; };
+  // Interior de tierra colorada (x=40..50, y=2..9)
+  for (let y = 2; y <= 9; y++) for (let x = 40; x <= 50; x++) put(x, y, 'η');
+  // Cerco perimetral F (oeste, este y sur con portada abierta en x=42..43, y=10)
+  for (let y = 1; y <= 10; y++) { put(39, y, 'F'); put(51, y, 'F'); }
+  for (let x = 39; x <= 51; x++) put(x, 10, x === 42 || x === 43 ? 'η' : 'F');
+  // Acceso sur de la Criolla (y=11) y cartel explicativo
+  put(40, 11, 'Σ'); put(41, 11, 'ח'); put(42, 11, 'η'); put(43, 11, 'η'); put(45, 11, 'Σ');
+  m.reads = { ...(m.reads ?? {}), '41,11': ['PREDIO DE LA CRIOLLA · PATRIA GAUCHA', 'Fogones, mesas, puestos regionales y escenario mayor. Entrada libre.'] };
+  // Sector 3: Escenario Mayor (y=2..3)
+  put(40, 2, 'Σ');
+  for (let x = 41; x <= 47; x++) put(x, 2, x === 44 ? 'ƍ' : 'ϔ');
+  put(48, 2, 'ƈ'); put(49, 2, 'ƈ'); put(50, 2, 'П');
+  put(40, 3, 'З'); put(50, 3, 'З');
+  // Barrera del escenario (y=4): cerco + postes con cinta del PP + paso (44..45) cerrado por cortina de niebla en tiempo de ejecución
+  for (const x of [40, 41, 43, 46, 48, 49, 50]) put(x, 4, 'F');
+  for (const x of [42, 47]) put(x, 4, 'Ⴃ');
+  // Sector 2: Fogones y difusores (y=5..6; toda la fila y=6 queda abierta)
+  put(46, 5, 'П'); put(50, 5, 'τ');
+  // Barrera media (y=7): cerco + postes con cinta + paso (44..45) cerrado por tranquera hasta vencer a pa_g1 y pa_g2
+  for (const x of [40, 42, 43, 46, 47, 49, 50]) put(x, 7, 'F');
+  for (const x of [41, 48]) put(x, 7, 'Ⴃ');
+  // Sector 1: Patio de mesas y folletos (y=8..9)
+  put(40, 8, 'З'); put(46, 8, 'З'); put(49, 8, 'П'); put(50, 8, 'τ');
+  put(40, 9, 'Ш'); put(49, 9, 'א'); put(50, 9, 'ב');
   m.tiles = grid.map((r) => r.join(''));
+
+  // Puzzle del predio: la tranquera (y=7) abre al derrotar a pa_g1 y pa_g2; la cortina del escenario (y=4) cede al apagar 3 difusores.
+  m.puzzle = {
+    gates: [
+      { id: 'criolla_tranquera', tiles: [[44, 7], [45, 7]], closed: 'ԝ', open: 'Ԟ', beatenIds: ['pa_g1', 'pa_g2'] },
+      { id: 'criolla_niebla', tiles: [[44, 4], [45, 4]], closed: 'Ⴌ', open: 'η', allLevers: ['ev_cr_d1', 'ev_cr_d2', 'ev_cr_d3'] },
+    ],
+    levers: [
+      { id: 'ev_cr_d1', x: 48, y: 9, flips: [], chars: ['Ⴊ', 'Ⴋ'] },
+      { id: 'ev_cr_d2', x: 40, y: 5, flips: [], chars: ['Ⴊ', 'Ⴋ'] },
+      { id: 'ev_cr_d3', x: 49, y: 5, flips: [], chars: ['Ⴊ', 'Ⴋ'] },
+    ],
+    goal: [44, 3],
+    keep: true,
+    openFlag: 'parrilla_clear',
+    use: ['Cerraste la válvula del difusor de niebla. El humo gris se corta de golpe.', 'Este difusor ya quedó apagado.'],
+    keepMsg: [
+      'Queda un difusor de niebla soplando en la Criolla.',
+      'Quedan {n} difusores de niebla soplando en la Criolla.',
+      '¡Se apagó el último difusor! La cortina de niebla frente al escenario se disipa.',
+    ],
+  };
+  // Al vencer a Rondeau desaparecen los tres difusores y las cintas del Equipo PP.
+  m.flagTiles = [
+    ...(m.flagTiles ?? []),
+    ...[
+      [48, 9], [40, 5], [49, 5],
+      [41, 7], [48, 7], [42, 4], [47, 4],
+    ].map(([x, y]) => ({ flag: 'parrilla_clear', x, y, ch: 'η' })),
+  ];
+  m.items = [...(m.items ?? []), { x: 40, y: 6, item: 'mate_dulce', id: 'criolla_mate' }];
+
   // decorations: only on plain grass, and only while the fiesta lasts (applied by the world when the map loads)
   m.condTiles ??= [];
   GROUND.forEach((row, dy) => [...row].forEach((ch, dx) => {
@@ -231,8 +324,9 @@ export function addFiesta(OUTDOOR: Record<string, any>) {
   const folk = (x, y, look, name, text, text2 = null, extra = {}) => ({ x: ox + x, y: oy + y, look, dir: 'down', name, script: 'fg_folk', text, text2, cond: up, ...extra });
   const [, tacHi] = stopBand(STOP_INDEX.tacuarembo);
   const ppLv = [tacHi - 1, Math.min(tacHi, gymAce('tacuarembo') - 2)];
-  const ppGrunt = (x: number, y: number, dir: string, id: string, lines: [string, string, string]) => ({
-    x, y, look: 'grunt', dir, sight: 3, cond: (f: Record<string, any>) => !f.parrilla_clear,
+  const bossSupLv = [tacHi - 1, tacHi, Math.min(tacHi + 1, gymAce('tacuarembo') - 1)];
+  const ppGrunt = (x: number, y: number, dir: string, id: string, sight: number, lines: [string, string, string]) => ({
+    x, y, look: 'grunt', dir, sight, fixed: true, cond: (f: Record<string, any>) => !f.parrilla_clear,
     trainer: TR(id, 'Recluta PP', 'Equipo PP', teamOf(['veneno', 'siniestro'], ppLv, id), Math.round(ppLv[ppLv.length - 1] * 20), lines[0], lines[1], lines[2], 'grunt'),
   });
   const fiestaFolk: any[] = [
@@ -245,7 +339,7 @@ export function addFiesta(OUTDOOR: Record<string, any>) {
     { x: ox + 4, y: oy + 7, look: 'animal:criollo', dir: 'right', wander: true, cond: up },
     folk(1, 2, 'artesana', 'Artesana', ['Tejo ponchos y fajas en el telar. Para la fiesta traje los colores de siempre: celeste, blanco y un poco de rojo.'], ['Quedan pocas fajas. La gente del interior compra temprano.']),
     folk(3, 2, 'cocinero', 'Vendedor de tortas fritas', ['Tortas fritas recién hechas. Acá no se venden: el que gana en la taba se lleva una.'], ['La masa la hacemos a la madrugada. Ayer se acabaron antes de la medianoche.']),
-    folk(13, 5, 'campesina', 'Asadora', ['Hay costillar al fuego desde el mediodía. A la noche se arma la ronda alrededor del fogón.'], ['Último día de fogón. El humo se ve desde la ruta.']),
+    folk(5, 5, 'campesina', 'Asadora', ['Hay costillar al fuego desde el mediodía. A la noche se arma la ronda alrededor del fogón.'], ['Último día de fogón. El humo se ve desde la ruta.']),
     folk(2, 6, 'nino', 'Nene', ['¡Mirá los caballos! Cuando sea grande quiero correr la sortija.'], ['Ayer vi a uno que aguantó toda la jineteada. ¡Fue increíble!'], { wander: true }),
     folk(4, 5, 'abuela', 'Abuela', ['Vengo a la Patria Gaucha desde que era chica. Antes se venía a caballo desde las estancias.'], ['Mañana ya no queda nada de esto. Hay que aprovechar.']),
     folk(5, 8, 'hincha', 'Paisano', ['Las fogatas, los caballos, la guitarra... Para mí es la mejor fiesta del año.'], ['Estoy juntando fuerzas para la última noche.'], { wander: true }),
@@ -254,29 +348,53 @@ export function addFiesta(OUTDOOR: Record<string, any>) {
     // permanent post-fiesta practice steward so players never lose access to Sortija or Jineteada
     { x: ox + 2, y: oy + 4, look: 'gaucho', dir: 'down', name: 'Capataz del ruedo', script: 'fg_practica', cond: (f) => !!f.ev_fg_intro && !fiestaUp() },
   ];
+  // NPCs permanentes o de historia dentro de la Criolla (coordenadas exactas sobre tierra colorada η).
   const ppCampaign: any[] = [
-    // Recorrido escalonado de la campaña falsa del PP hasta el Escenario principal
-    ppGrunt(41, 9, 'down', 'pa_g1', ['¡Vecinos, acérquense! La niebla del Equipo PP cuida las pasturas y hace engordar el ganado. ¡Eh, vos! No arruines la charla.', 'Se me volaron los folletos.', 'El Capataz Rondeau está dando el discurso allá arriba, en el escenario.']),
-    ppGrunt(41, 6, 'down', 'pa_g2', ['Con una máquina de niebla en cada potrero se terminan las sequías. ¡Firmá acá! ¿Qué mirás?', 'Mal argumento…', 'Si querés discutir el proyecto, subí hasta el escenario con el Capataz Rondeau.']),
-    ppGrunt(44, 4, 'down', 'pa_g3', ['¡Mirá qué limpia y pareja sale la niebla! Nadie se acerca al escenario sin hablar con nosotros.', 'Qué mala publicidad.', 'El Capataz Rondeau te espera justo detrás, en el escenario.']),
-    { x: 43, y: 3, look: 'machine', dir: 'down', id: 'pp_demo_machine', name: 'Máquina de niebla', cond: (f: Record<string, any>) => !f.parrilla_clear, text: ['Una máquina de niebla del Equipo PP con un cartel prolijo: «Clima a medida para su estancia».', 'De cerca huele a humo gris y deja el pasto quemado alrededor.'] },
-    { x: 44, y: 3, look: 'pp_capataz', dir: 'down', id: 'boss_parrilla', name: 'Capataz Rondeau', script: 'event_boss', event: 'parrilla', reqTrainers: ['pa_g1', 'pa_g2', 'pa_g3'], cond: (f: Record<string, any>) => !f.parrilla_clear },
-    { x: 38, y: 6, look: 'campesina', dir: 'right', name: 'Paisana', cond: (f: Record<string, any>) => !f.parrilla_clear, text: ['Esos de gris se metieron en plena yerra y coparon el escenario para hacer campaña por sus máquinas de niebla.', 'Prometen maravillas, pero cualquiera que viene del norte sabe que arruinan el campo.'] },
+    // Sector 1 (patio sur): 2 reclutas que habilitan la tranquera + difusor #1
+    ppGrunt(41, 8, 'right', 'pa_g1', 3, ['¡Vecinos, acérquense! La niebla del Equipo PP cuida las pasturas y hace engordar el ganado. ¡Eh, vos! No arruines la charla.', 'Se me volaron los folletos.', 'La tranquera del medio no se abre hasta que nos saquen a los dos del patio.']),
+    ppGrunt(47, 8, 'down', 'pa_g2', 2, ['Con una máquina de niebla en cada potrero se terminan las sequías. ¡Firmá acá! ¿Qué mirás?', 'Mal argumento…', 'Pasando la tranquera te espera lo más espeso. Y no toques ese difusor de la esquina.']),
+    // Sector 2 (fogones): recluta + encargada que custodian los difusores #2 y #3
+    ppGrunt(42, 5, 'down', 'pa_g3', 2, ['¡Mirá qué limpia y pareja sale la niebla de este costado! Nadie toca las válvulas mientras estemos acá.', 'Se me escapó la presión.', 'Si querés abrir la cortina del escenario vas a tener que apagar los tres difusores del predio.']),
+    {
+      x: 48, y: 5, look: 'grunt', dir: 'down', sight: 2, fixed: true, cond: (f: Record<string, any>) => !f.parrilla_clear,
+      trainer: TR('pa_g4', 'Encargada PP', 'Equipo PP', teamOf(['veneno', 'siniestro', 'fuego'], bossSupLv, 'pa_g4'), Math.round(bossSupLv[bossSupLv.length - 1] * 25),
+        'Soy la encargada de la demostración en la Criolla. Nadie sube al escenario sin probar nuestra niebla.',
+        '¡Se me descontroló la caldera!',
+        'Apagá el último difusor si te animás. El Capataz Rondeau te espera arriba en el escenario.', 'grunt'),
+    },
+    // Ambiente pre-liberación
+    { x: 45, y: 8, look: 'gaucho', dir: 'left', fixed: true, name: 'Paisano', cond: (f: Record<string, any>) => !f.parrilla_clear, text: ['Me dieron un folleto que promete «lluvia a pedido», pero en la letra chica cobra por cada litro de agua.', 'Además pusieron esa cortina de niebla frente al escenario y nadie puede pasar a tocar.'] },
+    { x: 44, y: 11, look: 'campesina', dir: 'left', fixed: true, name: 'Paisana', cond: (f: Record<string, any>) => !f.parrilla_clear, text: ['Esos de gris cerraron la Criolla con tranqueras, cintas y difusores para hacer campaña por sus máquinas de niebla.', 'Primero hay que vencer a los dos del patio y después apagar los tres difusores para llegar al escenario.'] },
+    // Sector 3 (Escenario Mayor)
+    { x: 43, y: 3, look: 'machine', dir: 'down', fixed: true, id: 'pp_demo_machine', name: 'Máquina de niebla', cond: (f: Record<string, any>) => !f.parrilla_clear, text: ['Una máquina de niebla del Equipo PP con un cartel prolijo: «Clima a medida para su estancia».', 'De cerca huele a humo gris y deja el pasto quemado alrededor.'] },
+    { x: 44, y: 3, look: 'pp_capataz', dir: 'down', fixed: true, id: 'boss_parrilla', name: 'Capataz Rondeau', script: 'event_boss', event: 'parrilla', reqTrainers: ['pa_g1', 'pa_g2', 'pa_g3', 'pa_g4'], cond: (f: Record<string, any>) => !f.parrilla_clear },
   ];
+  const fogonero: any = { x: 50, y: 6, look: 'gaucho', dir: 'left', fixed: true, name: 'Fogonero criollo', script: 'fg_fogatero' };
   const postClearBand: any[] = [
-    // Banda de músicos que toma el escenario después de vencer al Equipo PP
-    { x: 43, y: 3, look: 'murguero', dir: 'down', name: 'Guitarrero de la banda', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['Afinamos las seis cuerdas apenas sacaron esa máquina ruidosa.', '¡Que suene la milonga en el escenario hasta la madrugada!'] },
-    { x: 44, y: 3, look: 'gaucho', dir: 'down', name: 'Cantor de la banda', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['¡Ahora sí vuelve la música al escenario de la Patria Gaucha!', 'Esta zamba va dedicada a quien echó al Equipo PP de la yerra.'] },
-    { x: 45, y: 3, look: 'artesana', dir: 'down', name: 'Acordeonista de la banda', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['Con el acordeón y el bombo recuperamos la fiesta.', '¡Pasá por las mesas que el asado está a punto!'] },
-    { x: 45, y: 5, look: 'gaucho', dir: 'down', name: 'Asador de la Patria Gaucha', script: 'event_owner', event: 'parrilla', cond: (f: Record<string, any>) => !!f.parrilla_clear },
-    { x: 38, y: 7, look: 'campesina', dir: 'right', name: 'Paisana', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['¡Se fueron los de gris! Ahora la banda toca en el escenario y se comparte el asado tranquilo en la yerra.'] },
+    // Banda de músicos que toma el escenario y vecinos celebrando después de vencer al Equipo PP
+    { x: 43, y: 3, look: 'murguero', dir: 'down', fixed: true, name: 'Guitarrero de la banda', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['Afinamos las seis cuerdas apenas sacaron esa máquina ruidosa.', '¡Que suene la milonga en el escenario hasta la madrugada!'] },
+    { x: 44, y: 3, look: 'gaucho', dir: 'down', fixed: true, name: 'Cantor de la banda', script: 'fg_payada', cond: (f: Record<string, any>) => !!f.parrilla_clear },
+    { x: 45, y: 3, look: 'artesana', dir: 'down', fixed: true, name: 'Acordeonista de la banda', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['Con el acordeón y el bombo recuperamos la fiesta.', '¡Pasá por las mesas que el asado está a punto!'] },
+    { x: 47, y: 3, look: 'gaucho', dir: 'down', fixed: true, name: 'Asador de la Patria Gaucha', script: 'event_owner', event: 'parrilla', cond: (f: Record<string, any>) => !!f.parrilla_clear },
+    { x: 44, y: 11, look: 'campesina', dir: 'left', fixed: true, name: 'Paisana', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['¡Se fueron los de gris! Ahora la banda toca en el escenario y se comparte el asado tranquilo en la Criolla.'] },
+    { x: 42, y: 6, look: 'hincha', dir: 'up', fixed: true, name: 'Paisano', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['¡Qué gusto ver el escenario lleno de música y sin humo gris!', 'Con la guitarra y la payada volvió el alma de la Criolla.'] },
+    { x: 45, y: 8, look: 'abuela', dir: 'up', fixed: true, name: 'Vecina', cond: (f: Record<string, any>) => !!f.parrilla_clear, text: ['Nos sentamos en familia en las mesas de la Criolla a comer asado y escuchar música.', 'Gracias por devolverle la tranquilidad a Tacuarembó.'] },
   ];
-  const baseTaken = new Set<string>([...(m.npcs ?? []).map((o) => `${o.x},${o.y}`), ...m.condTiles.map((t) => `${t.x},${t.y}`)]);
-  const takenPre = new Set(baseTaken);
-  fitToMap(m.tiles, [...fiestaFolk, ...ppCampaign], takenPre);
-  const takenPost = new Set([...baseTaken, ...fiestaFolk.map((o) => `${o.x},${o.y}`)]);
-  fitToMap(m.tiles, postClearBand, takenPost);
-  (m.npcs ??= []).push(...fiestaFolk, ...ppCampaign, ...postClearBand);
+  const baseTaken = new Set<string>([
+    ...(m.npcs ?? []).map((o) => `${o.x},${o.y}`),
+    ...m.condTiles.map((t) => `${t.x},${t.y}`),
+    ...m.puzzle.levers.map((l) => `${l.x},${l.y}`),
+    '40,6', '42,10', '43,10', '42,11', '43,11',
+    ...[...ppCampaign, fogonero, ...postClearBand].map((o) => `${o.x},${o.y}`),
+  ]);
+  // Si algún vecino previo del pueblo cayó dentro del predio cercado de la Criolla, reubicarlo afuera sin pisar obstáculos.
+  const displaced = (m.npcs ?? []).filter((o) => !o.blocker && !o.fixed && o.x >= 39 && o.x <= 51 && o.y >= 1 && o.y <= 10);
+  if (displaced.length) {
+    for (let y = 1; y <= 10; y++) for (let x = 39; x <= 51; x++) baseTaken.add(`${x},${y}`);
+    fitToMap(m.tiles, displaced, baseTaken);
+  }
+  fitToMap(m.tiles, fiestaFolk, baseTaken);
+  (m.npcs ??= []).push(...fiestaFolk, ...ppCampaign, fogonero, ...postClearBand);
   // the welcome: anywhere in town, the first step
   (m.triggers ??= []).push({ x: 0, y: 0, w: m.tiles[0].length, h: m.tiles.length, script: 'fg_intro', cond: (f) => !f.ev_fg_intro });
 }

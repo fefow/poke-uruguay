@@ -1091,7 +1091,7 @@ test('gimnasios: cada uno tiene su mecanismo, se resuelve de punta a punta y no 
   const { TILE_INFO } = await import('../src/gfx/tiles.ts');
   const { solveLevers, solvePushes, plowPaths } = await import('../src/data/gym-puzzles.ts');
   const solid = (c) => !!TILE_INFO[c]?.solid;
-  const gyms = Object.entries(MAPS).filter(([id, m]) => m.puzzle && !/^(radio|aduana|torre)_/.test(id));
+  const gyms = Object.entries(MAPS).filter(([id, m]) => m.indoor && m.puzzle && !/^(radio|aduana|torre)_/.test(id));
   assert.equal(gyms.length, 10, 'OSE, UTE, Quiroga, ANCAP, INAVI, Defensa, MGAP, Lavalleja, Boiso y Colonización');
   for (const [id, m] of gyms) {
     const pz = m.puzzle;
@@ -2313,9 +2313,12 @@ test('v328: Control de la Ciclovía en Tacuarembó con policía en lugar de recl
   assert.equal(steppedBack, 'down');
 });
 
-test('v329: Yerra criolla al aire libre en la Patria Gaucha (sin edificio parrilla_tac) y campaña falsa del PP', async () => {
+test('v331: Criolla de la Patria Gaucha al aire libre (cercado, obstáculos, difusores, fogonero y banda con payada)', async () => {
   const { MAPS, OUTDOOR, INTERIOR } = await import('../src/data/maps.ts');
   const { SCRIPTS, EVENTS } = await import('../src/data/story.ts');
+  const { applyPuzzle, openedPuzzle, OPEN_STATE } = await import('../src/data/gym-puzzles.ts');
+  const { PP_PLANTS } = await import('../src/data/toxicity.ts');
+  const { NIGHT_TALK } = await import('../src/data/night-talk.ts');
 
   assert.equal(INTERIOR.parrilla_tac, undefined, 'no existe interior parrilla_tac');
   assert.equal(MAPS.parrilla_tac, undefined, 'no existe mapa parrilla_tac');
@@ -2324,19 +2327,58 @@ test('v329: Yerra criolla al aire libre en la Patria Gaucha (sin edificio parril
     assert.equal(m.tiles.some((r) => /[ҕҖҗҘҙ]/.test(r)), false, `${id}: sin edificio de parrilla`);
   }
 
+  // Sin referencias a "yerra" en eventos, diálogos de Tacuarembó/Tranqueras ni medidor de niebla
+  const hasYerra = (s) => /\byerra\b/i.test(String(s));
+  assert.equal(hasYerra([...EVENTS.parrilla.intro, EVENTS.parrilla.lose, ...EVENTS.parrilla.after, ...EVENTS.parrilla.thanks].join(' ')), false);
+  assert.equal(hasYerra(PP_PLANTS.find(([f]) => f === 'parrilla_clear')[1]), false);
+  for (const mapId of ['tacuarembo', 'r_rivera_tacuarembo', 'tranqueras']) {
+    for (const n of OUTDOOR[mapId]?.npcs ?? []) {
+      const txt = n.trainer ? [n.trainer.intro, n.trainer.lose, n.trainer.after].join(' ') : [].concat(n.text ?? [], n.text2 ?? []).join(' ');
+      assert.equal(hasYerra(txt), false, `${mapId}: sin "yerra" en ${txt}`);
+    }
+  }
+  for (const lines of Object.values(NIGHT_TALK)) {
+    assert.equal(hasYerra(lines.join(' ')), false, `NIGHT_TALK sin "yerra": ${lines[0]}`);
+  }
+
   const tac = OUTDOOR.tacuarembo;
-  assert.ok(tac.tiles.some((r) => r.includes('З')), 'yerra tiene mesas con sillas al aire libre');
-  assert.ok(tac.tiles.some((r) => r.includes('П')), 'yerra tiene fogones al aire libre');
-  assert.ok(tac.tiles[2].slice(42, 47).includes('ƍ') && tac.tiles[2].slice(42, 47).includes('ϔ'), 'escenario principal en el fondo del predio');
-  const clearedArea = tac.tiles.slice(1, 11).map((r) => r.slice(33, 50)).join('');
+  const criollaBox = tac.tiles.slice(1, 12).map((r) => r.slice(39, 52)).join('');
+  assert.ok(criollaBox.includes('η'), 'predio de la Criolla tiene suelo de tierra colorada');
+  assert.ok(criollaBox.includes('F'), 'predio de la Criolla está cercado');
+  assert.ok(criollaBox.includes('З'), 'Criolla tiene mesas con sillas al aire libre');
+  assert.ok(criollaBox.includes('П'), 'Criolla tiene fogones al aire libre');
+  assert.ok(tac.tiles[2].slice(41, 48).includes('ƍ') && tac.tiles[2].slice(41, 48).includes('ϔ'), 'Escenario Mayor en el fondo del predio');
+  assert.equal(tac.tiles[11][41], 'ח', 'cartel de chacra en la portada de la Criolla');
+  assert.ok(tac.reads?.['41,11']?.some((l) => /CRIOLLA/i.test(l)), 'cartel de entrada de la Criolla legible');
+  assert.ok((tac.items ?? []).some((it) => it.id === 'criolla_mate' && it.item === 'mate_dulce'), 'objeto Mate con Carqueja en la Criolla');
+  const clearedArea = tac.tiles.slice(1, 12).map((r) => r.slice(31, 52)).join('');
   assert.equal(/[rugovHw]/.test(clearedArea), false, 'el predio de la fiesta no tiene casas en el medio');
+
+  // Puzzle: tranquera cerrada hasta vencer a pa_g1+pa_g2, cortina de niebla hasta apagar 3 difusores, y apertura total con parrilla_clear
+  assert.ok(tac.puzzle && tac.puzzle.openFlag === 'parrilla_clear');
+  const initRows = tac.tiles.slice();
+  applyPuzzle(initRows, tac.puzzle, { on: new Set(), steps: 0, beaten: () => false });
+  assert.equal(initRows[7][44] + initRows[7][45], 'ԝԝ', 'tranquera empieza cerrada');
+  assert.equal(initRows[4][44] + initRows[4][45], 'ႬႬ', 'cortina de niebla empieza cerrada');
+  const midRows = tac.tiles.slice();
+  applyPuzzle(midRows, tac.puzzle, { on: new Set(['ev_cr_d1', 'ev_cr_d2', 'ev_cr_d3']), steps: 0, beaten: (id) => id === 'pa_g1' || id === 'pa_g2' });
+  assert.equal(midRows[7][44] + midRows[7][45], 'ԞԞ', 'tranquera abre al vencer a pa_g1 y pa_g2');
+  assert.equal(midRows[4][44] + midRows[4][45], 'ηη', 'cortina disipada al apagar los 3 difusores');
+  const doneRows = tac.tiles.slice();
+  for (const ft of tac.flagTiles ?? []) if (ft.flag === 'parrilla_clear') doneRows[ft.y] = doneRows[ft.y].slice(0, ft.x) + ft.ch + doneRows[ft.y].slice(ft.x + 1);
+  applyPuzzle(doneRows, openedPuzzle(tac.puzzle), OPEN_STATE);
+  assert.equal(doneRows[9][48] + doneRows[5][40] + doneRows[5][49], 'ηηη', 'flagTiles limpia los 3 difusores tras liberar');
+  assert.equal(doneRows[7][41] + doneRows[7][48] + doneRows[4][42] + doneRows[4][47], 'ηηηη', 'flagTiles retira las cintas PP');
 
   const boss = tac.npcs.find((n) => n.id === 'boss_parrilla');
   const machine = tac.npcs.find((n) => n.id === 'pp_demo_machine');
-  const grunts = ['pa_g1', 'pa_g2', 'pa_g3'].map((gid) => tac.npcs.find((n) => n.trainer?.id === gid));
+  const fogonero = tac.npcs.find((n) => n.script === 'fg_fogatero');
+  const grunts = ['pa_g1', 'pa_g2', 'pa_g3', 'pa_g4'].map((gid) => tac.npcs.find((n) => n.trainer?.id === gid));
   const owner = tac.npcs.find((n) => n.script === 'event_owner' && n.event === 'parrilla');
   const band = ['Guitarrero de la banda', 'Cantor de la banda', 'Acordeonista de la banda'].map((name) => tac.npcs.find((n) => n.name === name));
-  assert.ok(boss && machine && owner && grunts.every(Boolean) && band.every(Boolean));
+  assert.ok(boss && machine && fogonero && owner && grunts.every(Boolean) && band.every(Boolean));
+  assert.equal(grunts[3].trainer.name, 'Encargada PP');
+  assert.equal(band[1].script, 'fg_payada');
 
   // Visibles antes de liberar, desaparecen todos juntos cuando parrilla_clear es true; luego aparece la banda en el escenario
   for (const n of [boss, machine, ...grunts]) {
@@ -2348,16 +2390,42 @@ test('v329: Yerra criolla al aire libre en la Patria Gaucha (sin edificio parril
     assert.equal(n.cond({ parrilla_clear: true }), true);
   }
 
-  // Rondeau no pelea hasta derrotar a los 3 reclutas; luego sí y entrega MT + Chapa de Acero
-  const flags = { tr_pa_g1: true };
+  // Fogonero entrega torta frita una sola vez pre-clear y cura el equipo; Cantor recita payada post-clear
+  const fgFlags = {};
+  const fgBag = {};
+  let healed = 0;
+  const fgApi = {
+    flag: (k) => !!fgFlags[k],
+    setFlag: (k) => { fgFlags[k] = true; },
+    say: async () => {},
+    ask: async () => true,
+    healParty: async () => { healed++; },
+    give: async (k, n = 1) => { fgBag[k] = (fgBag[k] ?? 0) + n; },
+  };
+  await SCRIPTS.fg_fogatero(fgApi, fogonero);
+  assert.equal(fgFlags.ev_cr_torta, true);
+  assert.equal(fgBag.torta_frita, 1);
+  assert.equal(healed, 1);
+  await SCRIPTS.fg_fogatero(fgApi, fogonero);
+  assert.equal(fgBag.torta_frita, 1, 'no vuelve a regalar torta_frita');
+  assert.equal(healed, 2);
+
+  const payadaLines = [];
+  await SCRIPTS.fg_payada({ say: async (t) => payadaLines.push(...[].concat(t)), ask: async () => true }, band[1]);
+  assert.ok(payadaLines.some((l) => /Criolla/i.test(l) && /\{player\}/.test(l)), 'fg_payada recita la payada con {player}');
+
+  // Rondeau no pelea hasta derrotar a los 4 entrenadores PP; luego sí, llama applyFlagTiles y entrega MT + Chapa de Acero
+  const flags = { tr_pa_g1: true, tr_pa_g2: true };
   const bag = {};
   let fought = false;
   let leftId = null;
   let arrivedEv = null;
+  let appliedTiles = false;
   const api = {
     flag: (k) => !!flags[k],
     setFlag: (k) => { flags[k] = true; },
     hasItem: (k) => !!bag[k],
+    applyFlagTiles: () => { appliedTiles = true; },
     say: async () => {},
     flash: async () => {},
     battle: async () => { fought = true; return 'win'; },
@@ -2366,14 +2434,23 @@ test('v329: Yerra criolla al aire libre en la Patria Gaucha (sin edificio parril
     give: async (k) => { bag[k] = (bag[k] ?? 0) + 1; },
   };
   await SCRIPTS.event_boss(api, boss);
-  assert.equal(fought, false, 'Rondeau pide vencer primero a los reclutas en la fiesta');
-  flags.tr_pa_g2 = true;
+  assert.equal(fought, false, 'Rondeau pide vencer primero a los 4 entrenadores PP en la Criolla');
   flags.tr_pa_g3 = true;
+  flags.tr_pa_g4 = true;
   await SCRIPTS.event_boss(api, boss);
   assert.equal(fought, true);
   assert.equal(flags.parrilla_clear, true);
+  assert.equal(appliedTiles, true, 'event_boss actualiza flagTiles al vencer');
   assert.equal(leftId, 'boss_parrilla');
   assert.equal(arrivedEv, 'parrilla');
   assert.equal(bag[EVENTS.parrilla.mt], 1);
   assert.equal(bag[EVENTS.parrilla.held], 1);
+
+  // validateSave acepta todas las flags nuevas de la Criolla
+  const { validateSave } = await import('../src/save/validate.ts');
+  const { newState } = await import('../src/game/state.ts');
+  const sv = newState({ name: 'Fefo', look: 'player_m' });
+  Object.assign(sv.flags, { tr_pa_g4: true, ev_cr_d1: true, ev_cr_d2: true, ev_cr_d3: true, ev_cr_torta: true, it_criolla_mate: true, parrilla_clear: true });
+  const resSave = validateSave(sv);
+  assert.equal(resSave.ok, true, (resSave.errors ?? []).join(', '));
 });
