@@ -4,6 +4,7 @@ import { creatureSprite, SPRITE } from '../gfx/creatures.ts';
 import { charSprite } from '../gfx/characters.ts';
 import { DEX_ORDER, SPECIES, STARTERS } from '../data/species.ts';
 import { preloadIntroVfx, drawVfx, drawIntroBg } from '../gfx/intro-vfx.ts';
+import { pamperoAt, PAMPERO_W, PAMPERO_H } from '../gfx/pampero.ts';
 import { playMusic, sfx } from '../core/audio.ts';
 import { input, keyName } from '../core/input.ts';
 import { h, wait, sanitizeName, formatTime } from '../core/util.ts';
@@ -154,7 +155,7 @@ export function titleRenderer(g, t) {
   drawIntroBg(g, 'titulo_front', bx + Math.round(sway * Math.min(room, 14)), by, 1, s);
   // the Cardenal Azul crosses the sky every 20 s, right to left, just under the logo and above the starters, leaving glitter behind
   const span = FW + 200, period = 20000;
-  const fly = (tt) => { const k = ((tt % period) + period) % period; const x = FW + 100 - k * 0.07; return x < FW + 100 - span ? null : { x, y: Math.round(OY + 184 - Math.sin(Math.PI * (FW + 100 - x) / span) * 8 + Math.sin(tt / 420) * 4) }; };
+  const fly = (tt) => { const k = ((tt % period) + period) % period; const x = FW + 100 - k * 0.07; return x < FW + 100 - span ? null : { x, y: Math.round(OY + 152 - Math.sin(Math.PI * (FW + 100 - x) / span) * 8 + Math.sin(tt / 420) * 3) }; };
   cardenalFlight(g, t, fly);
   // the starters stand on the near hill, each breathing on its own beat
   const feet = OY + H - 36; // inside the safe area, above the button
@@ -188,15 +189,15 @@ export function startTitle() {
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const ease = (v) => { const k = clamp01(v); return k * k * (3 - 2 * k); };
 /**
- * The Cardenal Azul crossing the sky from right to left: its PixelLab wing-beat frames (the same art as its
- * Dex sprite and the intro's storm shot), facing where it goes, leaving glitter behind its tail.
- * `path(time)` gives the bird's anchor (its feet line) at that time, or null while it is off stage.
+ * The Cardenal Azul crossing the sky from right to left, seen from the side and flapping (src/gfx/pampero.ts),
+ * facing where it goes, with sparks around it and glitter left behind its tail.
+ * `path(time)` gives the centre of the bird's body at that time, or null while it is off stage.
  */
 function cardenalFlight(g, t, path) {
   const here = path(t);
   if (!here) return;
-  glitter(g, t, (tt) => { const q = path(tt); return q && q.x >= here.x ? { x: q.x + 18, y: q.y - 22 } : null; }, 30, 45);
-  drawVfx(g, 'anim_pamperon', Math.round(here.x), Math.round(here.y), t);
+  glitter(g, t, (tt) => { const q = path(tt); return q && q.x >= here.x ? { x: q.x + 56, y: q.y + 12 } : null; }, 34, 40);
+  g.drawImage(pamperoAt(t), Math.round(here.x - PAMPERO_W / 2), Math.round(here.y - PAMPERO_H / 2 - 4));
 }
 
 type Cue = [number, () => void];
@@ -292,7 +293,7 @@ const SHOTS: Shot[] = [
       text(g, 'Poke Uruguay', W / 2, 62, { size: 20, align: 'center', color: '#fff', shadow: '#1d2a5c' });
       text(g, 'La tierra de los charrúas', W / 2, 98, { size: 10, align: 'center', color: '#fff6c0', shadow: '#2a1830' });
       g.globalAlpha = 1;
-      cardenalFlight(g, t, (tt) => { const q = e - (t - tt); if (q < 0) return null; return { x: W + 60 - q / 4.5, y: 196 + Math.sin(tt / 400) * 6 }; });
+      cardenalFlight(g, t, (tt) => { const q = e - (t - tt); if (q < 0) return null; return { x: W + 70 - q / 4.5, y: 150 + Math.sin(tt / 400) * 6 }; });
     },
   },
 ];
