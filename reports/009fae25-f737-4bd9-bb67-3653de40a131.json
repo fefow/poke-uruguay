@@ -1,2415 +1,2422 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-12-17T12:25:04.207Z",
+  "exported": "2026-12-17T12:34:44.603Z",
   "build": "98647e2351c6704c",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0",
   "state": {
-    "mode": "loading",
-    "where": "loading",
-    "party": [],
-    "badges": 0,
-    "playtime": 0
+    "mode": "game",
+    "where": "baltasar (24,10)",
+    "party": [
+      "capitan nv41 126PS",
+      "tejufogon nv55 154PS",
+      "butiazal nv43 122PS",
+      "patriarca nv44 148PS",
+      "cururu nv32 101PS",
+      "irupe nv33 97PS"
+    ],
+    "badges": 5,
+    "playtime": 23324
   },
   "entries": [
     {
-      "t": "2026-12-17T12:24:56.283Z",
+      "t": "2026-12-17T12:34:37.319Z",
       "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:24:56.283Z",
-      "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.299Z",
+      "t": "2026-12-17T12:34:37.335Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.300Z",
+      "t": "2026-12-17T12:34:37.336Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.316Z",
+      "t": "2026-12-17T12:34:37.352Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.317Z",
+      "t": "2026-12-17T12:34:37.353Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.448Z",
+      "t": "2026-12-17T12:34:37.369Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.449Z",
+      "t": "2026-12-17T12:34:37.369Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.466Z",
+      "t": "2026-12-17T12:34:37.494Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.467Z",
+      "t": "2026-12-17T12:34:37.494Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.483Z",
+      "t": "2026-12-17T12:34:37.517Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.483Z",
+      "t": "2026-12-17T12:34:37.517Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.500Z",
+      "t": "2026-12-17T12:34:37.536Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.500Z",
+      "t": "2026-12-17T12:34:37.536Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.516Z",
+      "t": "2026-12-17T12:34:37.552Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.517Z",
+      "t": "2026-12-17T12:34:37.552Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.533Z",
+      "t": "2026-12-17T12:34:37.570Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.534Z",
+      "t": "2026-12-17T12:34:37.570Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.549Z",
+      "t": "2026-12-17T12:34:37.586Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.550Z",
+      "t": "2026-12-17T12:34:37.586Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.567Z",
+      "t": "2026-12-17T12:34:37.602Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.568Z",
+      "t": "2026-12-17T12:34:37.603Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.583Z",
+      "t": "2026-12-17T12:34:37.619Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.584Z",
+      "t": "2026-12-17T12:34:37.620Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.600Z",
+      "t": "2026-12-17T12:34:37.636Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.600Z",
+      "t": "2026-12-17T12:34:37.637Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.617Z",
+      "t": "2026-12-17T12:34:37.652Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.617Z",
+      "t": "2026-12-17T12:34:37.653Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.633Z",
+      "t": "2026-12-17T12:34:37.670Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.633Z",
+      "t": "2026-12-17T12:34:37.671Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.650Z",
+      "t": "2026-12-17T12:34:37.687Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.650Z",
+      "t": "2026-12-17T12:34:37.687Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.667Z",
+      "t": "2026-12-17T12:34:37.703Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.667Z",
+      "t": "2026-12-17T12:34:37.703Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.683Z",
+      "t": "2026-12-17T12:34:37.719Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.683Z",
+      "t": "2026-12-17T12:34:37.720Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.700Z",
+      "t": "2026-12-17T12:34:37.735Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.701Z",
+      "t": "2026-12-17T12:34:37.737Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.716Z",
+      "t": "2026-12-17T12:34:37.752Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.717Z",
+      "t": "2026-12-17T12:34:37.752Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.734Z",
+      "t": "2026-12-17T12:34:37.770Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.734Z",
+      "t": "2026-12-17T12:34:37.770Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.750Z",
+      "t": "2026-12-17T12:34:37.786Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.750Z",
+      "t": "2026-12-17T12:34:37.786Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.767Z",
+      "t": "2026-12-17T12:34:37.803Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.768Z",
+      "t": "2026-12-17T12:34:37.803Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.784Z",
+      "t": "2026-12-17T12:34:37.819Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.784Z",
+      "t": "2026-12-17T12:34:37.820Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.805Z",
+      "t": "2026-12-17T12:34:37.836Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.806Z",
+      "t": "2026-12-17T12:34:37.836Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.820Z",
+      "t": "2026-12-17T12:34:37.852Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.821Z",
+      "t": "2026-12-17T12:34:37.853Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.848Z",
+      "t": "2026-12-17T12:34:37.869Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.848Z",
+      "t": "2026-12-17T12:34:37.870Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.858Z",
+      "t": "2026-12-17T12:34:37.886Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.858Z",
+      "t": "2026-12-17T12:34:37.887Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.883Z",
+      "t": "2026-12-17T12:34:37.903Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.883Z",
+      "t": "2026-12-17T12:34:37.904Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.901Z",
+      "t": "2026-12-17T12:34:37.919Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.901Z",
+      "t": "2026-12-17T12:34:37.919Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.918Z",
+      "t": "2026-12-17T12:34:37.935Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.918Z",
+      "t": "2026-12-17T12:34:37.936Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.934Z",
+      "t": "2026-12-17T12:34:37.952Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.935Z",
+      "t": "2026-12-17T12:34:37.953Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.951Z",
+      "t": "2026-12-17T12:34:37.969Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.951Z",
+      "t": "2026-12-17T12:34:37.969Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.968Z",
+      "t": "2026-12-17T12:34:37.986Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.968Z",
+      "t": "2026-12-17T12:34:37.987Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.985Z",
+      "t": "2026-12-17T12:34:38.003Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:56.985Z",
+      "t": "2026-12-17T12:34:38.003Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.001Z",
+      "t": "2026-12-17T12:34:38.019Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.002Z",
+      "t": "2026-12-17T12:34:38.020Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.017Z",
+      "t": "2026-12-17T12:34:38.036Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.018Z",
+      "t": "2026-12-17T12:34:38.036Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.035Z",
+      "t": "2026-12-17T12:34:38.052Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.035Z",
+      "t": "2026-12-17T12:34:38.053Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.053Z",
+      "t": "2026-12-17T12:34:38.069Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.053Z",
+      "t": "2026-12-17T12:34:38.070Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.069Z",
+      "t": "2026-12-17T12:34:38.085Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.069Z",
+      "t": "2026-12-17T12:34:38.086Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.085Z",
+      "t": "2026-12-17T12:34:38.103Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.085Z",
+      "t": "2026-12-17T12:34:38.104Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.100Z",
+      "t": "2026-12-17T12:34:38.119Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.101Z",
+      "t": "2026-12-17T12:34:38.120Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.117Z",
+      "t": "2026-12-17T12:34:38.137Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.118Z",
+      "t": "2026-12-17T12:34:38.138Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.134Z",
+      "t": "2026-12-17T12:34:38.153Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.134Z",
+      "t": "2026-12-17T12:34:38.154Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.151Z",
+      "t": "2026-12-17T12:34:38.171Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.151Z",
+      "t": "2026-12-17T12:34:38.172Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.168Z",
+      "t": "2026-12-17T12:34:38.188Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.168Z",
+      "t": "2026-12-17T12:34:38.188Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.186Z",
+      "t": "2026-12-17T12:34:38.203Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.186Z",
+      "t": "2026-12-17T12:34:38.204Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.203Z",
+      "t": "2026-12-17T12:34:38.220Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.203Z",
+      "t": "2026-12-17T12:34:38.220Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.220Z",
+      "t": "2026-12-17T12:34:38.236Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.221Z",
+      "t": "2026-12-17T12:34:38.237Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.234Z",
+      "t": "2026-12-17T12:34:38.253Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.234Z",
+      "t": "2026-12-17T12:34:38.254Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.251Z",
+      "t": "2026-12-17T12:34:38.270Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.252Z",
+      "t": "2026-12-17T12:34:38.271Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.361Z",
+      "t": "2026-12-17T12:34:38.287Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.362Z",
+      "t": "2026-12-17T12:34:38.287Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.389Z",
+      "t": "2026-12-17T12:34:38.303Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.389Z",
+      "t": "2026-12-17T12:34:38.303Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.405Z",
+      "t": "2026-12-17T12:34:38.423Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.406Z",
+      "t": "2026-12-17T12:34:38.423Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.421Z",
+      "t": "2026-12-17T12:34:38.438Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.422Z",
+      "t": "2026-12-17T12:34:38.439Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.438Z",
+      "t": "2026-12-17T12:34:38.454Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.439Z",
+      "t": "2026-12-17T12:34:38.455Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.455Z",
+      "t": "2026-12-17T12:34:38.471Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.456Z",
+      "t": "2026-12-17T12:34:38.471Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.472Z",
+      "t": "2026-12-17T12:34:38.487Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.472Z",
+      "t": "2026-12-17T12:34:38.488Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.488Z",
+      "t": "2026-12-17T12:34:38.503Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.489Z",
+      "t": "2026-12-17T12:34:38.504Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.502Z",
+      "t": "2026-12-17T12:34:38.520Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.503Z",
+      "t": "2026-12-17T12:34:38.520Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.523Z",
+      "t": "2026-12-17T12:34:38.537Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.524Z",
+      "t": "2026-12-17T12:34:38.537Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.535Z",
+      "t": "2026-12-17T12:34:38.554Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.535Z",
+      "t": "2026-12-17T12:34:38.554Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.552Z",
+      "t": "2026-12-17T12:34:38.571Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.552Z",
+      "t": "2026-12-17T12:34:38.571Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.567Z",
+      "t": "2026-12-17T12:34:38.588Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.567Z",
+      "t": "2026-12-17T12:34:38.588Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.584Z",
+      "t": "2026-12-17T12:34:38.605Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.585Z",
+      "t": "2026-12-17T12:34:38.605Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.601Z",
+      "t": "2026-12-17T12:34:38.621Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.601Z",
+      "t": "2026-12-17T12:34:38.621Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.617Z",
+      "t": "2026-12-17T12:34:38.638Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.617Z",
+      "t": "2026-12-17T12:34:38.638Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.634Z",
+      "t": "2026-12-17T12:34:38.655Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.635Z",
+      "t": "2026-12-17T12:34:38.655Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.652Z",
+      "t": "2026-12-17T12:34:38.671Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.652Z",
+      "t": "2026-12-17T12:34:38.672Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.668Z",
+      "t": "2026-12-17T12:34:38.686Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.668Z",
+      "t": "2026-12-17T12:34:38.687Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.684Z",
+      "t": "2026-12-17T12:34:38.703Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.684Z",
+      "t": "2026-12-17T12:34:38.704Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.701Z",
+      "t": "2026-12-17T12:34:38.721Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.702Z",
+      "t": "2026-12-17T12:34:38.721Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.719Z",
+      "t": "2026-12-17T12:34:38.738Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.719Z",
+      "t": "2026-12-17T12:34:38.738Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.735Z",
+      "t": "2026-12-17T12:34:38.754Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.736Z",
+      "t": "2026-12-17T12:34:38.754Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.752Z",
+      "t": "2026-12-17T12:34:38.771Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.752Z",
+      "t": "2026-12-17T12:34:38.771Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.769Z",
+      "t": "2026-12-17T12:34:38.789Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.769Z",
+      "t": "2026-12-17T12:34:38.790Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.785Z",
+      "t": "2026-12-17T12:34:38.806Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.785Z",
+      "t": "2026-12-17T12:34:38.807Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.802Z",
+      "t": "2026-12-17T12:34:38.822Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.802Z",
+      "t": "2026-12-17T12:34:38.822Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.818Z",
+      "t": "2026-12-17T12:34:38.839Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.819Z",
+      "t": "2026-12-17T12:34:38.840Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.835Z",
+      "t": "2026-12-17T12:34:38.855Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.835Z",
+      "t": "2026-12-17T12:34:38.856Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.851Z",
+      "t": "2026-12-17T12:34:38.873Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.851Z",
+      "t": "2026-12-17T12:34:38.873Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.868Z",
+      "t": "2026-12-17T12:34:38.888Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.869Z",
+      "t": "2026-12-17T12:34:38.889Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.885Z",
+      "t": "2026-12-17T12:34:38.904Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.885Z",
+      "t": "2026-12-17T12:34:38.905Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.902Z",
+      "t": "2026-12-17T12:34:38.920Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.902Z",
+      "t": "2026-12-17T12:34:38.920Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.918Z",
+      "t": "2026-12-17T12:34:38.938Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.918Z",
+      "t": "2026-12-17T12:34:38.938Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.936Z",
+      "t": "2026-12-17T12:34:38.953Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.936Z",
+      "t": "2026-12-17T12:34:38.954Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.952Z",
+      "t": "2026-12-17T12:34:38.970Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.952Z",
+      "t": "2026-12-17T12:34:38.971Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.969Z",
+      "t": "2026-12-17T12:34:38.987Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.969Z",
+      "t": "2026-12-17T12:34:38.987Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.985Z",
+      "t": "2026-12-17T12:34:39.004Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:57.985Z",
+      "t": "2026-12-17T12:34:39.004Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.001Z",
+      "t": "2026-12-17T12:34:39.021Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.002Z",
+      "t": "2026-12-17T12:34:39.021Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.019Z",
+      "t": "2026-12-17T12:34:39.037Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.019Z",
+      "t": "2026-12-17T12:34:39.037Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.036Z",
+      "t": "2026-12-17T12:34:39.054Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.037Z",
+      "t": "2026-12-17T12:34:39.055Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.053Z",
+      "t": "2026-12-17T12:34:39.071Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.054Z",
+      "t": "2026-12-17T12:34:39.071Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.070Z",
+      "t": "2026-12-17T12:34:39.088Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.070Z",
+      "t": "2026-12-17T12:34:39.088Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.086Z",
+      "t": "2026-12-17T12:34:39.104Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.087Z",
+      "t": "2026-12-17T12:34:39.104Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.103Z",
+      "t": "2026-12-17T12:34:39.120Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.103Z",
+      "t": "2026-12-17T12:34:39.120Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.118Z",
+      "t": "2026-12-17T12:34:39.138Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.119Z",
+      "t": "2026-12-17T12:34:39.138Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.135Z",
+      "t": "2026-12-17T12:34:39.155Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.136Z",
+      "t": "2026-12-17T12:34:39.155Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.152Z",
+      "t": "2026-12-17T12:34:39.171Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.152Z",
+      "t": "2026-12-17T12:34:39.171Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.169Z",
+      "t": "2026-12-17T12:34:39.190Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.170Z",
+      "t": "2026-12-17T12:34:39.190Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.185Z",
+      "t": "2026-12-17T12:34:39.205Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.185Z",
+      "t": "2026-12-17T12:34:39.206Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.284Z",
+      "t": "2026-12-17T12:34:39.221Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.284Z",
+      "t": "2026-12-17T12:34:39.221Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.301Z",
+      "t": "2026-12-17T12:34:39.237Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.302Z",
+      "t": "2026-12-17T12:34:39.237Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.318Z",
+      "t": "2026-12-17T12:34:39.339Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.319Z",
+      "t": "2026-12-17T12:34:39.339Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.335Z",
+      "t": "2026-12-17T12:34:39.371Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.336Z",
+      "t": "2026-12-17T12:34:39.371Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.352Z",
+      "t": "2026-12-17T12:34:39.381Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.353Z",
+      "t": "2026-12-17T12:34:39.381Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.369Z",
+      "t": "2026-12-17T12:34:39.405Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.370Z",
+      "t": "2026-12-17T12:34:39.405Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.386Z",
+      "t": "2026-12-17T12:34:39.423Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.386Z",
+      "t": "2026-12-17T12:34:39.424Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.403Z",
+      "t": "2026-12-17T12:34:39.440Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.403Z",
+      "t": "2026-12-17T12:34:39.441Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.419Z",
+      "t": "2026-12-17T12:34:39.456Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.419Z",
+      "t": "2026-12-17T12:34:39.457Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.435Z",
+      "t": "2026-12-17T12:34:39.474Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.437Z",
+      "t": "2026-12-17T12:34:39.474Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.453Z",
+      "t": "2026-12-17T12:34:39.490Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.453Z",
+      "t": "2026-12-17T12:34:39.491Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.469Z",
+      "t": "2026-12-17T12:34:39.507Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.470Z",
+      "t": "2026-12-17T12:34:39.507Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.485Z",
+      "t": "2026-12-17T12:34:39.524Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.486Z",
+      "t": "2026-12-17T12:34:39.525Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.502Z",
+      "t": "2026-12-17T12:34:39.540Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.503Z",
+      "t": "2026-12-17T12:34:39.541Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.519Z",
+      "t": "2026-12-17T12:34:39.556Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.520Z",
+      "t": "2026-12-17T12:34:39.557Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.536Z",
+      "t": "2026-12-17T12:34:39.572Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.536Z",
+      "t": "2026-12-17T12:34:39.572Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.553Z",
+      "t": "2026-12-17T12:34:39.588Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.553Z",
+      "t": "2026-12-17T12:34:39.588Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.569Z",
+      "t": "2026-12-17T12:34:39.605Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.570Z",
+      "t": "2026-12-17T12:34:39.605Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.586Z",
+      "t": "2026-12-17T12:34:39.621Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.586Z",
+      "t": "2026-12-17T12:34:39.622Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.603Z",
+      "t": "2026-12-17T12:34:39.638Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.603Z",
+      "t": "2026-12-17T12:34:39.639Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.619Z",
+      "t": "2026-12-17T12:34:39.654Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.620Z",
+      "t": "2026-12-17T12:34:39.655Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.635Z",
+      "t": "2026-12-17T12:34:39.671Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.636Z",
+      "t": "2026-12-17T12:34:39.672Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.652Z",
+      "t": "2026-12-17T12:34:39.688Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.653Z",
+      "t": "2026-12-17T12:34:39.689Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.669Z",
+      "t": "2026-12-17T12:34:39.705Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.670Z",
+      "t": "2026-12-17T12:34:39.705Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.686Z",
+      "t": "2026-12-17T12:34:39.721Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.686Z",
+      "t": "2026-12-17T12:34:39.722Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.702Z",
+      "t": "2026-12-17T12:34:39.738Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.703Z",
+      "t": "2026-12-17T12:34:39.738Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.719Z",
+      "t": "2026-12-17T12:34:39.755Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.719Z",
+      "t": "2026-12-17T12:34:39.755Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.736Z",
+      "t": "2026-12-17T12:34:39.771Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.736Z",
+      "t": "2026-12-17T12:34:39.771Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.753Z",
+      "t": "2026-12-17T12:34:39.789Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.753Z",
+      "t": "2026-12-17T12:34:39.789Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.770Z",
+      "t": "2026-12-17T12:34:39.805Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.770Z",
+      "t": "2026-12-17T12:34:39.805Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.785Z",
+      "t": "2026-12-17T12:34:39.822Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.786Z",
+      "t": "2026-12-17T12:34:39.823Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.803Z",
+      "t": "2026-12-17T12:34:39.839Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.803Z",
+      "t": "2026-12-17T12:34:39.839Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.819Z",
+      "t": "2026-12-17T12:34:39.856Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.819Z",
+      "t": "2026-12-17T12:34:39.856Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.835Z",
+      "t": "2026-12-17T12:34:39.873Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.837Z",
+      "t": "2026-12-17T12:34:39.874Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.852Z",
+      "t": "2026-12-17T12:34:39.890Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.853Z",
+      "t": "2026-12-17T12:34:39.890Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.869Z",
+      "t": "2026-12-17T12:34:39.911Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.869Z",
+      "t": "2026-12-17T12:34:39.911Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.886Z",
+      "t": "2026-12-17T12:34:39.938Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.886Z",
+      "t": "2026-12-17T12:34:39.938Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.902Z",
+      "t": "2026-12-17T12:34:39.948Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.903Z",
+      "t": "2026-12-17T12:34:39.949Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.919Z",
+      "t": "2026-12-17T12:34:39.971Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.919Z",
+      "t": "2026-12-17T12:34:39.972Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.936Z",
+      "t": "2026-12-17T12:34:39.989Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.936Z",
+      "t": "2026-12-17T12:34:39.990Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.952Z",
+      "t": "2026-12-17T12:34:40.006Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.953Z",
+      "t": "2026-12-17T12:34:40.006Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.970Z",
+      "t": "2026-12-17T12:34:40.022Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.970Z",
+      "t": "2026-12-17T12:34:40.023Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.986Z",
+      "t": "2026-12-17T12:34:40.039Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:58.986Z",
+      "t": "2026-12-17T12:34:40.039Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.002Z",
+      "t": "2026-12-17T12:34:40.057Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.003Z",
+      "t": "2026-12-17T12:34:40.057Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.020Z",
+      "t": "2026-12-17T12:34:40.073Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.020Z",
+      "t": "2026-12-17T12:34:40.073Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.038Z",
+      "t": "2026-12-17T12:34:40.089Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.038Z",
+      "t": "2026-12-17T12:34:40.089Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.054Z",
+      "t": "2026-12-17T12:34:40.106Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.054Z",
+      "t": "2026-12-17T12:34:40.107Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.070Z",
+      "t": "2026-12-17T12:34:40.122Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.070Z",
+      "t": "2026-12-17T12:34:40.122Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.086Z",
+      "t": "2026-12-17T12:34:40.138Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.086Z",
+      "t": "2026-12-17T12:34:40.138Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.102Z",
+      "t": "2026-12-17T12:34:40.156Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.103Z",
+      "t": "2026-12-17T12:34:40.156Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.119Z",
+      "t": "2026-12-17T12:34:40.172Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.120Z",
+      "t": "2026-12-17T12:34:40.173Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.138Z",
+      "t": "2026-12-17T12:34:40.191Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.138Z",
+      "t": "2026-12-17T12:34:40.192Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.154Z",
+      "t": "2026-12-17T12:34:40.207Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.154Z",
+      "t": "2026-12-17T12:34:40.207Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.170Z",
+      "t": "2026-12-17T12:34:40.223Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.171Z",
+      "t": "2026-12-17T12:34:40.223Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.187Z",
+      "t": "2026-12-17T12:34:40.239Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.187Z",
+      "t": "2026-12-17T12:34:40.239Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.203Z",
+      "t": "2026-12-17T12:34:40.256Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.204Z",
+      "t": "2026-12-17T12:34:40.256Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.220Z",
+      "t": "2026-12-17T12:34:40.272Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.220Z",
+      "t": "2026-12-17T12:34:40.272Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.237Z",
+      "t": "2026-12-17T12:34:40.289Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.237Z",
+      "t": "2026-12-17T12:34:40.289Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.253Z",
+      "t": "2026-12-17T12:34:40.305Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.253Z",
+      "t": "2026-12-17T12:34:40.306Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.269Z",
+      "t": "2026-12-17T12:34:40.322Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.270Z",
+      "t": "2026-12-17T12:34:40.322Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.286Z",
+      "t": "2026-12-17T12:34:40.338Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.287Z",
+      "t": "2026-12-17T12:34:40.339Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.303Z",
+      "t": "2026-12-17T12:34:40.355Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.303Z",
+      "t": "2026-12-17T12:34:40.356Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.320Z",
+      "t": "2026-12-17T12:34:40.372Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.320Z",
+      "t": "2026-12-17T12:34:40.372Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.336Z",
+      "t": "2026-12-17T12:34:40.388Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.337Z",
+      "t": "2026-12-17T12:34:40.389Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.353Z",
+      "t": "2026-12-17T12:34:40.405Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.354Z",
+      "t": "2026-12-17T12:34:40.405Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.369Z",
+      "t": "2026-12-17T12:34:40.422Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.370Z",
+      "t": "2026-12-17T12:34:40.422Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.387Z",
+      "t": "2026-12-17T12:34:40.439Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.387Z",
+      "t": "2026-12-17T12:34:40.439Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.403Z",
+      "t": "2026-12-17T12:34:40.456Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.403Z",
+      "t": "2026-12-17T12:34:40.456Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.420Z",
+      "t": "2026-12-17T12:34:40.472Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.420Z",
+      "t": "2026-12-17T12:34:40.472Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.436Z",
+      "t": "2026-12-17T12:34:40.489Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.436Z",
+      "t": "2026-12-17T12:34:40.489Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.453Z",
+      "t": "2026-12-17T12:34:40.506Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.454Z",
+      "t": "2026-12-17T12:34:40.506Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.470Z",
+      "t": "2026-12-17T12:34:40.522Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.470Z",
+      "t": "2026-12-17T12:34:40.522Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.487Z",
+      "t": "2026-12-17T12:34:40.543Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.487Z",
+      "t": "2026-12-17T12:34:40.549Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.503Z",
+      "t": "2026-12-17T12:34:40.574Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.504Z",
+      "t": "2026-12-17T12:34:40.574Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.519Z",
+      "t": "2026-12-17T12:34:40.591Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.520Z",
+      "t": "2026-12-17T12:34:40.591Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.537Z",
+      "t": "2026-12-17T12:34:40.607Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.538Z",
+      "t": "2026-12-17T12:34:40.607Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.553Z",
+      "t": "2026-12-17T12:34:40.623Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.554Z",
+      "t": "2026-12-17T12:34:40.623Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.570Z",
+      "t": "2026-12-17T12:34:40.641Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.571Z",
+      "t": "2026-12-17T12:34:40.643Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.587Z",
+      "t": "2026-12-17T12:34:40.657Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.587Z",
+      "t": "2026-12-17T12:34:40.658Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.604Z",
+      "t": "2026-12-17T12:34:40.674Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.604Z",
+      "t": "2026-12-17T12:34:40.675Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.620Z",
+      "t": "2026-12-17T12:34:40.689Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.620Z",
+      "t": "2026-12-17T12:34:40.690Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.637Z",
+      "t": "2026-12-17T12:34:40.705Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.638Z",
+      "t": "2026-12-17T12:34:40.705Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.653Z",
+      "t": "2026-12-17T12:34:40.723Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.654Z",
+      "t": "2026-12-17T12:34:40.723Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.670Z",
+      "t": "2026-12-17T12:34:40.739Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.670Z",
+      "t": "2026-12-17T12:34:40.739Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.687Z",
+      "t": "2026-12-17T12:34:40.756Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.687Z",
+      "t": "2026-12-17T12:34:40.756Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.703Z",
+      "t": "2026-12-17T12:34:40.772Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.703Z",
+      "t": "2026-12-17T12:34:40.772Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.720Z",
+      "t": "2026-12-17T12:34:40.789Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.720Z",
+      "t": "2026-12-17T12:34:40.790Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.736Z",
+      "t": "2026-12-17T12:34:40.806Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.737Z",
+      "t": "2026-12-17T12:34:40.806Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.753Z",
+      "t": "2026-12-17T12:34:40.823Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.754Z",
+      "t": "2026-12-17T12:34:40.823Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.770Z",
+      "t": "2026-12-17T12:34:40.840Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.771Z",
+      "t": "2026-12-17T12:34:40.840Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.787Z",
+      "t": "2026-12-17T12:34:40.855Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.787Z",
+      "t": "2026-12-17T12:34:40.856Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.805Z",
+      "t": "2026-12-17T12:34:40.873Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.805Z",
+      "t": "2026-12-17T12:34:40.873Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.820Z",
+      "t": "2026-12-17T12:34:40.889Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.821Z",
+      "t": "2026-12-17T12:34:40.890Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.837Z",
+      "t": "2026-12-17T12:34:40.906Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.837Z",
+      "t": "2026-12-17T12:34:40.907Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.854Z",
+      "t": "2026-12-17T12:34:40.922Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.854Z",
+      "t": "2026-12-17T12:34:40.923Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.870Z",
+      "t": "2026-12-17T12:34:40.939Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.870Z",
+      "t": "2026-12-17T12:34:40.939Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.887Z",
+      "t": "2026-12-17T12:34:40.956Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.888Z",
+      "t": "2026-12-17T12:34:40.957Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.904Z",
+      "t": "2026-12-17T12:34:40.972Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.904Z",
+      "t": "2026-12-17T12:34:40.973Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.920Z",
+      "t": "2026-12-17T12:34:40.989Z",
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "loading"
     },
     {
-      "t": "2026-12-17T12:24:59.920Z",
+      "t": "2026-12-17T12:34:40.990Z",
       "level": "warn",
       "msg": "PixiJS Warning: too many warnings, no more warnings will be reported to the console by PixiJS.",
       "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:34:44.139Z",
+      "level": "info",
+      "msg": "Entró a baltasar",
+      "where": "title"
     }
   ]
 }
