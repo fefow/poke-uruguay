@@ -20,14 +20,14 @@ export function preloadIntroVfx() {
   }
 }
 
-/** Draws background `name` at exactly 2x with its top-left at (x, y); `alpha` blends it over what is already drawn. */
-export function drawIntroBg(g: CanvasRenderingContext2D, name: string, x = 0, y = 0, alpha = 1) {
+/** Draws background `name` at a whole `scale` (2x by default) with its top-left at (x, y); `alpha` blends it over what is already drawn. */
+export function drawIntroBg(g: CanvasRenderingContext2D, name: string, x = 0, y = 0, alpha = 1, scale = 2) {
   const img = images.get(`bg:${name}`);
   if (!img || !img.complete || !img.naturalWidth || alpha <= 0) return;
   const prev = g.globalAlpha;
   g.globalAlpha = prev * alpha;
   g.imageSmoothingEnabled = false;
-  g.drawImage(img, Math.round(x), Math.round(y), img.naturalWidth * 2, img.naturalHeight * 2);
+  g.drawImage(img, Math.round(x), Math.round(y), img.naturalWidth * scale, img.naturalHeight * scale);
   g.globalAlpha = prev;
 }
 

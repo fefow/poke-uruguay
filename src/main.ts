@@ -30,7 +30,7 @@ import { authScreen, savesHub, confirmModal } from './game/account-screens.ts';
 import { currentUser, signIn, signUp, signOut, clearSession, AuthError } from './save/auth.ts';
 import { installErrorCapture, setContext, mountDebugPanel } from './core/debuglog.ts';
 import { SAVE_CONFIG } from './save/config.ts';
-import { mountTouchPad } from './core/touchpad.ts';
+import { mountTouchPad, TOUCH } from './core/touchpad.ts';
 import { mountFullscreen } from './core/fullscreen.ts';
 import { mountPerf, perfTick } from './core/perf.ts';
 import { advanceClock } from './game/calendar.ts';
@@ -213,13 +213,23 @@ const LOADER_STEP_MS = 900;
 async function titleScreen() {
   mode = 'title';
   startTitle();
-  const press = h('div', { class: 'title-press', text: 'Presioná Enter para empezar' });
-  const ver = h('div', { class: 'title-version', text: `Versión ${VERSION}` });
-  uiRoot().append(press, ver);
-  press.addEventListener('click', () => input.press('a'));
+  const touch = matchMedia(TOUCH).matches;
+  const press = h('button', { class: 'title-press', type: 'button', tabindex: '-1' },
+    touch ? h('span', { class: 'title-tap', 'aria-hidden': 'true' }) : h('kbd', { text: 'Enter' }),
+    h('span', { text: touch ? 'Tocá para empezar' : 'Presioná Enter para empezar' }));
+  const ui = h('div', { class: 'title-ui' },
+    h('div', { class: 'title-logo' },
+      h('div', { class: 'title-mark', 'aria-hidden': 'true' }, h('b')),
+      h('h1', { text: 'Poke Uruguay' }),
+      h('p', { text: 'La tierra de los charrúas' })),
+    press,
+    h('div', { class: 'title-foot' }, h('span', { text: 'Zernux' }), h('span', { text: `Versión ${VERSION}` })));
+  (document.querySelector('#screen') ?? uiRoot()).append(ui); // the whole 1920x1080 stage, not the centred UI column
+  requestAnimationFrame(() => ui.classList.add('is-in'));
+  ui.addEventListener('click', () => input.press('a')); // a tap or click anywhere starts
   await input.waitFor(['a', 'start']);
-  press.remove();
-  ver.remove();
+  ui.classList.add('is-out');
+  setTimeout(() => ui.remove(), 300);
   sfx('confirm');
   await titleLoop({ openAuth: SAVE_CONFIG.backend === 'supabase' && !currentUser() });
 }
