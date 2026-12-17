@@ -1,2428 +1,2415 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-12-16T14:22:20.846Z",
-  "build": "d6d091c5b3fe50fa",
+  "exported": "2026-12-17T12:25:04.207Z",
+  "build": "98647e2351c6704c",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0",
   "state": {
-    "mode": "game",
-    "where": "rivera (24,22)",
-    "party": [
-      "capitan nv41 36PS",
-      "tejufogon nv55 154PS",
-      "butiazal nv43 122PS",
-      "patriarca nv44 148PS",
-      "cururu nv32 101PS",
-      "irupe nv33 97PS"
-    ],
-    "badges": 5,
-    "playtime": 22028
+    "mode": "loading",
+    "where": "loading",
+    "party": [],
+    "badges": 0,
+    "playtime": 0
   },
   "entries": [
     {
-      "t": "2026-12-03T18:54:09.027Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "ruta30 (4,7)"
-    },
-    {
-      "t": "2026-12-03T18:54:12.094Z",
-      "level": "info",
-      "msg": "Batalla salvaje: mbigua nv6",
-      "where": "ruta30 (4,7)"
-    },
-    {
-      "t": "2026-12-03T18:54:15.933Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "ruta30 (4,7)"
-    },
-    {
-      "t": "2026-12-03T18:54:16.331Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "ruta30 (4,7)"
-    },
-    {
-      "t": "2026-12-03T18:54:50.173Z",
-      "level": "info",
-      "msg": "Entró a tranqueras",
-      "where": "ruta30 (29,7)"
-    },
-    {
-      "t": "2026-12-03T18:54:56.775Z",
-      "level": "info",
-      "msg": "Entró a casa_tranqueras",
-      "where": "tranqueras (17,5)"
-    },
-    {
-      "t": "2026-12-03T18:54:58.390Z",
-      "level": "info",
-      "msg": "Entró a tranqueras",
-      "where": "casa_tranqueras (4,7)"
-    },
-    {
-      "t": "2026-12-03T18:54:59.024Z",
-      "level": "info",
-      "msg": "Entró a casa_tranqueras",
-      "where": "tranqueras (17,5)"
-    },
-    {
-      "t": "2026-12-03T18:55:03.645Z",
-      "level": "info",
-      "msg": "Entró a tranqueras",
-      "where": "casa_tranqueras (5,7)"
-    },
-    {
-      "t": "2026-12-03T18:55:06.503Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "tranqueras (13,0)"
-    },
-    {
-      "t": "2026-12-03T18:55:22.189Z",
-      "level": "info",
-      "msg": "Entró a poli_riv",
-      "where": "rivera (27,8)"
-    },
-    {
-      "t": "2026-12-03T18:55:30.018Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "poli_riv (5,7)"
-    },
-    {
-      "t": "2026-12-03T18:55:42.779Z",
-      "level": "info",
-      "msg": "Entró a casa_riv2",
-      "where": "rivera (55,34)"
-    },
-    {
-      "t": "2026-12-03T18:55:47.722Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "casa_riv2 (3,7)"
-    },
-    {
-      "t": "2026-12-03T18:56:04.369Z",
-      "level": "info",
-      "msg": "Entró a safari_gate",
-      "where": "rivera (54,8)"
-    },
-    {
-      "t": "2026-12-03T18:56:17.117Z",
-      "level": "info",
-      "msg": "Entró a safari",
-      "where": "safari_gate (15,5)"
-    },
-    {
-      "t": "2026-12-03T18:56:21.150Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "safari (29,42)"
-    },
-    {
-      "t": "2026-12-03T18:56:22.251Z",
-      "level": "info",
-      "msg": "Entró a safari_gate",
-      "where": "rivera (54,8)"
-    },
-    {
-      "t": "2026-12-03T18:56:36.405Z",
-      "level": "info",
-      "msg": "Entró a safari",
-      "where": "safari_gate (15,5)"
-    },
-    {
-      "t": "2026-12-03T18:56:49.142Z",
-      "level": "info",
-      "msg": "Batalla salvaje: zorrigris nv30",
-      "where": "safari (24,7)"
-    },
-    {
-      "t": "2026-12-03T18:56:51.517Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (24,7)"
-    },
-    {
-      "t": "2026-12-03T18:56:52.325Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (24,7)"
-    },
-    {
-      "t": "2026-12-03T18:57:00.506Z",
-      "level": "info",
-      "msg": "Batalla salvaje: gatomontes nv29",
-      "where": "safari (13,8)"
-    },
-    {
-      "t": "2026-12-03T18:57:03.197Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (13,8)"
-    },
-    {
-      "t": "2026-12-03T18:57:03.774Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (13,8)"
-    },
-    {
-      "t": "2026-12-03T18:57:05.682Z",
-      "level": "info",
-      "msg": "Batalla salvaje: candil nv27",
-      "where": "safari (9,7)"
-    },
-    {
-      "t": "2026-12-03T18:57:07.989Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (9,7)"
-    },
-    {
-      "t": "2026-12-03T18:57:08.694Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (9,7)"
-    },
-    {
-      "t": "2026-12-03T18:57:11.352Z",
-      "level": "info",
-      "msg": "Batalla salvaje: monarca nv27",
-      "where": "safari (8,6)"
-    },
-    {
-      "t": "2026-12-03T18:57:14.550Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (8,6)"
-    },
-    {
-      "t": "2026-12-03T18:57:14.948Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (8,6)"
-    },
-    {
-      "t": "2026-12-04T14:43:33.947Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "title"
-    },
-    {
-      "t": "2026-12-04T14:45:07.976Z",
-      "level": "info",
-      "msg": "Entró a anglo_2",
-      "where": "title"
-    },
-    {
-      "t": "2026-12-04T14:45:23.568Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: yararita nv20, cururu nv23",
-      "where": "anglo_2 (10,14)"
-    },
-    {
-      "t": "2026-12-04T14:45:29.847Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:48 faint \"¡Yarará rival se debilitó!\" exp foeNext",
-      "where": "anglo_2 (10,14)"
-    },
-    {
-      "t": "2026-12-04T14:45:37.327Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:43 \"¡Cururú rival usó Gas Venenoso!\" \"¡Pero falló!\"",
-      "where": "anglo_2 (10,14)"
-    },
-    {
-      "t": "2026-12-04T14:45:39.935Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:31 faint \"¡Cururú rival se debilitó!\" exp end",
-      "where": "anglo_2 (10,14)"
-    },
-    {
-      "t": "2026-12-04T14:45:43.009Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "anglo_2 (10,14)"
-    },
-    {
-      "t": "2026-12-04T14:45:45.938Z",
-      "level": "info",
-      "msg": "Entró a anglo_1",
-      "where": "anglo_2 (10,15)"
-    },
-    {
-      "t": "2026-12-04T14:46:21.565Z",
-      "level": "info",
-      "msg": "Entró a paloma",
-      "where": "anglo_1 (8,1)"
-    },
-    {
-      "t": "2026-12-04T14:46:36.865Z",
-      "level": "info",
-      "msg": "Batalla salvaje: yacaron nv42",
-      "where": "paloma (8,13)"
-    },
-    {
-      "t": "2026-12-04T14:46:41.919Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "paloma (8,13)"
-    },
-    {
-      "t": "2026-12-04T14:46:42.436Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "paloma (8,13)"
-    },
-    {
-      "t": "2026-12-04T14:46:48.311Z",
-      "level": "info",
-      "msg": "Batalla vs Pilar: garzon nv42, dorado nv40",
-      "where": "paloma (20,12)"
-    },
-    {
-      "t": "2026-12-04T14:46:54.914Z",
-      "level": "info",
-      "msg": "Turno 0: run | \"¡No podés huir de un combate contra un entrenador!\"",
-      "where": "paloma (20,12)",
-      "count": 2
-    },
-    {
-      "t": "2026-12-04T14:46:57.528Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:86 statusAnim hud \"¡Garzón rival está paralizado!\" \"¡Garzón rival usó Ola del Plata!\" \"¡Carpinchal esquivó el ataque!\"",
-      "where": "paloma (20,12)"
-    },
-    {
-      "t": "2026-12-04T14:47:01.447Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:37 faint \"¡Garzón rival se debilitó!\" exp foeNext",
-      "where": "paloma (20,12)"
-    },
-    {
-      "t": "2026-12-04T14:47:07.527Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Dorado rival usó Danza Candombe!\" anim stat \"¡Subió el Ataque de Dorado rival!\" stat \"¡Subió la Velocidad de Dorado rival!\" \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:107 faint \"¡Dorado rival se debilitó!\" exp end",
-      "where": "paloma (20,12)"
-    },
-    {
-      "t": "2026-12-04T14:47:12.142Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "paloma (20,12)"
-    },
-    {
-      "t": "2026-12-04T14:47:38.380Z",
-      "level": "info",
-      "msg": "Entró a cabo",
-      "where": "paloma (27,7)"
-    },
-    {
-      "t": "2026-12-04T14:47:41.982Z",
-      "level": "info",
-      "msg": "Entró a paloma",
-      "where": "cabo (0,7)"
-    },
-    {
-      "t": "2026-12-04T14:47:49.865Z",
-      "level": "info",
-      "msg": "Batalla vs Leticia: albatros nv40, centollon nv40",
-      "where": "paloma (10,7)"
-    },
-    {
-      "t": "2026-12-04T14:47:55.577Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Albatros rival usó Danza Candombe!\" anim stat \"¡Subió el Ataque de Albatros rival!\" stat \"¡Subió la Velocidad de Albatros rival!\" \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:107 statusAnim hud \"¡Albatros rival está paralizado!\"",
-      "where": "paloma (10,7)"
-    },
-    {
-      "t": "2026-12-04T14:48:00.063Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:5 faint \"¡Albatros rival se debilitó!\" exp foeNext",
-      "where": "paloma (10,7)"
-    },
-    {
-      "t": "2026-12-04T14:48:06.981Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:117 \"¡Es súper eficaz!\" faint \"¡Centollón rival se debilitó!\" exp end",
-      "where": "paloma (10,7)"
-    },
-    {
-      "t": "2026-12-04T14:48:10.325Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "paloma (10,7)"
-    },
-    {
-      "t": "2026-12-04T14:53:08.000Z",
-      "level": "info",
-      "msg": "Entró a punta",
-      "where": "paloma (0,7)",
-      "count": 2
-    },
-    {
-      "t": "2026-12-04T14:53:38.461Z",
-      "level": "info",
-      "msg": "Entró a paloma",
-      "where": "punta (71,9)"
-    },
-    {
-      "t": "2026-12-04T14:53:41.054Z",
-      "level": "info",
-      "msg": "Entró a punta",
-      "where": "paloma (0,7)"
-    },
-    {
-      "t": "2026-12-04T14:54:10.716Z",
-      "level": "info",
-      "msg": "Batalla vs Recluta PP: yarara nv43, zorromonte nv43",
-      "where": "punta (47,47)"
-    },
-    {
-      "t": "2026-12-04T14:54:15.778Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:86 \"¡Yararacusú rival usó Bomba Lodo!\" anim dmg0:52 \"¡Es súper eficaz!\" statusAnim hud \"¡Carpinchal está envenenado!\" statusAnim dmg0:27 \"Carpinchal sufre por el veneno.\"",
-      "where": "punta (47,47)"
-    },
-    {
-      "t": "2026-12-04T14:54:20.661Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:26 faint \"¡Yararacusú rival se debilitó!\" exp foeNext statusAnim dmg0:27 \"Carpinchal sufre por el veneno.\"",
-      "where": "punta (47,47)"
-    },
-    {
-      "t": "2026-12-04T14:54:27.535Z",
-      "level": "info",
-      "msg": "Turno 3: move #3 | \"¡Carpinchal usó Burbuja!\" anim dmg1:75 \"¡Zorromonte rival usó Maquinación!\" anim stat \"¡Subió mucho el At. Esp. de Zorromonte rival!\" statusAnim dmg0:27 \"Carpinchal sufre por el veneno.\"",
-      "where": "punta (47,47)"
-    },
-    {
-      "t": "2026-12-04T14:54:32.699Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:42 faint \"¡Zorromonte rival se debilitó!\" exp end",
-      "where": "punta (47,47)"
-    },
-    {
-      "t": "2026-12-04T14:54:36.496Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "punta (47,47)"
-    },
-    {
-      "t": "2026-12-04T14:55:00.675Z",
-      "level": "info",
-      "msg": "Batalla salvaje: lobomarino nv43",
-      "where": "punta (31,42)"
-    },
-    {
-      "t": "2026-12-04T14:55:05.234Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "punta (31,42)"
-    },
-    {
-      "t": "2026-12-04T14:55:05.852Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "punta (31,42)"
-    },
-    {
-      "t": "2026-12-04T14:55:20.357Z",
-      "level": "info",
-      "msg": "Batalla salvaje: patriarca nv44",
-      "where": "punta (20,42)"
-    },
-    {
-      "t": "2026-12-04T14:55:24.884Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "punta (20,42)"
-    },
-    {
-      "t": "2026-12-04T14:55:25.490Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "punta (20,42)"
-    },
-    {
-      "t": "2026-12-04T14:55:40.160Z",
-      "level": "info",
-      "msg": "Batalla vs Thiago: albatros nv46, patriarca nv46",
-      "where": "punta (29,53)"
-    },
-    {
-      "t": "2026-12-04T14:55:45.084Z",
-      "level": "info",
-      "msg": "Turno 0: run | \"¡No podés huir de un combate contra un entrenador!\"",
-      "where": "punta (29,53)"
-    },
-    {
-      "t": "2026-12-04T14:55:48.662Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Albatros rival usó Pico Taladro!\" anim dmg0:30 \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:103 statusAnim hud \"¡Albatros rival está paralizado!\"",
-      "where": "punta (29,53)"
-    },
-    {
-      "t": "2026-12-04T14:55:52.468Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:25 \"No es muy eficaz…\" faint \"¡Albatros rival se debilitó!\" exp foeNext",
-      "where": "punta (29,53)"
-    },
-    {
-      "t": "2026-12-04T14:56:42.519Z",
-      "level": "info",
-      "msg": "Turno 2: run | \"¡No podés huir de un combate contra un entrenador!\"",
-      "where": "punta (29,53)"
-    },
-    {
-      "t": "2026-12-04T14:56:45.084Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:47 \"¡Golpe crítico!\" \"No es muy eficaz…\" \"¡Patriarca rival usó Garra Charrúa!\" anim dmg0:43 stat \"¡Bajó la Defensa de Patriarca rival!\" stat \"¡Bajó el Def. Esp. de Patriarca rival!\"",
-      "where": "punta (29,53)"
-    },
-    {
-      "t": "2026-12-04T14:56:51.034Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:103 \"¡Patriarca rival usó Garra Charrúa!\" anim dmg0:18 stat \"¡Bajó la Defensa de Patriarca rival!\" stat \"¡Bajó el Def. Esp. de Patriarca rival!\" faint \"¡Carpinchal se debilitó!\" needSwitch",
-      "where": "punta (29,53)"
-    },
-    {
-      "t": "2026-12-04T14:56:59.487Z",
-      "level": "info",
-      "msg": "Turno 5: move #0 | \"¡Gato Pajero usó Barrida!\" anim dmg1:5 faint \"¡Patriarca rival se debilitó!\" exp end",
-      "where": "punta (29,53)"
-    },
-    {
-      "t": "2026-12-04T14:57:02.154Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "punta (29,53)"
-    },
-    {
-      "t": "2026-12-04T14:57:07.365Z",
-      "level": "info",
-      "msg": "Entró a gorriti_mar",
-      "where": "punta (29,55)"
-    },
-    {
-      "t": "2026-12-04T14:57:15.995Z",
-      "level": "info",
-      "msg": "Batalla vs Axel: fragata nv42, patriarca nv44",
-      "where": "gorriti_mar (29,11)"
-    },
-    {
-      "t": "2026-12-04T14:57:22.933Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Fragata rival usó Pico Taladro!\" anim dmg0:43 \"¡Lobo Fino usó Hidropulso!\" anim dmg1:34 \"No es muy eficaz…\"",
-      "where": "gorriti_mar (29,11)"
-    },
-    {
-      "t": "2026-12-04T14:57:25.323Z",
-      "level": "info",
-      "msg": "Turno 2: move #3 | \"¡Fragata rival usó Pico Taladro!\" anim dmg0:43 \"¡Lobo Fino usó Hidropulso!\" anim dmg1:33 \"No es muy eficaz…\"",
-      "where": "gorriti_mar (29,11)"
-    },
-    {
-      "t": "2026-12-04T14:57:29.116Z",
-      "level": "info",
-      "msg": "Turno 3: move #3 | \"¡Fragata rival usó Pico Taladro!\" anim dmg0:41 \"¡Lobo Fino usó Hidropulso!\" anim dmg1:33 \"No es muy eficaz…\"",
-      "where": "gorriti_mar (29,11)"
-    },
-    {
-      "t": "2026-12-04T14:57:33.119Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Fragata rival usó Pico Taladro!\" anim dmg0:25 faint \"¡Lobo Fino se debilitó!\" needSwitch",
-      "where": "gorriti_mar (29,11)"
-    },
-    {
-      "t": "2026-12-04T14:57:36.475Z",
-      "level": "info",
-      "msg": "Turno 5: move #0 | \"¡Fragata rival usó Pico Taladro!\" anim dmg0:119 \"¡Golpe crítico!\" \"¡Es súper eficaz!\" \"¡Gato Pajero usó Barrida!\" anim dmg1:5 \"No es muy eficaz…\" faint \"¡Fragata rival se debilitó!\" exp foeNext",
-      "where": "gorriti_mar (29,11)"
-    },
-    {
-      "t": "2026-12-04T14:57:48.813Z",
-      "level": "info",
-      "msg": "Turno 6: item | \"Usaste Alfajor Triple.\" \"¡Carpinchal se reanimó!\" \"¡Patriarca rival usó Ola del Plata!\" anim dmg0:33 faint \"¡Gato Pajero se debilitó!\" needSwitch",
-      "where": "gorriti_mar (29,11)"
-    },
-    {
-      "t": "2026-12-04T14:57:56.013Z",
-      "level": "info",
-      "msg": "Turno 7: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:67 statusAnim hud \"¡Patriarca rival está paralizado!\" \"¡Patriarca rival usó Patada Baja!\" anim dmg0:23",
-      "where": "gorriti_mar (29,11)"
-    },
-    {
-      "t": "2026-12-04T14:58:00.541Z",
-      "level": "info",
-      "msg": "Turno 8: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:47 \"No es muy eficaz…\" \"¡Patriarca rival usó Patada Baja!\" anim dmg0:20",
-      "where": "gorriti_mar (29,11)"
-    },
-    {
-      "t": "2026-12-04T14:58:03.692Z",
-      "level": "info",
-      "msg": "Turno 9: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:26 \"No es muy eficaz…\" \"¡Patriarca rival usó Patada Baja!\" anim dmg0:22",
-      "where": "gorriti_mar (29,11)"
-    },
-    {
-      "t": "2026-12-04T14:58:06.827Z",
-      "level": "info",
-      "msg": "Turno 10: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:6 \"No es muy eficaz…\" faint \"¡Patriarca rival se debilitó!\" exp end",
-      "where": "gorriti_mar (29,11)"
-    },
-    {
-      "t": "2026-12-04T14:58:11.350Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti_mar (29,11)"
-    },
-    {
-      "t": "2026-12-04T14:58:43.686Z",
-      "level": "info",
-      "msg": "Batalla vs Rodrigo: yacaron nv43, patriarca nv45",
-      "where": "gorriti_mar (12,17)"
-    },
-    {
-      "t": "2026-12-04T14:58:49.900Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:49 \"No es muy eficaz…\" \"¡Yacarón rival usó Triturar!\" anim dmg0:32",
-      "where": "gorriti_mar (12,17)"
-    },
-    {
-      "t": "2026-12-04T14:58:52.966Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:46 \"No es muy eficaz…\" \"¡Yacarón rival usó Triturar!\" anim dmg0:30",
-      "where": "gorriti_mar (12,17)"
-    },
-    {
-      "t": "2026-12-04T14:58:55.972Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:35 \"No es muy eficaz…\" faint \"¡Yacarón rival se debilitó!\" exp foeNext",
-      "where": "gorriti_mar (12,17)"
-    },
-    {
-      "t": "2026-12-04T14:59:02.233Z",
-      "level": "info",
-      "msg": "Turno 4: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:48 \"No es muy eficaz…\" \"¡Patriarca rival usó Hidropulso!\" anim dmg0:11 \"No es muy eficaz…\"",
-      "where": "gorriti_mar (12,17)"
-    },
-    {
-      "t": "2026-12-04T14:59:06.002Z",
-      "level": "info",
-      "msg": "Turno 5: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:51 \"No es muy eficaz…\" \"¡Patriarca rival usó Patada Baja!\" anim dmg0:22",
-      "where": "gorriti_mar (12,17)"
-    },
-    {
-      "t": "2026-12-04T14:59:08.974Z",
-      "level": "info",
-      "msg": "Turno 6: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:55 \"No es muy eficaz…\" faint \"¡Patriarca rival se debilitó!\" exp end",
-      "where": "gorriti_mar (12,17)"
-    },
-    {
-      "t": "2026-12-04T14:59:13.259Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti_mar (12,17)"
-    },
-    {
-      "t": "2026-12-04T14:59:54.106Z",
-      "level": "info",
-      "msg": "Batalla vs Bruno: dorado nv43, mbiguazon nv44, patriarca nv45",
-      "where": "gorriti_mar (20,36)"
-    },
-    {
-      "t": "2026-12-04T14:59:58.273Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:75 \"No es muy eficaz…\" \"¡Dorado rival retrocedió y no pudo atacar!\"",
-      "where": "gorriti_mar (20,36)"
-    },
-    {
-      "t": "2026-12-04T15:00:00.831Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:41 \"¡Golpe crítico!\" \"No es muy eficaz…\" faint \"¡Dorado rival se debilitó!\" exp foeNext",
-      "where": "gorriti_mar (20,36)"
-    },
-    {
-      "t": "2026-12-04T15:05:41.138Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:75 \"¡Mbiguá Real rival usó Pico Taladro!\" anim dmg0:26",
-      "where": "gorriti_mar (20,36)"
-    },
-    {
-      "t": "2026-12-04T15:05:43.487Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:54 faint \"¡Mbiguá Real rival se debilitó!\" exp foeNext",
-      "where": "gorriti_mar (20,36)"
-    },
-    {
-      "t": "2026-12-04T15:06:44.839Z",
-      "level": "info",
-      "msg": "Turno 5: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:68 \"¡Patriarca rival usó Hidropulso!\" anim dmg0:9 \"No es muy eficaz…\"",
-      "where": "gorriti_mar (20,36)"
-    },
-    {
-      "t": "2026-12-04T15:06:48.279Z",
-      "level": "info",
-      "msg": "Turno 6: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:69 statusAnim hud \"¡Patriarca rival está paralizado!\" \"¡Patriarca rival usó Golpe Karate!\" anim dmg0:17",
-      "where": "gorriti_mar (20,36)"
-    },
-    {
-      "t": "2026-12-04T15:06:51.680Z",
-      "level": "info",
-      "msg": "Turno 7: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:17 faint \"¡Patriarca rival se debilitó!\" exp end",
-      "where": "gorriti_mar (20,36)"
-    },
-    {
-      "t": "2026-12-04T15:06:54.229Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti_mar (20,36)"
-    },
-    {
-      "t": "2026-12-04T15:07:19.365Z",
-      "level": "info",
-      "msg": "Batalla vs Ian: dorado nv44, patriarca nv46",
-      "where": "gorriti_mar (43,32)"
-    },
-    {
-      "t": "2026-12-04T15:07:24.707Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:91 \"¡Dorado rival usó Danza Candombe!\" anim stat \"¡Subió el Ataque de Dorado rival!\" stat \"¡Subió la Velocidad de Dorado rival!\"",
-      "where": "gorriti_mar (43,32)"
-    },
-    {
-      "t": "2026-12-04T15:07:29.943Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Dorado rival usó Cascada!\" anim dmg0:19 \"No es muy eficaz…\" \"¡Carpinchal retrocedió y no pudo atacar!\"",
-      "where": "gorriti_mar (43,32)"
-    },
-    {
-      "t": "2026-12-04T15:07:32.696Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Dorado rival usó Cascada!\" anim dmg0:17 \"No es muy eficaz…\" \"¡Carpinchal usó Pistola Agua!\" anim dmg1:22 \"¡Golpe crítico!\" \"No es muy eficaz…\" faint \"¡Dorado rival se debilitó!\" exp foeNext",
-      "where": "gorriti_mar (43,32)"
-    },
-    {
-      "t": "2026-12-04T15:07:45.577Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:61 \"¡Patriarca rival usó Garra Charrúa!\" anim dmg0:40 stat \"¡Bajó la Defensa de Patriarca rival!\" stat \"¡Bajó el Def. Esp. de Patriarca rival!\"",
-      "where": "gorriti_mar (43,32)"
-    },
-    {
-      "t": "2026-12-04T15:07:51.161Z",
-      "level": "info",
-      "msg": "Turno 5: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:72 \"No es muy eficaz…\" \"¡Patriarca rival usó Golpe Karate!\" anim dmg0:16",
-      "where": "gorriti_mar (43,32)"
-    },
-    {
-      "t": "2026-12-04T15:07:54.553Z",
-      "level": "info",
-      "msg": "Turno 6: move #3 | \"¡Carpinchal usó Burbuja!\" anim dmg1:25 \"No es muy eficaz…\" faint \"¡Patriarca rival se debilitó!\" exp end",
-      "where": "gorriti_mar (43,32)"
-    },
-    {
-      "t": "2026-12-04T15:07:58.695Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti_mar (43,32)"
-    },
-    {
-      "t": "2026-12-04T15:08:13.128Z",
-      "level": "info",
-      "msg": "Batalla vs Manuel: lobomarino nv44, patriarca nv46",
-      "where": "gorriti_mar (52,50)"
-    },
-    {
-      "t": "2026-12-04T15:08:22.337Z",
-      "level": "info",
-      "msg": "Turno 1: move #3 | \"¡Carpinchal usó Burbuja!\" anim dmg1:34 \"No es muy eficaz…\" \"¡Lobo Marino rival usó Cascada!\" anim dmg0:13 \"No es muy eficaz…\"",
-      "where": "gorriti_mar (52,50)"
-    },
-    {
-      "t": "2026-12-04T15:08:26.328Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:58 \"No es muy eficaz…\" \"¡Lobo Marino rival retrocedió y no pudo atacar!\"",
-      "where": "gorriti_mar (52,50)"
-    },
-    {
-      "t": "2026-12-04T15:08:59.155Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:46 \"¡Golpe crítico!\" \"No es muy eficaz…\" faint \"¡Lobo Marino rival se debilitó!\" exp foeNext",
-      "where": "gorriti_mar (52,50)"
-    },
-    {
-      "t": "2026-12-04T15:09:05.607Z",
-      "level": "info",
-      "msg": "Turno 4: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:48 \"No es muy eficaz…\" \"¡Patriarca rival usó Garra Charrúa!\" anim dmg0:38 stat \"¡Bajó la Defensa de Patriarca rival!\" stat \"¡Bajó el Def. Esp. de Patriarca rival!\"",
-      "where": "gorriti_mar (52,50)"
-    },
-    {
-      "t": "2026-12-04T15:09:14.767Z",
-      "level": "info",
-      "msg": "Turno 5: item | \"Usaste Mate con Carqueja.\" heal hud \"Carpinchal tomó un mate y recuperó 195 PS.\" \"¡Patriarca rival usó Ola del Plata!\" anim dmg0:15 \"No es muy eficaz…\"",
-      "where": "gorriti_mar (52,50)"
-    },
-    {
-      "t": "2026-12-04T15:09:20.721Z",
-      "level": "info",
-      "msg": "Turno 6: item | \"Usaste Pan Casero.\" heal hud \"Se restauraron los PP de Carpinchal.\" \"¡Patriarca rival usó Patada Baja!\" anim dmg0:21",
-      "where": "gorriti_mar (52,50)"
-    },
-    {
-      "t": "2026-12-04T15:09:26.136Z",
-      "level": "info",
-      "msg": "Turno 7: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:99 \"¡Patriarca rival usó Patada Baja!\" anim dmg0:23",
-      "where": "gorriti_mar (52,50)"
-    },
-    {
-      "t": "2026-12-04T15:09:28.894Z",
-      "level": "info",
-      "msg": "Turno 8: move #3 | \"¡Carpinchal usó Burbuja!\" \"¡Patriarca rival esquivó el ataque!\" \"¡Patriarca rival usó Patada Baja!\" anim dmg0:21",
-      "where": "gorriti_mar (52,50)"
-    },
-    {
-      "t": "2026-12-04T15:09:31.792Z",
-      "level": "info",
-      "msg": "Turno 9: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:8 \"No es muy eficaz…\" faint \"¡Patriarca rival se debilitó!\" exp end",
-      "where": "gorriti_mar (52,50)"
-    },
-    {
-      "t": "2026-12-04T15:09:35.008Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti_mar (52,50)"
-    },
-    {
-      "t": "2026-12-04T15:10:04.254Z",
-      "level": "info",
-      "msg": "Batalla salvaje: dorado nv44",
-      "where": "gorriti_mar (38,58)"
-    },
-    {
-      "t": "2026-12-04T15:10:07.185Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti_mar (38,58)"
-    },
-    {
-      "t": "2026-12-04T15:10:07.811Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti_mar (38,58)"
-    },
-    {
-      "t": "2026-12-04T15:10:08.293Z",
-      "level": "info",
-      "msg": "Batalla salvaje: dorado nv45",
-      "where": "gorriti_mar (37,59)"
-    },
-    {
-      "t": "2026-12-04T15:10:11.847Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡No pudiste escapar!\" \"¡Dorado salvaje usó Ola del Plata!\" anim dmg0:14 \"No es muy eficaz…\"",
-      "where": "gorriti_mar (37,59)"
-    },
-    {
-      "t": "2026-12-04T15:10:15.745Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Dorado salvaje usó Ola del Plata!\" \"¡Carpinchal esquivó el ataque!\" \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:101",
-      "where": "gorriti_mar (37,59)"
-    },
-    {
-      "t": "2026-12-04T15:10:19.184Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Dorado salvaje usó Ola del Plata!\" anim dmg0:14 \"No es muy eficaz…\" \"¡Carpinchal usó Pistola Agua!\" anim dmg1:20 \"No es muy eficaz…\" faint \"¡Dorado salvaje se debilitó!\" exp end",
-      "where": "gorriti_mar (37,59)"
-    },
-    {
-      "t": "2026-12-04T15:10:24.143Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti_mar (37,59)"
-    },
-    {
-      "t": "2026-12-04T15:10:26.652Z",
-      "level": "info",
-      "msg": "Batalla vs Juan Manuel: yacaron nv45, mbiguazon nv46, patriarca nv47",
-      "where": "gorriti_mar (35,60)"
-    },
-    {
-      "t": "2026-12-04T15:10:31.795Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:66 \"¡Yacarón rival usó Triturar!\" anim dmg0:30",
-      "where": "gorriti_mar (35,60)"
-    },
-    {
-      "t": "2026-12-04T15:10:34.329Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:65 faint \"¡Yacarón rival se debilitó!\" exp foeNext",
-      "where": "gorriti_mar (35,60)"
-    },
-    {
-      "t": "2026-12-04T15:10:40.098Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:54 \"No es muy eficaz…\" \"¡Mbiguá Real rival usó Pico Taladro!\" anim dmg0:45 \"¡Golpe crítico!\"",
-      "where": "gorriti_mar (35,60)"
-    },
-    {
-      "t": "2026-12-04T15:10:43.587Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:76 faint \"¡Mbiguá Real rival se debilitó!\" exp foeNext",
-      "where": "gorriti_mar (35,60)"
-    },
-    {
-      "t": "2026-12-04T15:10:49.210Z",
-      "level": "info",
-      "msg": "Turno 5: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:61 \"¡Patriarca rival usó Garra Charrúa!\" anim dmg0:37 stat \"¡Bajó la Defensa de Patriarca rival!\" stat \"¡Bajó el Def. Esp. de Patriarca rival!\"",
-      "where": "gorriti_mar (35,60)"
-    },
-    {
-      "t": "2026-12-04T15:10:55.522Z",
-      "level": "info",
-      "msg": "Turno 6: item | \"Usaste Mate con Carqueja.\" heal hud \"Carpinchal tomó un mate y recuperó 200 PS.\" \"¡Patriarca rival usó Garra Charrúa!\" anim dmg0:39 stat \"¡Bajó la Defensa de Patriarca rival!\" stat \"¡Bajó el Def. Esp. de Patriarca rival!\"",
-      "where": "gorriti_mar (35,60)"
-    },
-    {
-      "t": "2026-12-04T15:11:02.124Z",
-      "level": "info",
-      "msg": "Turno 7: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:97 faint \"¡Patriarca rival se debilitó!\" exp end",
-      "where": "gorriti_mar (35,60)"
-    },
-    {
-      "t": "2026-12-04T15:11:06.014Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti_mar (35,60)"
-    },
-    {
-      "t": "2026-12-04T15:11:11.047Z",
-      "level": "info",
-      "msg": "Batalla salvaje: dorado nv46",
-      "where": "gorriti_mar (29,59)"
-    },
-    {
-      "t": "2026-12-04T15:11:18.482Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Dorado salvaje usó Ola del Plata!\" anim dmg0:16 \"No es muy eficaz…\" \"¡Carpinchal usó Pistola Agua!\" anim dmg1:40 \"No es muy eficaz…\"",
-      "where": "gorriti_mar (29,59)"
-    },
-    {
-      "t": "2026-12-04T15:41:43.988Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Dorado salvaje usó Cascada!\" anim dmg0:11 \"No es muy eficaz…\" \"¡Carpinchal retrocedió y no pudo atacar!\"",
-      "where": "gorriti_mar (29,59)"
-    },
-    {
-      "t": "2026-12-04T15:41:46.565Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Dorado salvaje usó Ola del Plata!\" anim dmg0:17 \"No es muy eficaz…\" \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:79 faint \"¡Dorado salvaje se debilitó!\" exp end",
-      "where": "gorriti_mar (29,59)"
-    },
-    {
-      "t": "2026-12-04T15:41:50.384Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti_mar (29,59)"
-    },
-    {
-      "t": "2026-12-04T15:41:53.787Z",
-      "level": "info",
-      "msg": "Batalla salvaje: mbiguazon nv43",
-      "where": "gorriti_mar (19,59)"
-    },
-    {
-      "t": "2026-12-04T15:41:58.021Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti_mar (19,59)"
-    },
-    {
-      "t": "2026-12-04T15:41:58.696Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti_mar (19,59)"
-    },
-    {
-      "t": "2026-12-04T15:41:59.093Z",
-      "level": "info",
-      "msg": "Batalla salvaje: lobomarino nv47",
-      "where": "gorriti_mar (19,61)"
-    },
-    {
-      "t": "2026-12-04T15:42:03.104Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti_mar (19,61)"
-    },
-    {
-      "t": "2026-12-04T15:42:03.829Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti_mar (19,61)"
-    },
-    {
-      "t": "2026-12-04T15:42:03.966Z",
-      "level": "info",
-      "msg": "Batalla salvaje: yacaron nv43",
-      "where": "gorriti_mar (19,62)"
-    },
-    {
-      "t": "2026-12-04T15:42:08.046Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti_mar (19,62)"
-    },
-    {
-      "t": "2026-12-04T15:42:08.789Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti_mar (19,62)"
-    },
-    {
-      "t": "2026-12-04T15:42:11.136Z",
-      "level": "info",
-      "msg": "Batalla vs Diego: mbiguazon nv45, patriarca nv47",
-      "where": "gorriti_mar (19,63)"
-    },
-    {
-      "t": "2026-12-04T15:42:16.812Z",
-      "level": "info",
-      "msg": "Turno 0: run | \"¡No podés huir de un combate contra un entrenador!\"",
-      "where": "gorriti_mar (19,63)",
-      "count": 2
-    },
-    {
-      "t": "2026-12-04T15:42:22.720Z",
-      "level": "info",
-      "msg": "Turno 1: switch #2 | \"¡Carpinchal, volvé!\" recall send \"¡Adelante, Gato Pajero!\" \"¡Mbiguá Real rival usó Cascada!\" anim dmg0:57",
-      "where": "gorriti_mar (19,63)"
-    },
-    {
-      "t": "2026-12-04T15:42:28.389Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Mbiguá Real rival usó Pico Taladro!\" anim dmg0:95 \"¡Es súper eficaz!\" faint \"¡Gato Pajero se debilitó!\" needSwitch",
-      "where": "gorriti_mar (19,63)"
-    },
-    {
-      "t": "2026-12-04T15:42:35.058Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Mbiguá Real rival usó Ola del Plata!\" anim dmg0:21 \"No es muy eficaz…\" \"¡Lobo Fino usó Placaje!\" anim dmg1:21",
-      "where": "gorriti_mar (19,63)"
-    },
-    {
-      "t": "2026-12-04T15:42:38.191Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Mbiguá Real rival usó Hidropulso!\" anim dmg0:16 \"No es muy eficaz…\" \"¡Lobo Fino usó Placaje!\" anim dmg1:20",
-      "where": "gorriti_mar (19,63)"
-    },
-    {
-      "t": "2026-12-04T15:42:42.566Z",
-      "level": "info",
-      "msg": "Turno 5: move #3 | \"¡Mbiguá Real rival usó Pico Taladro!\" anim dmg0:67 \"¡Lobo Fino usó Hidropulso!\" anim dmg1:29 \"No es muy eficaz…\"",
-      "where": "gorriti_mar (19,63)"
-    },
-    {
-      "t": "2026-12-04T15:42:45.836Z",
-      "level": "info",
-      "msg": "Turno 6: move #3 | \"¡Mbiguá Real rival usó Pico Taladro!\" anim dmg0:48 faint \"¡Lobo Fino se debilitó!\" needSwitch",
-      "where": "gorriti_mar (19,63)"
-    },
-    {
-      "t": "2026-12-04T15:42:49.567Z",
-      "level": "info",
-      "msg": "Turno 7: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:58 \"No es muy eficaz…\" faint \"¡Mbiguá Real rival se debilitó!\" exp foeNext",
-      "where": "gorriti_mar (19,63)"
-    },
-    {
-      "t": "2026-12-04T15:42:54.583Z",
-      "level": "info",
-      "msg": "Turno 8: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:48 \"No es muy eficaz…\" \"¡Patriarca rival usó Garra Charrúa!\" anim dmg0:36 stat \"¡Bajó la Defensa de Patriarca rival!\" stat \"¡Bajó el Def. Esp. de Patriarca rival!\"",
-      "where": "gorriti_mar (19,63)"
-    },
-    {
-      "t": "2026-12-04T15:42:59.845Z",
-      "level": "info",
-      "msg": "Turno 9: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:79 \"No es muy eficaz…\" \"¡Patriarca rival retrocedió y no pudo atacar!\"",
-      "where": "gorriti_mar (19,63)"
-    },
-    {
-      "t": "2026-12-04T15:43:03.265Z",
-      "level": "info",
-      "msg": "Turno 10: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:31 \"No es muy eficaz…\" faint \"¡Patriarca rival se debilitó!\" exp end",
-      "where": "gorriti_mar (19,63)"
-    },
-    {
-      "t": "2026-12-04T15:43:06.530Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti_mar (19,63)"
-    },
-    {
-      "t": "2026-12-04T15:43:12.075Z",
-      "level": "info",
-      "msg": "Batalla salvaje: albatros nv44",
-      "where": "gorriti_mar (18,75)"
-    },
-    {
-      "t": "2026-12-04T15:43:16.246Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡No pudiste escapar!\" \"¡Albatros salvaje usó Ola del Plata!\" anim dmg0:14 \"No es muy eficaz…\"",
-      "where": "gorriti_mar (18,75)"
-    },
-    {
-      "t": "2026-12-04T15:43:18.828Z",
-      "level": "info",
-      "msg": "Turno 2: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti_mar (18,75)"
-    },
-    {
-      "t": "2026-12-04T15:43:19.102Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti_mar (18,75)"
-    },
-    {
-      "t": "2026-12-04T15:43:24.488Z",
-      "level": "info",
-      "msg": "Batalla salvaje: mbiguazon nv44",
-      "where": "gorriti_mar (17,75)"
-    },
-    {
-      "t": "2026-12-04T15:43:28.186Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti_mar (17,75)"
-    },
-    {
-      "t": "2026-12-04T15:43:28.620Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti_mar (17,75)"
-    },
-    {
-      "t": "2026-12-04T15:43:31.883Z",
-      "level": "info",
-      "msg": "Batalla vs Sebastián: mbiguazon nv46, patriarca nv48",
-      "where": "gorriti_mar (17,82)"
-    },
-    {
-      "t": "2026-12-04T15:43:37.014Z",
-      "level": "info",
-      "msg": "Turno 0: run | \"¡No podés huir de un combate contra un entrenador!\"",
-      "where": "gorriti_mar (17,82)",
-      "count": 2
-    },
-    {
-      "t": "2026-12-04T15:43:39.317Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:98 statusAnim hud \"¡Mbiguá Real rival está paralizado!\" \"¡Mbiguá Real rival está paralizado! No se puede mover.\" statusAnim",
-      "where": "gorriti_mar (17,82)"
-    },
-    {
-      "t": "2026-12-04T15:43:42.990Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:32 faint \"¡Mbiguá Real rival se debilitó!\" exp foeNext",
-      "where": "gorriti_mar (17,82)"
-    },
-    {
-      "t": "2026-12-04T15:43:48.373Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:69 \"¡Patriarca rival usó Garra Charrúa!\" anim dmg0:43 stat \"¡Bajó la Defensa de Patriarca rival!\" stat \"¡Bajó el Def. Esp. de Patriarca rival!\"",
-      "where": "gorriti_mar (17,82)"
-    },
-    {
-      "t": "2026-12-04T15:43:52.301Z",
-      "level": "info",
-      "msg": "Turno 4: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:69 \"No es muy eficaz…\" \"¡Patriarca rival usó Garra Charrúa!\" anim dmg0:40 stat \"¡Bajó la Defensa de Patriarca rival!\" stat \"¡Bajó el Def. Esp. de Patriarca rival!\"",
-      "where": "gorriti_mar (17,82)"
-    },
-    {
-      "t": "2026-12-04T15:43:57.853Z",
-      "level": "info",
-      "msg": "Turno 5: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:23 \"No es muy eficaz…\" faint \"¡Patriarca rival se debilitó!\" exp end",
-      "where": "gorriti_mar (17,82)"
-    },
-    {
-      "t": "2026-12-04T15:44:01.140Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti_mar (17,82)"
-    },
-    {
-      "t": "2026-12-04T15:44:03.497Z",
-      "level": "info",
-      "msg": "Batalla salvaje: patriarca nv44",
-      "where": "gorriti_mar (17,83)"
-    },
-    {
-      "t": "2026-12-04T15:44:08.022Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti_mar (17,83)"
-    },
-    {
-      "t": "2026-12-04T15:44:08.502Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti_mar (17,83)"
-    },
-    {
-      "t": "2026-12-04T15:44:39.484Z",
-      "level": "info",
-      "msg": "Batalla vs Franco: mbiguazon nv46, yacaron nv47, patriarca nv48",
-      "where": "gorriti_mar (41,83)"
-    },
-    {
-      "t": "2026-12-04T15:44:44.653Z",
-      "level": "info",
-      "msg": "Turno 0: run | \"¡No podés huir de un combate contra un entrenador!\"",
-      "where": "gorriti_mar (41,83)",
-      "count": 3
-    },
-    {
-      "t": "2026-12-04T15:44:48.088Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:89 \"¡Mbiguá Real rival usó Pico Taladro!\" anim dmg0:36",
-      "where": "gorriti_mar (41,83)"
-    },
-    {
-      "t": "2026-12-04T15:44:50.934Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:43 \"No es muy eficaz…\" faint \"¡Mbiguá Real rival se debilitó!\" exp foeNext",
-      "where": "gorriti_mar (41,83)"
-    },
-    {
-      "t": "2026-12-04T15:44:58.069Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:60 statusAnim hud \"¡Yacarón rival está paralizado!\" \"¡Yacarón rival está paralizado! No se puede mover.\" statusAnim",
-      "where": "gorriti_mar (41,83)"
-    },
-    {
-      "t": "2026-12-04T15:45:01.030Z",
-      "level": "info",
-      "msg": "Turno 4: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:46 \"No es muy eficaz…\" \"¡Yacarón rival usó Cascada!\" anim dmg0:18 \"No es muy eficaz…\"",
-      "where": "gorriti_mar (41,83)"
-    },
-    {
-      "t": "2026-12-04T15:45:04.271Z",
-      "level": "info",
-      "msg": "Turno 5: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:33 \"No es muy eficaz…\" faint \"¡Yacarón rival se debilitó!\" exp foeNext",
-      "where": "gorriti_mar (41,83)"
-    },
-    {
-      "t": "2026-12-04T15:45:09.397Z",
-      "level": "info",
-      "msg": "Turno 6: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:64 statusAnim hud \"¡Patriarca rival está paralizado!\" \"¡Patriarca rival está paralizado! No se puede mover.\" statusAnim",
-      "where": "gorriti_mar (41,83)"
-    },
-    {
-      "t": "2026-12-04T15:45:11.720Z",
-      "level": "info",
-      "msg": "Turno 7: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:69 \"¡Patriarca rival usó Garra Charrúa!\" anim dmg0:39 stat \"¡Bajó la Defensa de Patriarca rival!\" stat \"¡Bajó el Def. Esp. de Patriarca rival!\"",
-      "where": "gorriti_mar (41,83)"
-    },
-    {
-      "t": "2026-12-04T15:45:15.469Z",
-      "level": "info",
-      "msg": "Turno 8: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:27 \"No es muy eficaz…\" faint \"¡Patriarca rival se debilitó!\" exp end",
-      "where": "gorriti_mar (41,83)"
-    },
-    {
-      "t": "2026-12-04T15:45:18.014Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti_mar (41,83)"
-    },
-    {
-      "t": "2026-12-04T15:45:25.215Z",
-      "level": "info",
-      "msg": "Batalla salvaje: yacarito nv47",
-      "where": "gorriti_mar (46,89)"
-    },
-    {
-      "t": "2026-12-04T15:45:28.054Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:109 faint \"¡Yacaré salvaje se debilitó!\" exp end",
-      "where": "gorriti_mar (46,89)"
-    },
-    {
-      "t": "2026-12-04T15:45:30.180Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti_mar (46,89)"
-    },
-    {
-      "t": "2026-12-04T15:45:31.740Z",
-      "level": "info",
-      "msg": "Batalla salvaje: lobomarino nv43",
-      "where": "gorriti_mar (46,98)"
-    },
-    {
-      "t": "2026-12-04T15:45:34.942Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti_mar (46,98)"
-    },
-    {
-      "t": "2026-12-04T15:45:35.165Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti_mar (46,98)"
-    },
-    {
-      "t": "2026-12-04T15:45:37.398Z",
-      "level": "info",
-      "msg": "Batalla salvaje: patriarca nv47",
-      "where": "gorriti_mar (38,102)"
-    },
-    {
-      "t": "2026-12-04T15:45:40.060Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti_mar (38,102)"
-    },
-    {
-      "t": "2026-12-04T15:45:40.230Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti_mar (38,102)"
-    },
-    {
-      "t": "2026-12-04T15:45:41.839Z",
-      "level": "info",
-      "msg": "Batalla salvaje: yacaron nv45",
-      "where": "gorriti_mar (34,106)"
-    },
-    {
-      "t": "2026-12-04T15:45:44.767Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti_mar (34,106)"
-    },
-    {
-      "t": "2026-12-04T15:45:44.966Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti_mar (34,106)"
-    },
-    {
-      "t": "2026-12-04T15:45:47.011Z",
-      "level": "info",
-      "msg": "Entró a gorriti",
-      "where": "gorriti_mar (34,111)"
-    },
-    {
-      "t": "2026-12-04T15:45:48.483Z",
-      "level": "info",
-      "msg": "Batalla salvaje: dorado nv44",
-      "where": "gorriti (34,3)"
-    },
-    {
-      "t": "2026-12-04T15:45:51.662Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (34,3)"
-    },
-    {
-      "t": "2026-12-04T15:45:51.853Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (34,3)"
-    },
-    {
-      "t": "2026-12-04T15:45:54.005Z",
-      "level": "info",
-      "msg": "Batalla salvaje: dorado nv44",
-      "where": "gorriti (34,11)"
-    },
-    {
-      "t": "2026-12-04T15:45:57.783Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡No pudiste escapar!\" \"¡Dorado salvaje usó Cascada!\" anim dmg0:11 \"No es muy eficaz…\"",
-      "where": "gorriti (34,11)"
-    },
-    {
-      "t": "2026-12-04T15:45:59.750Z",
-      "level": "info",
-      "msg": "Turno 2: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (34,11)"
-    },
-    {
-      "t": "2026-12-04T15:46:00.042Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (34,11)"
-    },
-    {
-      "t": "2026-12-04T15:46:03.970Z",
-      "level": "info",
-      "msg": "Batalla salvaje: mbiguazon nv44",
-      "where": "gorriti (34,13)"
-    },
-    {
-      "t": "2026-12-04T15:46:07.341Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (34,13)"
-    },
-    {
-      "t": "2026-12-04T15:46:08.027Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (34,13)"
-    },
-    {
-      "t": "2026-12-04T15:46:09.121Z",
-      "level": "info",
-      "msg": "Batalla salvaje: dorado nv43",
-      "where": "gorriti (34,14)"
-    },
-    {
-      "t": "2026-12-04T15:46:12.629Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (34,14)"
-    },
-    {
-      "t": "2026-12-04T15:46:12.774Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (34,14)"
-    },
-    {
-      "t": "2026-12-04T15:46:35.611Z",
-      "level": "info",
-      "msg": "Batalla salvaje: toro nv45",
-      "where": "gorriti (35,33)"
-    },
-    {
-      "t": "2026-12-04T15:46:38.169Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (35,33)"
-    },
-    {
-      "t": "2026-12-04T15:46:38.832Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (35,33)"
-    },
-    {
-      "t": "2026-12-04T16:35:27.021Z",
-      "level": "info",
-      "msg": "Entró a gorriti",
-      "where": "title"
-    },
-    {
-      "t": "2026-12-04T16:35:34.306Z",
-      "level": "info",
-      "msg": "Batalla vs Ricardo: mulitron nv45, penasco nv46",
-      "where": "gorriti (24,31)"
-    },
-    {
-      "t": "2026-12-04T16:35:38.554Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:122 \"¡Es súper eficaz!\" faint \"¡Mulacero rival se debilitó!\" exp foeNext",
-      "where": "gorriti (24,31)"
-    },
-    {
-      "t": "2026-12-04T16:35:44.592Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:163 \"¡Es súper eficaz!\" faint \"¡Tatú Gigante rival se debilitó!\" exp end",
-      "where": "gorriti (24,31)"
-    },
-    {
-      "t": "2026-12-04T16:35:48.812Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti (24,31)"
-    },
-    {
-      "t": "2026-12-04T16:35:56.889Z",
-      "level": "info",
-      "msg": "Batalla salvaje: buho nv45",
-      "where": "gorriti (12,31)"
-    },
-    {
-      "t": "2026-12-04T16:36:01.073Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:61 \"¡Búho salvaje usó Mordisco!\" anim dmg0:25 \"¡Golpe crítico!\"",
-      "where": "gorriti (12,31)"
-    },
-    {
-      "t": "2026-12-04T16:36:04.064Z",
-      "level": "info",
-      "msg": "Turno 2: move #3 | \"¡Carpinchal usó Burbuja!\" anim dmg1:55 \"¡Búho salvaje usó Triturar!\" anim dmg0:24",
-      "where": "gorriti (12,31)"
-    },
-    {
-      "t": "2026-12-04T16:36:07.131Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Carpinchal usó Pistola Agua!\" \"¡Búho salvaje esquivó el ataque!\" \"¡Búho salvaje usó Mordisco!\" anim dmg0:17",
-      "where": "gorriti (12,31)"
-    },
-    {
-      "t": "2026-12-04T16:36:09.272Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:20 faint \"¡Búho salvaje se debilitó!\" exp end",
-      "where": "gorriti (12,31)"
-    },
-    {
-      "t": "2026-12-04T16:36:11.371Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti (12,31)"
-    },
-    {
-      "t": "2026-12-04T16:36:46.301Z",
-      "level": "info",
-      "msg": "Batalla salvaje: albatros nv44",
-      "where": "gorriti (29,49)"
-    },
-    {
-      "t": "2026-12-04T16:36:50.256Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡No pudiste escapar!\" \"¡Albatros salvaje usó Danza Candombe!\" anim stat \"¡Subió el Ataque de Albatros salvaje!\" stat \"¡Subió la Velocidad de Albatros salvaje!\" heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
-      "where": "gorriti (29,49)"
-    },
-    {
-      "t": "2026-12-04T16:36:53.403Z",
-      "level": "info",
-      "msg": "Turno 2: run | \"¡No pudiste escapar!\" \"¡Albatros salvaje usó Ola del Plata!\" anim dmg0:19 \"No es muy eficaz…\" heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
-      "where": "gorriti (29,49)"
-    },
-    {
-      "t": "2026-12-04T16:36:56.249Z",
-      "level": "info",
-      "msg": "Turno 3: run | \"¡No pudiste escapar!\" \"¡Albatros salvaje usó Pico Taladro!\" anim dmg0:34 heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
-      "where": "gorriti (29,49)"
-    },
-    {
-      "t": "2026-12-04T16:36:58.855Z",
-      "level": "info",
-      "msg": "Turno 4: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (29,49)"
-    },
-    {
-      "t": "2026-12-04T16:36:59.105Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (29,49)"
-    },
-    {
-      "t": "2026-12-04T16:37:02.348Z",
-      "level": "info",
-      "msg": "Batalla salvaje: dorado nv44",
-      "where": "gorriti (39,49)"
-    },
-    {
-      "t": "2026-12-04T16:37:05.673Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (39,49)"
-    },
-    {
-      "t": "2026-12-04T16:37:05.951Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (39,49)"
-    },
-    {
-      "t": "2026-12-04T16:37:09.404Z",
-      "level": "info",
-      "msg": "Batalla salvaje: albatros nv44",
-      "where": "gorriti (41,48)"
-    },
-    {
-      "t": "2026-12-04T16:37:14.592Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Albatros salvaje usó Ola del Plata!\" anim dmg0:19 \"No es muy eficaz…\" \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:96 heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
-      "where": "gorriti (41,48)"
-    },
-    {
-      "t": "2026-12-04T16:37:17.654Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Albatros salvaje usó Ola del Plata!\" anim dmg0:19 \"No es muy eficaz…\" \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:24 faint \"¡Albatros salvaje se debilitó!\" exp end",
-      "where": "gorriti (41,48)"
-    },
-    {
-      "t": "2026-12-04T16:37:21.054Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti (41,48)"
-    },
-    {
-      "t": "2026-12-04T16:37:38.825Z",
-      "level": "info",
-      "msg": "Batalla salvaje: yacaron nv42",
-      "where": "gorriti (46,46)"
-    },
-    {
-      "t": "2026-12-04T16:37:42.656Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (46,46)"
-    },
-    {
-      "t": "2026-12-04T16:37:42.882Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (46,46)"
-    },
-    {
-      "t": "2026-12-04T16:37:43.825Z",
-      "level": "info",
-      "msg": "Batalla salvaje: mantis nv43",
-      "where": "gorriti (46,41)"
-    },
-    {
-      "t": "2026-12-04T16:37:46.442Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (46,41)"
-    },
-    {
-      "t": "2026-12-04T16:37:47.122Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (46,41)"
-    },
-    {
-      "t": "2026-12-04T16:37:56.823Z",
-      "level": "info",
-      "msg": "Batalla vs Rubén: nanduro nv46, yacaron nv47, patriarca nv48",
-      "where": "gorriti (54,32)"
-    },
-    {
-      "t": "2026-12-04T16:38:00.362Z",
-      "level": "info",
-      "msg": "Turno 0: run | \"¡No podés huir de un combate contra un entrenador!\"",
-      "where": "gorriti (54,32)"
-    },
-    {
-      "t": "2026-12-04T16:38:02.569Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:127 faint \"¡Ñanduro rival se debilitó!\" exp foeNext heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
-      "where": "gorriti (54,32)"
-    },
-    {
-      "t": "2026-12-04T16:38:07.851Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:51 \"No es muy eficaz…\" \"¡Yacarón rival usó Triturar!\" anim dmg0:50 \"¡Golpe crítico!\" stat \"¡Bajó la Defensa de Carpinchal!\" heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
-      "where": "gorriti (54,32)"
-    },
-    {
-      "t": "2026-12-04T16:38:13.570Z",
-      "level": "info",
-      "msg": "Turno 3: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:56 statusAnim hud \"¡Yacarón rival está paralizado!\" \"¡Yacarón rival está paralizado! No se puede mover.\" statusAnim heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
-      "where": "gorriti (54,32)"
-    },
-    {
-      "t": "2026-12-04T16:38:17.108Z",
-      "level": "info",
-      "msg": "Turno 4: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:30 \"No es muy eficaz…\" faint \"¡Yacarón rival se debilitó!\" exp foeNext heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
-      "where": "gorriti (54,32)"
-    },
-    {
-      "t": "2026-12-04T16:38:23.527Z",
-      "level": "info",
-      "msg": "Turno 5: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:76 statusAnim hud \"¡Patriarca rival está paralizado!\" \"¡Patriarca rival está paralizado! No se puede mover.\" statusAnim heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Patriarca rival recuperó salud con Piel de Bañado.\"",
-      "where": "gorriti (54,32)"
-    },
-    {
-      "t": "2026-12-04T16:38:27.960Z",
-      "level": "info",
-      "msg": "Turno 6: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:70 \"¡Patriarca rival usó Garra Charrúa!\" anim dmg0:66 stat \"¡Bajó la Defensa de Patriarca rival!\" stat \"¡Bajó el Def. Esp. de Patriarca rival!\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Patriarca rival recuperó salud con Piel de Bañado.\"",
-      "where": "gorriti (54,32)"
-    },
-    {
-      "t": "2026-12-04T16:38:32.859Z",
-      "level": "info",
-      "msg": "Turno 7: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:37 \"No es muy eficaz…\" faint \"¡Patriarca rival se debilitó!\" exp end",
-      "where": "gorriti (54,32)"
-    },
-    {
-      "t": "2026-12-04T16:38:35.463Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti (54,32)"
-    },
-    {
-      "t": "2026-12-04T16:39:11.680Z",
-      "level": "info",
-      "msg": "Batalla salvaje: tormenton nv42",
-      "where": "gorriti (40,43)"
-    },
-    {
-      "t": "2026-12-04T16:39:16.075Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:104 \"¡Cisne de Cuello Negro salvaje usó Ola del Plata!\" anim dmg0:16 \"No es muy eficaz…\" heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
-      "where": "gorriti (40,43)"
-    },
-    {
-      "t": "2026-12-04T16:39:22.369Z",
-      "level": "info",
-      "msg": "Turno 2: ball | throw shakes \"¡Atrapaste a Cisne de Cuello Negro!\" end",
-      "where": "gorriti (40,43)"
-    },
-    {
-      "t": "2026-12-04T16:39:24.530Z",
-      "level": "info",
-      "msg": "Fin de batalla: caught",
-      "where": "gorriti (40,43)"
-    },
-    {
-      "t": "2026-12-04T16:39:34.071Z",
-      "level": "info",
-      "msg": "Batalla salvaje: toro nv43",
-      "where": "gorriti (40,37)"
-    },
-    {
-      "t": "2026-12-04T16:39:37.634Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (40,37)"
-    },
-    {
-      "t": "2026-12-04T16:39:38.043Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (40,37)"
-    },
-    {
-      "t": "2026-12-04T16:39:40.294Z",
-      "level": "info",
-      "msg": "Batalla vs Micaela: nanduro nv46, patriarca nv47",
-      "where": "gorriti (40,36)"
-    },
-    {
-      "t": "2026-12-04T16:39:44.283Z",
-      "level": "info",
-      "msg": "Turno 0: run | \"¡No podés huir de un combate contra un entrenador!\"",
-      "where": "gorriti (40,36)"
-    },
-    {
-      "t": "2026-12-04T16:39:46.291Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:126 \"¡Golpe crítico!\" faint \"¡Ñanduro rival se debilitó!\" exp foeNext",
-      "where": "gorriti (40,36)"
-    },
-    {
-      "t": "2026-12-04T16:39:51.018Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:75 \"¡Patriarca rival usó Garra Charrúa!\" anim dmg0:39 stat \"¡Bajó la Defensa de Patriarca rival!\" stat \"¡Bajó el Def. Esp. de Patriarca rival!\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Patriarca rival recuperó salud con Piel de Bañado.\"",
-      "where": "gorriti (40,36)"
-    },
-    {
-      "t": "2026-12-04T16:39:56.857Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:92 \"No es muy eficaz…\" faint \"¡Patriarca rival se debilitó!\" exp end",
-      "where": "gorriti (40,36)"
-    },
-    {
-      "t": "2026-12-04T16:40:00.617Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gorriti (40,36)"
-    },
-    {
-      "t": "2026-12-04T16:40:03.332Z",
-      "level": "info",
-      "msg": "Batalla salvaje: toro nv42",
-      "where": "gorriti (44,35)"
-    },
-    {
-      "t": "2026-12-04T16:40:06.288Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (44,35)"
-    },
-    {
-      "t": "2026-12-04T16:40:06.520Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (44,35)"
-    },
-    {
-      "t": "2026-12-04T16:40:11.742Z",
-      "level": "info",
-      "msg": "Batalla salvaje: tormenton nv45",
-      "where": "gorriti (48,22)"
-    },
-    {
-      "t": "2026-12-04T16:40:15.322Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (48,22)"
-    },
-    {
-      "t": "2026-12-04T16:40:15.522Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (48,22)"
-    },
-    {
-      "t": "2026-12-04T16:40:24.826Z",
-      "level": "info",
-      "msg": "Batalla salvaje: patriarca nv46",
-      "where": "gorriti (36,16)"
-    },
-    {
-      "t": "2026-12-04T16:40:27.761Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (36,16)"
-    },
-    {
-      "t": "2026-12-04T16:40:27.988Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (36,16)"
-    },
-    {
-      "t": "2026-12-04T16:40:32.582Z",
-      "level": "info",
-      "msg": "Batalla salvaje: mantis nv44",
-      "where": "gorriti (37,21)"
-    },
-    {
-      "t": "2026-12-04T16:40:35.762Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (37,21)"
-    },
-    {
-      "t": "2026-12-04T16:40:36.384Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (37,21)"
-    },
-    {
-      "t": "2026-12-04T16:40:48.303Z",
-      "level": "info",
-      "msg": "Batalla salvaje: yacaron nv44",
-      "where": "gorriti (9,27)"
-    },
-    {
-      "t": "2026-12-04T16:40:51.437Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (9,27)"
-    },
-    {
-      "t": "2026-12-04T16:40:51.644Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (9,27)"
-    },
-    {
-      "t": "2026-12-04T16:40:57.145Z",
-      "level": "info",
-      "msg": "Batalla salvaje: yacarito nv45",
-      "where": "gorriti (10,20)"
-    },
-    {
-      "t": "2026-12-04T16:41:00.593Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (10,20)"
-    },
-    {
-      "t": "2026-12-04T16:41:00.818Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (10,20)"
-    },
-    {
-      "t": "2026-12-04T16:41:02.433Z",
-      "level": "info",
-      "msg": "Batalla salvaje: tormenton nv44",
-      "where": "gorriti (18,20)"
-    },
-    {
-      "t": "2026-12-04T16:41:05.034Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (18,20)"
-    },
-    {
-      "t": "2026-12-04T16:41:05.257Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (18,20)"
-    },
-    {
-      "t": "2026-12-04T16:41:16.243Z",
-      "level": "info",
-      "msg": "Entró a punta",
-      "where": "gorriti (18,20)"
-    },
-    {
-      "t": "2026-12-04T16:41:47.570Z",
-      "level": "info",
-      "msg": "Entró a casino_pde",
-      "where": "punta (32,21)"
-    },
-    {
-      "t": "2026-12-04T16:41:50.243Z",
-      "level": "info",
-      "msg": "Entró a punta",
-      "where": "casino_pde (7,7)"
-    },
-    {
-      "t": "2026-12-04T16:42:33.054Z",
-      "level": "info",
-      "msg": "Batalla salvaje: lobomarino nv44",
-      "where": "punta (32,47)"
-    },
-    {
-      "t": "2026-12-04T16:42:37.026Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "punta (32,47)"
-    },
-    {
-      "t": "2026-12-04T16:42:37.225Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "punta (32,47)"
-    },
-    {
-      "t": "2026-12-04T16:42:38.234Z",
-      "level": "info",
-      "msg": "Batalla salvaje: patriarca nv44",
-      "where": "punta (27,47)"
-    },
-    {
-      "t": "2026-12-04T16:42:41.794Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "punta (27,47)"
-    },
-    {
-      "t": "2026-12-04T16:42:42.248Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "punta (27,47)"
-    },
-    {
-      "t": "2026-12-04T16:42:52.634Z",
-      "level": "info",
-      "msg": "Batalla salvaje: lobito nv46",
-      "where": "punta (26,39)"
-    },
-    {
-      "t": "2026-12-04T16:42:55.754Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "punta (26,39)"
-    },
-    {
-      "t": "2026-12-04T16:42:56.413Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "punta (26,39)"
-    },
-    {
-      "t": "2026-12-04T16:42:59.873Z",
-      "level": "info",
-      "msg": "Batalla salvaje: lobito nv46",
-      "where": "punta (26,39)"
-    },
-    {
-      "t": "2026-12-04T16:43:04.473Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:107 faint \"¡Lobo Fino salvaje se debilitó!\" exp end",
-      "where": "punta (26,39)"
-    },
-    {
-      "t": "2026-12-04T16:43:06.807Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "punta (26,39)"
-    },
-    {
-      "t": "2026-12-04T17:56:32.831Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "title"
-    },
-    {
-      "t": "2026-12-04T17:56:50.595Z",
-      "level": "info",
-      "msg": "Entró a punta",
-      "where": "title"
-    },
-    {
-      "t": "2026-12-04T17:57:07.955Z",
-      "level": "info",
-      "msg": "Entró a gorriti",
-      "where": "punta (26,39)"
-    },
-    {
-      "t": "2026-12-04T17:57:14.319Z",
-      "level": "info",
-      "msg": "Batalla salvaje: toro nv45",
-      "where": "gorriti (29,25)"
-    },
-    {
-      "t": "2026-12-04T17:57:18.843Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (29,25)"
-    },
-    {
-      "t": "2026-12-04T17:57:19.360Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (29,25)"
-    },
-    {
-      "t": "2026-12-04T17:57:24.348Z",
-      "level": "info",
-      "msg": "Batalla salvaje: toro nv43",
-      "where": "gorriti (30,33)"
-    },
-    {
-      "t": "2026-12-04T17:57:29.304Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (30,33)"
-    },
-    {
-      "t": "2026-12-04T17:57:29.554Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (30,33)"
-    },
-    {
-      "t": "2026-12-04T17:57:33.341Z",
-      "level": "info",
-      "msg": "Batalla salvaje: toro nv45",
-      "where": "gorriti (32,38)"
-    },
-    {
-      "t": "2026-12-04T17:57:37.145Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (32,38)"
-    },
-    {
-      "t": "2026-12-04T17:57:37.505Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (32,38)"
-    },
-    {
-      "t": "2026-12-04T17:57:39.752Z",
-      "level": "info",
-      "msg": "Batalla salvaje: tormenton nv42",
-      "where": "gorriti (30,44)"
-    },
-    {
-      "t": "2026-12-04T17:57:44.586Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (30,44)"
-    },
-    {
-      "t": "2026-12-04T17:57:45.037Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (30,44)"
-    },
-    {
-      "t": "2026-12-04T18:16:07.818Z",
-      "level": "info",
-      "msg": "Batalla salvaje: buho nv45",
-      "where": "gorriti (29,45)"
-    },
-    {
-      "t": "2026-12-04T18:16:11.391Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "gorriti (29,45)"
-    },
-    {
-      "t": "2026-12-04T18:16:11.896Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "gorriti (29,45)"
-    },
-    {
-      "t": "2026-12-10T15:41:56.537Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "title"
-    },
-    {
-      "t": "2026-12-10T15:42:03.760Z",
-      "level": "info",
-      "msg": "Entró a shop_riv",
-      "where": "rivera (39,8)"
-    },
-    {
-      "t": "2026-12-10T15:42:05.794Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "shop_riv (2,7)"
-    },
-    {
-      "t": "2026-12-16T13:49:18.779Z",
-      "level": "info",
-      "msg": "Entró a shop_riv",
-      "where": "rivera (39,8)",
-      "count": 2
-    },
-    {
-      "t": "2026-12-16T13:49:33.792Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "shop_riv (3,7)"
-    },
-    {
-      "t": "2026-12-16T13:49:38.907Z",
-      "level": "info",
-      "msg": "Entró a shop_riv",
-      "where": "rivera (39,8)"
-    },
-    {
-      "t": "2026-12-16T13:49:40.102Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "shop_riv (2,7)"
-    },
-    {
-      "t": "2026-12-16T13:50:07.516Z",
-      "level": "info",
-      "msg": "Entró a safari_gate",
-      "where": "rivera (54,8)"
-    },
-    {
-      "t": "2026-12-16T13:50:18.158Z",
-      "level": "info",
-      "msg": "Entró a safari",
-      "where": "safari_gate (15,5)"
-    },
-    {
-      "t": "2026-12-16T13:50:37.590Z",
-      "level": "info",
-      "msg": "Batalla salvaje: gatomontes nv28",
-      "where": "safari (6,19)"
-    },
-    {
-      "t": "2026-12-16T13:50:41.622Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:72 \"¡Es súper eficaz!\" faint \"¡Gatomontés salvaje se debilitó!\" exp end",
-      "where": "safari (6,19)"
-    },
-    {
-      "t": "2026-12-16T13:50:45.823Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "safari (6,19)"
-    },
-    {
-      "t": "2026-12-16T13:50:56.544Z",
-      "level": "info",
-      "msg": "Batalla salvaje: gatomontes nv28",
-      "where": "safari (20,6)"
-    },
-    {
-      "t": "2026-12-16T13:51:00.848Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:62 \"¡Gatomontés salvaje usó Malicioso!\" anim stat \"¡Bajó la Defensa de Puma!\"",
-      "where": "safari (20,6)"
-    },
-    {
-      "t": "2026-12-16T13:51:05.863Z",
-      "level": "info",
-      "msg": "Turno 2: ball | throw shakes \"¡Atrapaste a Gatomontés!\" end",
-      "where": "safari (20,6)"
-    },
-    {
-      "t": "2026-12-16T13:51:08.215Z",
-      "level": "info",
-      "msg": "Fin de batalla: caught",
-      "where": "safari (20,6)"
-    },
-    {
-      "t": "2026-12-16T13:51:10.258Z",
-      "level": "info",
-      "msg": "Batalla salvaje: carpintero nv29",
-      "where": "safari (20,5)"
-    },
-    {
-      "t": "2026-12-16T13:51:32.680Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (20,5)"
-    },
-    {
-      "t": "2026-12-16T13:51:33.040Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (20,5)"
-    },
-    {
-      "t": "2026-12-16T13:52:04.547Z",
-      "level": "info",
-      "msg": "Batalla salvaje: garza nv29",
-      "where": "safari (54,27)"
-    },
-    {
-      "t": "2026-12-16T13:52:07.663Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (54,27)"
-    },
-    {
-      "t": "2026-12-16T13:52:08.325Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (54,27)"
-    },
-    {
-      "t": "2026-12-16T13:52:09.474Z",
-      "level": "info",
-      "msg": "Batalla salvaje: irupe nv29",
-      "where": "safari (51,27)"
-    },
-    {
-      "t": "2026-12-16T13:52:12.376Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (51,27)"
-    },
-    {
-      "t": "2026-12-16T13:52:12.896Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (51,27)"
-    },
-    {
-      "t": "2026-12-16T13:52:13.776Z",
-      "level": "info",
-      "msg": "Batalla salvaje: camalote nv27",
-      "where": "safari (50,28)"
-    },
-    {
-      "t": "2026-12-16T13:52:18.392Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Puma usó Barrida!\" anim dmg1:58 \"¡Camalote salvaje usó Mate Amargo!\" anim heal \"Camalote salvaje recuperó energía.\"",
-      "where": "safari (50,28)"
-    },
-    {
-      "t": "2026-12-16T13:52:21.425Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Puma usó Barrida!\" anim dmg1:42 faint \"¡Camalote salvaje se debilitó!\" exp end",
-      "where": "safari (50,28)"
-    },
-    {
-      "t": "2026-12-16T13:52:25.664Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "safari (50,28)"
-    },
-    {
-      "t": "2026-12-16T13:52:29.213Z",
-      "level": "info",
-      "msg": "Batalla salvaje: martinchico nv28",
-      "where": "safari (44,32)"
-    },
-    {
-      "t": "2026-12-16T13:52:36.120Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Puma usó Barrida!\" anim dmg1:24 \"No es muy eficaz…\" stat \"¡Bajó la Velocidad de Martín Chico salvaje!\" \"¡Martín Chico salvaje usó Ataque Ala!\" anim dmg0:21 \"¡Es súper eficaz!\"",
-      "where": "safari (44,32)"
-    },
-    {
-      "t": "2026-12-16T13:52:39.961Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:33 \"No es muy eficaz…\" \"¡Martín Chico salvaje usó Ataque Ala!\" anim dmg0:21 \"¡Es súper eficaz!\"",
-      "where": "safari (44,32)"
-    },
-    {
-      "t": "2026-12-16T13:52:43.960Z",
-      "level": "info",
-      "msg": "Turno 3: ball | throw shakes \"¡Se escapó de la Pokeball!\" \"¡Martín Chico salvaje usó Mate Amargo!\" anim heal \"Martín Chico salvaje recuperó energía.\"",
-      "where": "safari (44,32)"
-    },
-    {
-      "t": "2026-12-16T13:52:48.474Z",
-      "level": "info",
-      "msg": "Turno 4: move #3 | \"¡Puma usó Patada Baja!\" anim dmg1:32 \"No es muy eficaz…\" \"¡Martín Chico salvaje usó Ataque Ala!\" anim dmg0:21 \"¡Es súper eficaz!\"",
-      "where": "safari (44,32)"
-    },
-    {
-      "t": "2026-12-16T13:52:52.417Z",
-      "level": "info",
-      "msg": "Turno 5: ball | throw shakes \"¡Se escapó de la Pokeball!\" \"¡Martín Chico salvaje usó Avalancha!\" anim dmg0:4 \"No es muy eficaz…\"",
-      "where": "safari (44,32)"
-    },
-    {
-      "t": "2026-12-16T13:52:57.569Z",
-      "level": "info",
-      "msg": "Turno 6: move #0 | \"¡Puma usó Barrida!\" anim dmg1:25 \"No es muy eficaz…\" stat \"¡Bajó la Velocidad de Martín Chico salvaje!\" \"¡Martín Chico salvaje usó Ataque Ala!\" anim dmg0:23 \"¡Es súper eficaz!\"",
-      "where": "safari (44,32)"
-    },
-    {
-      "t": "2026-12-16T13:53:02.328Z",
-      "level": "info",
-      "msg": "Turno 7: ball | throw shakes \"¡Casi! Faltó muy poco.\" \"¡Martín Chico salvaje usó Mate Amargo!\" anim heal \"Martín Chico salvaje recuperó energía.\"",
-      "where": "safari (44,32)"
-    },
-    {
-      "t": "2026-12-16T13:53:07.777Z",
-      "level": "info",
-      "msg": "Turno 8: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:46 faint \"¡Martín Chico salvaje se debilitó!\" exp end",
-      "where": "safari (44,32)"
-    },
-    {
-      "t": "2026-12-16T13:53:11.736Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "safari (44,32)"
-    },
-    {
-      "t": "2026-12-16T13:53:21.345Z",
-      "level": "info",
-      "msg": "Batalla salvaje: mbigua nv29",
-      "where": "safari (39,42)"
-    },
-    {
-      "t": "2026-12-16T13:53:26.137Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:77 \"¡Golpe crítico!\" faint \"¡Mbiguá salvaje se debilitó!\" exp end",
-      "where": "safari (39,42)"
-    },
-    {
-      "t": "2026-12-16T13:53:29.547Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "safari (39,42)"
-    },
-    {
-      "t": "2026-12-16T13:53:30.449Z",
-      "level": "info",
-      "msg": "Batalla salvaje: camalote nv28",
-      "where": "safari (36,41)"
-    },
-    {
-      "t": "2026-12-16T13:53:33.772Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (36,41)"
-    },
-    {
-      "t": "2026-12-16T13:53:33.944Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (36,41)"
-    },
-    {
-      "t": "2026-12-16T13:53:43.271Z",
-      "level": "info",
-      "msg": "Batalla salvaje: lechuza nv28",
-      "where": "safari (17,29)"
-    },
-    {
-      "t": "2026-12-16T13:53:45.921Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (17,29)"
-    },
-    {
-      "t": "2026-12-16T13:53:46.384Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (17,29)"
-    },
-    {
-      "t": "2026-12-16T13:53:49.179Z",
-      "level": "info",
-      "msg": "Batalla salvaje: hornerito nv29",
-      "where": "safari (13,36)"
-    },
-    {
-      "t": "2026-12-16T13:53:51.754Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (13,36)"
-    },
-    {
-      "t": "2026-12-16T13:53:52.345Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (13,36)"
-    },
-    {
-      "t": "2026-12-16T13:53:53.507Z",
-      "level": "info",
-      "msg": "Batalla salvaje: lechuza nv29",
-      "where": "safari (10,37)"
-    },
-    {
-      "t": "2026-12-16T13:53:56.385Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (10,37)"
-    },
-    {
-      "t": "2026-12-16T13:53:57.048Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (10,37)"
-    },
-    {
-      "t": "2026-12-16T13:54:06.922Z",
-      "level": "info",
-      "msg": "Batalla salvaje: mulitin nv29",
-      "where": "safari (6,36)"
-    },
-    {
-      "t": "2026-12-16T13:54:10.074Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (6,36)"
-    },
-    {
-      "t": "2026-12-16T13:54:10.426Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (6,36)"
-    },
-    {
-      "t": "2026-12-16T13:54:15.035Z",
-      "level": "info",
-      "msg": "Batalla salvaje: nandulin nv29",
-      "where": "safari (17,38)"
-    },
-    {
-      "t": "2026-12-16T13:54:18.162Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "safari (17,38)"
-    },
-    {
-      "t": "2026-12-16T13:54:18.785Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "safari (17,38)"
-    },
-    {
-      "t": "2026-12-16T14:21:31.719Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "safari (23,37)"
-    },
-    {
-      "t": "2026-12-16T14:22:15.849Z",
+      "t": "2026-12-17T12:24:56.283Z",
       "level": "warn",
-      "msg": "Autoguardado falló: se guardó hace un instante",
-      "where": "rivera (24,22)"
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.283Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.299Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.300Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.316Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.317Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.448Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.449Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.466Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.467Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.483Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.483Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.500Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.500Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.516Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.517Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.533Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.534Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.549Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.550Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.567Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.568Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.583Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.584Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.600Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.600Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.617Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.617Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.633Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.633Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.650Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.650Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.667Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.667Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.683Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.683Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.700Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.701Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.716Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.717Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.734Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.734Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.750Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.750Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.767Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.768Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.784Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.784Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.805Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.806Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.820Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.821Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.848Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.848Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.858Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.858Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.883Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.883Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.901Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.901Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.918Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.918Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.934Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.935Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.951Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.951Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.968Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.968Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.985Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:56.985Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.001Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.002Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.017Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.018Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.035Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.035Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.053Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.053Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.069Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.069Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.085Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.085Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.100Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.101Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.117Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.118Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.134Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.134Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.151Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.151Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.168Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.168Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.186Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.186Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.203Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.203Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.220Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.221Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.234Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.234Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.251Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.252Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.361Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.362Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.389Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.389Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.405Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.406Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.421Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.422Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.438Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.439Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.455Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.456Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.472Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.472Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.488Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.489Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.502Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.503Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.523Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.524Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.535Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.535Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.552Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.552Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.567Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.567Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.584Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.585Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.601Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.601Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.617Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.617Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.634Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.635Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.652Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.652Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.668Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.668Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.684Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.684Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.701Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.702Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.719Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.719Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.735Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.736Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.752Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.752Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.769Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.769Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.785Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.785Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.802Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.802Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.818Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.819Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.835Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.835Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.851Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.851Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.868Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.869Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.885Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.885Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.902Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.902Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.918Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.918Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.936Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.936Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.952Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.952Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.969Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.969Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.985Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:57.985Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.001Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.002Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.019Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.019Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.036Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.037Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.053Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.054Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.070Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.070Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.086Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.087Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.103Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.103Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.118Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.119Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.135Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.136Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.152Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.152Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.169Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.170Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.185Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.185Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.284Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.284Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.301Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.302Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.318Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.319Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.335Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.336Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.352Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.353Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.369Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.370Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.386Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.386Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.403Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.403Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.419Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.419Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.435Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.437Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.453Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.453Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.469Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.470Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.485Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.486Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.502Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.503Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.519Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.520Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.536Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.536Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.553Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.553Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.569Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.570Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.586Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.586Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.603Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.603Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.619Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.620Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.635Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.636Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.652Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.653Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.669Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.670Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.686Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.686Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.702Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.703Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.719Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.719Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.736Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.736Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.753Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.753Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.770Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.770Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.785Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.786Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.803Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.803Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.819Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.819Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.835Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.837Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.852Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.853Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.869Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.869Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.886Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.886Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.902Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.903Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.919Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.919Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.936Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.936Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.952Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.953Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.970Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.970Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.986Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:58.986Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.002Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.003Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.020Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.020Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.038Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.038Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.054Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.054Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.070Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.070Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.086Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.086Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.102Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.103Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.119Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.120Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.138Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.138Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.154Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.154Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.170Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.171Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.187Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.187Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.203Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.204Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.220Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.220Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.237Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.237Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.253Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.253Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.269Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.270Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.286Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.287Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.303Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.303Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.320Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.320Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.336Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.337Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.353Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.354Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.369Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.370Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.387Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.387Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.403Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.403Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.420Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.420Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.436Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.436Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.453Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.454Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.470Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.470Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.487Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.487Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.503Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.504Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.519Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.520Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.537Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.538Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.553Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.554Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.570Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.571Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.587Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.587Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.604Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.604Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.620Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.620Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.637Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.638Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.653Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.654Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.670Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.670Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.687Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.687Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.703Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.703Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.720Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.720Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.736Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.737Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.753Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.754Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.770Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.771Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.787Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.787Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.805Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.805Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.820Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.821Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.837Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.837Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.854Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.854Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.870Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.870Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.887Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.888Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.904Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.904Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.920Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "loading"
+    },
+    {
+      "t": "2026-12-17T12:24:59.920Z",
+      "level": "warn",
+      "msg": "PixiJS Warning: too many warnings, no more warnings will be reported to the console by PixiJS.",
+      "where": "loading"
     }
   ]
 }
