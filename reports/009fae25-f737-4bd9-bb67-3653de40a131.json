@@ -1,11 +1,11 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-12-17T12:34:44.603Z",
+  "exported": "2026-12-17T16:12:02.968Z",
   "build": "98647e2351c6704c",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0",
   "state": {
     "mode": "game",
-    "where": "baltasar (24,10)",
+    "where": "artigas (7,22)",
     "party": [
       "capitan nv41 126PS",
       "tejufogon nv55 154PS",
@@ -15,81 +15,9 @@
       "irupe nv33 97PS"
     ],
     "badges": 5,
-    "playtime": 23324
+    "playtime": 23498
   },
   "entries": [
-    {
-      "t": "2026-12-17T12:34:37.319Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:37.335Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:37.336Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:37.352Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:37.353Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:37.369Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:37.369Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:37.494Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:37.494Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:37.517Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:37.517Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:37.536Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
     {
       "t": "2026-12-17T12:34:37.536Z",
       "level": "warn",
@@ -2417,6 +2345,79 @@
       "level": "info",
       "msg": "Entró a baltasar",
       "where": "title"
+    },
+    {
+      "t": "2026-12-17T13:20:41.631Z",
+      "level": "info",
+      "msg": "Entró a torre_1",
+      "where": "title"
+    },
+    {
+      "t": "2026-12-17T13:20:53.573Z",
+      "level": "info",
+      "msg": "Entró a torre_2",
+      "where": "torre_1 (4,1)"
+    },
+    {
+      "t": "2026-12-17T13:20:54.108Z",
+      "level": "info",
+      "msg": "Entró a torre_1",
+      "where": "torre_2 (2,2)"
+    },
+    {
+      "t": "2026-12-17T13:20:55.508Z",
+      "level": "info",
+      "msg": "Entró a torre_2",
+      "where": "torre_1 (4,1)"
+    },
+    {
+      "t": "2026-12-17T13:21:21.933Z",
+      "level": "info",
+      "msg": "Entró a torre_3",
+      "where": "torre_2 (19,10)"
+    },
+    {
+      "t": "2026-12-17T13:21:39.304Z",
+      "level": "info",
+      "msg": "Entró a torre_2",
+      "where": "torre_3 (15,8)"
+    },
+    {
+      "t": "2026-12-17T13:21:49.917Z",
+      "level": "info",
+      "msg": "Entró a torre_1",
+      "where": "torre_2 (2,2)"
+    },
+    {
+      "t": "2026-12-17T13:21:55.890Z",
+      "level": "info",
+      "msg": "Entró a artigas",
+      "where": "torre_1 (10,11)"
+    },
+    {
+      "t": "2026-12-17T13:22:35.988Z",
+      "level": "info",
+      "msg": "Entró a casa_artigas2",
+      "where": "artigas (7,22)"
+    },
+    {
+      "t": "2026-12-17T16:11:49.108Z",
+      "level": "info",
+      "msg": "Entró a artigas",
+      "where": "casa_artigas2 (4,7)",
+      "count": 2
+    },
+    {
+      "t": "2026-12-17T16:11:58.888Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "artigas (7,22)"
+    },
+    {
+      "t": "2026-12-17T16:11:58.888Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "artigas (7,22)"
     }
   ]
 }
