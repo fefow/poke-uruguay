@@ -47,7 +47,7 @@ export class LocalStorageProvider {
 }
 
 /**
- * Supabase (PostgREST) backend for the VPS phase. Talks to the `saves` table
+ * Supabase (PostgREST) backend. Talks to the `saves` table
  * and the `submit_save` RPC defined in supabase/schema.sql. The server
  * re-validates every save; the client signature is only advisory there.
  */

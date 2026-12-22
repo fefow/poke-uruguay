@@ -1,4 +1,4 @@
--- UruMon saves for a self-hosted Supabase (Postgres 15+).
+-- UruMon saves for Supabase (hosted or self-hosted, Postgres 15+). Setup: docs/SUPABASE.md.
 -- Clients may READ and DELETE their own rows, but can only WRITE through
 -- submit_save(), which re-checks the save before storing it. The browser's
 -- HMAC signature is advisory here; the server decides.

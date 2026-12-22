@@ -1,4 +1,5 @@
 // Node unit tests (no browser): run with `node --test tests/`
+import './setup-supabase.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { computeDamage, makeBattler, BattleEngine, applyItem } from '../src/game/battle-engine.ts';
@@ -2453,4 +2454,53 @@ test('v331: Criolla de la Patria Gaucha al aire libre (cercado, obstáculos, dif
   Object.assign(sv.flags, { tr_pa_g4: true, ev_cr_d1: true, ev_cr_d2: true, ev_cr_d3: true, ev_cr_torta: true, it_criolla_mate: true, parrilla_clear: true });
   const resSave = validateSave(sv);
   assert.equal(resSave.ok, true, (resSave.errors ?? []).join(', '));
+});
+
+test('supabase config: only a public key ships, and the CSP lets the game reach the project', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../src/save/config.ts', import.meta.url), 'utf8');
+  const m = src.match(/const PROJECT = \{ url: '([^']*)', anonKey: '([^']*)' \};/);
+  assert.ok(m, 'src/save/config.ts keeps `const PROJECT = { url: \'...\', anonKey: \'...\' };` on one line');
+  const [, url, key] = m;
+  assert.ok(!/^sb_secret_/.test(key), 'a secret key must never be in the game');
+  if (key.startsWith('eyJ')) {
+    const payload = JSON.parse(Buffer.from(key.split('.')[1], 'base64url').toString());
+    assert.equal(payload.role, 'anon', 'only the anon key (never service_role) may be in the game');
+  }
+  if (url) {
+    assert.match(url, /^https:\/\/[^/]+\/?$/);
+    const host = new URL(url).host;
+    const csp = readFileSync(new URL('../index.html', import.meta.url), 'utf8').match(/connect-src ([^;"]+)/)[1].split(/\s+/);
+    assert.ok(csp.includes(`https://${host}`) || (host.endsWith('.supabase.co') && csp.includes('https://*.supabase.co')), `connect-src must allow ${host}`);
+  }
+});
+
+test('new server: device copies of the account\'s saves go back up', async () => {
+  const mem = new Map();
+  globalThis.localStorage ??= { get length() { return mem.size; }, key: (i) => [...mem.keys()][i] ?? null, getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  const { signIn } = await import('../src/save/auth.ts');
+  const saves = await import('../src/save/index.ts');
+  const realFetch = globalThis.fetch;
+  const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
+  try {
+    globalThis.fetch = async () => json({ access_token: 'a', refresh_token: 'r', expires_at: Math.floor(Date.now() / 1000) + 3600, expires_in: 3600 });
+    await signIn('ana', 'abcdefgh');
+    await saves.initSaves();
+    assert.equal(saves.isCloud(), true);
+    // the device kept a copy of slot 2 for this account; the new server is empty
+    const S = newState({ name: 'Ana', look: 'player_f' });
+    S.stats.steps = 777;
+    globalThis.fetch = async (url) => String(url).includes('submit_save') ? json({ ok: false, reasons: ['x'] }) : json([]);
+    await assert.rejects(saves.saveGame(2, S));
+    assert.deepEqual(await saves.backupsToRestore(), [2]);
+    const sent = [];
+    globalThis.fetch = async (url, init) => {
+      if (String(url).includes('submit_save')) { sent.push(JSON.parse(init.body)); return json({ ok: true }); }
+      return json([]);
+    };
+    const res = await saves.restoreBackupsToCloud();
+    assert.equal(res.moved, 1);
+    assert.equal(sent[0].p_slot, 2);
+    assert.equal(sent[0].p_envelope.data.stats.steps, 777);
+  } finally { globalThis.fetch = realFetch; }
 });

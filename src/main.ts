@@ -25,7 +25,7 @@ import { mountSidebar, updateSidebar } from './game/sidebar.ts';
 import { VERSION } from './version.ts';
 import { mountFitText } from './core/fit-text.ts';
 import { MAPS } from './data/maps.ts';
-import { initSaves, listSaves, loadGame, saveGame, getBuildHash, setSaveBackend, isCloud, localSavesToMigrate, migrateLocalToCloud, deleteSave } from './save/index.ts';
+import { initSaves, listSaves, loadGame, saveGame, getBuildHash, setSaveBackend, isCloud, localSavesToMigrate, migrateLocalToCloud, restoreBackupsToCloud, deleteSave } from './save/index.ts';
 import { authScreen, savesHub, confirmModal } from './game/account-screens.ts';
 import { currentUser, signIn, signUp, signOut, clearSession, AuthError } from './save/auth.ts';
 import { installErrorCapture, setContext, mountDebugPanel } from './core/debuglog.ts';
@@ -299,8 +299,18 @@ async function accountMenu(notice = '') {
   }
   setSaveBackend('cloud');
   const hello = res.created ? `¡Cuenta creada, ${res.username}! Tu progreso se guarda online.` : `¡Hola de nuevo, ${res.username}!`;
+  const restored = await restoreFromDevice();
   const moved = await offerMigration();
-  return moved ? `${hello} ${moved}` : hello;
+  return [hello, restored, moved].filter(Boolean).join(' ');
+}
+
+// Progress that this device kept for this account but the server lacks (for
+// example after the game moved to a new server) goes back up on its own.
+async function restoreFromDevice() {
+  const res = await restoreBackupsToCloud().catch(() => null);
+  if (!res || (!res.moved && !res.failed.length)) return '';
+  const ok = res.moved ? `Se recuperaron ${res.moved} partida${res.moved === 1 ? '' : 's'} guardada${res.moved === 1 ? '' : 's'} en este dispositivo.` : '';
+  return `${ok}${res.failed.length ? ` ${res.failed.slice(0, 2).join(' ')}` : ''}`.trim();
 }
 
 async function offerMigration() {

@@ -19,7 +19,11 @@ export class AuthError extends Error {
   constructor(message: string, status = 0) { super(message); this.status = status; }
 }
 
-type Session = { access_token: string; refresh_token: string; expires_at: number; username: string };
+// `server` ties the session to the Supabase it came from: after the game moves to
+// another project (or the old one is gone) a stored session is simply dropped and
+// the player signs in again, instead of sending a foreign token to the new server.
+type Session = { access_token: string; refresh_token: string; expires_at: number; username: string; server: string };
+const SERVER = SAVE_CONFIG.supabase.url;
 
 const emailFor = (username: string) => `${username}@${EMAIL_DOMAIN}`;
 const url = (path: string) => `${SAVE_CONFIG.supabase.url.replace(/\/$/, '')}/auth/v1${path}`;
@@ -27,7 +31,7 @@ const url = (path: string) => `${SAVE_CONFIG.supabase.url.replace(/\/$/, '')}/au
 function readSession(): Session | null {
   try {
     const s = JSON.parse(store.getItem(KEY) ?? 'null');
-    return s?.access_token && s?.refresh_token ? s : null;
+    return s?.access_token && s?.refresh_token && s.server === SERVER ? s : null;
   } catch { return null; }
 }
 const writeSession = (s: Session) => store.setItem(KEY, JSON.stringify(s));
@@ -44,6 +48,7 @@ function explain(status: number, body: any): string {
   if (code === 'weak_password') return `La contraseña tiene que tener al menos ${PASSWORD_MIN} caracteres.`;
   if (code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit' || status === 429) return 'Demasiados intentos. Esperá un rato y probá de nuevo.';
   if (code === 'signup_disabled') return 'El registro está cerrado por ahora.';
+  if (code === 'email_address_invalid' || code === 'email_provider_disabled') return 'El servidor no acepta registros todavía (falta configurarlo).';
   return 'No se pudo completar. Probá de nuevo en un rato.';
 }
 
@@ -69,6 +74,7 @@ function toSession(json: any, username: string): Session {
     refresh_token: json.refresh_token,
     expires_at: json.expires_at ?? Math.floor(Date.now() / 1000) + (json.expires_in ?? 3600),
     username,
+    server: SERVER,
   };
 }
 
