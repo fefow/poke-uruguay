@@ -24,7 +24,7 @@ Poke Uruguay runs entirely in the browser today, so the honest starting point is
 
 ## What changes with Supabase (server phase)
 
-The save layer is behind an interface (`src/save/provider.ts`). With `backend: 'supabase'` in `src/save/config.ts` (the current setting) signed-in players' saves go to the VPS; accounts are username + password (`src/save/auth.ts`). The server side is in `supabase/schema.sql`:
+The save layer is behind an interface (`src/save/provider.ts`). Once `PROJECT` in `src/save/config.ts` holds a Supabase project (setup: `docs/SUPABASE.md`), signed-in players' saves go there; accounts are username + password (`src/save/auth.ts`). The server side is in `supabase/schema.sql`:
 
 1. **Writes only through `submit_save()`**. Row Level Security lets players read and delete their own saves, but there is no insert/update policy, so the only write path is the database function.
 2. **Server-side rule checks**: money ledger, level/EXP consistency, IV and PP ranges, stored stats forbidden, party size, accepted build fingerprints.

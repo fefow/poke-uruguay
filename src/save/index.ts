@@ -216,6 +216,41 @@ export async function migrateLocalToCloud() {
   return out;
 }
 
+/**
+ * Uploads this device's copies of the signed-in account's saves (`urumon:backup:<user>:<slot>`)
+ * that the server does not have, or has an older version of. This is how progress
+ * comes back after the game moves to a new server (the old database is gone, but
+ * every browser kept a signed copy of its own account's saves): the player signs up
+ * again with the same name on the same device and the slots are uploaded.
+ * The device copy is kept either way.
+ */
+export async function backupsToRestore() {
+  if (!cloud) return [];
+  const remote = new Map((await provider.list()).map((s) => [s.slot, s.savedAt ?? 0]));
+  const out: number[] = [];
+  for (let slot = 1; slot <= SAVE_CONFIG.slots; slot++) {
+    const b = readBackup(slot);
+    if (b && (!remote.has(slot) || (b.savedAt ?? 0) > remote.get(slot))) out.push(slot);
+  }
+  return out;
+}
+
+export async function restoreBackupsToCloud() {
+  const out = { moved: 0, failed: [] as string[] };
+  for (const slot of await backupsToRestore()) {
+    try {
+      // loadGame() prefers the newer device copy and checks its signature and rules.
+      const res = await loadGame(slot);
+      if (!res.ok) throw new Error(res.reason);
+      await saveGame(slot, res.state);
+      out.moved++;
+    } catch (err) {
+      out.failed.push(`Ranura ${slot}: ${err.message}`);
+    }
+  }
+  return out;
+}
+
 export async function deleteSave(slot) {
   try { backupStore.removeItem(backupKey(slot)); } catch { /* nothing stored */ }
   return provider.remove(slot);
