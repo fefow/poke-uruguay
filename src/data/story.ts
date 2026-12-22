@@ -114,7 +114,7 @@ export const LEADERS = {
   mgap: {
     order: 4, id: 'leader_mgap', name: 'Ramón', cls: 'Ministro de Ganadería', look: 'leader_mgap', ai: 'smart', items: ['mate_dulce'],
     team: [['cerro', 32], ['cardal', 34], ['irupe', 35], ['talamonte', 37]], prize: 4800, badge: 'badge4', badgeName: 'Medalla Tacuarembó', reward: 'pan_casero', rewardQty: 2, tm: 'mt_megaagotar',
-    intro: ['Buenas, entrenador. Soy Ramón, ministro de Ganadería, Agricultura y Pesca.', 'Mi trabajo es cuidar el campo y el monte, que sostienen al país.', 'La naturaleza no se rinde fácil. Veamos si vos tampoco.'],
+    intro: ['Buenas, entrenador. Soy Ramón, ministro de Ganadería, Agricultura y Pesca.', 'Todos los años armo acá la Expo Rural: lo mejor del campo de Tacuarembó, a la vista de todos.', 'Trataste bien a los animales de la jura. Ahora veamos cómo tratás a tus criaturas.'],
     lose: 'El monte te eligió. Es tuyo el triunfo.',
     after: ['La Medalla Tacuarembó es tuya.', 'Hacia el este el camino sigue a Melo y a la Quebrada de los Cuervos.', 'Allá arriba se juntan los jefes del Equipo PP. Tené cuidado.'],
   },

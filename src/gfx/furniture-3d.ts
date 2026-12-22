@@ -1269,3 +1269,138 @@ def('\u13C6', (c) => {
   for (let k = 0; k < 2; k++) put(c.parts, box(0.36, 0.22, 0.28), c.x + 0.28 + k * 0.44, 0.53, cz, k ? 0x3a3640 : cols[(c.x + 3) % cols.length], 0.03, k);
   for (let k = 0; k < 2; k++) put(c.parts, new THREE.TorusGeometry(0.13, 0.04, 4, 10), c.x + 0.28 + k * 0.44, 0.2, cz + 0.02, BK_TIRE, 0.04, k);
 });
+
+// ---------------------------------------------------------------- Expo Rural (gimnasio de Tacuarembó)
+// La pista de jura con baranda blanca y tranqueras blancas, los puestos del hall (artesanías, mate, parrilla), el tractor
+// de exposición, los comederos de los corrales y la pared de ladrillo del pabellón con su tira de banderines.
+const EXPO_LINE = 'ᐂᐃᐄᐑᐒᐓxϻᐈᐉ';
+const WHITE = 0xf4f2ec, WHITE_SH = 0xd8d4ca;
+const expoJoins = (c: FurnCtx) => ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).filter(([dx, dy]) => EXPO_LINE.includes(c.ch(c.x + dx, c.y + dy) ?? '·'));
+def('ᐂᐑ', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  put(c.parts, box(0.1, 0.72, 0.1), cx, 0.36, cz, WHITE, 0.02, c.x + c.y);
+  put(c.parts, box(0.13, 0.04, 0.13), cx, 0.74, cz, WHITE_SH, 0.02);
+  const sides = expoJoins(c);
+  for (const [dx, dy] of sides.length ? sides : ([[1, 0], [-1, 0]] as const)) {
+    for (const h of [0.32, 0.62]) put(c.parts, dx ? box(0.5, 0.07, 0.05) : box(0.05, 0.07, 0.5), cx + dx * 0.25, h, cz + dy * 0.25, WHITE, 0.02, h * 7);
+  }
+});
+for (const [ch, open] of [['ᐃ', false], ['ᐄ', true], ['ᐒ', false], ['ᐓ', true]] as const) {
+  def(ch, (c) => {
+    const cx = c.x + 0.5, cz = c.y + 0.5;
+    const j = expoJoins(c);
+    const alongX = !j.length || j.some(([dx]) => dx !== 0);
+    const rot = alongX ? 0 : Math.PI / 2;
+    for (const s of [-1, 1]) put(c.parts, box(0.12, 0.9, 0.12), alongX ? cx + s * 0.45 : cx, 0.45, alongX ? cz : cz + s * 0.45, WHITE, 0.02, s);
+    if (open) {
+      // la tranquera abierta, girada contra el poste
+      for (const h of [0.22, 0.44, 0.66]) put(c.parts, box(0.05, 0.06, 0.8), alongX ? cx - 0.4 : cx + 0.4, h, alongX ? cz + 0.42 : cz - 0.4, WHITE, 0.02, h * 9, rot);
+      return;
+    }
+    for (const h of [0.22, 0.44, 0.66]) put(c.parts, box(0.82, 0.07, 0.05), cx, h, cz, WHITE, 0.02, h * 10, rot);
+    const brace = box(0.9, 0.06, 0.04);
+    brace.rotateZ(Math.atan2(0.44, 0.76));
+    put(c.parts, brace, cx, 0.44, cz, WHITE_SH, 0.02, 3, rot);
+    put(c.parts, box(0.08, 0.1, 0.08), alongX ? cx + 0.34 : cx, 0.46, alongX ? cz : cz + 0.34, 0xd83a3a, 0); // el pasador
+  });
+}
+/** Puesto de feria: mesa con mantel y un toldo a rayas; `goods` pone la mercadería arriba. Los puestos vecinos se unen. */
+function expoStand(c: FurnCtx, cloth: number, stripe: number, goods: (cx: number, cz: number) => void) {
+  const { cx, len, w, e } = span(c, c.ch(c.x, c.y)!, 0.04);
+  const cz = c.y + 0.42;
+  put(c.parts, box(len, 0.5, 0.56), cx, 0.25, cz, cloth, 0.04, c.x);
+  put(c.parts, box(len, 0.05, 0.6), cx, 0.52, cz, 0xb07a44, 0.03, c.y);
+  for (let i = 0; i < 3; i++) put(c.parts, box(len, 0.12, 0.02), cx, 0.1 + i * 0.15, cz + 0.285, i % 2 ? stripe : cloth, 0.02, i);
+  // toldo a rayas sobre dos parantes
+  for (const [sx, on] of [[-1, !w], [1, !e]] as const) if (on) put(c.parts, box(0.05, 1.1, 0.05), cx + sx * (len / 2 - 0.04), 0.55, cz + 0.28, 0x6a4424, 0.03, sx);
+  for (let i = 0; i < 4; i++) put(c.parts, box(len, 0.03, 0.2), cx, 1.08 - i * 0.03, c.y + 0.25 + i * 0.18, i % 2 ? 0xffffff : stripe, 0.02, i);
+  goods(cx, cz);
+}
+def('ᐋ', (c) => expoStand(c, 0x7a3a2a, 0xa8583a, (cx, cz) => {
+  put(c.parts, box(0.24, 0.1, 0.18), cx - 0.18, 0.6, cz, rnd(c.x, c.y, 1) > 0.5 ? 0xc83a2a : 0x2a5a9a, 0.04, c.x);
+  put(c.parts, box(0.24, 0.05, 0.18), cx - 0.18, 0.67, cz, 0xf2c02a, 0.03);
+  put(c.parts, box(0.2, 0.08, 0.16), cx + 0.08, 0.59, cz + 0.05, 0x5a3a22, 0.04, c.y);
+  put(c.parts, cyl(0.06, 0.045, 0.1, 8), cx + 0.25, 0.6, cz - 0.05, 0x8a5a2a, 0.04);
+}));
+def('ᐌ', (c) => expoStand(c, 0x2a6a3a, 0x3f8a4a, (cx, cz) => {
+  put(c.parts, cyl(0.045, 0.05, 0.26, 8), cx - 0.25, 0.68, cz, 0xe8e8ea, 0.03, c.x);
+  put(c.parts, cyl(0.035, 0.045, 0.05, 8), cx - 0.25, 0.83, cz, 0x3a3a40, 0.03);
+  for (const [dx, col] of [[-0.06, 0x3f8a34], [0.08, 0x3f8a34]] as const) { put(c.parts, box(0.11, 0.18, 0.08), cx + dx, 0.64, cz, col, 0.03, dx * 10); put(c.parts, box(0.11, 0.04, 0.08), cx + dx, 0.7, cz, 0xf2c02a, 0); }
+  put(c.parts, cyl(0.055, 0.04, 0.1, 8), cx + 0.25, 0.6, cz + 0.04, 0x8a5a2a, 0.04);
+  put(c.parts, cyl(0.045, 0.045, 0.01, 8), cx + 0.25, 0.655, cz + 0.04, 0x5aa83a, 0);
+}));
+// Parrilla del asado: base de ladrillo, la parrilla con la carne y las brasas que brillan
+def('ᐍ', (c) => {
+  const { cx, len } = span(c, 'ᐍ', 0.06);
+  const cz = c.y + 0.5;
+  put(c.parts, box(len, 0.42, 0.7), cx, 0.21, cz, 0xa8483a, 0.05, c.x);
+  put(c.parts, box(len, 0.03, 0.66), cx, 0.44, cz, 0x2a2a30, 0.02);
+  for (let i = 0; i < 6; i++) put(c.parts, box(0.02, 0.02, 0.64), cx - len / 2 + 0.08 + i * (len - 0.16) / 5, 0.5, cz, 0x6a6a74, 0);
+  for (let i = 0; i < 3; i++) put(c.parts, box(0.26, 0.05, 0.14), cx - 0.25 + i * 0.25, 0.53, cz - 0.15 + (i % 2) * 0.26, 0x8a2a14, 0.06, c.x + i);
+  c.glow.push(paint(at(box(len * 0.9, 0.02, 0.5), cx, 0.465, cz), C(0xff7a2a), 0.1, c.y));
+});
+// Tractor de exposición: dos casilleros; el de atrás arma todo (ruedas grandes, cabina) y el de adelante queda vacío
+def('ᐎ', (c) => {
+  const x0 = c.x + 0.1, cz = c.y + 0.5;
+  const RED = 0xd83a2a;
+  put(c.parts, box(1.2, 0.34, 0.5), x0 + 0.95, 0.55, cz, RED, 0.04, c.x);           // capot
+  put(c.parts, box(0.5, 0.45, 0.62), x0 + 0.3, 0.6, cz, RED, 0.04, c.y);           // cuerpo bajo la cabina
+  for (const s of [-1, 1]) {
+    put(c.parts, cyl(0.42, 0.42, 0.2, 12).rotateX(Math.PI / 2), x0 + 0.3, 0.42, cz + s * 0.38, 0x2a2a30, 0.03, s);
+    put(c.parts, cyl(0.2, 0.2, 0.22, 8).rotateX(Math.PI / 2), x0 + 0.3, 0.42, cz + s * 0.38, 0xf2c02a, 0.02);
+    put(c.parts, cyl(0.24, 0.24, 0.16, 10).rotateX(Math.PI / 2), x0 + 1.35, 0.24, cz + s * 0.3, 0x2a2a30, 0.03, s + 3);
+    put(c.parts, cyl(0.1, 0.1, 0.18, 8).rotateX(Math.PI / 2), x0 + 1.35, 0.24, cz + s * 0.3, 0xf2c02a, 0.02);
+  }
+  for (const [dx, dz] of [[0.08, -0.26], [0.52, -0.26], [0.08, 0.26], [0.52, 0.26]] as const) put(c.parts, box(0.04, 0.55, 0.04), x0 + dx, 1.1, cz + dz, 0x3a3a40, 0);
+  put(c.parts, box(0.56, 0.05, 0.62), x0 + 0.3, 1.39, cz, 0xf4f2ec, 0.03);           // techo de la cabina
+  c.glow.push(paint(at(box(0.06, 0.08, 0.1), x0 + 1.56, 0.6, cz - 0.15), C(0xfff6b0), 0));
+  put(c.parts, cyl(0.04, 0.04, 0.4, 6), x0 + 1.15, 0.9, cz - 0.12, 0x3a3a40, 0);      // caño de escape
+});
+def('ᐏ', (c) => { if (c.ch(c.x - 1, c.y) !== 'ᐎ') return false; });
+def('ᐐ', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.55;
+  put(c.parts, box(0.86, 0.3, 0.5), cx, 0.15, cz, 0x8a5e34, 0.05, c.x);
+  put(c.parts, box(0.76, 0.04, 0.4), cx, 0.29, cz, 0xc8a050, 0.08, c.y);
+  for (const s of [-1, 1]) put(c.parts, box(0.06, 0.34, 0.54), cx + s * 0.43, 0.17, cz, 0x6a4424, 0.03, s);
+});
+/** Un modelo solo para la Expo (tema gym_planta); en los demás temas sigue el que ya tenía ese tile. */
+const expoOnly = (ch: string, g: Gen) => { const prev = FURN_3D[ch]; FURN_3D[ch] = (c) => (c.theme === 'gym_planta' ? g(c) : prev ? prev(c) : false); };
+const brickWall = (c: FurnCtx) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  put(c.parts, box(1, 1.05, 1), cx, 0.525, cz, 0xa8483a, 0.04, c.x);
+  put(c.parts, box(1.02, 0.06, 1.02), cx, 1.06, cz, 0xf2ece0, 0.02);
+};
+// Tablero de la jura sobre cada brete: tabla blanca en la pared y, cuando el animal ya está jurado, la cucarda
+for (const [ch, won] of [['ᐈ', false], ['ᐉ', true]] as const) {
+  def(ch, (c) => {
+    brickWall(c);
+    const cx = c.x + 0.5, zf = c.y + 1.01;
+    put(c.parts, box(0.62, 0.42, 0.03), cx, 0.7, zf, 0xf4efe2, 0.02, c.x);
+    put(c.parts, box(0.66, 0.04, 0.035), cx, 0.93, zf, 0x6a4424, 0.02);
+    put(c.parts, box(0.4, 0.04, 0.01), cx, 0.8, zf + 0.02, 0x2a5a9a, 0);
+    if (!won) return;
+    const ros = cyl(0.13, 0.13, 0.03, 10).rotateX(Math.PI / 2);
+    put(c.parts, ros, cx, 0.66, zf + 0.04, 0x4a88d8, 0.03);
+    put(c.parts, cyl(0.06, 0.06, 0.035, 8).rotateX(Math.PI / 2), cx, 0.66, zf + 0.06, 0xf2c02a, 0);
+    for (const [s, col] of [[-1, 0x2a5a9a], [1, 0xd83a3a]] as const) put(c.parts, box(0.07, 0.24, 0.015), cx + s * 0.06, 0.46, zf + 0.04, col, 0.02, s, s * 0.15);
+  });
+}
+// Columna de hierro del pabellón (la N de la Expo)
+expoOnly('N', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  put(c.parts, box(0.36, 0.1, 0.36), cx, 0.05, cz, 0x23302a, 0.03);
+  put(c.parts, cyl(0.09, 0.11, 1.2, 8), cx, 0.7, cz, 0x2f5a3a, 0.04, c.x);
+  put(c.parts, box(0.32, 0.08, 0.32), cx, 1.32, cz, 0x4a8a5a, 0.03);
+  for (const s of [-1, 1]) put(c.parts, box(0.02, 0.22, 0.12).rotateY(0.2 * s), cx + s * 0.08, 1.12, cz + 0.12, s < 0 ? 0x4a9ae0 : 0xffffff, 0); // banderín
+});
+// La pared del pabellón con la tira de banderines celestes, blancos, rojos y amarillos
+expoOnly('ϻ', (c) => {
+  brickWall(c);
+  put(c.parts, box(1, 0.012, 0.012), c.x + 0.5, 0.86, c.y + 1.02, 0x3a3a40, 0);
+  const cols = [0x4a9ae0, 0xffffff, 0xd83a3a, 0xf2c02a];
+  for (let i = 0; i < 4; i++) {
+    const tri = new THREE.ConeGeometry(0.09, 0.2, 3);
+    tri.rotateX(Math.PI);
+    put(c.parts, tri.scale(1, 1, 0.2), c.x + 0.125 + i * 0.25, 0.76, c.y + 1.02, cols[(i + c.x) % 4], 0);
+  }
+});

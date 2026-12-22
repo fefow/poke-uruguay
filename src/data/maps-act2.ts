@@ -554,9 +554,10 @@ export const ACT2_INTERIOR: Record<string, MapDef> = {
     tr({ x: 3, y: 9 }, 'girl', 'g4_b', 'Vero', 'Alfarera', ['fuego'], [33, 34], ['Mis piezas salen del horno hoy.', 'Se enfrió.', 'Candelaria usa tipo Fuego.'], { dir: 'right' }),
     npc(12, 17, 'oldman', ['Gimnasio de Durazno. La líder usa criaturas de tipo Fuego.', 'Las de Agua, Tierra y Roca le hacen frente.'], { dir: 'down' }),
   ]),
-  gym_tac: gym('Ministerio de Ganadería (Tacuarembó)', 'gym_planta', 'leader_mgap', 'mgap', [
-    tr({ x: 8, y: 6 }, 'boy', 'g5_a', 'Mateo', 'Guardabosque', ['planta', 'bicho'], [37, 38], ['El monte me enseñó a combatir.', 'Perdí en mi bosque.', 'El ministro conoce cada árbol.'], { dir: 'left' }),
-    tr({ x: 3, y: 9 }, 'girl', 'g5_b', 'Inés', 'Botánica', ['planta', 'veneno'], [38, 39], ['Estudio las plantas, y también sus defensas.', 'Interesante.', 'Cuidado con el veneno de Ramón.'], { dir: 'right' }),
+  // la Expo Rural del MGAP: hall de feria, pista de jura y pabellones (el plan está en gym-layouts.ts, mgapPlan)
+  gym_tac: gym('Expo Rural del MGAP (Tacuarembó)', 'gym_planta', 'leader_mgap', 'mgap', [
+    tr({ x: 8, y: 6 }, 'gaucho', 'g5_a', 'Mateo', 'Cabañero', ['planta', 'bicho'], [37, 38], ['Mis novillos comen la mejor pradera del departamento. ¡Y mis criaturas también!', 'Perdí en mi propio pabellón.', 'El novillo de la jura está atado al palenque, al fondo del pasillo.'], { dir: 'left' }),
+    tr({ x: 3, y: 9 }, 'girl', 'g5_b', 'Inés', 'Ingeniera agrónoma', ['planta', 'veneno'], [38, 39], ['Estudio los pastos que comen estas ovejas, y también sus defensas.', 'Interesante.', 'Cuidado con el veneno de Ramón: el campo también se defiende.'], { dir: 'right' }),
     npc(6, 10, 'oldman', ['Gimnasio de Tacuarembó. El líder usa criaturas de tipo Planta.', 'Fuego, Volador y Bicho tienen ventaja.'], { dir: 'down' }),
   ]),
   gym_riv: gym('Cuartel de la frontera (Rivera)', 'gym_lucha', 'leader_defensa', 'defensa', [
