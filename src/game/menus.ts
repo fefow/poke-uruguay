@@ -54,7 +54,12 @@ function listNav(items, { onPick, onCancel, onMove, start = 0, cols = 1, extra, 
     items[idx]?.scrollIntoView({ block: 'nearest' });
     onMove?.(idx);
   };
-  items.forEach((el, i) => el.addEventListener('click', () => { idx = i; render(); onPick(idx); }));
+  // A fast double tap used to fire onPick twice (two item flows stacked on the same panel): ignore taps while the
+  // panel is suspended by a running flow, or already closed.
+  items.forEach((el, i) => el.addEventListener('click', () => {
+    if (!el.isConnected || el.closest('.is-suspended')) return;
+    idx = i; render(); onPick(idx);
+  }));
   render();
   return (a) => {
     if (extra?.(a, idx)) return;
@@ -648,7 +653,13 @@ export function openBag({ mode = 'field', wild = false, active = -1, battler = n
         },
       });
     };
+    let using = false;
     const use = async (key, i) => {
+      if (using) return;
+      using = true;
+      try { await useItem(key, i); } finally { using = false; }
+    };
+    const useItem = async (key, i) => {
       if (!key || (park && !SAFARI_BAG.includes(key))) return;
       const it = ITEMS[key];
       if (mode === 'battle') {

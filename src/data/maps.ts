@@ -1269,24 +1269,35 @@ makePPCave(OUTDOOR.r_palmitas_mercedes);
   });
 }
 
-// Tacuarembó's bicycle shop: racks of bikes, a mechanic's bench, and the owner gives the family bike away (script gift_tac).
+// Tacuarembó's bicycle shop, Bicicletería El Pedal (tema «bicicleteria»): a la izquierda el salón con los exhibidores
+// y el estante de repuestos, en el medio el mostrador con la caja y la dueña atrás (script gift_tac), a la derecha el
+// taller con el banco de trabajo, el soporte con la bicicleta de un cliente y la pila de cubiertas. En las paredes,
+// ruedas y cámaras colgadas, el tablero de herramientas y el afiche de la vuelta ciclista. Los exhibidores están vacíos
+// hasta que llega el camión de Rivera (mini historia «Las bicicletas que no llegan», etapa 4): entonces se llenan.
 {
   const W = 16, H = 10;
-  const g: string[][] = Array.from({ length: H }, () => Array(W).fill('i'));
-  for (let x = 0; x < W; x++) g[0][x] = 'x';
-  g[0][3] = 'X'; g[0][12] = 'X';
-  for (let x = 1; x <= 5; x++) g[2][x] = 'T';
-  for (let x = 10; x <= 14; x++) g[2][x] = 'T';
-  for (let x = 6; x <= 9; x++) g[5][x] = 'T';
-  g[1][0] = 'N'; g[1][15] = 'N'; g[8][0] = 'N'; g[8][15] = 'N';
-  g[0][7] = 'Խ'; g[0][8] = 'Լ';
-  g[9][7] = 'm'; g[9][8] = 'm';
-  INTERIOR.bici_tac = MAPS.bici_tac = room(g.map((r) => r.join('')), {
-    name: 'Bicicletería El Pedal',
+  const RACK = '\u13BB', BIKE_R = '\u13BC', BIKE_B = '\u13C7';
+  const rows = [
+    'x\u13B8\u13B8xXx\u13BAԽxxXx\u13B9\u13B9\u13B9x',
+    '\u13C6\u13C6\u13C6iiiiiiiii\u13BD\u13BD\u13BDN',
+    'iiiiiiiiiiiiiiii',
+    `i${RACK}${RACK}${RACK}${RACK}iiiiiiiii\u13BFi`,
+    'iiiiiiiiiiii\u13BEiii',
+    `i${RACK}${RACK}${RACK}${RACK}inn\u054Aniiii\u13BFi`,
+    'iiiiiiiiiiiiiiii',
+    'iiiiiiiiiiiiiiii',
+    'NiiiiiiiiiiiiiiN',
+    'iiiiiiimmiiiiiii',
+  ];
+  // bicicletas nuevas en los exhibidores, rojas y azules alternadas, cuando el camión ya llegó (o en partidas viejas que ya tienen la bici)
+  const flagTiles: any[] = [];
+  for (const y of [3, 5]) for (let x = 1; x <= 4; x++) for (const flag of ['ev_ms_bici_4', 'got_bici']) flagTiles.push({ flag, x, y, ch: (x + y) % 2 ? BIKE_R : BIKE_B });
+  INTERIOR.bici_tac = MAPS.bici_tac = room(rows, {
+    name: 'Bicicletería El Pedal', theme: 'bicicleteria', flagTiles,
     npcs: [
       { x: 7, y: 4, look: 'campesina', dir: 'down', script: 'gift_tac', name: 'Dueña' },
-      { x: 3, y: 6, look: 'boy', dir: 'right', text: ['Mi bici tiene dieciocho cambios. Con eso subo cualquier cuesta del norte.', 'Dicen que la Ciclovía tiene tramos tan largos que ni se ve el final.'] },
-      { x: 12, y: 6, look: 'gaucho', dir: 'left', wander: true, text: ['Vine a arreglar una goma. Siempre se pincha en el peor momento.', 'A caballo no se pincha, pero tampoco se va al supermercado.'] },
+      { x: 3, y: 7, look: 'boy', dir: 'up', text: ['Mi bici tiene dieciocho cambios. Con eso subo cualquier cuesta del norte.', 'Dicen que la Ciclovía tiene tramos tan largos que ni se ve el final.'] },
+      { x: 12, y: 5, look: 'gaucho', dir: 'up', text: ['Vine a arreglar una goma. Siempre se pincha en el peor momento.', 'A caballo no se pincha, pero tampoco se va al supermercado.'] },
     ] as any,
   });
 }
@@ -1435,6 +1446,20 @@ for (const caveId of ['r_palmitas_mercedes', 'r_piriapolis_minas']) {
     }
     delete cic.exits?.s;
     cic.warps = [...(cic.warps ?? []), { x: 8, y: 61, to: 'control_ciclovia', tx: 5, ty: 1, dir: 'down', sfx: 'door' }];
+  }
+}
+
+// Bicicletería El Pedal por fuera: cuando llega el camión de Rivera, dos bicicletas nuevas quedan apoyadas a los lados
+// de la vereda (sobre el pasto libre al costado de las cubiertas colgadas), como muestra de que el local abrió de nuevo.
+{
+  const tac = OUTDOOR.tacuarembo;
+  const doors: [number, number][] = [];
+  tac?.tiles.forEach((r, y) => [...r].forEach((c, x) => { if (c === 'D') doors.push([x, y]); }));
+  const k = (tac?.doors ?? []).findIndex((d: any) => (typeof d === 'string' ? d : d.to) === 'bici_tac');
+  if (tac && k >= 0 && doors[k]) {
+    const [dx, dy] = doors[k];
+    const spots = [[dx - 3, dy], [dx + 3, dy]].filter(([x, y]) => tac.tiles[y]?.[x] === '.');
+    tac.flagTiles = [...(tac.flagTiles ?? []), ...spots.flatMap(([x, y]) => ['ev_ms_bici_4', 'got_bici'].map((flag) => ({ flag, x, y, ch: 'Й' })))];
   }
 }
 

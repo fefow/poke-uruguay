@@ -46,6 +46,8 @@ const BLOCKS = {
   represa: ['օօօօօօօ', 'ֆրֆDֆրֆ'],
   // Mi Zoo (Rivera): quincho de paja con el emblema, el cartel «MI ZOO», un mural y las dos ventanillas de la boletería
   zoo: ['ᎠᎠᎡᎠᎠ', 'ᎢᎣᎤᎥᎢ', 'ᎦᎧDᎧᎦ'],
+  // Tacuarembó: la Bicicletería El Pedal (techo de chapa con el emblema, cartel con toldo a rayas, vidrieras y cubiertas colgadas)
+  bici: ['\u13B0\u13B0\u13B1\u13B0\u13B0', '\u13B2\u13B3\u13B4\u13B5\u13B2', '\u13B6\u13B7D\u13B7\u13B6'],
   agua: ['GGGGGGG', 'GGGaGGG', 'hhhDhhh'],
   roca: ['VVVVVVV', 'VVVeVVV', 'yyyDyyy'],
 };
@@ -58,7 +60,7 @@ function put(g, x, y, pattern) {
   pattern.forEach((line, dy) => [...line].forEach((c, dx) => { if (g[y + dy]?.[x + dx] !== undefined) g[y + dy][x + dx] = c; }));
 }
 
-const SOLID_DECO = new Set('#qpRFSHwrugovWCQIUtDlLMzZօֆրցѪѫѭѬѮѱѴѵҀҁ҂ҐґҒғҔҕҖҗҘҙҚқҜҝҞҟҠҡҢңӐӑӒӓӔӕӗᎠᎡᎢᎣᎤᎥᎦᎧ'.split(''));
+const SOLID_DECO = new Set('#qpRFSHwrugovWCQIUtDlLMzZօֆրցѪѫѭѬѮѱѴѵҀҁ҂ҐґҒғҔҕҖҗҘҙҚқҜҝҞҟҠҡҢңӐӑӒӓӔӕӗᎠᎡᎢᎣᎤᎥᎦᎧ\u13B0\u13B1\u13B2\u13B3\u13B4\u13B5\u13B6\u13B7'.split(''));
 
 /**
  * City: border of trees, street A (row `sa`) with a row of buildings above it, optional street B
