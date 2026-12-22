@@ -73,6 +73,7 @@ let rainMesh: THREE.LineSegments | null = null;
 let moteMesh: THREE.Points | null = null;
 let moteMat: THREE.PointsMaterial | null = null;
 const lampPool: THREE.PointLight[] = [];
+const LAMPS = 4; // faroles con luz real a la vez (los más cercanos al jugador)
 const camPos = new THREE.Vector3();
 const camLook = new THREE.Vector3();
 const prevWant = new THREE.Vector3();
@@ -240,7 +241,8 @@ export function mount3D(host: HTMLElement) {
     renderer.setPixelRatio(1);
     renderer.setSize(rw, rh, false);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFShadowMap;
+    // celular y equipos lentos: sombras de borde duro (un tercio más baratas que las suaves PCF)
+    renderer.shadowMap.type = lowPerf ? THREE.BasicShadowMap : THREE.PCFShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
@@ -258,7 +260,9 @@ export function mount3D(host: HTMLElement) {
     sun.shadow.normalBias = 0.03;
     playerLamp = new THREE.PointLight(0xffe6b0, 0, 7, 1.6);
     scene.add(hemi, sun, sun.target, playerLamp);
-    for (let i = 0; i < 8; i++) {
+    // Cada luz puntual se calcula en cada píxel de cada material, aunque esté apagada: con 4 (más la del jugador)
+    // el 3D cuesta ~20 % menos de GPU que con 8.
+    for (let i = 0; i < LAMPS; i++) {
       const l = new THREE.PointLight(0xffc870, 0, 6, 1.8);
       lampPool.push(l);
       scene.add(l);
@@ -851,6 +855,20 @@ function buildToll(m, parts: THREE.BufferGeometry[], glow: THREE.BufferGeometry[
     glow.push(paint(at(V ? box(0.4, 0.05, 0.3) : box(0.3, 0.05, 0.4), x, base + H0 + 0.08, z), col, 0));
   }
 }
+// Clave de los casilleros del mapa (sin surcos ni grúas): solo se rearma cuando cambia alguna fila. Antes se unía el mapa
+// entero en un texto nuevo en cada cuadro, basura para el recolector.
+let keyRows: any[] = [];
+let keyMap = '';
+let keyCached = '';
+function tilesKey(m: any, rows: any[]) {
+  let same = m.id === keyMap && rows.length === keyRows.length;
+  for (let i = 0; same && i < rows.length; i++) same = typeof rows[i] === 'string' && rows[i] === keyRows[i];
+  if (same) return keyCached;
+  keyMap = m.id;
+  keyRows = rows.slice();
+  keyCached = m.id + '|' + craneless(m, rows.map(unplow)).join('/');
+  return keyCached;
+}
 function build(v: WorldView) {
   if (staticGroup) {
     scene.remove(staticGroup);
@@ -866,14 +884,14 @@ function build(v: WorldView) {
       if (mt.userData?.shared) continue;
       const mp = (mt as any).map;
       if (mp && !sharedTexs.has(mp)) mp.dispose();
-      mt.dispose();
+      retiredMats.push(mt);
     }
     staticTex.length = 0;
   }
   for (const sm of staticMats.splice(0)) {
     boardMats.delete(sm);
     if (sm.map && !sharedTexs.has(sm.map)) sm.map.dispose();
-    sm.dispose();
+    retiredMats.push(sm);
   }
   glowNightMat = null;
   bldMesh = null;
@@ -1857,6 +1875,7 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
     geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
     geo.setAttribute('aBid', new THREE.Float32BufferAttribute(bids, 1));
     const mat = boardMat(atlas);
+    ownTexture(atlas); // el atlas es de este mapa: se libera al armar el próximo (antes quedaba en memoria para siempre)
     fadeByBuilding(mat);
     mat.alphaTest = 0;
     mat.side = THREE.FrontSide;
@@ -1912,6 +1931,21 @@ function texOf(c: HTMLCanvasElement) {
   return t;
 }
 const boardMats = new Set<THREE.MeshLambertMaterial>();
+/** Saca de la caché compartida la textura de un lienzo que es de un solo mapa, para que build() la libere al cambiar de mapa. */
+function ownTexture(c: HTMLCanvasElement) {
+  const t = texCache.get(c);
+  if (!t) return;
+  texCache.delete(c);
+  sharedTexs.delete(t);
+}
+/**
+ * Materiales del mapa anterior: se liberan después del primer cuadro del mapa nuevo. Así three.js reusa sus shaders
+ * ya compilados para los materiales nuevos iguales, en vez de tirarlos y recompilarlos (el tirón al cruzar una puerta).
+ */
+const retiredMats: THREE.Material[] = [];
+function disposeRetired() {
+  for (const m of retiredMats.splice(0)) m.dispose();
+}
 function boardMat(c: HTMLCanvasElement) {
   const map = texOf(c);
   const m = new THREE.MeshLambertMaterial({ map, emissiveMap: map, emissive: 0xffffff, alphaTest: 0.5, side: THREE.DoubleSide, toneMapped: false });
@@ -2016,7 +2050,8 @@ function getBikeGroup() {
   return bikeGroup;
 }
 function setBoardCanvas(b: Board, c: HTMLCanvasElement) {
-  if (b.mat && b.mat.map?.image !== c) { const t = texOf(c); b.mat.map = t; b.mat.emissiveMap = t; b.mat.needsUpdate = true; }
+  // Cambiar una textura por otra del mismo tipo no cambia el shader: no hace falta needsUpdate (re-evaluaba el programa en cada paso).
+  if (b.mat && b.mat.map?.image !== c) { const t = texOf(c); b.mat.map = t; b.mat.emissiveMap = t; }
 }
 // La máquina de niebla no se pierde en su propia niebla: como en el mapa 2D, se ven la caja y sus luces.
 const machMat = (color: number, basic = false) => basic ? new THREE.MeshBasicMaterial({ color, fog: false, toneMapped: false }) : new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.8, fog: false });
@@ -2124,7 +2159,7 @@ export function drawWorld3D(v: WorldView, t: number) {
   if (!renderer) return;
   syncSize();
   const m = v.map;
-  const key = m.id + '|' + craneless(m, (v.tiles as any[]).map(unplow)).join('/');
+  const key = tilesKey(m, v.tiles as any[]);
   if (key !== builtKey) {
     build(v);
     builtKey = key;
@@ -2397,18 +2432,19 @@ export function drawWorld3D(v: WorldView, t: number) {
   playerLamp.intensity = darkK > 0 ? 1.6 + 4.9 * darkK : indoor ? 0 : night * 1.6;
   playerLamp.distance = darkK > 0.5 ? 6.5 : 5.5;
   animateCheckpoints(t, dark ? 1 : night, v.checkpoint ?? null);
-  // faroles y fogones más cercanos (top-8 en una sola pasada, sin crear arreglos)
+  // faroles y fogones más cercanos (top-LAMPS+1 en una sola pasada, sin crear arreglos; el de más sirve para el fundido)
+  const TOP = LAMPS + 1;
   let foundLamps = 0;
   for (let i = 0; i < lampSpots.length; i++) {
     const l = lampSpots[i];
     if (!l.always && night <= 0.25) continue;
     const d2 = (l.x - px) ** 2 + (l.z - pz) ** 2;
-    if (foundLamps < 8) {
+    if (foundLamps < TOP) {
       let j = foundLamps++;
       while (j > 0 && topLampD2[j - 1] > d2) { topLamps[j] = topLamps[j - 1]; topLampD2[j] = topLampD2[j - 1]; j--; }
       topLamps[j] = l; topLampD2[j] = d2;
-    } else if (d2 < topLampD2[7]) {
-      let j = 7;
+    } else if (d2 < topLampD2[TOP - 1]) {
+      let j = TOP - 1;
       while (j > 0 && topLampD2[j - 1] > d2) { topLamps[j] = topLamps[j - 1]; topLampD2[j] = topLampD2[j - 1]; j--; }
       topLamps[j] = l; topLampD2[j] = d2;
     }
@@ -2419,7 +2455,9 @@ export function drawWorld3D(v: WorldView, t: number) {
     const s = topLamps[i]!;
     l.position.set(s.x, s.y, s.z);
     l.color.setHex(s.color);
-    const edgeFade = i >= 6 ? Math.max(0, Math.min(1, 1 - (Math.sqrt(topLampD2[i]) - 10) / 8)) : 1;
+    // la última luz se apaga de a poco cuando otro farol queda casi igual de cerca (así no salta al cambiar cuál se ilumina)
+    let edgeFade = i >= LAMPS - 2 ? Math.max(0, Math.min(1, 1 - (Math.sqrt(topLampD2[i]) - 10) / 8)) : 1;
+    if (i === LAMPS - 1 && foundLamps > LAMPS) edgeFade *= Math.min(1, (Math.sqrt(topLampD2[LAMPS]) - Math.sqrt(topLampD2[i])) / 1.5);
     l.intensity = (s.always ? 3.2 : 4.2 * night) * (0.9 + 0.1 * Math.sin(t / 130 + s.x * 3)) * edgeFade;
   }
   // Halos suaves sobre faroles, fogones, faros y cristales
@@ -2556,5 +2594,6 @@ export function drawWorld3D(v: WorldView, t: number) {
   camera.position.copy(camPos);
   camera.lookAt(camLook);
   renderer.render(scene, camera);
+  if (retiredMats.length) disposeRetired();
   drewAt = performance.now();
 }
