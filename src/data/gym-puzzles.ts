@@ -1,8 +1,9 @@
 // Mecanismos de los gimnasios. Cada gimnasio tiene un recorrido propio hasta el líder:
 //  - compuertas y válvulas (OSE, ANCAP), tablero de luces (UTE), carros y bloques que se empujan (Quiroga, Lavalleja),
-//    puestos de control y barreras cruzadas por sectores (Defensa), riego que seca las enredaderas (MGAP) y obstáculos que cambian
+//    puestos de control y barreras cruzadas por sectores (Defensa) y obstáculos que cambian
 //    cada tantos pasos (INAVI con enjambres, Boiso con hélices), y parcelas que se aran enteras de una sola pasada para
-//    que se abra su tranquera (Colonización).
+//    que se abra su tranquera (Colonización), y la jura de la Expo Rural (MGAP): cada animal de exposición se lleva
+//    de tiro hasta su brete en la pista y su cucarda abre la tranquera del pabellón siguiente.
 // El estado de un gimnasio vive solo mientras se está adentro: al salir y volver a entrar todo vuelve a empezar, así que
 // un carro atascado nunca deja a nadie encerrado. Las reglas son puras para que las pruebas simulen el mismo recorrido.
 export type Gate = {
@@ -14,7 +15,10 @@ export type Gate = {
   allGates?: string[];        // se abre con todas estas compuertas abiertas
   closedPhases?: number[];    // cerrada durante estas fases del reloj de pasos
   plowed?: string;            // se abre con esta parcela arada entera
+  judged?: string;            // se abre cuando el animal de esta categoría ya está en su brete (Expo Rural)
 };
+/** Animal de exposición (Expo Rural): se lo lleva de tiro y sigue al jugador una casilla atrás; en su brete queda jurado. */
+export type Herd = { id: string; brete: [number, number]; name: string; kind: string; f?: boolean }; // f: nombre femenino (la oveja)
 /** Parcela: la tierra se vuelve surco al pisarla; pisar un surco de una parcela sin terminar la deja como al principio. */
 export type Plot = { id: string; tiles: [number, number][]; entry?: [number, number] }; // entry: la casilla por donde se entra (pruebas)
 export const SOIL = 'Ԛ', FURROW = 'ԛ';
@@ -26,11 +30,12 @@ export type Puzzle = {
   hint?: string[];                      // lo que cuenta el guía de la entrada
   use?: [string, string];               // mensaje al accionar una palanca (encendida, apagada)
   plots?: Plot[];                       // parcelas para arar (Colonización)
+  herds?: Herd[];                       // animales de exposición, en el orden en que se juran (Expo Rural)
   openFlag?: string;                    // con esta flag de historia, todas las compuertas quedan abiertas (la radio liberada)
   keep?: boolean;                       // las palancas no vuelven atrás y se guardan como flags de historia con su id (Torre de Niebla)
   keepMsg?: [string, string, string];   // [queda 1, quedan {n}, todas listas] cuando keep=true (por defecto Torre de Niebla)
 };
-export type PuzzleState = { on: Set<string>; steps: number; beaten: (id: string) => boolean; plowed?: Set<string> };
+export type PuzzleState = { on: Set<string>; steps: number; beaten: (id: string) => boolean; plowed?: Set<string>; judged?: Set<string> };
 
 export const plotDone = (pl: Plot, plowed: Set<string> | undefined) => !!plowed && pl.tiles.every(([x, y]) => plowed.has(`${x},${y}`));
 /**
@@ -54,6 +59,7 @@ export function gateOpen(p: Puzzle, g: Gate, st: PuzzleState): boolean {
   if (g.allLevers) return g.allLevers.every((id) => st.on.has(id));
   if (g.allGates) return g.allGates.every((id) => gateOpen(p, p.gates.find((o) => o.id === id)!, st));
   if (g.closedPhases) return !g.closedPhases.includes(phaseOf(p, st.steps));
+  if (g.judged) return !!st.judged?.has(g.judged);
   if (g.plowed) { const pl = p.plots?.find((o) => o.id === g.plowed); return !!pl && plotDone(pl, st.plowed); }
   let flips = 0;
   for (const l of p.levers) if (st.on.has(l.id) && l.flips.includes(g.id)) flips++;
@@ -78,7 +84,7 @@ export function applyPuzzle(rows: string[], p: Puzzle, st: PuzzleState): boolean
 // ------------------------------------------------------------------------------------------------ simulation (tests)
 const MOVES: [number, number][] = [[0, -1], [0, 1], [-1, 0], [1, 0]];
 const PUSH = new Set(['ӽ', 'Ӿ']);
-type Sim = { tiles: string[]; blocked: Set<string>; solid: (c: string) => boolean; puzzle: Puzzle; start: [number, number]; beatenAll?: boolean; plowedAll?: boolean };
+type Sim = { tiles: string[]; blocked: Set<string>; solid: (c: string) => boolean; puzzle: Puzzle; start: [number, number]; beatenAll?: boolean; plowedAll?: boolean; judgedAll?: boolean };
 
 /** Levers and clock: breadth-first search over (position, levers, clock). Returns steps to the goal, or null, and whether
  *  every reachable state can still reach the goal (no soft lock). */
@@ -89,11 +95,12 @@ export function solveLevers(sim: Sim) {
   const ids = p.levers.map((l) => l.id);
   const rowsFor = new Map<string, string[]>();
   const plowed = sim.plowedAll ? new Set((p.plots ?? []).flatMap((pl) => pl.tiles.map(([x, y]) => `${x},${y}`))) : undefined;
+  const judged = sim.judgedAll ? new Set((p.herds ?? []).map((h) => h.id)) : undefined;
   const grid = (mask: number, t: number) => {
     const ph = p.period ? Math.floor(t / p.period) : 0;
     const k = `${mask}/${ph}`;
     let r = rowsFor.get(k);
-    if (!r) { r = sim.tiles.slice(); applyPuzzle(r, p, { on: new Set(ids.filter((_, i) => mask >> i & 1)), steps: ph * (p.period ?? 0), beaten: () => !!sim.beatenAll, plowed }); rowsFor.set(k, r); }
+    if (!r) { r = sim.tiles.slice(); applyPuzzle(r, p, { on: new Set(ids.filter((_, i) => mask >> i & 1)), steps: ph * (p.period ?? 0), beaten: () => !!sim.beatenAll, plowed, judged }); rowsFor.set(k, r); }
     return r;
   };
   const key = (x: number, y: number, m: number, t: number) => ((((y * W + x) * 64 + m) * cyc) + t);
@@ -195,3 +202,38 @@ export function plowPaths(pl: Plot, entry: [number, number] = pl.entry!, limit =
   return count;
 }
 
+
+/**
+ * Expo Rural: la jura en orden. Para cada animal (en el orden de `herds`, con los anteriores ya en su brete) el jugador
+ * llega hasta él, y desde donde está el animal hay un camino caminable hasta su brete (el jugador va adelante y el animal
+ * pisa sus mismas casillas). `animals`: dónde espera cada uno ("id" -> [x, y]). Devuelve el primero que no se puede jurar.
+ */
+export function herdOrder(sim: Sim, animals: Record<string, [number, number]>): { ok: boolean; stuck?: string } {
+  const p = sim.puzzle;
+  const judged = new Set<string>();
+  const blocked = new Set(sim.blocked);
+  for (const a of Object.values(animals)) blocked.delete(`${a[0]},${a[1]}`);
+  const placed = new Set<string>();
+  for (const h of p.herds ?? []) {
+    const rows = sim.tiles.slice();
+    applyPuzzle(rows, p, { on: new Set(), steps: 0, beaten: () => true, judged });
+    const others = new Set([...blocked, ...placed, ...Object.entries(animals).filter(([id]) => id !== h.id && !judged.has(id)).map(([, a]) => `${a[0]},${a[1]}`)]);
+    const free = (x: number, y: number) => { const c = rows[y]?.[x]; return c !== undefined && !sim.solid(c) && !others.has(`${x},${y}`); };
+    const flood = (sx: number, sy: number) => {
+      const seen = new Set([`${sx},${sy}`]); const q: [number, number][] = [[sx, sy]];
+      for (let i = 0; i < q.length; i++) for (const [dx, dy] of MOVES) { const nx = q[i][0] + dx, ny = q[i][1] + dy, k = `${nx},${ny}`; if (!seen.has(k) && free(nx, ny)) { seen.add(k); q.push([nx, ny]); } }
+      return seen;
+    };
+    const a = animals[h.id];
+    if (!a) return { ok: false, stuck: h.id };
+    const reach = flood(sim.start[0], sim.start[1]);
+    const near = MOVES.some(([dx, dy]) => reach.has(`${a[0] + dx},${a[1] + dy}`));
+    const fromAnimal = flood(a[0], a[1]);
+    // el brete: el jugador entra y vuelve a salir por donde vino, y el animal ocupa su lugar
+    const mouth = MOVES.some(([dx, dy]) => fromAnimal.has(`${h.brete[0] + dx},${h.brete[1] + dy}`));
+    if (!near || !fromAnimal.has(`${h.brete[0]},${h.brete[1]}`) || !mouth) return { ok: false, stuck: h.id };
+    judged.add(h.id);
+    placed.add(`${h.brete[0]},${h.brete[1]}`);
+  }
+  return { ok: true };
+}

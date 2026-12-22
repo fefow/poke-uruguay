@@ -158,7 +158,7 @@ function applyGp() {
   const pz = W_.map.puzzle;
   if (!pz || !W_.gp) return;
   if (pz.openFlag && flag(pz.openFlag)) { applyPuzzle(W_.tiles, openedPuzzle(pz), OPEN_STATE); return; }
-  applyPuzzle(W_.tiles, pz, { on: W_.gp.on, steps: W_.gp.steps, beaten: (id) => !!flag(`tr_${id}`), plowed: W_.gp.plowed });
+  applyPuzzle(W_.tiles, pz, { on: W_.gp.on, steps: W_.gp.steps, beaten: (id) => !!flag(`tr_${id}`), plowed: W_.gp.plowed, judged: W_.gp.judged });
 }
 
 let canoeGo = false; // true for the single step that boards the canoe
@@ -173,7 +173,8 @@ function solidAt(x, y, { ignorePlayer = false, self = null, player = false, wall
   if (layer === true) return true;
   if (layer === null && TILE_INFO[ch]?.solid && !(player && ch === '~' && afloat && hasItem('canoa') && flag(badgeOf('rivera')))) return true;
   // walls: only the people placed to close a way (gates, blockers) count; the rest may move or leave
-  if (W_.npcs.some((n) => n !== self && n.visible && n.x === x && n.y === y && (!walls || n.def.gate || n.def.blocker))) return true;
+  // the show animal the player leads (Expo Rural) steps into the tile the player leaves: walking into it swaps places
+  if (W_.npcs.some((n) => n !== self && n.visible && n.x === x && n.y === y && (!walls || n.def.gate || n.def.blocker) && !(player && n === W_.gp?.lead))) return true;
   if (self && W_.map.stairs?.some((c) => c.x === x && c.y === y)) return true; // people walking about never take the stairs
   if (W_.items.some((it) => it.x === x && it.y === y)) return true;
   if (W_.legend && W_.legend.x === x && W_.legend.y === y) return true;
@@ -263,7 +264,7 @@ export function loadMap(id, x, y, dir = 'down') {
   // Scenery that is only there for a while (e.g. the Fiesta de la Patria Gaucha): m.condTiles = [{ cond, x, y, ch }]
   for (const e of (m as any).condTiles ?? []) if (e.cond()) W_.tiles[e.y] = W_.tiles[e.y].slice(0, e.x) + e.ch + W_.tiles[e.y].slice(e.x + 1);
   // levers that stay put (pz.keep, e.g. the fog valves of the Torre de Niebla) are story flags named after the lever
-  W_.gp = m.puzzle ? { on: new Set<string>(m.puzzle.keep ? m.puzzle.levers.filter((l) => S.flags[l.id]).map((l) => l.id) : []), steps: 0, plowed: new Set<string>() } : null;
+  W_.gp = m.puzzle ? { on: new Set<string>(m.puzzle.keep ? m.puzzle.levers.filter((l) => S.flags[l.id]).map((l) => l.id) : []), steps: 0, plowed: new Set<string>(), judged: new Set<string>(), lead: null } : null;
   W_.ride = null; // grúa puente: las plataformas vuelven a su lugar al entrar (ver craneRide)
   applyGp();
   if (changed) { W_.npcs = []; W_.lit = hasItem('farol') && !!flag(badgeOf('punta')); } // the Farol lights dark maps by itself
@@ -564,6 +565,56 @@ function tryMove(d) {
   p.t = 0;
   p.dur = W_.bike ? BIKE_MS : input.held('b') ? RUN_MS : input.held('run') ? SPACE_MS : WALK_MS;
   p.step++;
+  leadStep(p.from.x, p.from.y, p.dur);
+}
+
+// ---------------------------------------------------------------- Expo Rural: animales de exposición de tiro
+/** The led animal takes the tile the player just left, at the player's pace; on its own brete it stays, judged. */
+function leadStep(tx: number, ty: number, dur: number) {
+  const n = W_.gp?.lead;
+  if (!n) return;
+  const pz = W_.map.puzzle;
+  if (Math.abs(n.x - tx) + Math.abs(n.y - ty) !== 1) { n.x = tx; n.y = ty; n.moving = false; return; }
+  n.dir = ty < n.y ? 'up' : ty > n.y ? 'down' : tx < n.x ? 'left' : 'right';
+  n.from = { x: n.x, y: n.y };
+  n.x = tx; n.y = ty;
+  n.moving = true; n.t = 0; n.dur = dur;
+  const h = pz?.herds?.find((o) => o.id === n.def.herd);
+  const brete = pz?.herds?.find((o) => o.brete[0] === tx && o.brete[1] === ty);
+  if (!h || !brete) return;
+  if (brete !== h) return void toast(`Ese brete es para ${brete.kind}. ${cap(h.name)} va al brete de ${h.kind}.`, 3000);
+  W_.gp.lead = null;
+  W_.gp.judged.add(h.id);
+  n.onDone = () => { n.dir = 'down'; };
+  applyGp();
+  sfx('levelup');
+  const next = pz.herds[pz.herds.indexOf(h) + 1];
+  toast(`¡${cap(h.name)} quedó ${h.f ? 'jurada' : 'jurado'} y le colgaron la cucarda! ${next ? 'Se abrió la tranquera del pabellón siguiente.' : 'Se abrió la tranquera del palco.'}`, 3500);
+}
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** Talking to a show animal: take it by the halter (it follows), or let it go (it walks back to where it waited). */
+async function herdTalk(n) {
+  const gp = W_.gp, pz = W_.map.puzzle;
+  const h = pz?.herds?.find((o) => o.id === n.def.herd);
+  if (!gp || !h) return say(n.def.text);
+  if (gp.judged.has(h.id)) return say(`${cap(h.name)} ya tiene su cucarda. Se queda en el brete hasta el final de la jura.`);
+  if (gp.lead === n) {
+    if (!(await ask(`¿Soltar el cabestro? ${cap(h.name)} vuelve a su lugar.`))) return;
+    gp.lead = null;
+    await herdHome(n);
+    return;
+  }
+  await say(n.def.text);
+  if (!(await ask(`¿Llevar ${`a ${h.name}`.replace(/^a el /, 'al ')} a la pista de jura?`))) return;
+  if (gp.lead) { const old = gp.lead; gp.lead = null; await herdHome(old); }
+  gp.lead = n;
+  sfx('confirm');
+  await say(`Tomaste el cabestro. ${cap(h.name)} te sigue a un paso. Su brete es el de ${h.kind}.`);
+}
+async function herdHome(n) {
+  if (!(await walkNpcPath(n, new Set([`${n.def.x},${n.def.y}`])))) { n.x = n.def.x; n.y = n.def.y; n.moving = false; }
+  n.dir = 'down';
 }
 
 let hintAt = 0;
@@ -1347,6 +1398,7 @@ async function talkToNpc(n) {
   if (n.def.look && n.def.look !== 'ball') n.dir = opposite(p.dir);
   const d = n.def;
   if (d.trainer) return trainerTalk(n);
+  if (d.herd) return herdTalk(n);
   if (d.script) return SCRIPTS[d.script](api, d);
   if (d.text) {
     if (foggyHere() && !d.critter && !d.protest) return say(fogTalk(n));

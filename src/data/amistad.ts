@@ -26,7 +26,7 @@ export function ramonGymIntro(api): string[] {
     api.flag('ev_ramon_1')
       ? 'Lo que hiciste en Tranqueras con aquel recluta no lo hace cualquiera. Desde ese día tenía ganas de verte acá.'
       : 'Desde que charlamos en el paso del río tenía ganas de verte acá.',
-    'Pero en este gimnasio no hay amistad que valga. El monte no se rinde fácil, y yo tampoco.',
+    'Te vi llevar los animales a la jura desde el palco. Pero acá arriba no hay amistad que valga: el campo no se rinde fácil, y yo tampoco.',
   ];
 }
 
