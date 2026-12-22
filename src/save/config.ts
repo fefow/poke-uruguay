@@ -11,7 +11,7 @@
 // every rule and this file ships to every player. A unit test refuses it.
 // A hosted project (*.supabase.co) is already allowed by the CSP in index.html;
 // any other host must be added to its connect-src.
-const PROJECT = { url: '', anonKey: '' };
+const PROJECT = { url: 'https://nkjbdoqhjneqelzngode.supabase.co', anonKey: 'sb_publishable_LtBD-PFBZ4_2h5zhBX9jRw_V2GR64Zy' };
 
 // Unit tests point the save code at a fake project (tests/unit.test.mjs); the
 // page itself never sets this (the CSP allows no inline scripts).
