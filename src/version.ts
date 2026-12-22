@@ -1,2 +1,6 @@
 // Artifact version this build is published as: bump it with every publish so the title screen tells which one is running.
-export const VERSION = 'v333';
+<<<<<<< HEAD
+export const VERSION = 'v335';
+=======
+export const VERSION = 'v334';
+>>>>>>> origin/main

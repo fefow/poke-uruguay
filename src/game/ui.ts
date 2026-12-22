@@ -244,7 +244,10 @@ export function panel(cls, build): Promise<any> {
       el.append(back);
     }
     let pop = () => {};
+    let closed = false;
     const close = (v?: any) => {
+      if (closed) return;
+      closed = true;
       pop();
       el.remove();
       resolve(v);
