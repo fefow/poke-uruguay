@@ -1187,3 +1187,85 @@ def('Ⴕ', (c) => {
   // un murito de chapa a lo largo de la baranda, para que se lea como el borde del hueco
   put(c.parts, box(alongX ? 1 : 0.1, 0.08, alongX ? 0.1 : 1), ex, 0.04, ez, 0xf2c02a, 0.02);
 });
+
+// ---------------------------------------------------------------- Bicicletería El Pedal (Tacuarembó)
+const BK_STEEL = 0xa8b0bc, BK_TIRE = 0x2a2630, BK_RIM = 0xd0d4dc;
+/** Bicicleta de costado, a lo largo de x: dos ruedas con llanta y maza, cuadro de color, asiento y manubrio. */
+function bike3D(list: THREE.BufferGeometry[], cx: number, y0: number, cz: number, col: number, seed: number) {
+  const R = 0.19;
+  for (const s of [-1, 1]) {
+    put(list, new THREE.TorusGeometry(R, 0.03, 5, 14), cx + s * 0.25, y0 + R + 0.02, cz, BK_TIRE, 0.03, seed + s);
+    put(list, new THREE.TorusGeometry(R - 0.04, 0.012, 3, 14), cx + s * 0.25, y0 + R + 0.02, cz, BK_RIM, 0.02);
+    put(list, cyl(0.025, 0.025, 0.06, 6).rotateX(Math.PI / 2), cx + s * 0.25, y0 + R + 0.02, cz, 0x5a6470, 0);
+  }
+  const hub = y0 + R + 0.02;
+  const bar = (x0: number, h0: number, x1: number, h1: number, c = col) => {
+    const len = Math.hypot(x1 - x0, h1 - h0);
+    put(list, box(len, 0.035, 0.035).rotateZ(Math.atan2(h1 - h0, x1 - x0)), cx + (x0 + x1) / 2, (h0 + h1) / 2, cz, c, 0.03, seed);
+  };
+  bar(-0.04, hub, 0.17, hub + 0.24); // caño inferior
+  bar(-0.07, hub + 0.26, 0.17, hub + 0.26); // caño superior
+  bar(-0.04, hub, -0.08, hub + 0.3); // caño del asiento
+  bar(-0.25, hub, -0.04, hub); // vaina
+  bar(-0.25, hub, -0.07, hub + 0.26); // tirante
+  bar(0.25, hub, 0.18, hub + 0.32); // horquilla
+  put(list, box(0.14, 0.035, 0.07), cx - 0.09, hub + 0.33, cz, 0x2a2630, 0.03);
+  put(list, box(0.03, 0.03, 0.26), cx + 0.18, hub + 0.34, cz, 0x2a2630, 0.03);
+  put(list, cyl(0.05, 0.05, 0.02, 8).rotateX(Math.PI / 2), cx - 0.04, hub, cz + 0.03, 0x8a8e98, 0.02);
+}
+/** Exhibidor de piso: dos caños largos y las ranuras para la rueda delantera. */
+function bikeRack(c: FurnCtx) {
+  const { cx, len } = span(c, '\u13BB\u13BC\u13C7', 0.04);
+  const cz = c.y + 0.5;
+  for (const dz of [-0.12, 0.12]) put(c.parts, box(len, 0.04, 0.04), cx, 0.03, cz + dz, BK_STEEL, 0.02, c.x);
+  for (const dz of [-0.06, 0.06]) put(c.parts, box(0.03, 0.28, 0.03), c.x + 0.78, 0.14, cz + dz, BK_STEEL, 0.02);
+  put(c.parts, box(0.03, 0.03, 0.15), c.x + 0.78, 0.28, cz, BK_STEEL, 0.02);
+}
+def('\u13BB', (c) => bikeRack(c));
+def('\u13BC', (c) => { bikeRack(c); bike3D(c.parts, c.x + 0.5, 0.02, c.y + 0.5, 0xe0263a, c.x); });
+def('\u13C7', (c) => { bikeRack(c); bike3D(c.parts, c.x + 0.5, 0.02, c.y + 0.5, 0x3a8ae0, c.x); });
+// Banco de trabajo: mesa robusta con cajones, la morsa azul, llaves y un tarro rojo de piezas (en fila se une).
+def('\u13BD', (c) => {
+  const t = table(c, '\u13BD', 0.55, 0xc8905a, 0x6a4024, 0.12, 0.8);
+  const { len } = span(c, '\u13BD', 0.06);
+  put(c.parts, box(len - 0.14, 0.26, 0.5), t.cx, 0.2, t.cz, 0x7a4a28, 0.04, c.x);
+  for (const dx of [-0.2, 0.2]) put(c.parts, box(0.14, 0.03, 0.02), t.cx + dx, 0.24, t.cz + 0.26, 0xf2c02a, 0);
+  if (c.ch(c.x - 1, c.y) !== '\u13BD') { // la morsa en la punta izquierda
+    put(c.parts, box(0.16, 0.12, 0.14), c.x + 0.25, 0.61, t.cz, 0x3a6ac0, 0.03);
+    put(c.parts, cyl(0.015, 0.015, 0.2, 5).rotateZ(Math.PI / 2), c.x + 0.25, 0.64, t.cz + 0.1, 0xc8ccd4, 0);
+  }
+  put(c.parts, box(0.24, 0.02, 0.05), t.cx + 0.1, 0.565, t.cz - 0.05, 0xc8ccd4, 0.02, c.y, 0.4);
+  if (c.ch(c.x + 1, c.y) !== '\u13BD') put(c.parts, cyl(0.07, 0.06, 0.14, 8), c.x + 0.75, 0.62, t.cz, 0xe0263a, 0.03);
+});
+// Soporte de taller: pie de tres patas, el caño con la pinza y la bicicleta violeta del cliente en el aire.
+def('\u13BE', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  for (let k = 0; k < 3; k++) { const a = (k * Math.PI * 2) / 3 + 0.5; put(c.parts, box(0.34, 0.03, 0.04).rotateY(a), cx + Math.cos(a) * 0.15, 0.02, cz - Math.sin(a) * 0.15, 0x3a4048, 0.02); }
+  put(c.parts, cyl(0.03, 0.03, 0.72, 6), cx, 0.36, cz + 0.12, 0x5a6470, 0.02);
+  put(c.parts, box(0.1, 0.08, 0.14), cx, 0.74, cz + 0.06, 0xe0263a, 0.02);
+  bike3D(c.parts, cx, 0.36, cz, 0x8a4ac8, c.x);
+});
+// Pila de cubiertas nuevas, con la etiqueta amarilla en la de arriba.
+def('\u13BF', (c) => {
+  const cx = c.x + 0.5, cz = c.y + 0.5;
+  for (let k = 0; k < 5; k++) {
+    const y = 0.06 + k * 0.12, dx = (k % 2) * 0.03;
+    put(c.parts, new THREE.TorusGeometry(0.24, 0.06, 6, 14).rotateX(Math.PI / 2), cx + dx, y, cz - dx, 0x3a3640, 0.06, k);
+    put(c.parts, cyl(0.3, 0.3, 0.02, 14), cx + dx, y, cz - dx, 0x55505e, 0.03, k); // banda de rodamiento
+    put(c.parts, cyl(0.17, 0.17, 0.025, 12), cx + dx, y, cz - dx, 0x1a1620, 0, k);
+  }
+  put(c.parts, box(0.12, 0.01, 0.06), cx + 0.12, 0.56, cz + 0.1, 0xf2c02a, 0);
+});
+// Estante de repuestos: mueble de madera alto con cajitas de colores, cadenas y cámaras en caja (en fila se une).
+def('\u13C6', (c) => {
+  const { cx, len, w, e, x0, x1 } = span(c, '\u13C6', 0.03);
+  const cz = c.y + 0.35;
+  put(c.parts, box(len, 1.1, 0.04), cx, 0.55, cz - 0.17, 0x6a3e22, 0.03, c.x);
+  for (const h of [0.04, 0.4, 0.75, 1.1]) put(c.parts, box(len, 0.04, 0.36), cx, h, cz, 0x8a5630, 0.03, c.x + h * 10);
+  if (!w) put(c.parts, box(0.04, 1.12, 0.36), x0 + 0.02, 0.56, cz, 0x6a3e22, 0.03);
+  if (!e) put(c.parts, box(0.04, 1.12, 0.36), x1 - 0.02, 0.56, cz, 0x6a3e22, 0.03);
+  const cols = [0xe0263a, 0x3a8ae0, 0xf2c02a, 0x3aa84a, 0xf2a02a];
+  for (let k = 0; k < 3; k++) put(c.parts, box(0.24, 0.2, 0.26), c.x + 0.2 + k * 0.3, 0.86, cz, cols[(c.x + k) % cols.length], 0.03, k);
+  for (let k = 0; k < 2; k++) put(c.parts, box(0.36, 0.22, 0.28), c.x + 0.28 + k * 0.44, 0.53, cz, k ? 0x3a3640 : cols[(c.x + 3) % cols.length], 0.03, k);
+  for (let k = 0; k < 2; k++) put(c.parts, new THREE.TorusGeometry(0.13, 0.04, 4, 10), c.x + 0.28 + k * 0.44, 0.2, cz + 0.02, BK_TIRE, 0.04, k);
+});
