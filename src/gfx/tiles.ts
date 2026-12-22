@@ -106,6 +106,25 @@ export const TILE_INFO = {
   'Ꭽ': { name: 'barra de los molinetes', solid: true },
   'Ꭾ': { name: 'ventanilla de la boletería', solid: true },
   'Ꭿ': { name: 'exhibidor de folletos', solid: true },
+  // Bicicletería El Pedal (Tacuarembó): techo de chapa, cartel con toldo a rayas, vidrieras y, adentro, el taller
+  '\u13B0': { name: 'techo de chapa de la bicicletería', solid: true },
+  '\u13B1': { name: 'techo de chapa con el emblema de la bicicletería', solid: true },
+  '\u13B2': { name: 'fachada de ladrillo con toldo y cartelito de la bicicletería', solid: true },
+  '\u13B3': { name: 'fachada con el cartel EL PEDAL (izquierda)', solid: true },
+  '\u13B4': { name: 'fachada con el cartel EL PEDAL (centro)', solid: true },
+  '\u13B5': { name: 'fachada con el cartel EL PEDAL (derecha)', solid: true },
+  '\u13B6': { name: 'fachada de ladrillo con una cubierta colgada', solid: true },
+  '\u13B7': { name: 'fachada con vidriera de la bicicletería', solid: true },
+  '\u13B8': { name: 'muro con ruedas y cámaras colgadas', solid: true },
+  '\u13B9': { name: 'muro con tablero de herramientas', solid: true },
+  '\u13BA': { name: 'muro con afiche de la vuelta ciclista', solid: true },
+  '\u13BB': { name: 'exhibidor de bicicletas vacío', solid: true },
+  '\u13BC': { name: 'exhibidor con bicicleta', solid: true },
+  '\u13BD': { name: 'banco de trabajo del taller', solid: true },
+  '\u13BE': { name: 'soporte de taller con bicicleta', solid: true },
+  '\u13BF': { name: 'pila de cubiertas', solid: true },
+  '\u13C6': { name: 'estante de repuestos', solid: true },
+  '\u13C7': { name: 'exhibidor con bicicleta azul', solid: true },
   // Catedral de San Fernando (Maldonado), vista desde la plaza
   'Ꮐ': { name: 'techo de la catedral con campanario', solid: true },
   'Ꮑ': { name: 'techo de la catedral', solid: true },
@@ -2878,6 +2897,224 @@ DRAW['ϭ'] = (g, r) => {
     px(g, 2, 1, OUTLINE, 12, 14); px(g, 3, 2, '#8a5630', 10, 12);
     const cols = ['#e0263a', '#3a9a44', '#3f86e0', '#f2c02a', '#e88a2a', '#8a5ac8'];
     for (let r = 0; r < 3; r++) for (let k = 0; k < 2; k++) { const c = cols[r * 2 + k]; px(g, 4 + k * 4, 3 + r * 4, c, 3, 3); px(g, 4 + k * 4, 3 + r * 4, '#ffffff', 3, 1); }
+  };
+}
+
+// Bicicletería El Pedal (Tacuarembó). Afuera: techo de chapa acanalada verde con el emblema (rueda y piñón), una
+// franja de ladrillo con el cartel «EL PEDAL» azul de letras amarillas, el toldo a rayas rojas y blancas y, abajo, las
+// dos vidrieras con un casco y una rueda, y cubiertas colgadas en los costados. Adentro (tema «bicicleteria»): piso de
+// cemento alisado, pared crema con franja azul sobre zócalo de ladrillo, ruedas y cámaras colgadas, el tablero de
+// herramientas, el afiche de la vuelta ciclista, los exhibidores (vacíos hasta que llega el camión de Rivera), el banco
+// de trabajo, el soporte con la bicicleta de un cliente, la pila de cubiertas y el estante de repuestos.
+{
+  const CH = ['#7ae0c4', '#3aa88e', '#26806c', '#175a4c']; // chapa: brillo, base, sombra, canaleta
+  const BRICK = '#c4603a', BRICK_LI = '#e08a5a', BRICK_DK = '#8a3a22', MORTAR = '#e8c09a';
+  const NAVY = '#1f3a7a', NAVY_LI = '#3a5aa8', GOLD = '#ffd84a', GOLD_DK = '#b88a1a';
+  const RED = '#e0263a', RED_DK = '#a01a2a', WHITE = '#f6f2ea';
+  const TIRE = '#2a2630', TIRE_LI = '#4a4652', RIM = '#c8ccd4', RIM_LI = '#f0f2f6';
+  const chapa = (g) => {
+    px(g, 0, 0, CH[1], T, T);
+    for (let x = 0; x < T; x += 4) { px(g, x, 0, CH[0], 1, T); px(g, x + 2, 0, CH[2], 1, T); px(g, x + 3, 0, CH[3], 1, T); }
+    // tornillos y el solape de las chapas
+    px(g, 0, 7, CH[3], T, 1); px(g, 0, 8, CH[0], T, 1);
+    for (let x = 1; x < T; x += 8) { px(g, x, 3, '#e8f4f0', 1, 1); px(g, x + 4, 11, '#e8f4f0', 1, 1); }
+    px(g, 0, 15, CH[3], T, 1);
+  };
+  const brick = (g, h = T) => {
+    px(g, 0, 0, MORTAR, T, h);
+    for (let y = 0; y + 3 <= h; y += 4) {
+      for (let x = (y >> 2) % 2 ? -4 : 0; x < T; x += 8) {
+        const x0 = Math.max(0, x), w = Math.min(T, x + 7) - x0;
+        px(g, x0, y, BRICK, w, 3); px(g, x0, y, BRICK_LI, w, 1); px(g, x0, y + 2, BRICK_DK, w, 1);
+      }
+    }
+  };
+  /** Rueda de bici vista de frente: cubierta negra, llanta plateada, rayos y la maza. */
+  const wheel = (g, cx: number, cy: number, r: number) => {
+    blob(g, cx, cy, r + 1, r + 1, OUTLINE); blob(g, cx, cy, r, r, TIRE); blob(g, cx, cy, r - 1, r - 1, RIM);
+    blob(g, cx, cy, r - 1.8, r - 1.8, '#5a6470');
+    for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) for (let k = 1; k < r - 1; k++) px(g, Math.round(cx - 0.5 + dx * k), Math.round(cy - 0.5 + dy * k), RIM_LI, 1, 1);
+    px(g, Math.round(cx - 1), Math.round(cy - 1), OUTLINE, 2, 2);
+  };
+  /** Bicicleta de costado (ruedas de radio 3): cuadro de color, asiento, manubrio. */
+  const bike = (g, col: string, colDk: string, dy = 0) => {
+    for (const cx of [4, 12]) { blob(g, cx, 10 + dy, 3.6, 3.6, OUTLINE); blob(g, cx, 10 + dy, 2.7, 2.7, TIRE); blob(g, cx, 10 + dy, 1.7, 1.7, RIM); px(g, cx - 1, 9 + dy, '#5a6470', 1, 1); }
+    // cuadro: caño inferior, superior, del asiento y horquilla
+    for (let k = 0; k < 5; k++) px(g, 5 + k, 9 - Math.floor(k / 2) + dy, col, 1, 2);
+    px(g, 6, 6 + dy, col, 5, 1); px(g, 6, 7 + dy, colDk, 5, 1);
+    px(g, 6, 6 + dy, col, 1, 4); px(g, 11, 6 + dy, col, 1, 4); px(g, 12, 9 + dy, colDk, 1, 1);
+    px(g, 4, 9 + dy, colDk, 3, 1);
+    px(g, 5, 4 + dy, OUTLINE, 3, 2); px(g, 5, 4 + dy, '#3a3640', 3, 1); // asiento
+    px(g, 11, 4 + dy, OUTLINE, 1, 2); px(g, 10, 3 + dy, OUTLINE, 3, 1); px(g, 12, 3 + dy, TIRE_LI, 1, 1); // manubrio
+    px(g, 7, 10 + dy, '#8a8e98', 2, 1); // plato
+  };
+  const SHADE = 'rgba(35,22,46,0.22)';
+
+  // --- afuera
+  DRAW['\u13B0'] = chapa;
+  DRAW['\u13B1'] = (g) => {
+    chapa(g);
+    blob(g, 8, 8, 7.4, 7.4, OUTLINE); blob(g, 8, 8, 6.4, 6.4, GOLD); blob(g, 7.3, 7.2, 5, 5, '#ffe88a');
+    // piñón: dientes alrededor de la rueda
+    for (const [x, y] of [[7, 1], [7, 14], [1, 7], [14, 7], [3, 3], [12, 3], [3, 12], [12, 12]]) px(g, x, y, GOLD_DK, 2, 2);
+    blob(g, 8, 8, 4.4, 4.4, OUTLINE); blob(g, 8, 8, 3.4, 3.4, '#5a6470');
+    for (let k = -3; k <= 3; k++) { px(g, 8 + k, 8, RIM_LI, 1, 1); px(g, 8, 8 + k, RIM_LI, 1, 1); }
+    px(g, 7, 7, RED, 2, 2);
+  };
+  const awning = (g, x0: number) => {
+    // toldo: rayas rojas y blancas de dos píxeles con el borde festoneado abajo
+    for (let x = 0; x < T; x++) px(g, x, 12, ((x + x0) >> 1) % 2 ? WHITE : RED, 1, 3);
+    px(g, 0, 12, OUTLINE, T, 1); px(g, 0, 13, 'rgba(255,255,255,0.25)', T, 1);
+    for (let x = 0; x < T; x++) if ((x + x0) % 4 !== 3) px(g, x, 15, ((x + x0) >> 1) % 2 ? '#d8d0c4' : RED_DK, 1, 1);
+  };
+  DRAW['\u13B2'] = (g) => {
+    brick(g, 12); awning(g, 0);
+    // cartelito colgante redondo con una bicicleta
+    px(g, 7, 1, OUTLINE, 3, 1); px(g, 8, 2, OUTLINE, 1, 1);
+    blob(g, 8.5, 7, 4.4, 4.4, OUTLINE); blob(g, 8.5, 7, 3.5, 3.5, WHITE);
+    blob(g, 6.5, 8, 1.4, 1.4, RED); blob(g, 10.5, 8, 1.4, 1.4, RED); blob(g, 6.5, 8, 0.6, 0.6, WHITE); blob(g, 10.5, 8, 0.6, 0.6, WHITE);
+    px(g, 7, 6, RED, 3, 1); px(g, 8, 7, RED, 1, 1); px(g, 9, 5, OUTLINE, 2, 1);
+  };
+  // Cartel en tres piezas: tabla azul con borde dorado y «EL PEDAL» en letras amarillas con sombra.
+  const FONT: Record<string, string[]> = {
+    E: ['1111', '1...', '111.', '1...', '1...', '1111'], L: ['1...', '1...', '1...', '1...', '1...', '1111'],
+    P: ['111.', '1..1', '1..1', '111.', '1...', '1...'], D: ['111.', '1..1', '1..1', '1..1', '1..1', '111.'],
+    A: ['.11.', '1..1', '1..1', '1111', '1..1', '1..1'],
+  };
+  const sign = (part: number) => (g) => {
+    brick(g, 12);
+    g.save(); g.translate(-part * T, 0);
+    px(g, 1, 1, OUTLINE, 46, 11); px(g, 2, 2, GOLD_DK, 44, 9); px(g, 3, 3, NAVY, 42, 7); px(g, 3, 3, NAVY_LI, 42, 1);
+    let x = 6;
+    for (const ch of 'EL PEDAL') {
+      if (ch === ' ') { x += 3; continue; }
+      FONT[ch].forEach((row, y) => [...row].forEach((b, dx) => { if (b === '1') { px(g, x + dx + 1, 4 + y, '#0c1a3a', 1, 1); px(g, x + dx, 3 + y, GOLD, 1, 1); } }));
+      x += 5;
+    }
+    g.restore();
+    awning(g, part * T);
+  };
+  DRAW['\u13B3'] = sign(0); DRAW['\u13B4'] = sign(1); DRAW['\u13B5'] = sign(2);
+  const plinth = (g) => { px(g, 0, 13, STONE, T, 3); px(g, 0, 13, STONE_LI, T, 1); px(g, 0, 15, STONE_DK, T, 1); };
+  DRAW['\u13B6'] = (g) => {
+    brick(g); plinth(g);
+    // gancho y una cubierta colgada
+    px(g, 7, 0, '#5a6470', 2, 2);
+    blob(g, 8, 6.5, 5.2, 5.2, OUTLINE); blob(g, 8, 6.5, 4.3, 4.3, TIRE); blob(g, 7.4, 5.8, 3.3, 3.3, TIRE_LI); blob(g, 8, 6.5, 2.6, 2.6, OUTLINE); blob(g, 8, 6.5, 1.8, 1.8, MORTAR);
+    for (const [x, y] of [[4, 4], [11, 4], [4, 9], [11, 9]]) px(g, x, y, '#1a1620', 1, 1);
+  };
+  DRAW['\u13B7'] = (g) => {
+    brick(g); plinth(g);
+    // vidriera: marco verde de chapa, vidrio celeste con reflejo, un casco rojo y una rueda en exhibición
+    px(g, 1, 0, OUTLINE, 14, 13); px(g, 2, 1, CH[2], 12, 11); px(g, 3, 2, '#a8d8f0', 10, 9); px(g, 3, 2, '#d8f0ff', 10, 1);
+    blob(g, 10, 7.5, 3.2, 3.2, OUTLINE); blob(g, 10, 7.5, 2.4, 2.4, TIRE); blob(g, 10, 7.5, 1.5, 1.5, RIM); px(g, 10, 7, '#5a6470', 1, 1);
+    blob(g, 5.5, 8, 2.4, 1.8, OUTLINE); blob(g, 5.5, 7.6, 1.8, 1.3, RED); px(g, 4, 7, '#ff7a8a', 2, 1); px(g, 3, 9, OUTLINE, 6, 1);
+    px(g, 3, 10, '#c8a070', 10, 1); // repisa
+    for (const [x, y] of [[4, 3], [5, 4], [12, 3]]) px(g, x, y, '#ffffff', 1, 1);
+    px(g, 2, 12, CH[3], 12, 1);
+  };
+
+  // --- adentro
+  const floor = (g, r?) => {
+    px(g, 0, 0, '#b4b0a8', T, T);
+    px(g, 0, 0, '#c8c4bc', T, 1); px(g, 0, 15, '#94908a', T, 1); px(g, 15, 0, '#94908a', 1, T); px(g, 0, 0, '#c8c4bc', 1, T);
+    for (const [x, y] of [[3, 4], [10, 2], [6, 11], [12, 9]]) px(g, x, y, '#a4a098', 2, 1);
+    if (r && r.int(0, 9) === 0) blob(g, r.int(4, 11), r.int(4, 11), 2.4, 1.4, 'rgba(40,40,50,0.18)'); // mancha de grasa
+  };
+  const wall = (g) => {
+    px(g, 0, 0, '#f4e2b0', T, 11);
+    px(g, 0, 0, '#fff2cc', T, 2); px(g, 0, 2, '#d8c088', T, 1);
+    px(g, 0, 6, NAVY_LI, T, 2); px(g, 0, 6, '#5a7ac8', T, 1);
+    px(g, 0, 10, BRICK_DK, T, 1);
+    for (let y = 11; y < 15; y += 2) { px(g, 0, y, BRICK, T, 1); px(g, 0, y + 1, MORTAR, T, 1); for (let x = (y >> 1) % 2 ? 2 : 6; x < T; x += 8) px(g, x, y, MORTAR, 1, 1); }
+    px(g, 0, 15, OUTLINE, T, 1);
+  };
+  const B: any = (THEMES as any).bicicleteria = roomTheme({}, (g) => floor(g), wall);
+  B.i = floor; B.x = wall;
+  B.X = (g) => { wall(g); px(g, 2, 1, OUTLINE, 12, 9); px(g, 3, 2, '#9ad0ec', 10, 7); px(g, 3, 2, '#d4eefa', 10, 1); px(g, 8, 2, OUTLINE, 1, 7); px(g, 3, 9, '#d8c088', 10, 1); };
+  B.m = (g) => { floor(g); px(g, 1, 3, OUTLINE, 14, 10); px(g, 2, 4, NAVY, 12, 8); px(g, 3, 5, GOLD, 10, 1); px(g, 3, 10, GOLD, 10, 1); };
+  // ruedas y cámaras colgadas de ganchos
+  DRAW['\u13B8'] = (g) => {
+    wallUnder(g);
+    px(g, 4, 0, '#5a6470', 1, 2); px(g, 11, 0, '#5a6470', 1, 2);
+    wheel(g, 4.5, 6, 4);
+    blob(g, 11.5, 5.5, 3.6, 4.2, OUTLINE); blob(g, 11.5, 5.5, 2.7, 3.3, '#3a3640'); blob(g, 11.5, 5.5, 1.6, 2.2, '#f4e2b0'); // cámara enrollada
+    px(g, 10, 9, OUTLINE, 1, 2); px(g, 10, 10, '#c8ccd4', 1, 1);
+  };
+  // tablero perforado con llaves, destornillador, inflador y un rollo de cinta
+  DRAW['\u13B9'] = (g) => {
+    wallUnder(g);
+    px(g, 1, 1, OUTLINE, 14, 10); px(g, 2, 2, '#c89860', 12, 8);
+    for (let y = 3; y < 10; y += 2) for (let x = 3; x < 14; x += 2) px(g, x, y, '#9a7040', 1, 1);
+    px(g, 3, 3, '#c8ccd4', 1, 6); px(g, 2, 3, '#c8ccd4', 3, 1); px(g, 2, 8, '#c8ccd4', 3, 1); // llave
+    px(g, 6, 3, RED, 2, 3); px(g, 6, 6, '#c8ccd4', 1, 3); px(g, 7, 6, '#c8ccd4', 1, 3); // destornillador
+    px(g, 9, 3, '#3a3640', 2, 6); px(g, 9, 3, '#5a5660', 1, 6); px(g, 8, 3, '#3a3640', 4, 1); // inflador
+    blob(g, 12.5, 6.5, 1.8, 1.8, GOLD); blob(g, 12.5, 6.5, 0.8, 0.8, '#c89860');
+  };
+  // afiche de la vuelta ciclista: sol amarillo, cerros verdes y un ciclista de perfil
+  DRAW['\u13BA'] = (g) => {
+    wallUnder(g);
+    px(g, 2, 0, OUTLINE, 12, 11); px(g, 3, 1, '#8ac8f0', 10, 9);
+    blob(g, 10, 3.5, 2, 2, GOLD);
+    px(g, 3, 7, '#4a9a4a', 10, 3); blob(g, 5, 7.5, 3, 1.6, '#3a8a3a');
+    px(g, 4, 8, OUTLINE, 2, 2); px(g, 9, 8, OUTLINE, 2, 2); px(g, 5, 7, RED, 5, 1); px(g, 6, 5, RED, 2, 2); px(g, 7, 4, '#f2c8a0', 1, 1);
+    px(g, 3, 1, RED, 10, 1); px(g, 3, 9, WHITE, 10, 1); for (const x of [4, 7, 10]) px(g, x, 9, NAVY, 2, 1);
+  };
+  /** Exhibidor de piso: dos caños con las ranuras para la rueda. */
+  const rack = (g) => {
+    floorUnder(g);
+    px(g, 0, 14, SHADE, T, 2);
+    px(g, 0, 12, OUTLINE, T, 3); px(g, 0, 12, '#8a96a4', T, 1); px(g, 0, 13, '#5a6470', T, 1);
+    for (const x of [2, 9]) { px(g, x, 8, OUTLINE, 5, 5); px(g, x + 1, 9, '#c8d0d8', 3, 3); px(g, x + 2, 9, '#5a6470', 1, 3); }
+  };
+  DRAW['\u13BB'] = rack;
+  DRAW['\u13BC'] = (g) => {
+    rack(g);
+    bike(g, RED, RED_DK, -1);
+  };
+  DRAW['\u13C7'] = (g) => { rack(g); bike(g, '#3a8ae0', '#1f5aa8', -1); };
+  // banco de trabajo: tapa de madera con morsa, llaves y un balde de piezas; cajones abajo
+  DRAW['\u13BD'] = (g) => {
+    floorUnder(g);
+    px(g, 0, 14, SHADE, T, 2);
+    px(g, 0, 2, OUTLINE, T, 13); px(g, 0, 3, '#c8905a', T, 3); px(g, 0, 3, '#e0aa70', T, 1); px(g, 0, 6, '#8a5630', T, 1);
+    px(g, 0, 7, '#7a4a28', T, 7); for (const x of [1, 9]) { px(g, x, 8, '#a86a3a', 6, 5); px(g, x + 2, 10, GOLD, 2, 1); }
+    px(g, 2, 0, OUTLINE, 5, 4); px(g, 3, 1, '#3a6ac0', 3, 2); px(g, 4, 0, '#c8ccd4', 1, 1); // morsa azul
+    px(g, 9, 2, '#c8ccd4', 4, 1); px(g, 12, 1, '#c8ccd4', 1, 3); // llave
+    px(g, 13, 3, OUTLINE, 2, 2); px(g, 13, 3, RED, 2, 1);
+  };
+  // soporte de taller: pie de tres patas, el brazo con la pinza y la bicicleta del cliente levantada
+  DRAW['\u13BE'] = (g) => {
+    floorUnder(g);
+    px(g, 2, 14, SHADE, 12, 2);
+    px(g, 7, 7, OUTLINE, 2, 8); px(g, 7, 7, '#5a6470', 1, 8); px(g, 4, 14, OUTLINE, 8, 1); px(g, 5, 14, '#5a6470', 6, 1);
+    bike(g, '#8a4ac8', '#5a2a8a', -4);
+    px(g, 6, 3, OUTLINE, 4, 2); px(g, 7, 3, '#e0263a', 2, 1); // pinza
+  };
+  // pila de cubiertas nuevas: cada una con el costado redondeado, la banda de rodamiento y la etiqueta amarilla arriba
+  DRAW['\u13BF'] = (g) => {
+    floorUnder(g);
+    px(g, 1, 14, SHADE, 14, 2);
+    for (let k = 0; k < 4; k++) {
+      const y = 11 - k * 3;
+      px(g, 2, y, OUTLINE, 12, 4); px(g, 1, y + 1, OUTLINE, 14, 2);
+      px(g, 2, y + 1, TIRE, 12, 2); px(g, 3, y + 1, TIRE_LI, 10, 1);
+      for (let x = 4; x < 12; x += 3) px(g, x, y + 2, '#6a6672', 2, 1);
+    }
+    // la de arriba, vista desde arriba: el agujero del centro
+    blob(g, 8, 2.5, 6, 2.5, OUTLINE); blob(g, 8, 2.5, 5, 1.6, TIRE_LI); blob(g, 8, 2.5, 2.4, 0.9, '#1a1620');
+    px(g, 11, 6, GOLD, 3, 2); px(g, 11, 6, '#fff0a0', 1, 1);
+  };
+  // estante de repuestos: cajitas de colores, rollos de cadena, asientos y cámaras en caja
+  DRAW['\u13C6'] = (g) => {
+    floorUnder(g);
+    px(g, 0, 15, SHADE, T, 1);
+    px(g, 0, 0, OUTLINE, T, 15); px(g, 1, 1, '#8a5630', 14, 13);
+    for (const y of [5, 10]) { px(g, 1, y, '#5a361c', 14, 1); px(g, 1, y - 1, '#a86a3a', 14, 1); }
+    const box = ['#e0263a', '#3a8ae0', '#f2c02a', '#3aa84a', '#f2a02a'];
+    for (let k = 0; k < 4; k++) { px(g, 2 + k * 3, 1, box[k], 3, 3); px(g, 2 + k * 3, 1, '#ffffff', 1, 1); }
+    px(g, 2, 6, '#3a3640', 4, 3); px(g, 3, 7, '#c8ccd4', 2, 1); px(g, 7, 6, '#3a3640', 3, 3); px(g, 11, 6, box[4], 3, 3); // asiento, cadena
+    for (let k = 0; k < 3; k++) { blob(g, 3.5 + k * 4.5, 12.5, 1.8, 1.8, TIRE); blob(g, 3.5 + k * 4.5, 12.5, 0.8, 0.8, '#8a5630'); }
   };
 }
 

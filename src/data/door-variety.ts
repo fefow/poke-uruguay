@@ -30,7 +30,7 @@ const walk = (c: string | undefined) => c !== undefined && (c === 'm' || !solid(
  * puzzles propios, el barco, la Liga, el laboratorio de Tabárez (la escena del primer compañero) y los que tienen el
  * felpudo en una pared propia.
  */
-export const KEEP = /^(gym_|torre_|ferry_|anglo_|radio_|aduana_|represa_|sede_|liga_|shopping_|shop_mvd$|estadio$|safari|lab$|faro_)/;
+export const KEEP = /^(gym_|torre_|ferry_|anglo_|radio_|aduana_|represa_|sede_|liga_|shopping_|shop_mvd$|estadio$|safari|lab$|faro_|bici_tac$)/;
 
 /** Columnas posibles del felpudo (dos casillas) para cada lado, en orden de preferencia. */
 function matStarts(w: number, side: Side, id: string): number[] {
