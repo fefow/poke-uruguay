@@ -2,7 +2,7 @@
 import { mountScreen, render, setAfterRender } from './gfx/screen.ts';
 import { mountPixi, renderPixi } from './gfx/pixi-layer.ts';
 import { mount3D, drew3DThisFrame } from './gfx/world-3d.ts';
-import { buildTileset, tileCanvas } from './gfx/tiles.ts';
+import { buildTileset, tileCanvas, TILE_INFO, collAt } from './gfx/tiles.ts';
 import { validateSave } from './save/validate.ts';
 import { buildAllSprites, creatureSprite } from './gfx/creatures.ts';
 import { DEX_ORDER } from './data/species.ts';
@@ -13,7 +13,7 @@ import { initAudio, setVolumes, sfx } from './core/audio.ts';
 import { h, nextFrame, viewTransition, wait } from './core/util.ts';
 import { mountUI, say, closeDialog, fadeIn, fadeOut, uiRoot, toast } from './game/ui.ts';
 import { state, setState, newState, settings, badgeCount } from './game/state.ts';
-import { loadMap, resetWorld, updateWorld, worldState, runScript, poisonTick, quickToggleBike, useQuickRod, isRidingBike, api as scriptApi } from './game/world.ts';
+import { loadMap, resetWorld, updateWorld, worldState, runScript, solidAt, poisonTick, quickToggleBike, useQuickRod, isRidingBike, api as scriptApi } from './game/world.ts';
 import { SCRIPTS } from './data/story.ts';
 import { startTitle, playCinematic, newGameIntro, credits, titleRenderer } from './game/scenes.ts';
 import * as menus from './game/menus.ts';
@@ -38,8 +38,9 @@ import { PROBE } from './data/map-probe.ts';
 
 const $ = (s) => document.querySelector(s);
 let mode = 'loading';
+let qaHeadless = false; // QA builds: the bug bot (tools/bug-bot) turns drawing off, it only reads the game state
 /* global __QA__ */
-if (typeof __QA__ !== 'undefined' && __QA__) window.__qa = { MAPS, validateSave, tileCanvas, titleRenderer, keys: DEX_ORDER, pamperoFrame, creatureSprite, updateWorld, poisonTick, charSprite, newState, setState, input, SCRIPTS, scriptApi, menus, battle, loadMap, worldState, state, runScript, say, setFlag: (k) => (state().flags[k] = true), createCreature, saveGame, addMon: (sp, lv) => state().party.push(createCreature(sp, lv)), enterGame: () => enterGame() };
+if (typeof __QA__ !== 'undefined' && __QA__) window.__qa = { MAPS, validateSave, tileCanvas, titleRenderer, keys: DEX_ORDER, pamperoFrame, creatureSprite, updateWorld, poisonTick, charSprite, newState, setState, input, SCRIPTS, scriptApi, menus, battle, loadMap, worldState, state, runScript, say, setFlag: (k) => (state().flags[k] = true), createCreature, saveGame, addMon: (sp, lv) => state().party.push(createCreature(sp, lv)), enterGame: () => enterGame(), bot: { solidAt, TILE_INFO, collAt, inBattle: battle.inBattle, mode: () => mode, headless: (v) => (qaHeadless = !!v) } };
 
 // ---------------------------------------------------------------- bug log
 installErrorCapture();
@@ -71,6 +72,7 @@ function frame(now) {
     if (S) S.stats.playtime += dt / 1000;
     advanceClock(dt);
   }
+  if (qaHeadless) return;
   // phones: the on-screen pad only shows while walking the world (hidden on intro, title, login, save slots and in battles)
   const padOff = mode !== 'game' || battle.inBattle();
   document.body.classList.toggle('gb-off', padOff);

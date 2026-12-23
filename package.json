@@ -8,6 +8,8 @@
     "dev": "node build.mjs && python3 -m http.server 8080 -d dist",
     "typecheck": "tsc --noEmit",
     "build": "node build.mjs",
+    "bot": "node tools/bug-bot/explore.mjs",
+    "bot:static": "node tools/bug-bot/static.mjs",
     "test": "node --test tests/unit.test.mjs && node tests/check-maps.mjs && node --test tests/playtest.test.mjs"
   },
   "devDependencies": {
