@@ -8,7 +8,7 @@ import { isTouch } from '../core/touchpad.ts';
 import { sfx, setVolumes, cry } from '../core/audio.ts';
 import { SPECIES, DEX_ORDER } from '../data/species.ts';
 import { MOVES } from '../data/moves.ts';
-import { ITEMS, isKeyItem } from '../data/items.ts';
+import { ITEMS, isKeyItem, bagListed } from '../data/items.ts';
 import { TYPES } from '../data/types.ts';
 import { creatureIcon, silhouette } from '../gfx/creatures.ts';
 import { panel, say, choose, ask, closeDialog, toast, fmt } from './ui.ts';
@@ -626,14 +626,14 @@ export function openBag({ mode = 'field', wild = false, active = -1, battler = n
     let nav;
     const render = (start = 0) => {
       tabs.replaceChildren(...pockets.map(([pk, n], i) => {
-        const cnt = park ? SAFARI_BAG.filter((k) => S.bag[k]).length : Object.keys(S.bag).filter((k) => ITEMS[k]?.pocket === pk).length;
+        const cnt = park ? SAFARI_BAG.filter((k) => S.bag[k]).length : Object.keys(S.bag).filter((k) => ITEMS[k]?.pocket === pk && bagListed(k)).length;
         const label = pk === 'quest' && cnt > 0 ? `${n} (${cnt})` : n;
         const tab = h('span', { class: i === pocket ? 'is-active' : '', text: label });
         // tapping a tab switches pocket: on phones the pad can be hidden (a battle menu underneath) and ← → are out of reach
         tab.addEventListener('click', () => { if (i === pocket || el.classList.contains('is-suspended')) return; pocket = i; sfx('select'); render(); });
         return tab;
       }));
-      keys = park ? SAFARI_BAG.filter((k) => S.bag[k]) : Object.keys(S.bag).filter((k) => ITEMS[k]?.pocket === pockets[pocket][0]);
+      keys = park ? SAFARI_BAG.filter((k) => S.bag[k]) : Object.keys(S.bag).filter((k) => ITEMS[k]?.pocket === pockets[pocket][0] && bagListed(k));
       const rows = keys.map((k) => h('li', {}, h('span', { class: 'item-name' }, h('img', { class: 'item-icon', src: itemIcon(k), alt: '' }), ITEMS[k].name), h('b', { text: isKeyItem(k) ? '' : `×${S.bag[k]}` })));
       if (!rows.length) desc.textContent = park ? 'Ya no te quedan Safari Balls ni Galletas de Campaña.' : pockets[pocket][0] === 'quest' ? 'No tenés encargos en curso. Lo que te den para entregar aparece acá, y se va cuando lo entregás.' : 'No hay nada en este bolsillo.';
       list.replaceChildren(...rows);

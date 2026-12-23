@@ -278,11 +278,17 @@ export function jingle(name) {
  */
 export function cry(key, size = 1, { faint = false } = {}) {
   if (!ctx || !key) return;
-  duck(faint ? 0.9 : 0.6);
+  if (jingleBusy()) return;
+  // A cry takes its turn like any effect: never over another sound.
+  const at = Math.max(ctx.currentTime + 0.01, nextSlot);
+  if (at - ctx.currentTime > MAX_WAIT) return;
+  const len = faint ? 1 : 0.7;
+  nextSlot = at + len;
+  duck(len + (at - ctx.currentTime));
   sfxGain = sfxBattle;
-  try { cryTones(key, size, faint); } finally { sfxGain = sfxMain; }
+  try { cryTones(key, size, faint, at); } finally { sfxGain = sfxMain; }
 }
-function cryTones(key, size, faint) {
+function cryTones(key, size, faint, start) {
   let h = 2166136261;
   for (const ch of key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   const rnd = () => { h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
@@ -291,7 +297,7 @@ function cryTones(key, size, faint) {
   const duty = [0.125, 0.25, 0.5][Math.floor(rnd() * 3)];
   const segs = 2 + Math.floor(rnd() * 3);
   const rough = rnd() < 0.35;
-  let t = ctx.currentTime + 0.01;
+  let t = start;
   for (let i = 0; i < segs; i++) {
     const d = (0.05 + rnd() * 0.12) * stretch;
     const f = base * (0.7 + rnd() * 0.8);
@@ -322,12 +328,12 @@ export function lowHpAlarm(on) {
 }
 
 /**
- * Music ducking: while a sound effect or cry plays the music drops to a fraction and comes back smoothly after it,
- * so music, effect and cry never pile up at full volume. Footsteps and tiny UI blips do not duck.
+ * Music cut: while a sound effect or cry plays the music is silenced and comes back smoothly after it,
+ * and effects wait their turn, so only one sound is heard at a time. Footsteps and tiny UI blips do not cut the music.
  */
 const NO_DUCK = /^(select|confirm|cancel|menu|bump|step_|grass|expTick|lowhp|run|dash|charge|orb|aura|poof|stat_)/;
 const DUCK_LEN: Record<string, number> = { thunder: 1.2, whale: 2.4, faint: 0.8, heal: 0.8, evolve: 0.8, catch: 0.6, levelup: 0.45, encounter: 0.45, save: 0.35, fx_quake: 0.8, fx_wave: 0.7, fx_flame: 0.6, fx_shadow: 0.7, fx_swarm: 0.7, fx_rocks: 0.6, fx_bubbles: 0.6, fx_metal: 0.5, fx_impact: 0.5, fx_slash: 0.5, st_slp: 0.75, st_brn: 0.45, boulder: 0.4 };
-function duck(len: number, depth = 0.4) {
+function duck(len: number, depth = 0.0001) {
   if (!ctx || !duckGain) return;
   const now = ctx.currentTime;
   duckUntil = Math.max(duckUntil, now + len);
@@ -345,17 +351,20 @@ const BATTLE_SFX = /^(hit|super|weak|crit|faint|dash|charge|orb|aura|fx_|st_|cut
 const JINGLE_OK = /^(select|confirm|cancel|menu|bump)/;
 let nextSlot = 0;
 const SLOT = 0.28, MAX_WAIT = 1.4;
+/** True while a queued effect or cry is still sounding: nothing else (steps, ambience) may play over it. */
+const soundBusy = () => !!ctx && ctx.currentTime < nextSlot;
 // Rapid per-frame cues would be filtered here if needed; expTick and lowhp play on sfxBattle.
 const FIGHT_SILENT = /^$/;
 export function sfx(name) {
   if (!ctx || !SFX[name] || FIGHT_SILENT.test(name)) return;
   if (jingleBusy() && !JINGLE_OK.test(name)) return;
+  if (NO_DUCK.test(name) && !JINGLE_OK.test(name) && soundBusy()) return;
   sfxGain = BATTLE_SFX.test(name) ? sfxBattle : sfxMain;
   let at = ctx.currentTime + 0.001;
   if (!NO_DUCK.test(name)) {
     at = Math.max(at, nextSlot);
     if (at - ctx.currentTime > MAX_WAIT) return;
-    nextSlot = at + SLOT;
+    nextSlot = at + Math.max(SLOT, DUCK_LEN[name] ?? 0.35);
     duck(DUCK_LEN[name] ?? 0.35);
   }
   try { SFX[name](at); } finally { sfxGain = sfxMain; }
@@ -653,7 +662,7 @@ export function setAmbience(next = {}) {
 }
 
 function ambTick() {
-  if (!ctx) return;
+  if (!ctx || soundBusy() || jingleBusy()) return;
   const t = ctx.currentTime + 0.02;
   const r = Math.random();
   if (amb.birds && r < 0.04 * amb.birds) {
