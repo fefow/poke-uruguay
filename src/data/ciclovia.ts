@@ -117,21 +117,21 @@ export function buildCiclovia() {
 // Riders and other trainers along the way, standing on the ground beside the paving and looking at it.
 // [x, y, dir, look, id, name, class, types, level offset from the top of the band, texts, gate?]
 export const CIC_TRAINERS: [number, number, string, string, string, string, string, string[], number, [string, string, string], boolean?][] = [
-  [23, 134, 'left', 'ciclista', 'cic_a', 'Nicolás', 'Ciclista', ['volador', 'electrico'], -2, ['¡Carrera! Si me ganás, seguís.', 'Me pasaste por encima.', 'El monte de eucaliptos tiene curvas cerradas. Frená antes.']],
+  [23, 134, 'left', 'ciclista', 'cic_a', 'Agustina', 'Ciclista', ['volador', 'electrico'], -2, ['¡Carrera! Si me ganás, seguís.', 'Me pasaste por encima.', 'El monte de eucaliptos tiene curvas cerradas. Frená antes.']],
   [20, 119, 'down', 'biologo', 'cic_d', 'Ignacio', 'Naturalista', ['bicho', 'planta'], -2, ['Entre los eucaliptos se esconden bichos que no salen en ningún libro.', 'Anoto la derrota.', 'El arroyo que viene corta todo el campo. Hay un solo puente.']],
   [28, 122, 'up', 'ciclista', 'cic_b', 'Camila', 'Ciclista', ['electrico', 'normal'], -1, ['Esta ciclovía es mía. Pagá peaje con un combate.', 'Buen ritmo.', 'Todavía falta muchísimo.']],
-  [27, 109, 'down', 'ciclista', 'cic_e', 'Matías', 'Ciclista', ['volador', 'normal'], -1, ['Paré a tomar agua y te vi venir.', 'Me dejaste sin aire.', 'Al puente se sube de a uno.']],
-  [21, 101, 'down', 'ciclista', 'cic_f', 'Rodrigo', 'Ciclista', ['agua', 'volador'], 0, ['El puente es angosto. Si querés pasar, primero ganame.', 'Pasá, pasá.', 'Del otro lado empieza el campo abierto.'], true],
+  [27, 109, 'down', 'ciclista', 'cic_e', 'Micaela', 'Ciclista', ['volador', 'normal'], -1, ['Paré a tomar agua y te vi venir.', 'Me dejaste sin aire.', 'Al puente se sube de a uno.']],
+  [21, 101, 'down', 'ciclista', 'cic_f', 'Natalia', 'Ciclista', ['agua', 'volador'], 0, ['El puente es angosto. Si querés pasar, primero ganame.', 'Pasá, pasá.', 'Del otro lado empieza el campo abierto.'], true],
   [23, 97, 'left', 'pescador', 'cic_g', 'Washington', 'Pescador', ['agua'], -1, ['En este arroyo pican tarariras grandes como un brazo.', 'Se me cortó la línea.', 'Si tenés caña, probá acá.']],
   [37, 87, 'left', 'gaucho', 'cic_h', 'Eber', 'Peón', ['normal', 'lucha'], -2, ['Crucé el alambrado para ver a los de la bici. Ahora me toca a mí.', 'Se me fue la tropilla y el combate.', 'Al parador le falta poco.']],
   [20, 81, 'down', 'estudiante', 'cic_i', 'Joaquín', 'Estudiante', ['normal', 'volador'], -2, ['Voy al liceo de Tupambaé en bicicleta todos los días.', 'Llego tarde otra vez.', 'Lo peor son las sierras.']],
   [14, 84, 'up', 'ciclista', 'cic_j', 'Lucía', 'Ciclista', ['electrico', 'volador'], -1, ['Hago este tramo dos veces por día. Nadie me gana.', 'Bueno, vos sí.', 'Seguí, que el camino da muchas vueltas.']],
-  [18, 74, 'up', 'ciclista', 'cic_k', 'Santiago', 'Ciclista', ['normal', 'electrico'], 0, ['Me entreno para la vuelta ciclista. Vos sos mi práctica.', 'Me falta piso.', 'En el parador te dan agua y te reponen.']],
+  [18, 74, 'up', 'ciclista', 'cic_k', 'Carolina', 'Ciclista', ['normal', 'electrico'], 0, ['Me entreno para la vuelta ciclista femenina. Vos sos mi práctica.', 'Me falta piso.', 'En el parador te dan agua y te reponen.']],
   [20, 51, 'down', 'oldman', 'cic_l', 'Héctor', 'Baqueano', ['planta', 'tierra'], -1, ['Las sierras de acá las conozco piedra por piedra.', 'Me ganaste de local.', 'Arriba de todo se ve el bañado.']],
   [12, 47, 'left', 'ciclista', 'cic_m', 'Sofía', 'Ciclista', ['volador', 'electrico'], 0, ['En la subida se separa quien entrena de quien no.', 'Me quedé sin piernas.', 'Bajando viene el bañado.']],
-  [26, 44, 'up', 'ciclista', 'cic_c', 'Tomás', 'Ciclista', ['volador', 'normal'], 0, ['El tramo de las sierras es el más duro.', 'Estaba difícil.', 'Ya pasaste la mitad.']],
+  [26, 44, 'up', 'ciclista', 'cic_c', 'Paula', 'Ciclista', ['volador', 'normal'], 0, ['El tramo de las sierras es el más duro.', 'Estaba difícil.', 'Ya pasaste la mitad.']],
   [22, 31, 'down', 'turista', 'cic_n', 'Valeria', 'Viajera', ['normal', 'tierra'], -1, ['Vengo de Melo por la ciclovía y no me canso de mirar.', 'Qué bien peleás.', 'La pasarela del bañado es angosta. Andá despacio.']],
   [14, 24, 'down', 'ciclista', 'cic_o', 'Florencia', 'Ciclista', ['agua', 'electrico'], 0, ['Nadie cruza la pasarela sin pasar por mí.', 'Pasá. Ganaste el derecho.', 'Ya casi llegás a la salida.'], true],
   [21, 20, 'up', 'pescador', 'cic_p', 'Rosario', 'Pescadora', ['agua', 'volador'], -1, ['En el bañado hay más garzas que gente.', 'Me mojé por nada.', 'Más allá del bañado está Tupambaé.']],
-  [32, 8, 'left', 'ciclista', 'cic_q', 'Gonzalo', 'Ciclista', ['volador', 'normal'], 0, ['Este es el último tramo. Te espero desde hace rato.', 'Llegaste con todo.', 'Arriba, en el mirador, hay alguien que premia a los que llegan.']],
+  [32, 8, 'left', 'ciclista', 'cic_q', 'Daniela', 'Ciclista', ['volador', 'normal'], 0, ['Este es el último tramo. Te espero desde hace rato.', 'Llegaste con todo.', 'Arriba, en el mirador, hay alguien que premia a los que llegan.']],
 ];

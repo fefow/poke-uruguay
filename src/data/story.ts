@@ -1429,8 +1429,8 @@ export const SCRIPTS = {
   },
 
   async gift_ciclovia(api) {
-    if (api.flag('ciclo_done')) return api.say('Cada vez que bajo por la ciclovía me siento joven.', { name: 'Ciclista veterano' });
-    await api.say(['Recorriste la Ciclovía entera, de punta a punta. Pocos lo hacen sin bajarse.', 'Eso se premia. Tomá, para el camino a Tupambaé.'], { name: 'Ciclista veterano' });
+    if (api.flag('ciclo_done')) return api.say('Cada vez que bajo por la ciclovía me siento joven.', { name: 'Ciclista veterana' });
+    await api.say(['Recorriste la Ciclovía entera, de punta a punta. Pocos lo hacen sin bajarse.', 'Eso se premia. Tomá, para el camino a Tupambaé.'], { name: 'Ciclista veterana' });
     await api.give('ultraesfera', 2);
     api.setFlag('ciclo_done');
   },
