@@ -59,9 +59,9 @@ export function staticEdges() {
       if (!m2) continue;
       const arrive = OPP[side];
       const cells = edge(m2, arrive);
-      if (!cells.some(([x, y]) => walk(m2, x, y))) {
-        if (cells.some(([x, y]) => m2.tiles[y][x] === '%')) out.push({ kind: 'llegada', where: `${id} → ${ex.to}`, msg: `el borde ${arrive} de ${ex.to} solo se pasa por un zarzal: llegando desde ${id} sin haberlo cortado, el jugador aparece encima del zarzal` });
-        else out.push({ kind: 'llegada', where: `${id} → ${ex.to}`, msg: `saliendo de ${id} por ${side} se llega al borde ${arrive} de ${ex.to}, que no tiene ningún tile caminable: el jugador aparece sobre un obstáculo` });
+      // only thickets on that edge is fine: crossEdge (world.ts) lands on one the player already cut, and the way in cuts one
+      if (!cells.some(([x, y]) => walk(m2, x, y) || m2.tiles[y][x] === '%')) {
+        out.push({ kind: 'llegada', where: `${id} → ${ex.to}`, msg: `saliendo de ${id} por ${side} se llega al borde ${arrive} de ${ex.to}, que no tiene ningún tile caminable: el jugador aparece sobre un obstáculo` });
       }
       const back = m2.exits?.[arrive];
       if (!back) out.push({ kind: 'sentido', where: `${id} → ${ex.to}`, msg: `${ex.to} no tiene salida ${arrive} de vuelta a ${id}` });

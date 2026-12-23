@@ -34,7 +34,6 @@ const DUR = city({
 
 // ---------------------------------------------------------------- RUTA 5: Durazno -> Tacuarembó
 // Open prairie: wide, almost no trees, big grass fields and a blocked road.
-const R5 = route({ seed: 'ruta5', w: 30, h: 30, axis: 'v', from: 14, to: 9, grass: [[9, 3, 6]], ponds: [], trees: 0, rocks: 3, flowers: 22, gates: [20] });
 // ---------------------------------------------------------------- TACUAREMBÓ (gym 5, grass)
 const TAC = city({
   seed: 'tacuarembo', sa: 6, sb: 15,
@@ -61,7 +60,6 @@ const RIV = city({
 });
 // ---------------------------------------------------------------- RUTA 31: Salto <- Tacuarembó
 // Long and dense: cane fields and woods, with a guarded road block halfway.
-const R31 = route({ seed: 'ruta31', w: 44, h: 16, axis: 'h', from: 8, to: 6, grass: [[7, 3, 4]], ponds: [[1, 3, 3]], trees: 45, treeChar: '#', rocks: 3, gates: [24] });
 // ---------------------------------------------------------------- SALTO (gym 7, psychic)
 const SAL = city({
   seed: 'salto', sa: 6, sb: 15,
@@ -124,7 +122,6 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
     signs: ['DURAZNO\nEn el centro del país el verano pega fuerte. Dicen que bajo la ceniza todavía hay brasas de un antiguo volcán.\nGimnasio de Durazno ←'],
     exits: {
       e: { to: 'minas' },
-      n: { to: 'ruta5', req: 'pp_clear', deny: ['Un camino de tierra sube hacia el norte.', 'Antes de seguir, hay que resolver lo de la fábrica de Minas: el Equipo PP sigue activo.'] },
     },
     enc: { rate: 0.12, list: wildList(['fuego'], 31, 34, 5, 'dur', ['pavesa', 'alazan', 'hormiga']) },
     npcs: [
@@ -137,22 +134,6 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
     items: [{ x: 23, y: 11, item: 'piedra_agata', id: 'dur_item1' }],
   },
 
-  ruta5: {
-    name: 'Ruta 5', music: 'route', bg: 'field', tiles: R5.tiles,
-    signs: sign(['RUTA 5\nDurazno ↓  ·  Tacuarembó ↑\nCuidado con los camiones.'])(R5),
-    exits: { s: { to: 'durazno' }, n: { to: 'tacuarembo' } },
-    enc: { rate: 0.11, list: wildList(['normal', 'planta', 'tierra', 'volador', 'bicho'], 35, 38, 9, 'r5') },
-    fish: fishList(35, 38, 5),
-    npcs: [
-      tr(R5.spots[0], 'oldman', 'r5_a', 'Aureliano', 'Camionero', ['normal', 'tierra'], [35, 36], ['Llevo veinte años por esta ruta. Combatamos.', 'Frené a tiempo.', 'Más adelante hay un cruce con policía. No es normal.']),
-      tr(R5.spots[1], 'girl', 'r5_b', 'Mirta', 'Estudiante', ['planta', 'bicho'], [35, 37], ['Voy a Tacuarembó a rendir un examen.', 'Qué mala suerte.', 'Dicen que en Tacuarembó el líder entrena entre los árboles.']),
-      grunt(R5.spots[2], 'r5_g1', [36, 37], 'Los de gris cortamos este camino.', 'Pasá, nomás.', 'La Torre de Niebla de Artigas ya está encendida. No van a llegar a tiempo.'),
-      tr(R5.spots[4], 'boy', 'r5_c', 'Joaquín', 'Montañista', ['roca', 'volador'], [36, 37], ['¿Un combate? Dale.', 'Buen combate.', 'Descansá en la Policlínica de Tacuarembó antes de seguir.']),
-      tr(R5.gateSpots[0], 'oldman', 'r5_gate', 'Hernán', 'Camionero', ['normal', 'tierra'], [37, 38], ['Mi camión se rompió justo acá. Y no te dejo pasar sin un combate.', 'Fue justo.', 'Cuando lo arreglen, seguí hacia Tacuarembó.'], { gate: true, sight: 3, dir: 'down' }),
-      { ...npc(R5.walk[14].x, R5.walk[14].y, 'rival', [], { id: 'rival_r5', cond: (f) => !f.rival5, script: 'rival_r5', dir: 'up' }) },
-    ],
-    items: [{ ...R5.itemSpots[0], item: 'mate_dulce', id: 'r5_item1' }],
-  },
 
   tacuarembo: {
     name: 'Tacuarembó', music: 'town', bg: 'field', tiles: TAC.tiles,
@@ -162,10 +143,8 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
       'GIMNASIO DE TACUAREMBÓ\nLíder: Ramón, ministro de Ganadería. Tipo Planta.',
     ],
     exits: {
-      s: { to: 'ruta5' },
       n: { to: 'ciclovia', req: 'got_bici', deny: ['Al norte empieza la Ciclovía, un camino pavimentado larguísimo.', 'Un cartel dice: "Solo bicicletas".'] },
       e: { to: 'ruta30', req: 'badge5', deny: ['El camino al este lleva a Rivera.', 'Un guardia te frena: "Sólo pasan entrenadores con la Medalla Tacuarembó".'] },
-      w: { to: 'ruta31', req: 'badge6', deny: ['El camino al oeste baja hacia Salto.', 'Un guardia te frena: "La Ruta 31 está cerrada. Primero resolvé lo de Rivera".'] },
     },
     enc: { rate: 0.1, list: wildList(FOREST, 40, 43, 8, 'tac') },
     npcs: [
@@ -229,22 +208,6 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
     items: [{ x: 24, y: 9, item: 'refuerzo_defensa', id: 'riv_item1' }],
   },
 
-  ruta31: {
-    name: 'Ruta 31', music: 'route', bg: 'field', tiles: R31.tiles,
-    signs: sign(['RUTA 31\nTacuarembó →  ·  Salto ←\nRiego de arroz y cañaverales.'])(R31),
-    exits: { e: { to: 'tacuarembo' }, w: { to: 'salto' } },
-    enc: { rate: 0.12, list: wildList(['normal', 'volador', 'bicho', 'agua', 'psiquico'], 42, 44, 9, 'r31') },
-    fish: fishList(42, 44, 31),
-    npcs: [
-      tr(R31.spots[0], 'boy', 'r31_a', 'Ezequiel', 'Pescador', ['agua'], [42, 43], ['Pesco desde antes del amanecer.', 'Se escapó.', 'Salto tiene las mejores termas del país.']),
-      tr(R31.spots[1], 'girl', 'r31_b', 'Ana', 'Cañera', ['planta', 'tierra'], [42, 44], ['El cañaveral es mi oficina.', 'Buen combate.', 'Cuidado en Salto: los apagones son culpa de gente de gris.']),
-      grunt(R31.spots[2], 'r31_g1', [43, 44], 'Cortamos la luz a propósito.', 'No debía pasar esto.', 'La Represa es nuestra desde la mañana.'),
-      tr(R31.spots[3], 'oldman', 'r31_c', 'Ceferino', 'Veterano', ['normal', 'lucha'], [43, 44], ['Pasé mil batallas. Una más no hace diferencia.', 'Me jubilo.', 'Los jóvenes de ahora combaten mejor que nosotros.']),
-      tr(R31.gateSpots[0], 'gaucho', 'r31_gate', 'Capataz Olivera', 'Capataz', ['tierra', 'planta'], [43, 44], ['Este camino es de la estancia. Para pasar, tenés que ganarme.', 'Pasá, nomás.', 'Más adelante empieza Salto.'], { gate: true, sight: 3, dir: 'right' }),
-      grunt(R31.spots[4], 'r31_g2', [44, 44], 'Quedate quieto.', 'Pasá.', 'Qué mala suerte.'),
-    ],
-    items: [{ ...R31.itemSpots[0], item: 'alfajor_triple', id: 'r31_item1' }],
-  },
 
   salto: {
     name: 'Salto', music: 'town', bg: 'field', tiles: SAL.tiles,
@@ -254,7 +217,6 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
       'REPRESA DE SALTO GRANDE ←\nZona restringida. Solo personal autorizado.',
     ],
     exits: {
-      e: { to: 'ruta31' },
       w: { to: 'represa_ext' }, // la Represa de Salto Grande es una zona al oeste de la ciudad, no un edificio
       s: { to: 'ruta3', req: (f) => f.badge7 && f.represa_clear, deny: ['Un camino sigue hacia el sur, a Paysandú.', 'Pero la Represa sigue en manos de la gente de gris, y el camino se abre recién cuando tengas la Medalla Salto y haya luz.'] },
     },

@@ -753,7 +753,10 @@ async function crossEdge(side, to) {
   y = Math.min(y, m2.h - 1);
   // find nearest walkable tile along the arrival edge
   const afloat = tileAt(p.x, p.y) === '~'; // a sailor arrives on the water of the next map
-  const walk = (cx, cy) => m2.tiles[cy]?.[cx] != null && collAt(m2, cx, cy) !== true && (collAt(m2, cx, cy) === false || !TILE_INFO[m2.tiles[cy][cx]]?.solid || (afloat && m2.tiles[cy][cx] === '~'));
+  // a thicket already cut with the machete (flag cl_<map>_<x>_<y>) counts as open ground: arriving from the other side of
+  // a cut zarzal must not drop the player on top of one that is still standing
+  const cut = (cx, cy) => m2.tiles[cy]?.[cx] === '%' && flag(`cl_${to}_${cx}_${cy}`);
+  const walk = (cx, cy) => m2.tiles[cy]?.[cx] != null && collAt(m2, cx, cy) !== true && (collAt(m2, cx, cy) === false || !TILE_INFO[m2.tiles[cy][cx]]?.solid || cut(cx, cy) || (afloat && m2.tiles[cy][cx] === '~'));
   if (!walk(x, y)) {
     for (let d = 1; d < 200; d++) {
       const cand = side === 'e' || side === 'w' ? [[x, y - d], [x, y + d]] : [[x - d, y], [x + d, y]];

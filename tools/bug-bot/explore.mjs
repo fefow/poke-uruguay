@@ -1,11 +1,11 @@
 // Bug bot: explores every map of the game in a headless browser and reports what looks broken.
 //
-//   node tools/bug-bot/explore.mjs                     all maps, 20 s each, profile "avanzado"
+//   pnpm bot  (or npm run bot, or node tools/bug-bot/explore.mjs)   all maps, 20 s each, profile "avanzado"
 //   node tools/bug-bot/explore.mjs --maps colonia,lab  only those maps
 //   node tools/bug-bot/explore.mjs --secs 8 --profile inicio --seed 7 --limit 30
 //
 // It builds a QA bundle (QA=1, exposes window.__qa), serves dist/ on a local port, opens it in Chromium with
-// Playwright (pre-installed globally, not a dependency of the game), turns the 3D view off (software WebGL is slow and
+// Playwright (a devDependency; a global install also works), turns the 3D view off (software WebGL is slow and
 // the bot never looks at pixels) and runs tools/bug-bot/agent.js on each map. No screenshots are taken.
 // Output: tools/bug-bot/out/report.json and report.md (the folder is git-ignored).
 import { createServer } from 'node:http';
@@ -28,12 +28,13 @@ const TRACE = process.argv.includes('--trace'); // one line per second of what t
 const NO_BUILD = process.argv.includes('--no-build');
 
 function loadPlaywright() {
+  // the project's own copy (devDependency, npm or pnpm install), else a global one (npm i -g / pnpm add -g)
   const req = createRequire(join(ROOT, 'package.json'));
-  for (const p of ['playwright', '/usr/lib/node_modules/playwright', '/usr/local/lib/node_modules/playwright']) {
-    try { return req(p); } catch { /* next */ }
+  try { return req('playwright'); } catch { /* not installed in the project */ }
+  for (const cmd of ['npm root -g', 'pnpm root -g']) {
+    try { return req(join(execSync(cmd, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(), 'playwright')); } catch { /* next */ }
   }
-  try { return req(join(execSync('npm root -g').toString().trim(), 'playwright')); } catch { /* none */ }
-  throw new Error('Playwright no está instalado: npm i -g playwright (o npx playwright install chromium)');
+  throw new Error('Falta Playwright: corré «pnpm install» (o «npm install») y después «pnpm exec playwright install chromium» (o «npx playwright install chromium»)');
 }
 
 if (!NO_BUILD || !existsSync(join(ROOT, 'dist', 'game.js'))) {

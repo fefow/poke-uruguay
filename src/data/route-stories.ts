@@ -79,25 +79,10 @@ export const ROUTE_STORIES = {
     quest: ['Jardinero Efraín', 'oldman', 'Se me cayó la tijera de podar en el pasto. Un claro, creo.', 'Mi tijera. Gracias. Tomá esto.', 'superesfera'],
     fog: 'Máquina de niebla escondida en el vivero. Un papel: "Canelones: la niebla ya llegó a los viñedos".',
   },
-  ruta8: {
-    gate: ['Obrero vial', 'cop', 'Trabajos en la ruta. Mis compañeros lo despejan si los vencés.'],
-    quest: ['Camionero Tito', 'boy', 'Se me cayó la linterna en la banquina. Estará en un claro del pasto.', 'Mi linterna. Tomá una mano.', 'esfera'],
-    fog: 'Una máquina de niebla junto al camino. Alguien rayó: "Quitar antes que llegue la medalla".',
-  },
-  ruta5: {
-    gate: ['Peón de tambo', 'boy', 'Las vacas cruzaron. Pasás cuando mis compañeros terminen contigo.'],
-    quest: ['Tambero Walter', 'gaucho', 'Perdí la campana de las vacas. Debe haber caído en un claro.', 'La campana. Tomá, por la ayuda.', 'mate_dulce'],
-    fog: 'Humo gris sube de una chimenea falsa. Papel: "Tacuarembó: la bicicleta no nos detiene".',
-  },
   ruta30: {
     gate: ['Aduanero', 'cop', 'Hay un puesto de control más adelante. Hasta que los de la frontera caigan, no avanzo.'],
     quest: ['Cambista Osvaldo', 'oldman', 'Se me cayó un sobre de billetes viejos en el pasto. Un claro.', 'El sobre. No vale nada, pero tengo cariño. Tomá.', 'superesfera'],
     fog: 'Máquina de niebla junto a una antena. Dice: "Torre de Artigas: repetir cada tres horas".',
-  },
-  ruta31: {
-    gate: ['Operario de represa', 'cop', 'El puente de servicio está cerrado. Mis colegas lo abren si ganás.'],
-    quest: ['Técnica Bárbara', 'girl', 'Se me cayó el casco en el pasto. Debe estar en un claro.', 'Mi casco. La seguridad ante todo. Tomá.', 'esfera'],
-    fog: 'Una caja de niebla mojada. Dice: "Salto: la represa sirve de refrigerante".',
   },
   ruta3: {
     gate: ['Remero del club', 'sailor', 'El camino está cortado por la crecida. Cuando los remeros se despejen, pasás.'],
@@ -175,7 +160,7 @@ const ROUTE_MIX: Record<string, string> = {
   ruta1: 'g', r_colonia_rosario: 'gf', r_rosario_sanjose: 'r', r_ecilda_trinidad: 'lg', r_villasoriano_fraybentos: 'fl',
   r_belen_artigas: 'g', r_baltasar_rivera: 'rl', r_tupambae_melo: 'f', r_cerrochato_quebrada: 'gl', r_lascano_rocha: 'r',
   r_rocha_paloma: 'gf', r_casupa_florida: 'l', r_sarandi_durazno: 'gr', r_sanramon_canelones: 'f',
-  ruta8: 'g', ruta5: 'r', ruta30: '', ruta31: 'l', ruta3: 'g', ruta24: 'f',
+  ruta30: '', ruta3: 'g', ruta24: 'f',
 };
 const mixOf = (id: string) => ROUTE_MIX[id] ?? 'g';
 
@@ -195,10 +180,7 @@ const ROUTE_LEGENDS: Record<string, [string, string, string[], [string, number]?
   r_casupa_florida: ['Arriero Nicanor', 'gaucho', ['Este tramo lo marcaron las tropas hace más de cien años. El camino sigue donde las pezuñas lo dejaron.', 'Una tarde vi cruzar un ñandú con crías y paré el carro para dejarlos pasar.']],
   r_sarandi_durazno: ['Herrero Telmo', 'oldman', ['Mi forja no apaga nunca del todo: dejo brasas para la madrugada.', 'Los rieles viejos se oyen a cuatro leguas cuando pasa el tren.']],
   r_sanramon_canelones: ['Quintera Berta', 'campesina', ['Acá el vino sale de mala gana y el tomate de buena. Es cuestión de suelos.', 'En diciembre, la ruta se llena de puestos de verdura. Se oye hasta el pregón.'], ['mate_dulce', 2]],
-  ruta8: ['Peón de estancia', 'gaucho', ['Pasé toda mi vida en este campo y todavía encuentro algún rincón que no conocía.', 'A las seis de la tarde, la luz en esta cuchilla es dorada. Lástima que dura poco.']],
-  ruta5: ['Gaucho viajero', 'gaucho', ['Siempre llevo yerba de más. En la ruta, alguien siempre necesita un mate.', 'Hay cosas que se aprenden caminando: dónde está el pozo, quién tiene perro, cuándo cambia el viento.'], ['mate', 3]],
   ruta30: ['Pescador del arroyo', 'sailor', ['Este arroyo cambia de humor con las lluvias. Hoy está manso; mañana quién sabe.', 'En la orilla de enfrente hay un viejo sauce donde dejé mi primer anzuelo.']],
-  ruta31: ['Vecina del lugar', 'girl', ['Mi abuela contaba que de noche se oía un silbido largo en la sierra. Dicen que era el viento entre las piedras.', 'Hay un caminito de cabras que sube más rápido que la ruta, pero no se lo recomiendo a cualquiera.'], ['esfera', 2]],
   ruta3: ['Camionero Hugo', 'sailor', ['Veinte años manejando por acá y todavía me sorprende el cielo en esta parte del país.', 'Cuando llueve fuerte, el agua baja por la ruta como arroyo. Hay que ir despacio.']],
   ruta24: ['Estudiante de geología', 'boy', ['Estas piedras rojizas tienen más de quinientos millones de años. Es mucho para pisarlas sin saludar.', 'Las canteras de acá dieron granito para media ciudad.'], ['piedra_agata', 1]],
 };

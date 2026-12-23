@@ -14,11 +14,17 @@
   },
   "devDependencies": {
     "esbuild": "0.24.0",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "playwright": "1.63.0"
   },
   "dependencies": {
     "@types/three": "^0.170.0",
     "pixi.js": "^8.22.0",
     "three": "^0.170.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }
