@@ -69,6 +69,14 @@ export function setVolumes({ music, sfx, battleVol, ambient }: { music?: number;
   if (ambient != null) settings.ambient = ambient;
   applyVolumes();
 }
+/**
+ * A bus turned down to 0 in Configuración takes no part in the one-sound-at-a-time rule:
+ * its sounds are skipped before they take a turn, cut the music or block anything else.
+ */
+export function busAudible(bus: 'sfx' | 'battle' | 'ambient'): boolean {
+  if (bus === 'ambient') return settings.ambient > 0;
+  return settings.sfx > 0 && (bus === 'sfx' || settings.battle > 0);
+}
 function applyVolumes() {
   if (!ctx) return;
   musicGain.gain.value = settings.music * 0.18;
@@ -242,7 +250,7 @@ let jingleUntil = 0;
 const jingleBusy = () => !!ctx && ctx.currentTime < jingleUntil;
 export function jingle(name) {
   const j = JINGLES[name];
-  if (!ctx || !j || jingleBusy()) return Promise.resolve();
+  if (!ctx || !j || jingleBusy() || !busAudible('sfx')) return Promise.resolve();
   const eighth = 60 / j.bpm / 2;
   const t0 = ctx.currentTime + 0.03;
   let t = t0;
@@ -278,7 +286,7 @@ export function jingle(name) {
  */
 export function cry(key, size = 1, { faint = false } = {}) {
   if (!ctx || !key) return;
-  if (jingleBusy()) return;
+  if (jingleBusy() || !busAudible('battle')) return;
   // A cry takes its turn like any effect: never over another sound.
   const at = Math.max(ctx.currentTime + 0.01, nextSlot);
   if (at - ctx.currentTime > MAX_WAIT) return;
@@ -345,6 +353,12 @@ function duck(len: number, depth = 0.0001) {
   g.linearRampToValueAtTime(1, duckUntil + 0.45);
 }
 
+// Thunder belongs to the weather slider (Clima y ambiente), like rain and wind.
+const AMBIENT_SFX = /^thunder$/;
+/** Which volume slider an effect follows. */
+export function sfxBus(name: string): 'sfx' | 'battle' | 'ambient' {
+  return AMBIENT_SFX.test(name) ? 'ambient' : BATTLE_SFX.test(name) ? 'battle' : 'sfx';
+}
 const BATTLE_SFX = /^(hit|super|weak|crit|faint|dash|charge|orb|aura|fx_|st_|cut|cast|bite|pc|stat_|encounter|poof|throw|shake|lowhp|expTick)/;
 // Big sounds queue one after another instead of landing together (end of a fight: faint, exp, level up, money...).
 // Each takes a slot of SLOT seconds; anything that would wait more than MAX_WAIT is dropped.
@@ -358,8 +372,11 @@ const FIGHT_SILENT = /^$/;
 export function sfx(name) {
   if (!ctx || !SFX[name] || FIGHT_SILENT.test(name)) return;
   if (jingleBusy() && !JINGLE_OK.test(name)) return;
+  const bus = sfxBus(name);
+  // Muted bus: the effect neither sounds nor takes a turn, so the sounds that are on keep playing in order.
+  if (!busAudible(bus)) return;
   if (NO_DUCK.test(name) && !JINGLE_OK.test(name) && soundBusy()) return;
-  sfxGain = BATTLE_SFX.test(name) ? sfxBattle : sfxMain;
+  sfxGain = bus === 'battle' ? sfxBattle : bus === 'ambient' ? ambMain : sfxMain;
   let at = ctx.currentTime + 0.001;
   if (!NO_DUCK.test(name)) {
     at = Math.max(at, nextSlot);
@@ -610,6 +627,11 @@ export function stopMusic() {
     setTimeout(() => bus.disconnect(), 160);
   }
   current = null;
+}
+
+/** Test hook: until when the single sound turn and the music cut are taken (ctx seconds). */
+export function audioBusyUntil() {
+  return { slot: nextSlot, jingle: jingleUntil, duck: duckUntil };
 }
 
 export function currentTrack() {

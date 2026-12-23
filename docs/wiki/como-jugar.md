@@ -90,6 +90,13 @@ Cuando una misión que ya tenés anotada en el Diario (un favor que te pidieron 
 
 El juego tiene su propio reloj y calendario. De noche la gente de la calle dice otras cosas, pero **nadie pierde una pista por ser de noche**: quien da información la sigue dando. Llueve y hay niebla; la niebla del Equipo PP se despeja a medida que cerrás sus plantas.
 
+## Sonido
+
+En **Opciones › Sonido** hay un volumen para cada cosa: **Música**, **Efectos de sonido** (pasos, menús, objetos, curar), **Combate y gritos** (golpes, ataques y gritos de las criaturas) y **Clima y ambiente** (lluvia, viento, olas, pájaros y truenos).
+
+- Suena **un solo sonido a la vez**: mientras suena un efecto o una fanfarria, la música se corta y vuelve sola después; los sonidos que llegan juntos (al final de un combate, al curar, al recibir un objeto) suenan uno detrás del otro, no encimados.
+- Si bajás uno a **0**, esos sonidos desaparecen del todo: no cortan la música ni hacen esperar a los demás. Por ejemplo, con **Combate y gritos** en 0 la música de batalla sigue de corrido y las fanfarrias y efectos que sí tenés prendidos suenan normal.
+
 ## El Medidor de Niebla
 
 Te lo dan a mitad del viaje. Mide cuánta niebla del Equipo PP queda en el país: baja cada vez que apagás una planta o una máquina. Con todas cerradas llega a 0 %. Ver [Equipo PP y edificios](equipo-pp.md).
