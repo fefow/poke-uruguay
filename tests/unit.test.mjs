@@ -2467,3 +2467,34 @@ test('v331: Criolla de la Patria Gaucha al aire libre (cercado, obstáculos, dif
   const resSave = validateSave(sv);
   assert.equal(resSave.ok, true, (resSave.errors ?? []).join(', '));
 });
+
+test('wiki: se construye, sus enlaces llegan a una sección y acompaña la historia', async () => {
+  const { readdir, readFile } = await import('node:fs/promises');
+  const { buildWiki, PAGES } = await import('../tools/wiki.mjs');
+  const { GYM_STOPS, STOPS } = await import('../src/data/route.ts');
+  const { LEADERS } = await import('../src/data/story.ts');
+  const { MINI_STORIES } = await import('../src/data/mini-stories.ts');
+  const files = (await readdir(new URL('../docs/wiki/', import.meta.url))).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3));
+  assert.deepEqual(files.sort(), PAGES.map((p) => p.id).sort(), 'cada página de docs/wiki está en el menú (PAGES) y viceversa');
+  const { pages, index } = await buildWiki();
+  const ids = Object.fromEntries(Object.entries(pages).map(([id, html]) => [id, new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]))]));
+  for (const [id, html] of Object.entries(pages)) {
+    for (const [, href] of html.split("<script>")[0].matchAll(/<a href="([^"]+)"/g)) {
+      if (/^(https?:|\.\.\/)/.test(href)) continue;
+      const [file, anchor] = href.split('#');
+      const target = file ? file.replace(/\.html$/, '') : id;
+      assert.ok(ids[target], `${id}: el enlace ${href} va a una página que no existe`);
+      if (anchor) assert.ok(ids[target].has(anchor), `${id}: el enlace ${href} va a una sección que no existe`);
+    }
+    assert.ok(!/\{\{auto:/.test(html), `${id}: quedó un marcador {{auto:...}} sin reemplazar`);
+  }
+  assert.ok(index.length > 50, 'el buscador tiene las secciones');
+  const md = Object.fromEntries(await Promise.all(files.map(async (f) => [f, await readFile(new URL(`../docs/wiki/${f}.md`, import.meta.url), 'utf8')])));
+  for (const st of GYM_STOPS) assert.match(md.gimnasios, new RegExp(`^## \\d+\\. ${st.name}: ${LEADERS[st.gym].name}`, 'm'), `gimnasios.md: falta la sección de ${st.name}`);
+  for (const st of STOPS.filter((s) => s.kind === 'city')) assert.ok(md.recorrido.includes(st.name), `recorrido.md: falta ${st.name}`);
+  for (const s of MINI_STORIES) {
+    const where = s.festival ? md.opcionales : ['ballena', 'sol', 'yaguarete', 'ombu'].includes(s.id) ? md.leyendas : s.id === 'cardenal' ? md['post-liga'] : md['mini-historias'];
+    const title = s.title.replace(/^(La|El) /, '');
+    assert.ok(where.includes(title), `la wiki no cuenta la mini historia «${s.title}»`);
+  }
+});

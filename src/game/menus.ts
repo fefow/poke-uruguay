@@ -171,6 +171,7 @@ export async function openPauseMenu() {
     entries.push([S.player.name, openCard]);
     entries.push(['Guardar', openSave]);
     entries.push(['Opciones', openOptions]);
+    entries.push(['Ayuda (wiki)', openWiki]);
     if (sessionExitHandler) entries.push(['Cuenta', openAccountMenu]);
     entries.push(['Volver', null]);
     const i = await choose(entries.map((e) => e[0]), { cls: 'menu-pause', title: `${capital(weekday())} ${dateText()}` });
@@ -182,6 +183,14 @@ export async function openPauseMenu() {
       return flyTo(flight);
     }
   }
+}
+
+/** Wiki para jugadores (dist/wiki/, ver tools/wiki.mjs): se abre en otra pestaña y el juego queda donde estaba. */
+async function openWiki() {
+  const win = window.open(new URL('wiki/', location.href).href, '_blank'); // sin 'noopener': con él window.open siempre devuelve null
+  if (win) win.opener = null;
+  else await say(['Tu navegador bloqueó la pestaña nueva.', 'La wiki está en la dirección del juego, agregando wiki/ al final.']);
+  return false;
 }
 
 /** Silbato del Hornero: pick a visited city to fly to. Returns the destination or null. */
