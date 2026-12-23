@@ -1089,7 +1089,7 @@ test('Represa de Salto Grande: mapa propio, enlazada con Salto, y la grúa puent
 test('gimnasios: cada uno tiene su mecanismo, se resuelve de punta a punta y no deja atrapado', async () => {
   const { MAPS } = await import('../src/data/maps.ts');
   const { TILE_INFO } = await import('../src/gfx/tiles.ts');
-  const { solveLevers, solvePushes, plowPaths, herdOrder } = await import('../src/data/gym-puzzles.ts');
+  const { solveLevers, solvePushes, plowPaths, plantOrder } = await import('../src/data/gym-puzzles.ts');
   const solid = (c) => !!TILE_INFO[c]?.solid;
   const gyms = Object.entries(MAPS).filter(([id, m]) => m.indoor && m.puzzle && !/^(radio|aduana|torre)_/.test(id));
   assert.equal(gyms.length, 10, 'OSE, UTE, Quiroga, ANCAP, INAVI, Defensa, MGAP, Lavalleja, Boiso y Colonización');
@@ -1104,16 +1104,17 @@ test('gimnasios: cada uno tiene su mecanismo, se resuelve de punta a punta y no 
       assert.ok(r.solved && r.pushes >= 6, `${id}: se resuelve empujando (${r.pushes} empujes)`);
       continue;
     }
-    if (pz.herds) {
-      // Expo Rural: cada animal de exposición se lleva de tiro hasta su brete; su cucarda abre el paso siguiente
-      const animals = Object.fromEntries(m.npcs.filter((n) => n.herd).map((n) => [n.herd, [n.x, n.y]]));
-      assert.equal(Object.keys(animals).length, pz.herds.length, `${id}: cada categoría tiene su animal de exposición`);
-      assert.ok(!solveLevers(sim).solved, `${id}: sin jurar los animales las tranqueras cierran el paso`);
-      const done = solveLevers({ ...sim, judgedAll: true, blocked: new Set([...sim.blocked, ...pz.herds.map((h) => `${h.brete[0]},${h.brete[1]}`)]) });
-      assert.ok(done.solved && !done.softLock, `${id}: con los animales jurados se llega al líder (${done.steps} pasos)`);
-      const order = herdOrder(sim, animals);
-      assert.ok(order.ok, `${id}: cada animal se puede llevar a su brete en orden (trabado: ${order.stuck})`);
-      for (const h of pz.herds) assert.ok(TILE_INFO[m.tiles[h.brete[1]][h.brete[0]]]?.name.startsWith('brete'), `${id}: el brete de ${h.kind} está marcado`);
+    if (pz.tubs) {
+      // Vivero: un camalote de la tina puesto entre las estacas abre cada cruce de las acequias
+      assert.ok(!solveLevers(sim).solved, `${id}: sin camalotes las acequias cierran el paso`);
+      const done = solveLevers({ ...sim, plantedAll: true });
+      assert.ok(done.solved && !done.softLock && done.steps >= 20, `${id}: con los camalotes puestos se llega al líder (${done.steps} pasos)`);
+      const order = plantOrder(sim);
+      assert.ok(order.ok, `${id}: cada cruce tiene a mano una tina y su orilla (trabado: ${order.stuck})`);
+      for (const g of pz.gates) for (const [x, y] of g.tiles) assert.equal(TILE_INFO[m.tiles[y][x]]?.name, 'estacas para el camalote', `${id}: el cruce ${g.id} está marcado con estacas`);
+      const L = m.npcs.find((n) => n.script === 'leader');
+      const H = m.tiles.length, W = m.tiles[0].length;
+      assert.ok(Math.abs(L.x - W / 2) <= 2 && Math.abs(L.y - H / 2) <= 2, `${id}: el líder espera en el centro del gimnasio, no al fondo`);
       continue;
     }
     if (pz.plots) {
