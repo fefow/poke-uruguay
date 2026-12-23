@@ -96,7 +96,7 @@
     // drop the player on the map
     const m0 = qa.MAPS[map];
     const sp = startPoint(W, B, m0);
-    if (!sp) return { events: [{ kind: 'fuera', msg: `sin punto de entrada en ${map}`, where: map }], visits: {}, steps: 0, maps: [] };
+    if (!sp) return { events: [{ kind: 'sinentrada', msg: `el bot no encontró dónde pararse en ${map} (se llega por escena)`, where: map }], visits: {}, steps: 0, maps: [] };
     input.resetForTests();
     qa.loadMap(map, sp.x, sp.y, 'down');
     input.clear();
@@ -206,7 +206,7 @@
     checkSave();
     const out = {};
     for (const [id, vm] of visits) out[id] = vm.size;
-    return { events, visits: out, steps, maps: [...visits.keys()], broken, ...(trace ? { trace: tr } : {}) };
+    return { events, visits: out, steps, maps: [...visits.keys()], broken, party: qa.state().party.map((c) => `${c.species} nv${c.level} ${c.hp}PS`), saveErrors: qa.validateSave(qa.state()).errors, ...(trace ? { trace: tr } : {}) };
   }
 
   window.__bot = { episode, startPoint };

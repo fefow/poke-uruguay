@@ -82,7 +82,8 @@ async function boot(w) {
       for (let i = 1; i <= 12; i++) S.flags[`badge${i}`] = true;
       for (const f of ['got_mapa', 'got_cana', 'got_cana2', 'got_cana3', 'got_vuelo', 'got_guantes', 'got_farol', 'got_machete', 'got_soga', 'got_canoa', 'got_bici', 'got_medidor']) S.flags[f] = true;
       for (const k of ['mapa_uruguay', 'cana_super', 'machete', 'canoa', 'guantes', 'soga', 'farol', 'bici', 'silbato', 'medidor_niebla']) give(k);
-      S.party.push(qa.createCreature('ceibarbol', 70), qa.createCreature('carpinchon', 70), qa.createCreature('tejufogon', 70));
+      S.party.push(qa.createCreature('ceibarbol', 70), qa.createCreature('lobomarino', 70), qa.createCreature('jotereal', 70)); // one starter line only
+      for (const f of ['quebrada_clear', 'anglo_clear', 'represa_clear', 'torre_clear']) S.flags[f] = true;
     } else {
       S.party.push(qa.createCreature('ceibito', 8));
     }
@@ -124,7 +125,7 @@ async function worker() {
     for (const c of w.errs) r.events.push({ ...c, where: `${map} (episodio)` });
     results[i] = { map, ...r };
     console.log(`${String(++done).padStart(3)}/${maps.length} ${map.padEnd(22)} pasos ${String(r.steps).padStart(4)} mapas ${r.maps.length} ${r.events.length ? `⚠ ${r.events.map((e) => e.kind).join(',')}` : ''}`);
-    if (TRACE) for (const l of r.trace ?? []) console.log(`      ${l}`);
+    if (TRACE) { for (const l of r.trace ?? []) console.log(`      ${l}`); console.log(`      equipo: ${r.party?.join(', ')} · validación: ${(r.saveErrors ?? []).join(' / ')}`); }
     if (r.broken) {
       for (let k = 0; k < 3; k++) { try { await boot(w); break; } catch (e) { console.log(`  (no se pudo reiniciar la pestaña: ${String(e.message).split('\n')[0]})`); } }
     }
@@ -141,8 +142,8 @@ await writeFile(join(OUT, 'report.json'), JSON.stringify({ profile: PROFILE, sec
 const byKind = {};
 for (const r of results.filter(Boolean)) for (const e of r.events) (byKind[e.kind] ??= []).push({ map: r.map, ...e });
 const seenMaps = new Set(results.flatMap((r) => r.maps));
-const ORDER = ['error', 'consola', 'softlock', 'atrapado', 'fuera', 'guardado', 'solido', 'pared'];
-const TITLE = { error: 'Errores', consola: 'Errores de consola', softlock: 'Softlocks (escena, menú o batalla que no termina)', atrapado: 'Jugador atrapado', fuera: 'Posición o modo inválido', guardado: 'La partida deja de validar', solido: 'Parado sobre un tile sólido', pared: 'Paredes invisibles (el mapa dice que se camina)' };
+const ORDER = ['error', 'consola', 'softlock', 'atrapado', 'fuera', 'guardado', 'solido', 'pared', 'sinentrada'];
+const TITLE = { error: 'Errores', consola: 'Errores de consola', softlock: 'Softlocks (escena, menú o batalla que no termina)', atrapado: 'Jugador atrapado', fuera: 'Posición o modo inválido', guardado: 'La partida deja de validar', solido: 'Parado sobre un tile sólido', pared: 'Paredes invisibles (el mapa dice que se camina)', sinentrada: 'Mapas que el bot no pudo probar' };
 let md = `# Bot explorador: reporte\n\nPerfil **${PROFILE}**, ${SECS} s por mapa, semilla ${SEED}. ${results.length} episodios, ${results.reduce((a, r) => a + r.steps, 0)} pasos, ${seenMaps.size} mapas pisados, ${Math.round((Date.now() - t0) / 1000)} s.\n`;
 for (const k of ORDER) {
   const list = byKind[k];
