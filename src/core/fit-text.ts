@@ -8,18 +8,28 @@ const SELECTOR = [
   '.mv-name',
   'li > span.name',
 ].join(',');
-const MIN_SCALE = 0.55;
+const MIN_SCALE = 0.6;
 
-function fit(el: HTMLElement) {
+/** Shrinks the font until the name fits; if it still does not, wraps at the spaces; last resort shrinks to the longest word. */
+export function fitEl(el: HTMLElement) {
   el.style.fontSize = '';
+  el.style.whiteSpace = '';
+  el.style.overflow = '';
   const box = el.clientWidth;
   if (!box || el.scrollWidth <= box) return;
   const size = parseFloat(getComputedStyle(el).fontSize);
-  if (size > 0) el.style.fontSize = `${Math.max(size * MIN_SCALE, (size * box) / el.scrollWidth - 0.25).toFixed(2)}px`;
+  if (!(size > 0)) return;
+  const shrunk = Math.max(size * MIN_SCALE, (size * box) / el.scrollWidth - 0.25);
+  el.style.fontSize = `${shrunk.toFixed(2)}px`;
+  if (el.scrollWidth <= box) return;
+  // still too wide: break the line at the spaces (the card grows in height instead of cutting the name)
+  el.style.whiteSpace = 'normal';
+  el.style.overflow = 'visible';
+  if (el.scrollWidth > box) el.style.fontSize = `${Math.max(size * 0.4, (shrunk * box) / el.scrollWidth - 0.25).toFixed(2)}px`;
 }
 
 export function fitAll(root: ParentNode = document) {
-  root.querySelectorAll<HTMLElement>(SELECTOR).forEach(fit);
+  root.querySelectorAll<HTMLElement>(SELECTOR).forEach(fitEl);
 }
 
 export function mountFitText() {
@@ -29,7 +39,8 @@ export function mountFitText() {
     queued = true;
     requestAnimationFrame(() => { queued = false; fitAll(); });
   };
-  new MutationObserver(run).observe(document.body, { childList: true, characterData: true, subtree: true });
+  // MutationObserver callbacks run before the next paint: a re-rendered name is fitted before it is ever drawn (no flicker)
+  new MutationObserver(() => fitAll()).observe(document.body, { childList: true, characterData: true, subtree: true });
   window.addEventListener('resize', run);
   document.fonts?.ready.then(run);
   run();

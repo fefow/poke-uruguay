@@ -25,6 +25,7 @@ import { openParty, openBag } from './menus.ts';
 import { sanitizeName } from '../core/util.ts';
 import { info as logInfo } from '../core/debuglog.ts';
 import { isTouch } from '../core/touchpad.ts';
+import { fitEl } from '../core/fit-text.ts';
 
 const BG = {
   field: ['#9ad4f2', '#d8f0ff', '#78c850', '#5aa83c'],
@@ -434,7 +435,9 @@ function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
   const el = hud[which];
   el.hidden = !c;
   if (!c) return;
-  el.querySelector('.bhud-name').textContent = displayName(c);
+  const nameEl = el.querySelector('.bhud-name');
+  const nm = displayName(c);
+  if (nameEl.textContent !== nm) nameEl.textContent = nm;
   el.querySelector('.bhud-lv').textContent = `Nv${c.level}`;
   el.querySelector('.bhud-types').replaceChildren(...SPECIES[c.species].types.map((t) => h('span', { class: 'type-chip', style: { '--type': TYPES[t].color }, text: TYPES[t].name })));
   const traitEl = el.querySelector('.bhud-trait');
@@ -470,6 +473,7 @@ function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
   const st = el.querySelector('.bhud-status');
   st.textContent = c.status ? STATUS_SHORT[c.status] : '';
   st.dataset.status = c.status ?? '';
+  fitEl(nameEl); // synchronous and after the status/level chips: no frame with the full-size name clipped
   el.dataset.uid = String(c.uid);
   el.dataset.hp = String(hp);
   const ratio = hp / maxHp(c);
