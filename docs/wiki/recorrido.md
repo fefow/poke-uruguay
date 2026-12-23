@@ -166,13 +166,25 @@ Vencé a Paolo en la ruta. En el mismo camino hay una planta de niebla del PP co
 
 ## 11. Paso del Río Tacuarembó y Tacuarembó (gimnasio 6)
 
-**Objetivo:** cruzar el río del Paso del Río Tacuarembó y ganar la Medalla Tacuarembó a Ramón (Planta).
+**Objetivo:** cruzar el río del Paso del Río Tacuarembó, ganar la Medalla Tacuarembó a Ramón (Planta) y seguir hacia Tupambaé. La ruta vieja al sur está cortada: a Tupambaé solo se llega por la **Ciclovía de Tacuarembó**, y por ahí no se entra a pie.
 
 :::pista
 El río del Paso no tiene puente. Hace falta una embarcación y la medalla que permite usarla.
 :::
 :::solucion
-Con la **Canoa** (de [La canoa del Cuareim](mini-historias.md#la-canoa-del-cuareim)) y la **Medalla Rivera**, parate frente al agua y apretá A. En Tacuarembó: gimnasio (ver [Gimnasios](gimnasios.md#6-tacuarembo-ramon-ministerio-de-ganaderia-planta)). Opcionales: la **Criolla de la Patria Gaucha** tomada por el PP, la **Bicicletería El Pedal** y la **Fiesta de la Patria Gaucha** (dura dos días del reloj).
+Con la **Canoa** (de [La canoa del Cuareim](mini-historias.md#la-canoa-del-cuareim)) y la **Medalla Rivera**, parate frente al agua y apretá A. En Tacuarembó: gimnasio (ver [Gimnasios](gimnasios.md#6-tacuarembo-ramon-ministerio-de-ganaderia-planta)). Opcionales: la **Criolla de la Patria Gaucha** tomada por el PP y la **Fiesta de la Patria Gaucha** (dura dos días del reloj).
+:::
+
+### La Ciclovía a Tupambaé
+
+:::pista
+El puesto de control del norte de la ciudad deja pasar solo bicicletas. En la ciudad hay una bicicletería, pero está vacía.
+:::
+:::pista
+A la dueña de la bicicletería le falta un camión que viene de Rivera.
+:::
+:::solucion
+Conseguí la **Bicicleta** con [Las bicicletas que no llegan](mini-historias.md#las-bicicletas-que-no-llegan). Con la bici, entrá al **Control de la Ciclovía** (la casilla celeste arriba de todo) y cruzá el portón norte. La Ciclovía es larga y va en curvas: monte de eucaliptos, el arroyo con un puente angosto, el campo, un **parador** a mitad de camino (la puestera cura a tu equipo), las sierras y un bañado con pasarela de madera. Hay unos diecisiete entrenadores, dos de ellos parados en el puente y en la pasarela: para seguir hay que ganarles. En el mirador del final, un ciclista veterano te regala algo. La salida a Tupambaé se abre con la Medalla Tacuarembó.
 :::
 
 **Antes de irte:** conseguí los **Guantes de Domador** con [El potro del domador](mini-historias.md#el-potro-del-domador). Hacen falta en la ruta a Melo.

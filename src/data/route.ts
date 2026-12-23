@@ -28,7 +28,7 @@ export const STOPS = deepFreeze([
   { id: 'baltasar', name: 'Tranqueras', kind: 'loc', dept: 'rivera', via: ['r_baltasar_rivera'] },
   { id: 'rivera', name: 'Rivera', kind: 'city', dept: 'rivera', gym: 'defensa', via: [] },
   { id: 'tranqueras', name: 'Paso del Río Tacuarembó', kind: 'loc', dept: 'tacuarembo', via: ['ruta30'] },
-  { id: 'tacuarembo', name: 'Tacuarembó', kind: 'city', dept: 'tacuarembo', gym: 'mgap', via: [] },
+  { id: 'tacuarembo', name: 'Tacuarembó', kind: 'city', dept: 'tacuarembo', gym: 'mgap', via: ['ciclovia'] },
   { id: 'tupambae', name: 'Tupambaé', kind: 'loc', dept: 'cerrolargo', via: ['r_tupambae_melo'] },
   { id: 'melo', name: 'Melo', kind: 'city', dept: 'cerrolargo', via: [] },
   { id: 'cerrochato', name: 'Arbolito', kind: 'loc', dept: 'treintaytres', via: ['r_cerrochato_quebrada'] },

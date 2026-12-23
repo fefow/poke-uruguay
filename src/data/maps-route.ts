@@ -116,9 +116,9 @@ STOPS.forEach((st, k) => {
   const dx = (b.lon - a.lon) * 0.82, dy = b.lat - a.lat;
   LEG_DIR[k] = Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'e' : 'w') : (dy > 0 ? 'n' : 's');
 });
-// Two cities keep a dead-end branch on a fixed side (Tacuarembó: the Ciclovía to the north, Rocha/La Paloma: Cabo Polonio),
-// so the legs that would collide with it head another way.
-const LEG_OVERRIDE = { tranqueras: 'w', tacuarembo: 's' };
+// Some legs head a fixed way: Paso del Río reaches Tacuarembó from the east, and Tacuarembó leaves north through the
+// Ciclovía (the only road to Tupambaé, ridden on the bike from the police control at the top of the city).
+const LEG_OVERRIDE = { tranqueras: 'w', tacuarembo: 'n' };
 for (const [stop, dir] of Object.entries(LEG_OVERRIDE)) LEG_DIR[OWNER[stop]] = dir;
 /** Side of `mapId` the road to the next map leaves through. */
 const dirOf = (mapId) => LEG_DIR[OWNER[mapId]];
@@ -201,7 +201,7 @@ function gymTeam(type, levels, seed) {
   if (!lines.length) return teamOf([type], levels, seed);
   return levels.map((lv, i) => [fitSpecies(lines[i % lines.length], lv), lv]);
 }
-const KEEP_TARGETS = new Set(['ciclovia', 'cabo', 'quebrada_cuervos', 'represa_ext']); // dead-end branches that keep their own exits
+const KEEP_TARGETS = new Set(['cabo', 'quebrada_cuervos', 'represa_ext']); // dead-end branches that keep their own exits
 export const ROUTE_OUTDOOR: Record<string, MapDef> = {};
 export const ROUTE_INTERIOR: Record<string, MapDef> = {};
 

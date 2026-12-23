@@ -1408,12 +1408,13 @@ export const SCRIPTS = {
     if (api.flag('got_bici')) {
       return api.say([
         'Bicicleta en regla. Adelante, el portón del norte te lleva directo a la Ciclovía.',
-        'Buen viaje y cuidado con los ciclistas de la pista.',
+        'Es larga: cruza el monte, el arroyo, el campo, las sierras y el bañado hasta Tupambaé. Cuidado con los ciclistas de la pista.',
       ], { name: 'Policía de tránsito' });
     }
     await api.say([
       'Buenas. Este es el puesto de control de la Ciclovía de Tacuarembó.',
       'Por reglamento de tránsito, hacia el norte solo se puede cruzar en bicicleta.',
+      'Desde que se cortó la ruta vieja, la Ciclovía es el único camino a Tupambaé.',
       'Si todavía no tenés una, pasá por Bicicletería El Pedal, acá mismo en la ciudad.',
     ], { name: 'Policía de tránsito' });
   },
@@ -1429,9 +1430,16 @@ export const SCRIPTS = {
 
   async gift_ciclovia(api) {
     if (api.flag('ciclo_done')) return api.say('Cada vez que bajo por la ciclovía me siento joven.', { name: 'Ciclista veterano' });
-    await api.say(['Llegaste hasta el final. Pocos lo hacen.', 'Eso se premia. Tomá, un mate bien fuerte para el camino.'], { name: 'Ciclista veterano' });
-    await api.give('dulce_de_leche', 1);
+    await api.say(['Recorriste la Ciclovía entera, de punta a punta. Pocos lo hacen sin bajarse.', 'Eso se premia. Tomá, para el camino a Tupambaé.'], { name: 'Ciclista veterano' });
+    await api.give('ultraesfera', 2);
     api.setFlag('ciclo_done');
+  },
+
+  async cic_parador(api) {
+    const who = 'Puestera del parador';
+    await api.say(['Pasá, sentate un rato a la sombra del ombú. Agua fresca y un mate para el que pedalea.'], { name: who });
+    await api.healParty();
+    await api.say('Listo, tus criaturas quedaron como nuevas. Todavía falta la mitad.', { name: who });
   },
 
   async gift_riv(api) {

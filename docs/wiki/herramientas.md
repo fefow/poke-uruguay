@@ -75,7 +75,7 @@ Te lo regala **Boiso** en Florida después de ganarle la medalla.
 
 ## Bicicleta
 
-**Para qué:** ir cuatro veces más rápido que caminando (tecla `B` o desde el menú). No se usa bajo techo. Al norte de Tacuarembó empieza la **Ciclovía**, donde solo se entra en bicicleta.
+**Para qué:** ir cuatro veces más rápido que caminando (tecla `B` o desde el menú). No se usa bajo techo. Al norte de Tacuarembó empieza la **Ciclovía**, donde solo se entra en bicicleta: es el **único camino de Tacuarembó a Tupambaé**, así que hace falta para seguir el viaje.
 
 :::spoiler Dónde se consigue
 Con la mini historia [Las bicicletas que no llegan](mini-historias.md#las-bicicletas-que-no-llegan), en Tacuarembó.
