@@ -13,6 +13,9 @@
 //   top       [string] the "encima" layer, same size as the map: a tile char drawn over people, ' ' = nothing
 //   coll      [string] the collision layer, same size as the map: 'x' blocked, 'o' passable, ' ' = as the tile says
 //   elev      [string] the height layer, same size as the map: '1'-'3' raised, ' ' ground level (edges become cliffs)
+//   game      what the game places by itself after all that (fingerposts, mission scenery, favour people...), moved or taken out:
+//             { tiles: { "x,y": { ch, remove? | x, y } }, top: { same }, npcs: { gameKey: { remove? | x, y, dir? } }, items: { id: { remove? | x, y } } }
+//             (applyGameEdits, at the very end of maps.ts; an entry whose piece or person is no longer there is skipped)
 // The game applies them after building every map (end of maps.js), so a generator change keeps the edits.
 
 /** A stable name for a person in a map: what it is (trainer id, script or look) and which one of those it is. */
@@ -121,6 +124,125 @@ export function gameExtras(m: any, snap: EditedSnap | undefined): GameExtras {
   out.items = (m.items ?? []).filter((it) => !snap.items.has(it));
   out.warps = (m.warps ?? []).filter((w) => !snap.warps.has(w));
   return out;
+}
+
+// ---------------------------------------------------------------- what the game places, edited in the editor
+/** A thing the game places by itself in a map, as the editor can move it or take it out. */
+export type GameThing = {
+  kind: 'tile' | 'top' | 'npc' | 'item';
+  key: string;            // "x,y" for pieces, gameNpcKeys() for people, the id for items
+  x0: number; y0: number; // where the game puts it
+  x: number; y: number;   // where it ends up (after the editor's change)
+  removed: boolean;
+  ch?: string; was?: string; // pieces: the piece and what was under it
+  npc?: any; item?: any; dir?: string; // people: the way they face, when the editor turned them
+  locked?: string;        // why it cannot be moved or taken out here
+  keep?: string;          // why it can be moved but not taken out (a mission or scene needs it, or it blocks a way)
+};
+/** Pieces of a toll plaza: the game builds the plaza as a whole (lanes, lights, roof, board) and keeps its layout apart. */
+const TOLL_PIECES = /[ѢѲѶѸҎҨѹѺѻѼҏҩҋҌҍѽѾѿҤҥҦ]/;
+/** A stable name for a person the game adds: trainer, script, id, name or look, and which one of those it is. */
+export function gameNpcKeys(npcs: any[] = []) {
+  const seen = new Map<string, number>();
+  return npcs.map((n) => {
+    const base = n.trainer?.id ? `tr:${n.trainer.id}` : n.script ? `s:${n.script}${n.leader ? `:${n.leader}` : ''}` : n.id ? `id:${n.id}` : n.name ? `name:${n.name}` : `look:${n.look ?? 'none'}`;
+    const k = seen.get(base) ?? 0;
+    seen.set(base, k + 1);
+    return k ? `${base}@${k}` : base;
+  });
+}
+/** The things the game placed (gameExtras) as a list the editor can move or take out. People the game moves or takes
+ * away from the map's own list (X.moved, X.gone) and the passages it adds stay as they are. */
+export function gameThings(X: GameExtras): GameThing[] {
+  const out: GameThing[] = [];
+  const keysN = gameNpcKeys(X.npcs);
+  for (const t of X.tiles) out.push({ kind: 'tile', key: `${t.x},${t.y}`, x0: t.x, y0: t.y, x: t.x, y: t.y, removed: false, ch: t.ch, was: t.was, ...(TOLL_PIECES.test(t.ch) ? { locked: 'es parte de un peaje: el juego lo arma entero' } : {}) });
+  for (const t of X.top) out.push({ kind: 'top', key: `${t.x},${t.y}`, x0: t.x, y0: t.y, x: t.x, y: t.y, removed: false, ch: t.ch, was: ' ', ...(TOLL_PIECES.test(t.ch) ? { locked: 'es el techo de un peaje: el juego lo arma entero' } : {}) });
+  X.npcs.forEach((n, i) => {
+    const keep = n.script || n.leader ? 'es parte de una misión o una escena: sin esta persona la historia se puede trabar'
+      : n.blocker || n.gate ? 'cierra un camino hasta un momento de la historia' : undefined;
+    out.push({ kind: 'npc', key: keysN[i], x0: n.x, y0: n.y, x: n.x, y: n.y, removed: false, npc: n, ...(keep ? { keep } : {}) });
+  });
+  for (const it of X.items) if (it.id) out.push({ kind: 'item', key: it.id, x0: it.x, y0: it.y, x: it.x, y: it.y, removed: false, item: it });
+  return out;
+}
+/** Puts the editor's `game` patch on the things (in place). Entries that no longer match anything are ignored. */
+export function editThings(things: GameThing[], g: any) {
+  if (!g || typeof g !== 'object') return things;
+  const group = { tile: g.tiles, top: g.top, npc: g.npcs, item: g.items };
+  for (const t of things) {
+    const p = group[t.kind]?.[t.key];
+    if (!p || t.locked) continue;
+    if ((t.kind === 'tile' || t.kind === 'top') && p.ch !== t.ch) continue; // the game now puts something else there
+    if (p.remove) { if (!t.keep) t.removed = true; continue; }
+    if (Number.isInteger(p.x) && Number.isInteger(p.y)) { t.x = p.x; t.y = p.y; }
+    if (t.kind === 'npc' && typeof p.dir === 'string') t.dir = p.dir;
+  }
+  return things;
+}
+/** The `game` patch that turns the things as the game puts them into these (null when nothing changed). */
+export function thingsPatch(things: GameThing[]) {
+  const g: any = {};
+  const put = (k, key, v) => { (g[k] ??= {})[key] = v; };
+  const name = { tile: 'tiles', top: 'top', npc: 'npcs', item: 'items' };
+  for (const t of things) {
+    if (t.locked) continue;
+    const moved = t.x !== t.x0 || t.y !== t.y0;
+    const turned = t.kind === 'npc' && t.dir !== undefined && t.dir !== t.npc?.dir;
+    if (t.keep) t.removed = false;
+    if (!t.removed && !moved && !turned) continue;
+    const v: any = t.kind === 'tile' || t.kind === 'top' ? { ch: t.ch } : {};
+    if (t.removed) v.remove = true;
+    else {
+      if (moved) Object.assign(v, { x: t.x, y: t.y });
+      if (turned) v.dir = t.dir;
+    }
+    put(name[t.kind], t.key, v);
+  }
+  return Object.keys(g).length ? g : null;
+}
+/** Applies the editor's `game` patch to a finished map (end of maps.ts): moves or takes out what the game placed by itself.
+ * Fingerpost and toll-sign texts, and the story scenery that changes with a flag (flagTiles), follow their piece. */
+export function applyGameEdits(m: any, snap: EditedSnap | undefined, g: any) {
+  if (!m || !snap || !g) return;
+  const things = editThings(gameThings(gameExtras(m, snap)), g);
+  const rows = m.tiles.map((r) => [...r]);
+  const top = m.top ? m.top.map((r) => [...r]) : null;
+  const texts = [m.posts, m.toll?.signs].filter(Boolean);
+  const moves: { t: GameThing; said: (string | undefined)[]; flags: any[] }[] = [];
+  // first take every changed piece off (so two pieces can trade places), then put the moved ones down
+  for (const t of things) {
+    if (t.kind !== 'tile' && t.kind !== 'top') continue;
+    if (!t.removed && t.x === t.x0 && t.y === t.y0) continue;
+    if (t.kind === 'tile') rows[t.y0][t.x0] = t.was; else if (top) top[t.y0][t.x0] = ' ';
+    const said = texts.map((o) => { const v = o[t.key]; delete o[t.key]; return v; });
+    const flags = (m.flagTiles ?? []).filter((f) => f.x === t.x0 && f.y === t.y0);
+    if (flags.length) m.flagTiles = m.flagTiles.filter((f) => !flags.includes(f));
+    if (!t.removed) moves.push({ t, said, flags });
+  }
+  for (const { t, said, flags } of moves) {
+    const grid = t.kind === 'tile' ? rows : top;
+    if (grid?.[t.y]?.[t.x] === undefined) continue;
+    const under = grid[t.y][t.x];
+    grid[t.y][t.x] = t.ch;
+    texts.forEach((o, i) => { if (said[i] !== undefined) o[`${t.x},${t.y}`] = said[i]; });
+    // a piece that goes away with the story: what is under it at its new place comes back then
+    for (const f of flags) m.flagTiles.push({ ...f, x: t.x, y: t.y, ch: t.kind === 'tile' ? under : f.ch });
+  }
+  m.tiles = rows.map((r) => r.join(''));
+  if (top) m.top = top.map((r) => r.join(''));
+  // people and items: the same objects of the map, moved or taken out
+  const outN = new Set(things.filter((t) => t.kind === 'npc' && t.removed).map((t) => t.npc));
+  const outI = new Set(things.filter((t) => t.kind === 'item' && t.removed).map((t) => t.item));
+  for (const t of things) {
+    if (t.removed) continue;
+    const o = t.kind === 'npc' ? t.npc : t.kind === 'item' ? t.item : null;
+    if (!o) continue;
+    o.x = t.x; o.y = t.y;
+  }
+  for (const t of things) if (t.kind === 'npc' && !t.removed && t.dir) t.npc.dir = t.dir;
+  if (outN.size) m.npcs = m.npcs.filter((n) => !outN.has(n));
+  if (outI.size) m.items = m.items.filter((it) => !outI.has(it));
 }
 
 export function fitsGrown(before, after, extra?: { doors?: unknown[]; signs?: unknown[] }) {

@@ -773,7 +773,7 @@ import { WALL_CAPS, TILE_INFO } from '../gfx/tiles.ts';
 import { MAP_OVERRIDES } from './map-overrides.js';
 import { effectiveOverrides } from './map-probe.ts';
 import { varyDoors, setDoorSides } from './door-variety.ts';
-import { applyMapEdits, npcKeys, snapAfterEdits, type EditedSnap } from './map-edits.ts';
+import { applyMapEdits, npcKeys, snapAfterEdits, gameExtras, applyGameEdits, type EditedSnap, type GameExtras } from './map-edits.ts';
 import { scatterDecor } from './decor.ts';
 import { REPRESA_OUTDOOR, REPRESA_INTERIOR } from './represa.ts';
 
@@ -1841,3 +1841,15 @@ for (const m of Object.values(OUTDOOR) as any[]) {
 
 // Last of all: nobody added along the way (stories, festivals, swimmers...) stands on the edge of a plateau.
 for (const m of Object.values(OUTDOOR)) offCliffs(m);
+
+// What the game placed by itself, moved or taken out in the map editor (the `game` part of a patch). GAME_PLACED keeps
+// what the game had put in those maps before that, so the editor can show it and put it back.
+export const GAME_PLACED: Record<string, GameExtras> = {};
+for (const [id, e] of Object.entries(EDITS as Record<string, any>)) {
+  if (!e?.game || !MAPS[id]) continue;
+  const X = gameExtras(MAPS[id], MAP_EDITED[id]);
+  GAME_PLACED[id] = { ...X, tiles: X.tiles.map((t) => ({ ...t })), top: X.top.map((t) => ({ ...t })), npcs: X.npcs.map((n) => ({ ...n })), items: X.items.map((it) => ({ ...it })) };
+  applyGameEdits(MAPS[id], MAP_EDITED[id], e.game);
+}
+/** What the game places by itself in a map, as it does before the editor's `game` changes. */
+export const gamePlaced = (id: string): GameExtras => GAME_PLACED[id] ?? gameExtras(MAPS[id], MAP_EDITED[id]);
