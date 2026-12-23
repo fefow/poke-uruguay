@@ -10,7 +10,7 @@
     "build": "node build.mjs",
     "bot": "node tools/bug-bot/explore.mjs",
     "bot:static": "node tools/bug-bot/static.mjs",
-    "test": "node --test tests/unit.test.mjs && node tests/check-maps.mjs && node --test tests/playtest.test.mjs"
+    "test": "node --test tests/unit.test.mjs && node tests/check-maps.mjs && node --test tests/playtest.test.mjs && node --test tests/name-fit.test.mjs"
   },
   "devDependencies": {
     "esbuild": "0.24.0",
