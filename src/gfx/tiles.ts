@@ -4,6 +4,7 @@ import { Rng } from '../core/rng.ts';
 import { override, overrideEntry, overrideHasHoles, generated } from './overrides.ts';
 import { decodeSprite } from './sprite-codec.ts';
 import { TOLL_H, TOLL_V, TOLL_WARN, TOLL_BOARD } from '../data/toll-chars.ts';
+import { POST_CHARS, POST_DIRS, POST_BITS, postMask } from '../data/fingerpost-chars.ts';
 
 export const T = 16;
 
@@ -417,6 +418,11 @@ export const TILE_INFO = {
   'Վ': { name: 'muro con cartel', solid: true },
   'Տ': { name: 'bidón de agua', solid: true },
 };
+// postes indicadores de los cruces (data/fingerposts.ts): uno por cada combinación de rumbos de sus tablitas
+for (const c of POST_CHARS) {
+  const m = postMask(c);
+  (TILE_INFO as any)[c] = { name: `poste indicador (${POST_DIRS.filter((d) => m & POST_BITS[d]).map((d) => ({ n: 'norte', e: 'este', s: 'sur', w: 'oeste' })[d]).join(', ')})`, solid: true, over: true };
+}
 
 function mk() {
   const c = document.createElement('canvas');
@@ -4051,6 +4057,42 @@ for (const [P, turn] of [[TOLL_H, (fn) => fn], [TOLL_V, turned]] as [typeof TOLL
   DRAW[P.roofClosed] = turn((g) => tollRoof(g, 'closed'));
 }
 Object.assign(OVER, tollSigns);
+// Poste indicador de rumbo: poste de madera con una tablita verde de ruta por cada rumbo, con la flecha blanca.
+// Las de este y oeste terminan en punta hacia su lado; las de norte y sur son rectas con un triángulo arriba o abajo.
+function fingerpost(g, mask: number) {
+  const dirs = POST_DIRS.filter((d) => mask & POST_BITS[d]);
+  const k = dirs.length;
+  const GREEN = '#2e9a52', LIGHT = '#5cc878', DARK = '#1c6e38', WHITE = '#ffffff';
+  shade(g, 8, 15, 5, 1.2);
+  // el poste, con contorno marcado y la luz de la izquierda
+  px(g, 6, 2, OUTLINE, 4, 14); px(g, 7, 2, '#a8682e', 2, 13); px(g, 7, 2, '#cc8a48', 1, 13);
+  px(g, 6, 1, OUTLINE, 4, 1); px(g, 5, 14, OUTLINE, 6, 2); px(g, 6, 14, '#7a4a20', 4, 1);
+  const hgt = k >= 4 ? 4 : 5, step = k >= 4 ? 3 : k === 3 ? 4 : 5, y0 = k >= 3 ? 1 : 2;
+  dirs.forEach((d, i) => {
+    const y = y0 + i * step, fill = hgt - 2;
+    if (d === 'e' || d === 'w') {
+      const X = (x: number) => (d === 'e' ? x : 15 - x - 0); // espejo para el oeste
+      const at = (x: number, yy: number, col: string, w = 1, h = 1) => { for (let j = 0; j < w; j++) px(g, X(x + j), yy, col, 1, h); };
+      // cuerpo de la tablita y punta
+      at(3, y, OUTLINE, 10, 1); at(3, y + hgt - 1, OUTLINE, 10, 1); at(3, y + 1, OUTLINE, 1, fill);
+      at(4, y + 1, GREEN, 9, fill); at(4, y + 1, LIGHT, 9, 1); at(4, y + hgt - 2, DARK, 9, 1);
+      if (fill === 3) { at(13, y + 1, OUTLINE); at(13, y + 2, GREEN); at(14, y + 2, OUTLINE); at(13, y + 3, OUTLINE); }
+      else { at(13, y + 1, OUTLINE, 1, 2); }
+      // la flecha blanca
+      const mid = y + 1 + (fill >> 1);
+      at(5, mid, WHITE, 7, 1);
+      if (fill === 3) { at(10, mid - 1, WHITE); at(10, mid + 1, WHITE); }
+      else at(10, mid - 1, WHITE);
+    } else {
+      px(g, 3, y, OUTLINE, 10, 1); px(g, 3, y + hgt - 1, OUTLINE, 10, 1); px(g, 3, y + 1, OUTLINE, 1, fill); px(g, 12, y + 1, OUTLINE, 1, fill);
+      px(g, 4, y + 1, GREEN, 8, fill); px(g, 4, y + 1, LIGHT, 8, 1); px(g, 4, y + hgt - 2, DARK, 8, 1);
+      // triángulo blanco: hacia arriba (norte) o hacia abajo (sur)
+      const rows = fill === 3 ? [[7, 2], [6, 4], [5, 6]] : [[7, 2], [5, 6]];
+      rows.forEach(([x, w], r) => px(g, x, d === 'n' ? y + 1 + r : y + fill - r, WHITE, w, 1));
+    }
+  });
+}
+for (const c of POST_CHARS) OVER[c] = (g) => fingerpost(g, postMask(c));
 // 3x5 capitals for the toll's name board
 const FONT35: Record<string, string> = {
   A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111',

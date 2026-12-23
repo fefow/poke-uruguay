@@ -41,6 +41,12 @@ PokeDex, Equipo, Mochila, **Diario**, Mapa, Volar y Bicicleta aparecen a medida 
 - **Si todo tu equipo cae**, perdés un poco de plata y despertás con las criaturas curadas en el último lugar seguro: el último **mojón** de ruta que tocaste o la última Policlínica. Al principio, la casa de tu madre en Carmelo.
 - Los **mojones** de las rutas (un poste con una luz que gira) guardan tu punto de regreso cuando pasás al lado; se ponen verdes.
 
+## Orientarse: carteles y postes indicadores
+
+- En la entrada de cada ruta y localidad hay un **cartel** con el nombre del lugar y hacia dónde sigue cada salida.
+- En los **cruces de calles y caminos** hay **postes indicadores**: un poste de madera con tablitas verdes en flecha, una por rumbo. Parate al lado y apretá A para leer a dónde lleva cada una (la ciudad o localidad vecina, y por qué ruta se llega).
+- Solo marcan las salidas del lugar: no hay postes en cuevas, bosques laberínticos ni en el Safari.
+
 ## El Diario de viaje (tecla `L`)
 
 Es la mejor ayuda dentro del juego:

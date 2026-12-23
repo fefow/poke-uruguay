@@ -1296,6 +1296,8 @@ function interact() {
   if (W_.legend && W_.legend.x === tx && W_.legend.y === ty) return void runScript(() => legendEncounter(W_.legend));
   const key = `${p.x + dx},${p.y + dy}`;
   if (W_.map.toll?.signs?.[key]) return void runScript(() => say(W_.map.toll.signs[key]));
+  // poste indicador de un cruce (fingerposts.ts): a dónde lleva cada rumbo
+  if (W_.map.posts?.[key]) return void runScript(() => say(`Cartel indicador: ${W_.map.posts[key].split('\n').join(' — ')}`));
   if (tileAt(p.x + dx, p.y + dy) === 'S' && W_.map.signText?.[key]) {
     return void runScript(() => say(W_.map.signText[key].split('\n').join(' — ')));
   }
