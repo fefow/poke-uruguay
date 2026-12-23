@@ -1322,15 +1322,24 @@ function expBar(c, lvl, exp, instant = false) {
   }
 }
 
+/** Toast listing "Name - EXP" per creature (max 6); disappears by itself after 2 s. */
+function expToast(gains) {
+  const rows = gains.slice(0, 6).map(([c, amt]) => h('div', { class: 'exp-toast-row' },
+    h('span', { class: 'exp-toast-name', text: displayName(c) }),
+    h('span', { class: 'exp-toast-sep', text: '-' }),
+    h('b', { class: 'exp-toast-amt', text: `${amt} EXP` })));
+  const el = h('div', { class: 'exp-toast', role: 'status' }, ...rows);
+  uiRoot().append(el);
+  setTimeout(() => el.remove(), 2000);
+}
+
 async function awardExp(foe, leveled) {
   // catch-up: beating something above your level pays more, so following the story keeps you near the trainers' levels
   const gains = engine.expShares(foe)
     .filter(([c]) => c.level < 100)
     .map(([c, share]) => [c, Math.floor(share * Math.min(1.6, Math.max(1, foe.level / c.level)))]);
-  // Repartir Exp: one single message with every name and its EXP, instead of one message per creature
-  if (gains.length > 1) {
-    await say(gains.map(([c, amt]) => `${displayName(c)} +${amt} EXP`).join('   '), { battle: true, auto: 1600 });
-  }
+  // Repartir Exp: a self-closing toast (same width as the name card) with one "Name - EXP" line per creature; it never blocks the battle
+  if (gains.length > 1) expToast(gains);
   for (const [c, amt] of gains) {
     const shown = c === engine.p.c;
     let lvl = c.level;

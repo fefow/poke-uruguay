@@ -2726,3 +2726,55 @@ test('editor de mapas: lo que el juego pone solo se corre o se saca y el juego l
     assert.ok(MAP_EDITED[id]);
   }
 });
+
+test('sonido: un volumen en 0 no ocupa el turno único ni corta la música', async () => {
+  // Fake WebAudio: every node accepts any call; the clock only moves when the test says so.
+  const param = () => new Proxy({ value: 1 }, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => ((o[k] = v), true) });
+  const node = () => new Proxy({}, { get: (o, k) => (k === 'connect' ? (n) => n : k in o ? o[k] : /gain|frequency|Q|delayTime/.test(String(k)) ? (o[k] = param()) : () => {}), set: (o, k, v) => ((o[k] = v), true) });
+  const clock = { t: 10 };
+  globalThis.AudioContext = class {
+    state = 'running'; sampleRate = 8000; destination = node();
+    get currentTime() { return clock.t; }
+    createBuffer() { return { getChannelData: () => new Float32Array(8000) }; }
+    createPeriodicWave() { return {}; }
+    createGain() { return node(); } createBiquadFilter() { return node(); } createDelay() { return node(); }
+    createOscillator() { return node(); } createBufferSource() { return node(); }
+  };
+  const a = await import('../src/core/audio.ts');
+  a.initAudio();
+  assert.equal(a.sfxBus('hit'), 'battle');
+  assert.equal(a.sfxBus('heal'), 'sfx');
+  assert.equal(a.sfxBus('thunder'), 'ambient');
+  // Combate y gritos en 0: golpes y gritos no toman turno ni cortan la música.
+  a.setVolumes({ music: 0.5, sfx: 0.7, battleVol: 0, ambient: 0.25 });
+  const before = a.audioBusyUntil();
+  a.sfx('hit'); a.sfx('fx_impact'); a.cry('benteveo', 1); a.sfx('faint');
+  assert.deepEqual(a.audioBusyUntil(), before, 'los sonidos de combate apagados no ocupan nada');
+  // Los efectos que sí tienen volumen suenan enseguida, en orden y de a uno.
+  a.sfx('heal');
+  const s1 = a.audioBusyUntil().slot;
+  assert.ok(s1 > clock.t && s1 - clock.t < 1.2, 'el efecto activo suena ya');
+  a.sfx('levelup');
+  assert.ok(a.audioBusyUntil().slot > s1, 'el siguiente espera su turno, no se mezcla');
+  // Con combate encendido de nuevo, los golpes vuelven a esperar su turno.
+  clock.t += 5;
+  a.setVolumes({ battleVol: 1 });
+  a.sfx('hit');
+  const s2 = a.audioBusyUntil().slot;
+  assert.ok(s2 > clock.t);
+  a.cry('benteveo', 1);
+  assert.ok(a.audioBusyUntil().slot > s2, 'el grito espera al golpe');
+  // Efectos en 0: las fanfarrias tampoco cortan la música.
+  clock.t += 5;
+  a.setVolumes({ sfx: 0 });
+  const j = a.audioBusyUntil().jingle;
+  await a.jingle('item');
+  assert.equal(a.audioBusyUntil().jingle, j, 'fanfarria apagada no bloquea');
+  a.sfx('heal'); a.cry('benteveo', 1);
+  assert.ok(a.audioBusyUntil().slot <= clock.t, 'nada toma el turno con efectos en 0');
+  // Clima en 0: el trueno no corta la música.
+  a.setVolumes({ sfx: 0.7, ambient: 0 });
+  a.sfx('thunder');
+  assert.ok(a.audioBusyUntil().duck <= clock.t, 'trueno apagado no corta la música');
+  delete globalThis.AudioContext;
+});

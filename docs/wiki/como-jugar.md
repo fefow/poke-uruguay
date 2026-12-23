@@ -74,7 +74,7 @@ Cuando una misión que ya tenés anotada en el Diario (un favor que te pidieron 
 
 - Cada criatura tiene uno o dos tipos. Atacar con un tipo fuerte contra el rival hace el doble; ver la [tabla de tipos](tipos.md). En combate, la efectividad solo se muestra contra especies que ya atrapaste.
 - **Velocidad de combate** ×1, ×2 o ×3 en Opciones. `Espacio` mantenido también acelera.
-- **Repartir Exp** (equipable): si una criatura lo lleva, la experiencia se reparte entre todo el equipo.
+- **Repartir Exp** (equipable): si una criatura lo lleva, la experiencia se reparte entre todo el equipo. Al terminar el combate aparece un aviso breve con «Nombre - EXP» de cada criatura que ganó, que se cierra solo a los 2 segundos.
 - Las criaturas tienen **naturaleza** (25 distintas) y un **rasgo** que se ve en combate.
 - Los entrenadores te ven si pasás dentro de su vista: al aire libre miran alrededor, adentro solo hacia donde están mirando. Si te ven, caminan hasta vos.
 
@@ -89,6 +89,13 @@ Cuando una misión que ya tenés anotada en el Diario (un favor que te pidieron 
 ## Día, noche y clima
 
 El juego tiene su propio reloj y calendario. De noche la gente de la calle dice otras cosas, pero **nadie pierde una pista por ser de noche**: quien da información la sigue dando. Llueve y hay niebla; la niebla del Equipo PP se despeja a medida que cerrás sus plantas.
+
+## Sonido
+
+En **Opciones › Sonido** hay un volumen para cada cosa: **Música**, **Efectos de sonido** (pasos, menús, objetos, curar), **Combate y gritos** (golpes, ataques y gritos de las criaturas) y **Clima y ambiente** (lluvia, viento, olas, pájaros y truenos).
+
+- Suena **un solo sonido a la vez**: mientras suena un efecto o una fanfarria, la música se corta y vuelve sola después; los sonidos que llegan juntos (al final de un combate, al curar, al recibir un objeto) suenan uno detrás del otro, no encimados.
+- Si bajás uno a **0**, esos sonidos desaparecen del todo: no cortan la música ni hacen esperar a los demás. Por ejemplo, con **Combate y gritos** en 0 la música de batalla sigue de corrido y las fanfarrias y efectos que sí tenés prendidos suenan normal.
 
 ## El Medidor de Niebla
 
