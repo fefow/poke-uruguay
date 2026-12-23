@@ -170,9 +170,9 @@ const DEPT_FOLK = {
 const npc = (x, y, look, text, extra = {}) => ({ x, y, look, text: [].concat(text), ...extra });
 
 const stockAt = (i) => (i < 9 ? ['esfera', 'te_marcela', 'ruda', 'alfajor']
-  : i < 20 ? ['esfera', 'superesfera', 'te_marcela', 'mate', 'ruda', 'linimento', 'alfajor', 'repelente', 'refuerzo_ataque', 'refuerzo_defensa']
-    : i < 30 ? ['superesfera', 'ultraesfera', 'mate', 'mate_dulce', 'aloe', 'despertador', 'alfajor', 'torta_frita', 'repelente_super', 'refuerzo_precision', 'refuerzo_resistencia']
-      : ['ultraesfera', 'mate_dulce', 'dulce_de_leche', 'aloe', 'despertador', 'torta_frita', 'chivito', 'repelente_max', 'concentracion', 'refuerzo_precision']);
+  : i < 20 ? ['esfera', 'superesfera', 'te_marcela', 'mate', 'ruda', 'linimento', 'alfajor', 'repelente', 'cuerda_huida', 'refuerzo_ataque', 'refuerzo_defensa']
+    : i < 30 ? ['superesfera', 'ultraesfera', 'mate', 'mate_dulce', 'aloe', 'despertador', 'alfajor', 'torta_frita', 'repelente_super', 'cuerda_huida', 'refuerzo_precision', 'refuerzo_resistencia']
+      : ['ultraesfera', 'mate_dulce', 'dulce_de_leche', 'aloe', 'despertador', 'torta_frita', 'chivito', 'repelente_max', 'cuerda_huida', 'concentracion', 'refuerzo_precision']);
 
 const WORK_AT = { colonia: 'Soy empleado del puerto.', sanjose: 'Soy empleado de la intendencia.', trinidad: 'Soy soldado del centro de tropas.', mercedes: 'Soy socio del club de remo.', artigas: 'Soy minero de la cooperativa.' };
 

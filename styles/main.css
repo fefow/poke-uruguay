@@ -902,6 +902,28 @@ button { font: inherit; color: inherit; }
 @keyframes map-blink { 0% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes map-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2px; } }
 @media (prefers-reduced-motion: reduce) { .map-svg .cursor rect, .map-svg .face { animation: none; } }
+/* phones: the map panel bleeds to the whole screen (minus the notch), the map takes most of it and the info column
+   carries big buttons (previous / next visited place, where am I, zoom); the zoomed map is dragged with the finger */
+.map-touchbar { display: none; }
+body.gb .panel-map:not(.panel-card):not(.panel-qty):not(.panel-name) { inset: calc(12px - var(--by) + env(safe-area-inset-top) / var(--k)) calc(12px - 336px - var(--bx) + env(safe-area-inset-right) / var(--k)) calc(12px - var(--by) + env(safe-area-inset-bottom) / var(--k)) calc(12px - 336px - var(--bx) + env(safe-area-inset-left) / var(--k)); padding: 1.6cqi 2cqi; gap: 1cqi; } /* .ui is the centred 1248px column (336px each side): the map bleeds past it to the window edge */
+body.gb .panel-map .panel-title { font-size: 3.4cqi; padding-bottom: 0.8cqi; padding-right: 16cqi; }
+body.gb .panel-map .panel-foot { font-size: 2.6cqi; }
+body.gb .map-body { grid-template-columns: minmax(0, 1fr) 48cqi; gap: 1.2cqi; }
+body.gb .map-svg { touch-action: none; & svg { touch-action: none; } &.is-zoomed svg { cursor: grab; } }
+body.gb .map-info { grid-template-rows: auto auto auto auto auto 1fr auto; gap: 0.8cqi; padding: 1.4cqi;
+  & .mi-name { font-size: 3.6cqi; }
+  & .mi-kind { font-size: 2.6cqi; }
+  & small { font-size: 2.1cqi; }
+  & .mi-dept { font-size: 3cqi; }
+  & .mi-zname { font-size: 2.8cqi; }
+  & .mi-sw { inline-size: 2.8cqi; block-size: 2.8cqi; }
+  & .type-chip { font-size: 2.2cqi; }
+  & .mi-none { font-size: 2.6cqi; }
+  & .mi-note { font-size: 2.5cqi; }
+}
+body.gb .map-touchbar { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqi; }
+body.gb .map-tb { min-block-size: 12cqi; padding: 0 1cqi; border: 0.3cqi solid #ffffff55; border-radius: 1.2cqi; background: #ffffff1f; color: #fff; font: 700 3.2cqi var(--font-ui); touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  &:active { background: var(--celeste-deep); } }
 
 .bhud-types { display: flex; gap: 1cqi; margin-block: 0.4cqi 0.6cqi; min-width: 0; & .type-chip { font-size: 1.7cqi; padding: 0.1cqi 1.2cqi; } }
 /* three types: smaller chips, and they may shrink, so they never leave the white card */
@@ -1250,6 +1272,8 @@ body.gb.gb-mini .gb-top { display: none; }
 body.gb.gb-mini .gb-pad .gb-round, body.gb.gb-mini .gb-pad .gb-dpad { opacity: 0.8; pointer-events: auto; }
 body.gb:has(.menu) .gb-pad .gb-round, body.gb:has(.menu) .gb-pad .gb-dpad,
 body.gb:has(.panel:not(.panel-qty)) .gb-pad { opacity: 0; pointer-events: none; }
+/* the pad's own pointer-events: auto beat the parent's none: hidden buttons still caught taps over panels (map, bag...) */
+body.gb:not(.gb-mini):has(.panel:not(.panel-qty)) .gb-pad :is(.gb-btn, .gb-dpad) { pointer-events: none; }
 body.gb .menu-list li { margin-block: 0.4cqi; background: oklch(0.97 0.015 235); box-shadow: inset 0 0 0 0.25cqi oklch(0.82 0.05 235), 0 0.45cqi 0 oklch(0.78 0.06 235); transition: translate 0.06s, box-shadow 0.06s; }
 body.gb .menu-list li.is-active { background: oklch(0.92 0.05 235); box-shadow: inset 0 0 0 0.35cqi var(--celeste-deep), 0 0.45cqi 0 oklch(0.6 0.1 235); }
 body.gb .menu-list li:active { translate: 0 0.4cqi; box-shadow: inset 0 0 0 0.35cqi var(--celeste-deep); }

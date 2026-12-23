@@ -91,7 +91,7 @@ export const MINI_STORIES: Story[] = [
         lines: [[0, ['Ordeno el depósito. Hay de todo, hasta lo que nadie pide.']], [3, ['Si se termina el rollo, en un mes llega otro.']]],
         acts: [{ at: 2, say: ['¿Cabos de amarre para una pescadora de Villa Soriano? Me quedan unos rollos en el fondo.', 'A la gente del río no se le cobra. Llevalos.'], give: 'cabos' }],
       },
-      { key: 'vecina_frb', at: { map: 'fraybentos', near: [30, 14] }, look: 'mom', name: 'Vecina', show: [1, 5], lines: [[1, ['Al escalador lo vi volver rengo del lado de Palmitas, sin nada al hombro.', 'Lo que se pierde por allá, el río lo baja hasta Villa Soriano.']]] },
+      { key: 'vecina_frb', at: { map: 'fraybentos', near: [30, 14] }, look: 'maestra', name: 'Vecina', show: [1, 5], lines: [[1, ['Al escalador lo vi volver rengo del lado de Palmitas, sin nada al hombro.', 'Lo que se pierde por allá, el río lo baja hasta Villa Soriano.']]] },
       { key: 'vecino_vs', at: { map: 'villasoriano', near: [18, 6] }, look: 'oldman', name: 'Vecino', lines: [[0, ['Acá vivimos del río. Lo que no llega por agua, llega desde Mercedes.']], [2, ['Para los botes, todo se compra en Mercedes. El almacén tiene un depósito enorme.']]] },
     ],
   },
@@ -163,7 +163,7 @@ export const MINI_STORIES: Story[] = [
     id: 'bici', title: 'Las bicicletas que no llegan', done: 5, owned: (f) => !!f.got_bici,
     people: [
       {
-        key: 'duena', at: { map: 'bici_tac', replace: 'gift_tac' }, look: 'mom', name: 'Dueña',
+        key: 'duena', at: { map: 'bici_tac', replace: 'gift_tac' }, look: 'artesana', name: 'Dueña',
         lines: [[1, ['El local sin bicicletas parece un galpón. Ojalá aparezca ese camión.']], [5, ['Al norte de la ciudad empieza la Ciclovía. Solo se entra en bicicleta. Usala desde el menú.']]],
         acts: [
           { at: 0, blueprint: 'bici', say: ['Bienvenido a El Pedal. Hace veinte años que armo bicicletas para el norte.', 'El camión que trae las bicicletas desde Rivera tenía que llegar ayer, y no apareció. No tengo una sola para mostrar.'] },

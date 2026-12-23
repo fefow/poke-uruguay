@@ -1,0 +1,80 @@
+# Cómo jugar
+
+## Controles con teclado
+
+| Tecla | Qué hace |
+|---|---|
+| Flechas o `W` `A` `S` `D` | Caminar |
+| `Z`, `J` o `Enter` | Aceptar, hablar, revisar lo que tenés adelante (botón A) |
+| `X`, `K`, `Shift` o `Retroceso` | Volver o cancelar (botón B). Mantenido mientras caminás: correr |
+| `Espacio` (mantenido) | Todo al doble de velocidad: caminar, textos y animaciones de combate |
+| `Esc`, `M` o `Tab` | Menú de pausa |
+| `L` | Diario de viaje |
+| `I` | Mochila |
+| `E` | Equipo |
+| `U` | PokeDex |
+| `T` | Mapa del Uruguay (cuando lo tengas) |
+| `B` | Subir o bajar de la Bicicleta |
+| `H` | Silbato del Hornero (volar) |
+| `C` | Pescar con la mejor caña que tengas |
+| `P` | Mostrar u ocultar el panel del equipo |
+| `V` | Cambiar entre la vista 3D y la 2D |
+| `N` | Música sí o no |
+| `O` | Opciones |
+
+También funciona con joystick. En el celular aparecen controles táctiles en pantalla (el juego se juega con el teléfono acostado).
+
+## El menú de pausa
+
+PokeDex, Equipo, Mochila, **Diario**, Mapa, Volar y Bicicleta aparecen a medida que conseguís cada cosa. También están tu **Ficha de entrenador**, **Guardar**, **Opciones** y **Cuenta**.
+
+## Guardar la partida
+
+- Podés jugar con cuenta (usuario y contraseña, para seguir desde otro dispositivo) o sin cuenta (se guarda solo en ese navegador).
+- Cada cuenta tiene **10 ranuras** de partida. **Guardar** desde el menú guarda siempre en la ranura que estás jugando; no pisa las otras.
+- Guardá seguido, sobre todo antes de un gimnasio o un jefe.
+
+## Curar al equipo
+
+- En cada ciudad hay una **Policlínica**: cura todo y gratis. Las localidades no tienen Policlínica ni almacén.
+- En la mochila: **Té de Marcela**, **Mate**, **Mate dulce** y **Dulce de leche** recuperan salud (el último, todo). Ver [Objetos](objetos.md).
+- **Si todo tu equipo cae**, perdés un poco de plata y despertás con las criaturas curadas en el último lugar seguro: el último **mojón** de ruta que tocaste o la última Policlínica. Al principio, la casa de tu madre en Carmelo.
+- Los **mojones** de las rutas (un poste con una luz que gira) guardan tu punto de regreso cuando pasás al lado; se ponen verdes.
+
+## El Diario de viaje (tecla `L`)
+
+Es la mejor ayuda dentro del juego:
+
+- **Misión:** la primera fila es tu objetivo actual («Rumbo a…», con cuántas medallas tenés) y avisa lo que quedó pendiente en ciudades anteriores. También muestra el **Medidor de Niebla** y los encargos que llevás.
+- **Planos:** recetas de herramientas que se arman con piezas. Si encontrás una pieza antes de hablar con quien la necesita, aparece un plano incompleto con `???`.
+- Favores entre pueblos, festivales, mini historias y leyendas, con su estado.
+
+## La mochila
+
+- **Objetos, Pokeballs, MT y Equipables**, cada uno en su pestaña.
+- **Clave:** herramientas y recuerdos (PokeDex, Mapa, Bicicleta, Pluma Azul, Medidor…). Algunas herramientas no se muestran porque se usan solas en el momento: el Machete, la Canoa, los Guantes, la Soga y el Farol actúan cuando caminás contra el obstáculo o te parás frente al agua y apretás A.
+- **Misión:** cosas que alguien te dio para llevarle a otra persona. Desaparecen al entregarlas.
+
+## Combate
+
+- Cada criatura tiene uno o dos tipos. Atacar con un tipo fuerte contra el rival hace el doble; ver la [tabla de tipos](tipos.md). En combate, la efectividad solo se muestra contra especies que ya atrapaste.
+- **Velocidad de combate** ×1, ×2 o ×3 en Opciones. `Espacio` mantenido también acelera.
+- **Repartir Exp** (equipable): si una criatura lo lleva, la experiencia se reparte entre todo el equipo.
+- Las criaturas tienen **naturaleza** (25 distintas) y un **rasgo** que se ve en combate.
+- Los entrenadores te ven si pasás dentro de su vista: al aire libre miran alrededor, adentro solo hacia donde están mirando. Si te ven, caminan hasta vos.
+
+## Atrapar criaturas
+
+- Aparecen en el **pasto alto**, en el **agua** (con la Canoa o pescando), en **cuevas** y en la **arena de playa** de rutas y localidades.
+- El pasto rodeado de árboles es **monte** (más criaturas de Planta y Bicho); el pasto abierto es **llanura** (más Normal y Volador).
+- **De noche** (de 20:00 a 5:30 del reloj del juego) salen más criaturas Siniestro, Veneno y Psíquico, y menos aves y plantas. Las **cuevas son siempre de noche**.
+- Con la caña, parado frente al agua: la **Caña Vieja** solo saca las criaturas más comunes y chicas; la **Caña Buena** saca las de la zona, de más nivel; la **Súper Caña**, todas, incluso las más raras.
+- La lista completa, con dónde aparece cada una, está en [Criaturas](criaturas.md).
+
+## Día, noche y clima
+
+El juego tiene su propio reloj y calendario. De noche la gente de la calle dice otras cosas, pero **nadie pierde una pista por ser de noche**: quien da información la sigue dando. Llueve y hay niebla; la niebla del Equipo PP se despeja a medida que cerrás sus plantas.
+
+## El Medidor de Niebla
+
+Te lo dan a mitad del viaje. Mide cuánta niebla del Equipo PP queda en el país: baja cada vez que apagás una planta o una máquina. Con todas cerradas llega a 0 %. Ver [Equipo PP y edificios](equipo-pp.md).

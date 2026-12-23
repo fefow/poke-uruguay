@@ -19,6 +19,8 @@ Open `http://localhost:8080`. No build step is needed in development: the game i
 
 **Bug log:** the 🐞 button (or F2) opens a panel that records errors automatically, plus map changes and battles as context. You can add your own notes, then copy the report, download it as a .txt, or open a prefilled GitHub issue. If you paste a fine-grained GitHub token (Contents: write on this repo only) into the panel, it is kept only in that browser and the log is uploaded automatically to `reports/<device>.json` on the `bug-reports` branch.
 
+**Wiki:** a player's guide lives in `docs/wiki/` (Markdown with graded hints) and is published at `/wiki/` by `npm run build` (`tools/wiki.mjs`). The pause menu opens it ("Ayuda (wiki)").
+
 ## Build and deploy to a VPS
 
 ```bash
@@ -50,7 +52,7 @@ Copy `dist/` to any static host (nginx, Caddy…). Serve it over HTTPS so the of
 - 8 regions: Colonia, Ruta 1, Montevideo (Rambla, Palacio Salvo, Estadio Centenario), Ruta Interbalnearia, Maldonado (La Mano), Cabo Polonio, Ruta 8, Treinta y Tres / Quebrada de los Cuervos. 17 interiors.
 - 42 creatures across 13 types, 3 starters (Ceibito, Tejuchispa, Carpinchito), evolutions, 60+ moves (Danza Candombe, Mate Amargo, Garra Charrúa, Rayo Pampero…).
 - Items with local flavor: Té de Marcela, Mate, Dulce de Leche, Chivito, Alfajor, Torta Frita, Garrapiñada.
-- Story: rival Facu, Maestro Tabárez, three gym leaders, Equipo PP (Bruma, Brumario, Garúa), Champion Obdulio, hall of fame, credits, post-game legendaries (Pamperón, Ballenaplata, Soldemayo).
+- Story: rival Paolo, Maestro Tabárez, three gym leaders, Equipo PP (Bruma, Brumario, Garúa), Champion Obdulio, hall of fame, credits, post-game legendaries (Pamperón, Ballenaplata, Soldemayo).
 
 ### Modern web features used
 

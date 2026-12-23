@@ -50,6 +50,7 @@ const BASE_ITEMS = {
   concentracion: { name: 'Concentración', pocket: 'items', price: 650, focus: true, desc: 'Solo en combate. La criatura activa pega golpes críticos mucho más seguido hasta que sea cambiada.' },
   repelente_super: { name: 'Super Repelente', pocket: 'items', price: 500, repel: 200, desc: 'Evita criaturas salvajes débiles por 200 pasos.' },
   repelente_max: { name: 'Repelente Máximo', pocket: 'items', price: 700, repel: 250, desc: 'Evita criaturas salvajes débiles por 250 pasos.' },
+  cuerda_huida: { name: 'Cuerda huida', pocket: 'items', price: 550, escape: true, desc: 'Una soga larga y bien atada. En una cueva te lleva a la entrada por donde entraste; en un gimnasio o un edificio, afuera, frente a la puerta. No tiene efecto al aire libre.' },
   repelente: { name: 'Repelente', pocket: 'items', price: 350, repel: 100, desc: 'Evita criaturas salvajes débiles por 100 pasos.' },
 
   carta_tabarez: { name: 'Carta de Tabárez', pocket: 'quest', price: 0, desc: 'Una carta cerrada que el almacenero de Colonia del Sacramento guardaba para el Maestro Tabárez.' },
@@ -66,7 +67,7 @@ const BASE_ITEMS = {
   guantes: { name: 'Guantes de Domador', pocket: 'key', price: 0, desc: 'Fuerza: empujá rocas pesadas caminando contra ellas. Hace falta la Medalla Tacuarembó.' },
   soga: { name: 'Soga de Escalador', pocket: 'key', price: 0, desc: 'Trepar: parate frente a una cascada de la cueva y caminá contra ella para subir por la soga. Para bajar, caminá hacia abajo desde la cornisa.' },
   farol: { name: 'Farol de Gaucho', pocket: 'key', price: 0, desc: 'Destello: ilumina automáticamente las cuevas oscuras cuando tenés la Medalla Maldonado.' },
-  bici: { name: 'Bicicleta', pocket: 'key', price: 0, bike: true, desc: 'Cuatro veces más rápida que caminar, pero solo para moverse: no cambia nada en los combates. Se usa desde el menú. No se puede usar bajo techo.' },
+  bici: { name: 'Bicicleta', pocket: 'key', price: 0, bike: true, desc: 'Cuatro veces más rápida que caminar, pero solo para moverse: no cambia nada en los combates. Se usa con la opción Volar del menú. No se puede usar bajo techo.' },
   ticket_ferry: { name: 'Ticket del Buquebus', pocket: 'quest', price: 0, desc: 'Pasaje para subir al Buquebus China Zorrilla, atracado en la terminal de Fray Bentos.' },
   llave_radio: { name: 'Llave de la dirección', pocket: 'quest', price: 0, desc: 'Llave con un llavero de micrófono. Abre la oficina del director de la Radio de Salto.' },
   credencial_anglo: { name: 'Credencial de operario', pocket: 'quest', price: 0, desc: 'Credencial del Frigorífico Anglo a nombre de un operario. Alguien la perdió adentro.' },
@@ -74,7 +75,7 @@ const BASE_ITEMS = {
   llave_bodega: { name: 'Llave de la bodega', pocket: 'quest', price: 0, desc: 'Llave grande y oxidada. Abre la bodega del Buquebus China Zorrilla.' },
   llave_cubierta: { name: 'Llave de la cubierta', pocket: 'quest', price: 0, desc: 'Llave de la puerta a la cubierta superior del Buquebus China Zorrilla.' },
   medidor_niebla: { name: 'Medidor de Niebla', pocket: 'key', price: 0, desc: 'Aparato del laboratorio del Maestro Tabárez. Mide cuánta niebla del Equipo PP queda en el aire de Uruguay.' },
-  silbato: { name: 'Silbato del Hornero', pocket: 'key', price: 0, desc: 'Vuelo: un hornero te lleva en vuelo a cualquier ciudad que ya visitaste. Hace falta la Medalla Florida. Se usa desde el menú.' },
+  silbato: { name: 'Silbato del Hornero', pocket: 'key', price: 0, desc: 'Vuelo: un hornero te lleva en vuelo a cualquier ciudad que ya visitaste. Hace falta la Medalla Florida. Se usa con la opción Volar del menú.' },
   boleto: { name: 'Entrada al Centenario', pocket: 'key', price: 0, desc: 'Permite entrar a la Liga en el Estadio Centenario.' },
   // Mini stories: things carried from one person to another along the way
   soga_mojada: { name: 'Soga mojada', pocket: 'quest', price: 0, desc: 'Una soga de escalador de colores, mojada y con olor a río. Su dueño la perdió en la Cueva de Palmitas.' },
@@ -107,8 +108,8 @@ for (const m of TM_MOVES) {
 export const ITEMS: Record<string, Item> = deepFreeze(BASE_ITEMS);
 
 /** Key items and errand objects: one at most, never sold, never thrown away. */
-/** Field tools (MO): they work on their own at the moment of use (machete, canoa, guantes, soga, farol), so the bag does not list them. Only the Silbato (Volar) shows. */
-export const HIDDEN_TOOLS = new Set(['machete', 'canoa', 'guantes', 'soga', 'farol']);
+/** Field tools (MO): they work on their own at the moment of use (machete, canoa, guantes, soga, farol), and Volar (silbato) is an entry of the pause menu. None are listed in the bag. */
+export const HIDDEN_TOOLS = new Set(['machete', 'canoa', 'guantes', 'soga', 'farol', 'silbato']);
 export const bagListed = (k: string) => !HIDDEN_TOOLS.has(k);
 export const isKeyItem = (k: string) => ITEMS[k]?.pocket === 'key' || ITEMS[k]?.pocket === 'quest';
 export const KEY_ITEMS = deepFreeze(Object.keys(ITEMS).filter(isKeyItem));

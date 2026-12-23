@@ -153,24 +153,18 @@ export async function openPauseMenu() {
     entries.push(['Mochila', () => openBag({ mode: 'field' })]);
     entries.push(['Diario', openJournal]);
     if (hasItem('mapa_uruguay')) entries.push(['Mapa', openMap]);
-    if (hasItem('silbato')) entries.push(['Vuelo', async () => { flight = await pickFlight(); }]);
+    if (hasItem('silbato')) entries.push(['Volar', async () => { flight = await pickFlight(); }]);
     if (hasItem('bici')) entries.push(['Bicicleta', async () => {
       const { toggleBike, worldState } = await import('./world.ts');
       if (worldState.map?.indoor) { await say('Acá adentro no podés andar en bicicleta.'); return false; }
       await say(toggleBike());
       return true;
     }]);
-    if (hasItem('cana_super') || hasItem('cana_buena') || hasItem('cana_pescar')) {
-      entries.push(['Pescar', async () => {
-        const { useQuickRod } = await import('./world.ts');
-        setTimeout(() => { void useQuickRod(); }, 0);
-        return true;
-      }]);
-    }
     if (isDev()) entries.push(['Desarrollo', async () => { const { openDevMenu } = await import('./devtools.ts'); flight = await openDevMenu(); }]);
     entries.push([S.player.name, openCard]);
     entries.push(['Guardar', openSave]);
     entries.push(['Opciones', openOptions]);
+    entries.push(['Ayuda (wiki)', openWiki]);
     if (sessionExitHandler) entries.push(['Cuenta', openAccountMenu]);
     entries.push(['Volver', null]);
     const i = await choose(entries.map((e) => e[0]), { cls: 'menu-pause', title: `${capital(weekday())} ${dateText()}` });
@@ -182,6 +176,14 @@ export async function openPauseMenu() {
       return flyTo(flight);
     }
   }
+}
+
+/** Wiki para jugadores (dist/wiki/, ver tools/wiki.mjs): se abre en otra pestaña y el juego queda donde estaba. */
+async function openWiki() {
+  const win = window.open(new URL('wiki/', location.href).href, '_blank'); // sin 'noopener': con él window.open siempre devuelve null
+  if (win) win.opener = null;
+  else await say(['Tu navegador bloqueó la pestaña nueva.', 'La wiki está en la dirección del juego, agregando wiki/ al final.']);
+  return false;
 }
 
 /** Silbato del Hornero: pick a visited city to fly to. Returns the destination or null. */
@@ -668,7 +670,7 @@ export function openBag({ mode = 'field', wild = false, active = -1, battler = n
           if (S.party.length >= PARTY_MAX && S.box.length >= 500) return say('¡No hay lugar para más criaturas!');
           return close({ item: key });
         }
-        if (it.repel) return say('¡No es momento de usar eso!');
+        if (it.repel || it.escape) return say('¡No es momento de usar eso!');
         if (it.held) return say('Se equipa fuera de combate.');
         if (it.tm || it.stone) return say('Mejor usala fuera de combate.');
         if (it.rareCandy) return say('Mejor usala fuera de combate.');
@@ -698,6 +700,15 @@ export function openBag({ mode = 'field', wild = false, active = -1, battler = n
         return;
       }
       if (r !== 0) return;
+      if (it.escape) {
+        const { escapeTarget, worldState } = await import('./world.ts');
+        const e = escapeTarget();
+        if (!e.to) return say(e.deny!);
+        removeItem(key, 1);
+        await say(`Usaste ${it.name}.`);
+        worldState.escapeTo = e.to; // the warp runs once the menus are closed (runScript)
+        return close(true);
+      }
       if (key === 'silbato') {
         const dest = await pickFlight();
         if (!dest) return;
@@ -1092,7 +1103,7 @@ export function openMap() {
     el.append(
       h('header', { class: 'panel-title' }, h('span', { text: 'Mapa' }), h('span', { text: here ? `Estás en: ${here.label}` : '' })),
       h('div', { class: 'map-body' }, wrap, info),
-      panelFoot(`←→↑↓ mover o clic en el mapa · ${keyName('b')} volver`, 'Tocá un punto del mapa para ver sus datos · Volver'),
+      panelFoot(`←→↑↓ mover o clic en el mapa · ${keyName('b')} volver`, 'Tocá un lugar para ver sus datos · arrastrá para mover el mapa · Volver'),
     );
     // Free cursor: it moves over the whole map in small steps; a place shows its information when the cursor is on it,
     // anywhere else the department under it is described.
@@ -1136,7 +1147,7 @@ export function openMap() {
         q('.mi-zname').textContent = seen ? biome.name : '???';
         q('.mi-ztypes').replaceChildren(...(seen ? biome.types.map(chip) : none()));
         q('.mi-wild').replaceChildren();
-        q('.mi-note').textContent = seen ? 'Moví el cuadrado sobre una localidad para ver sus datos.' : 'Todavía no visitaste este departamento.';
+        q('.mi-note').textContent = seen ? (isTouch() ? 'Tocá una localidad para ver sus datos.' : 'Moví el cuadrado sobre una localidad para ver sus datos.') : 'Todavía no visitaste este departamento.';
       } else {
         q('.mi-name').textContent = 'Fuera de Uruguay';
         q('.mi-kind').textContent = 'Mar, río u otro país';
@@ -1148,29 +1159,100 @@ export function openMap() {
         q('.mi-note').textContent = '';
       }
     };
-    show();
-    const svgEl = wrap.querySelector('svg');
-    svgEl?.addEventListener('pointerdown', (e: PointerEvent) => {
-      const ctm = svgEl.getScreenCTM?.();
-      let vx: number, vy: number;
-      if (ctm) {
-        const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
-        vx = pt.x; vy = pt.y;
-      } else {
-        const rc = svgEl.getBoundingClientRect();
-        vx = ((e.clientX - rc.left) / Math.max(1, rc.width)) * VIEW.w;
-        vy = ((e.clientY - rc.top) / Math.max(1, rc.height)) * VIEW.h;
-      }
-      let snapP = null, bestD = SNAP * 1.8;
+    // ---- view box: the whole country, or a closer look (zoom) that follows the cursor and can be dragged
+    const svgEl = wrap.querySelector('svg') as SVGSVGElement;
+    const ZOOM = 2.4;
+    let zoom = 1, vx0 = 0, vy0 = 0;
+    const vw = () => VIEW.w / zoom, vh = () => VIEW.h / zoom;
+    const setBox = () => {
+      vx0 = clamp(vx0, 0, VIEW.w - vw()); vy0 = clamp(vy0, 0, VIEW.h - vh());
+      svgEl.setAttribute('viewBox', `${vx0} ${vy0} ${vw()} ${vh()}`);
+      wrap.classList.toggle('is-zoomed', zoom > 1);
+    };
+    /** Keeps the cursor inside the zoomed view (with a margin), centring on it when it would leave. */
+    const follow = (centre = false) => {
+      if (zoom === 1) return;
+      const m = Math.min(vw(), vh()) * 0.18;
+      if (centre || cx < vx0 + m || cx > vx0 + vw() - m || cy < vy0 + m || cy > vy0 + vh() - m) { vx0 = cx - vw() / 2; vy0 = cy - vh() / 2; }
+      setBox();
+    };
+    const move = (x: number, y: number) => { cx = clamp(x, 0, VIEW.w); cy = clamp(y, 0, VIEW.h); show(); follow(); };
+    /**
+     * Screen point to map units. Measured from the element's box (which already includes every CSS scale of the stage)
+     * and the viewBox "meet" fit, not getScreenCTM: Safari leaves the stage's CSS transform out of that matrix on phones.
+     */
+    const toMap = (clientX: number, clientY: number) => {
+      const rc = svgEl.getBoundingClientRect();
+      const s = Math.min(rc.width / vw(), rc.height / vh()) || 1;
+      const ox = rc.left + (rc.width - vw() * s) / 2, oy = rc.top + (rc.height - vh() * s) / 2;
+      return { x: vx0 + (clientX - ox) / s, y: vy0 + (clientY - oy) / s, s };
+    };
+    // A tap picks the nearest place within a finger's reach (about 32 screen px on phones), else the spot itself.
+    const pick = (clientX: number, clientY: number) => {
+      const { x, y, s } = toMap(clientX, clientY);
+      const reach = isTouch() ? Math.max(SNAP * 1.8, 32 / s) : SNAP * 1.8;
+      let snapP = null, bestD = reach;
       for (const p of PLACES) {
-        const d = Math.hypot(pts[p.id][0] - vx, pts[p.id][1] - vy);
+        const d = Math.hypot(pts[p.id][0] - x, pts[p.id][1] - y);
         if (d <= bestD) { bestD = d; snapP = pts[p.id]; }
       }
-      cx = clamp(snapP ? snapP[0] : vx, 0, VIEW.w);
-      cy = clamp(snapP ? snapP[1] : vy, 0, VIEW.h);
       sfx('select');
-      show();
+      move(snapP ? snapP[0] : x, snapP ? snapP[1] : y);
+    };
+    // pointer: a short tap selects; while zoomed a drag pans the view instead
+    let drag: { id: number; x: number; y: number; vx: number; vy: number; moved: boolean } | null = null;
+    svgEl.addEventListener('pointerdown', (e: PointerEvent) => {
+      e.preventDefault();
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, vx: vx0, vy: vy0, moved: false };
+      svgEl.setPointerCapture?.(e.pointerId);
     });
+    svgEl.addEventListener('pointermove', (e: PointerEvent) => {
+      if (!drag || drag.id !== e.pointerId || zoom === 1) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 10) return;
+      drag.moved = true;
+      const { s } = toMap(e.clientX, e.clientY);
+      vx0 = drag.vx - dx / s; vy0 = drag.vy - dy / s;
+      setBox();
+    });
+    const release = (e: PointerEvent, cancel = false) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const d = drag;
+      drag = null;
+      if (!cancel && !d.moved) pick(e.clientX, e.clientY);
+    };
+    svgEl.addEventListener('pointerup', (e: PointerEvent) => release(e));
+    svgEl.addEventListener('pointercancel', (e: PointerEvent) => release(e, true));
+
+    // touch bar: step through the places already visited, jump back to the player and zoom, with big buttons
+    const known = () => PLACES.filter((p) => visited(p.id) || here?.id === p.id);
+    const step = (dir: 1 | -1) => {
+      const list = known();
+      if (!list.length) return void sfx('bump');
+      const at = list.findIndex((p) => pts[p.id][0] === cx && pts[p.id][1] === cy);
+      const i = at < 0 ? (dir > 0 ? 0 : list.length - 1) : (at + dir + list.length) % list.length;
+      sfx('select');
+      move(pts[list[i].id][0], pts[list[i].id][1]);
+    };
+    const zoomBtn = h('button', { type: 'button', class: 'map-tb map-tb-zoom' });
+    const setZoom = (z: number) => {
+      zoom = z;
+      zoomBtn.textContent = zoom > 1 ? '− Alejar' : '+ Acercar';
+      if (zoom === 1) { vx0 = 0; vy0 = 0; setBox(); } else follow(true);
+    };
+    zoomBtn.addEventListener('click', () => { sfx('select'); setZoom(zoom > 1 ? 1 : ZOOM); });
+    if (isTouch()) {
+      const btn = (cls: string, text: string, fn: () => void) => { const b = h('button', { type: 'button', class: `map-tb ${cls}`, text }); b.addEventListener('click', fn); return b; };
+      info.append(h('div', { class: 'map-touchbar' },
+        btn('map-tb-prev', '‹ Anterior', () => step(-1)),
+        btn('map-tb-next', 'Siguiente ›', () => step(1)),
+        btn('map-tb-here', 'Dónde estoy', () => { if (!here) return void sfx('bump'); sfx('select'); move(here.at[0], here.at[1]); }),
+        zoomBtn,
+      ));
+      // phones open closer in, centred on the player: the whole country is a few centimetres wide there
+      setZoom(ZOOM);
+    }
+    show();
     const dirs = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
     return (a) => {
       if (a === 'a' || a === 'b' || a === 'start') { sfx('cancel'); close(); return; }
@@ -1178,8 +1260,7 @@ export function openMap() {
       if (!d) return;
       const nx = Math.max(0, Math.min(VIEW.w, cx + d[0] * STEP)), ny = Math.max(0, Math.min(VIEW.h, cy + d[1] * STEP));
       if (nx === cx && ny === cy) return void sfx('bump');
-      cx = nx; cy = ny;
-      show();
+      move(nx, ny);
     };
   });
 }
