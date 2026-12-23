@@ -34,7 +34,7 @@ En Fray Bentos, la **Medalla Fray Bentos** (el zarzal del camino a Young). En el
 
 ## Canoa (Surf)
 
-**Para qué:** andar por ríos, lagunas y el mar. Parate frente al agua y apretá A.
+**Para qué:** andar por ríos, lagunas y el mar. Parate frente al agua y apretá A. Si también tenés una caña, aparece una lista corta: «Usar canoa», «Pescar» o «Cancelar». Ya arriba de la canoa, A frente al agua pesca directo.
 
 :::spoiler Dónde se consigue
 Con la mini historia [La canoa del Cuareim](mini-historias.md#la-canoa-del-cuareim), en Artigas.
