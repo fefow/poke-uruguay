@@ -2,13 +2,13 @@
 // the game builds, and stores the changes in src/data/map-overrides.js, which the game applies on top of
 // its generated maps (see data/map-edits.js). Work in progress is kept in this browser; "Guardar en el juego"
 // commits the file to GitHub (redeploys Pages).
-import { OUTDOOR, INTERIOR, MAPS, MAP_ORIGINALS } from '../data/maps.ts';
+import { OUTDOOR, INTERIOR, MAPS, MAP_ORIGINALS, MAP_EDITED } from '../data/maps.ts';
 import { CHAIN, STOPS } from '../data/route.ts';
 import { mount3D, drawWorld3D, has3D } from '../gfx/world-3d.ts';
 import { moveMat, moveFacadeDoor, autoSide, doorSide, sideOfMat, KEEP, type Side } from '../data/door-variety.ts';
 import { DRAFTS_KEY } from '../data/map-probe.ts';
 import { MAP_OVERRIDES } from '../data/map-overrides.js';
-import { fitsGrown, mapEditsSource, parseMapEditsSource } from '../data/map-edits.ts';
+import { mapEditsSource, parseMapEditsSource, gameExtras, type GameExtras } from '../data/map-edits.ts';
 import { ITEMS, isKeyItem } from '../data/items.ts';
 import { cellCanvas } from '../gfx/edges.ts';
 import { tileCanvas, topCanvas, groundFor, drawBuildingTrim, drawElevation, themeOf, cliffAt, elevAt, TILE_INFO, T, registerCustomTile, TILE_BACKGROUNDS } from '../gfx/tiles.ts';
@@ -19,6 +19,7 @@ import { charSprite, LOOKS } from '../gfx/characters.ts';
 import { drawItem } from '../gfx/items.ts';
 import { h, safeStorage } from '../core/util.ts';
 import { devToken, isDev, unlockDev, checkToken, lockDev } from '../core/devauth.ts';
+import { workingMap, layerGrid, countOf, cellsOf, normDoor, doorOut } from './working.ts';
 import { captureStamp, applyStampExtras, transformStamp, parseLibrary, type Stamp, type Transform } from './stamps.ts';
 import { rectBetween, rectCells, lineCells, brushCells, copyRegion, pasteStamp, paintCells, replaceAll, changedCells, fitZoom, smartSmooth } from './ops.ts';
 
@@ -45,13 +46,6 @@ const ELEV_PIECES: [string, string, string][] = [[' ', 'Suelo', 'rgba(255,255,25
 const COLL_PIECES: [string, string, string][] = [[' ', 'Según la pieza', 'rgba(255,255,255,.15)'], ['x', 'Bloqueado', 'rgba(255,40,60,.75)'], ['o', 'Pasable', 'rgba(60,220,110,.75)']];
 /** A cell blocks walking: the collision layer first, then the tile. */
 const solidCell = (W, x, y) => { const c = W.coll?.[y]?.[x]; return c === 'x' ? true : c === 'o' ? false : cliffAt(W, W.tiles, x, y) || SOLID(W.tiles[y]?.[x]); };
-/** A grid of single chars the size of the map, from a layer saved as strings (blank where it says nothing). */
-function layerGrid(src: string[] | undefined, wid: number, hgt: number, shift = { x: 0, y: 0 }) {
-  const out = Array.from({ length: hgt }, () => Array(wid).fill(' '));
-  if (!Array.isArray(src)) return out;
-  src.forEach((r, y) => [...r].forEach((c, x) => { const tx = x + shift.x, ty = y + shift.y; if (out[ty]?.[tx] !== undefined) out[ty][tx] = c; }));
-  return out;
-}
 const blankLayer = (grid: string[][]) => grid.every((r) => r.every((c) => c === ' '));
 const DIRS = [['down', 'Abajo'], ['up', 'Arriba'], ['left', 'Izquierda'], ['right', 'Derecha']];
 const KIND_NAME = { trainer: 'Entrenador', script: 'Evento', critter: 'Animal', blocker: 'Guardia de paso', npc: 'Persona', added: 'Persona nueva' };
@@ -68,48 +62,48 @@ function persist() {
 }
 const patchOf = (id) => (id in drafts ? drafts[id] : base[id]) ?? null;
 
-/** The map as the editor works on it: the original plus its patch, with removed things kept (hidden) so they can come back. */
-function working(id, patch?) {
-  const o = MAP_ORIGINALS[id];
-  const p: any = patch ?? patchOf(id) ?? {};
-  const grown = Array.isArray(p.tiles) && fitsGrown(o.tiles, p.tiles, p);
-  const tiles = (grown ? p.tiles : o.tiles).map((r) => [...r]);
-  const shift = grown ? { x: p.shift?.x ?? 0, y: p.shift?.y ?? 0 } : { x: 0, y: 0 };
-  const npcs: any[] = o.npcs.map((n0) => {
-    const n = { ...n0, x: n0.x + shift.x, y: n0.y + shift.y };
-    const q = p.npcs?.[n.key];
-    return { ...n, text: n.text ? [...n.text] : null, ...(q && !q.remove ? { x: q.x ?? n.x, y: q.y ?? n.y, dir: q.dir ?? n.dir, text: q.text && n.text ? [...q.text] : n.text, look: q.look ?? n.look, wander: q.wander ?? n.wander } : {}), removed: !!q?.remove };
-  });
-  for (const a of p.addNpcs ?? []) npcs.push({ key: null, kind: 'added', x: a.x, y: a.y, look: a.look, dir: a.dir ?? 'down', text: [...(a.text ?? ['…'])], wander: !!a.wander });
-  const items = o.items.map((it0) => {
-    const it = { ...it0, x: it0.x + shift.x, y: it0.y + shift.y };
-    const q = p.items?.[it.id];
-    return { ...it, ...(q && !q.remove ? { x: q.x ?? it.x, y: q.y ?? it.y } : {}), removed: !!q?.remove };
-  });
-  for (const a of p.addItems ?? []) items.push({ ...a, added: true });
-  const W: any = { tiles, npcs, items, weather: p.weather ?? 'random', ground: p.ground ?? 'auto', shift, doorSide: ['L', 'C', 'R'].includes(p.doorSide) ? p.doorSide : undefined };
-  const hgt = tiles.length, wid = tiles[0].length;
-  const fitsNow = (a) => Array.isArray(a) && a.length === hgt && a.every((r) => typeof r === 'string' && r.length === wid);
-  W.top = fitsNow(p.top) ? layerGrid(p.top, wid, hgt) : layerGrid(o.top, wid, hgt, shift);
-  W.coll = fitsNow(p.coll) ? layerGrid(p.coll, wid, hgt) : layerGrid(o.coll, wid, hgt, shift);
-  W.elev = fitsNow(p.elev) ? layerGrid(p.elev, wid, hgt) : layerGrid(o.elev, wid, hgt, shift);
-  // Doors and signs belong to the 'D' / 'S' tiles in reading order; warps are plain positions.
-  const rows = tiles.map((r) => r.join(''));
-  const doors = Array.isArray(p.doors) && p.doors.length === countOf(rows, 'D') ? p.doors : o.doors;
-  const signs = Array.isArray(p.signs) && p.signs.length === countOf(rows, 'S') ? p.signs : o.signs;
-  W.doors = cellsOf(rows, 'D').map((c, i) => ({ ...c, ...normDoor(doors[i] ?? S.doorTo) }));
-  W.signs = cellsOf(rows, 'S').map((c, i) => ({ ...c, text: signs[i] ?? '…' }));
-  W.warps = (Array.isArray(p.warps) ? p.warps : o.warps.map((w) => ({ ...w, x: w.x + shift.x, y: w.y + shift.y }))).map((w) => ({ ...w }));
-  return W;
+/** The map as the editor works on it (working.ts): the original plus its patch, with removed things kept (hidden). */
+const working = (id, patch?) => workingMap(MAP_ORIGINALS[id], patch ?? patchOf(id) ?? {}, S.doorTo);
+
+// ---------------------------------------------------------------- what the game adds by itself
+// After the editor's changes the game places more things when it builds each map (maps.ts, after MAP_EDITED): fingerposts,
+// the scenery of mission people, favour and mini-story people, tolls, checkpoints, swimmers, the Fray Bentos ship...
+// The editor shows them over its working copy (orange, read only) so the map looks as in the game. A cell the user
+// has repainted in a draft shows the user's piece: the game places its things again when it loads the new map.
+const gameOn = () => S.showGame && !!S.X && S.W.tiles.length === MAP_EDITED[S.id].tiles.length && S.W.tiles[0].length === MAP_EDITED[S.id].tiles[0].length;
+/** The piece the game puts on this cell, if any (and the cell still has what the game expected under it). */
+function gameTile(x: number, y: number): string | null {
+  if (!gameOn()) return null;
+  const t = S.X.tiles.find((c) => c.x === x && c.y === y);
+  return t && S.W.tiles[y][x] === t.was ? t.ch : null;
 }
-const countOf = (rows: string[], ch: string) => rows.join('').split(ch).length - 1;
-function cellsOf(rows: string[], ch: string) {
-  const out: { x: number; y: number }[] = [];
-  rows.forEach((r, y) => [...r].forEach((c, x) => { if (c === ch) out.push({ x, y }); }));
-  return out;
+/** The rows to draw: the working tiles with the game's own pieces on top. */
+function shownRows(): string[] {
+  const rows = S.W.tiles.map((r) => r.join(''));
+  if (!gameOn()) return rows;
+  const g2 = S.W.tiles.map((r) => [...r]);
+  for (const t of S.X.tiles) if (g2[t.y]?.[t.x] === t.was) g2[t.y][t.x] = t.ch;
+  return g2.map((r) => r.join(''));
 }
-const normDoor = (d) => (typeof d === 'string' ? { to: d } : { ...d });
-const doorOut = (d) => { const { x, y, ...rest } = d; return Object.keys(rest).length === 1 ? rest.to : rest; };
+/** The people the game adds, moves or takes away here, as they end up standing. */
+function gamePeople(): { npcs: any[]; hidden: Set<string> } {
+  if (!gameOn()) return { npcs: [], hidden: new Set() };
+  const hidden = new Set<string>([...S.X.gone, ...S.X.moved.map((m) => m.from)].map((p) => `${p.x},${p.y}`));
+  return { npcs: [...S.X.npcs, ...S.X.moved.map((m) => m.npc)], hidden };
+}
+const gameNpcName = (n) => n.name ?? n.trainer?.name ?? (String(n.look ?? '').startsWith('animal:') ? 'un animal' : n.look ?? 'alguien');
+function gameAt(x: number, y: number): string | null {
+  if (!gameOn()) return null;
+  const out: string[] = [];
+  const t = gameTile(x, y);
+  if (t) out.push(TILE_INFO[t]?.name ?? t);
+  const top = S.X.top.find((c) => c.x === x && c.y === y);
+  if (top) out.push(TILE_INFO[top.ch]?.name ?? top.ch);
+  for (const n of gamePeople().npcs) if (n.x === x && n.y === y) out.push(`${gameNpcName(n)}${n.cond ? ' (solo en un momento de la historia)' : ''}`);
+  for (const it of S.X.items) if (it.x === x && it.y === y) out.push(ITEMS[it.item]?.name ?? it.item);
+  for (const w of S.X.warps) if (w.x === x && w.y === y) out.push(`paso a ${nameOf(w.to)}`);
+  return out.length ? out.join(', ') : null;
+}
 /** After any tile change: one door/sign record per 'D'/'S' tile (new ones get defaults, lost ones disappear). */
 function reconcile(W) {
   const rows = W.tiles.map((r) => r.join(''));
@@ -183,6 +177,8 @@ const S: any = {
   pasting: false, // the clipboard follows the pointer until a click places it
   recent: loadJSON(RECENT_KEY, []) as string[],
   showSolid: false, showChanges: false, onlyEdited: false,
+  showGame: true, // lo que el juego pone solo (postes, escenas de pedidos, gente de favores...), en naranja y sin editar
+  X: null as GameExtras | null, // eso mismo, para el mapa abierto
   pan: null, spaceDown: false, lastPaint: null, smart: true, stroke: [],
   history: new Map(), // id -> { undo, redo } so switching maps keeps each map's undo
   back: [] as string[], // maps opened before this one (Volver)
@@ -251,6 +247,7 @@ const gridChk = h('input', { type: 'checkbox', checked: S.grid, onchange: () => 
 const solidChk = h('input', { type: 'checkbox', onchange: () => { S.showSolid = solidChk.checked; draw(); } });
 const smartChk = h('input', { type: 'checkbox', checked: true, onchange: () => { S.smart = smartChk.checked; } });
 const changesChk = h('input', { type: 'checkbox', onchange: () => { S.showChanges = changesChk.checked; draw(); } });
+const gameChk = h('input', { type: 'checkbox', checked: true, onchange: () => { S.showGame = gameChk.checked; draw(); } });
 const brushSel = h('select', { class: 'ed-input me-zoom', title: 'Tamaño del pincel (teclas [ y ])', onchange: () => { S.brush = +brushSel.value; } },
   [1, 2, 3, 5].map((n) => h('option', { value: n, text: `Pincel ${n}×${n}`, selected: n === S.brush })));
 const toolBtns: Record<string, HTMLElement> = {};
@@ -282,6 +279,7 @@ const toolbar = h('div', { class: 'me-toolbar' },
   h('label', { class: 'me-check', title: 'Tecla H' }, gridChk, ' Grilla'),
   h('label', { class: 'me-check', title: 'Marca en rojo lo que no se pisa (tecla P)' }, solidChk, ' Paso'),
   h('label', { class: 'me-check', title: 'Marca las casillas distintas al mapa original (tecla C)' }, changesChk, ' Cambios'),
+  h('label', { class: 'me-check', title: 'Muestra en naranja lo que el juego pone solo al cargar el mapa: postes indicadores, escenas de los pedidos, gente de favores y mini historias, peajes, mojones... No se edita acá (tecla E)' }, gameChk, ' Del juego'),
   h('label', { class: 'me-check', title: 'Pincel inteligente (tecla J): al pintar agua, árboles, pastizal, camino o arena, completa los huecos de una casilla y une las esquinas sueltas para que cada borde tenga su pieza' }, smartChk, ' Inteligente'),
   view3dBtn, fitBtn, zoomSel);
 const stage = h('div', { class: 'me-stage' }, canvas);
@@ -298,11 +296,12 @@ function moveCam(dx: number, dy: number) {
 }
 /** Lo mismo que arma el juego para dibujar el mundo, pero con el mapa de trabajo del editor. */
 function view3D() {
-  const W = S.W, rows = W.tiles.map((r) => r.join(''));
+  const W = S.W, rows = shownRows();
   const m: any = { ...MAPS[S.id], id: `${S.id}#${v3.rev}`, w: rows[0].length, h: rows.length, tiles: rows, ground: W.ground === 'auto' ? undefined : W.ground,
     top: blankLayer(W.top) ? undefined : W.top.map((r) => r.join('')), elev: blankLayer(W.elev) ? undefined : W.elev.map((r) => r.join('')) };
-  const npcs = W.npcs.filter((n) => !n.removed).map((n) => ({ def: { look: n.look, sign: null }, x: n.x, y: n.y, dir: n.dir ?? 'down', visible: true, moving: false, t: 0, dur: 1, from: null }));
-  const items = W.items.filter((i) => !i.removed).map((i) => ({ x: i.x, y: i.y, item: i.item, id: i.id, hidden: !!i.hidden }));
+  const GP = gamePeople();
+  const npcs = [...W.npcs.filter((n) => !n.removed && !GP.hidden.has(`${n.x},${n.y}`)), ...GP.npcs].map((n) => ({ def: { look: n.look, sign: null }, x: n.x, y: n.y, dir: n.dir ?? 'down', visible: true, moving: false, t: 0, dur: 1, from: null }));
+  const items = [...W.items.filter((i) => !i.removed), ...(gameOn() ? S.X.items : [])].map((i) => ({ x: i.x, y: i.y, item: i.item, id: i.id, hidden: !!i.hidden }));
   const player = { x: v3.cam.x, y: v3.cam.y, dir: 'down', moving: false, from: null, t: 0, dur: 1 };
   const entityPos = (e) => ({ x: e.x * T, y: e.y * T });
   const tileAt = (x, y) => (x < 0 || y < 0 || x >= m.w || y >= m.h ? null : rows[y][x]);
@@ -662,7 +661,7 @@ function draw() {
   canvas.height = hgt * T * Z;
   g.imageSmoothingEnabled = false;
   g.setTransform(Z, 0, 0, Z, 0, 0);
-  const rows = W.tiles.map((r) => r.join(''));
+  const rows = shownRows();
   for (let y = 0; y < hgt; y++) for (let x = 0; x < wid; x++) g.drawImage(m.indoor ? tileCanvas(rows[y][x], 0, m.theme, groundFor(rows, x, y, S.W.ground, m.theme)) : cellCanvas(rows, x, y, 0, themeOf(MAPS[S.id], rows[y][x]), groundFor(rows, x, y, S.W.ground, m.theme), S.W.ground), x * T, y * T);
   if (!m.indoor) { drawElevation(g, { elev: W.elev }, rows, 0, 0, wid - 1, hgt - 1, 0, 0); drawBuildingTrim(g, rows, 0, 0, wid - 1, hgt - 1, 0, 0, m.theme); }
   for (const it of W.items) {
@@ -676,8 +675,11 @@ function draw() {
     g.strokeStyle = '#ffe05a'; g.lineWidth = 1; g.strokeRect(w.x * Zt0 + 0.5, w.y * Zt0 + 0.5, Zt0 - 1, Zt0 - 1);
     g.fillStyle = '#ffe05a'; g.font = '8px sans-serif'; g.fillText('⇅', w.x * Zt0 + 4, w.y * Zt0 + 12);
   }
-  for (const n of W.npcs) {
+  const GP = gamePeople();
+  if (gameOn()) for (const it of S.X.items) { g.globalAlpha = 0.85; drawItem(g, it.item, it.x * T, it.y * T - 1); g.globalAlpha = 1; }
+  for (const n of [...W.npcs, ...GP.npcs]) {
     if (n.removed) continue;
+    if (!GP.npcs.includes(n) && GP.hidden.has(`${n.x},${n.y}`)) continue; // the game moves this person away or takes them out
     let spr = null;
     try { if (n.look && !String(n.look).startsWith('animal:')) spr = charSprite(n.look, n.dir ?? 'down', 0); } catch { spr = null; }
     if (spr) g.drawImage(spr, n.x * T, n.y * T - 2 - (spr.height - 17)); // tall looks (gym leaders) grow upwards
@@ -686,8 +688,17 @@ function draw() {
   // the "encima" layer over people (faded while painting another layer, so the ground stays visible)
   g.globalAlpha = S.layer === 'top' || S.layer === 'tiles' ? 1 : 0.45;
   W.top.forEach((r, y) => r.forEach((ch, x) => { if (ch !== ' ' && TILE_INFO[ch]) g.drawImage(topCanvas(ch, 0, m.theme), x * T, y * T); }));
+  if (gameOn()) for (const c of S.X.top) if (W.top[c.y]?.[c.x] === ' ' && TILE_INFO[c.ch]) g.drawImage(topCanvas(c.ch, 0, m.theme), c.x * T, c.y * T);
   g.globalAlpha = 1;
   g.setTransform(1, 0, 0, 1, 0, 0);
+  if (gameOn()) { // what the game puts by itself: dashed orange, so it reads as "not editable here"
+    const Zg = T * Z;
+    g.strokeStyle = 'rgba(255,150,40,.95)'; g.lineWidth = 2; g.setLineDash([4, 3]);
+    const cells = new Map<string, { x: number; y: number }>();
+    for (const c of [...S.X.tiles.filter((t) => gameTile(t.x, t.y)), ...S.X.top, ...GP.npcs, ...S.X.items, ...S.X.warps]) cells.set(`${c.x},${c.y}`, c);
+    for (const c of cells.values()) g.strokeRect(c.x * Zg + 1.5, c.y * Zg + 1.5, Zg - 3, Zg - 3);
+    g.setLineDash([]);
+  }
   // exits and doors, labelled at screen size so they stay readable at any zoom
   const tag = (text, px, py, color, align = 'center') => {
     g.font = '600 12px system-ui, sans-serif';
@@ -1191,6 +1202,7 @@ const HELP: [string, string][] = [
   ['Ctrl + rueda, + / −, 0', 'Zoom, y zoom que entra entero'],
   ['Espacio + arrastrar, o rueda apretada', 'Moverse por el mapa'],
   ['H / P / C', 'Grilla, lo que no se pisa, cambios respecto al original'],
+  ['E', 'Mostrar u ocultar lo que el juego pone solo (en naranja: postes, escenas de pedidos, gente de favores…)'],
   ['Doble clic en una puerta', 'Abrir el mapa al que lleva'],
   ['Alt + ←', 'Volver al mapa anterior'],
   ['Ctrl+P', 'Buscar mapa'],
@@ -1298,6 +1310,8 @@ canvas.addEventListener('pointermove', (ev) => {
   }
   const pr = c && S.problems.find((q) => q.x === c.x && q.y === c.y);
   if (pr) hoverEl.textContent += ` · ⚠ ${pr.msg}`;
+  const gm = c && gameAt(c.x, c.y);
+  if (gm) hoverEl.textContent += ` · lo pone el juego: ${gm} (no se edita acá)`;
   if (S.shape) { S.shape.to = cellClamped(ev); S.shape.border = ev.shiftKey; }
   if (S.painting && c && S.tool === 'paint') {
     const from = S.lastPaint ?? c;
@@ -1401,6 +1415,7 @@ addEventListener('keydown', (ev) => {
   else if (k === 'p') { S.showSolid = !S.showSolid; solidChk.checked = S.showSolid; draw(); }
   else if (k === 'j') { S.smart = !S.smart; smartChk.checked = S.smart; status(S.smart ? 'Pincel inteligente prendido.' : 'Pincel inteligente apagado.'); }
   else if (k === 'c') { S.showChanges = !S.showChanges; changesChk.checked = S.showChanges; draw(); }
+  else if (k === 'e') { S.showGame = !S.showGame; gameChk.checked = S.showGame; status(S.showGame ? 'Se ve lo que el juego pone solo (en naranja).' : 'Solo se ve lo que está en el editor.'); draw(); }
   else if (k === '[' || k === ']') { const sizes = [1, 2, 3, 5]; const i = Math.max(0, Math.min(sizes.length - 1, sizes.indexOf(S.brush) + (k === ']' ? 1 : -1))); S.brush = sizes[i]; brushSel.value = String(S.brush); draw(); }
   else if (/^[1-9]$/.test(k) && S.layer === 'tiles' && S.recent[+k - 1]) pickTile(S.recent[+k - 1]);
   else if (k === '+' || k === '=') setZoom(S.zoom + 1);
@@ -1541,6 +1556,7 @@ function openMap(id, remember = false) {
   }
   S.id = id;
   S.W = working(id);
+  S.X = gameExtras(MAPS[id], MAP_EDITED[id]);
   S.sel = null;
   S.area = null;
   S.shape = null;
@@ -1566,7 +1582,8 @@ function openMap(id, remember = false) {
   liveReview();
   stage.scrollTo(0, 0);
   sizeInfo.textContent = `Ahora: ${S.W.tiles[0].length}×${S.W.tiles.length} casillas.`;
-  status(`${nameOf(id)}: ${S.W.tiles[0].length}×${S.W.tiles.length} casillas.`);
+  const nG = S.X.tiles.length + S.X.top.length + S.X.npcs.length + S.X.moved.length + S.X.items.length + S.X.warps.length;
+  status(`${nameOf(id)}: ${S.W.tiles[0].length}×${S.W.tiles.length} casillas.${nG ? ` En naranja, ${nG} cosa${nG === 1 ? '' : 's'} que el juego pone solo (tecla E).` : ''}`);
 }
 
 function syncPending() {

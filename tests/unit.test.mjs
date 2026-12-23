@@ -2611,3 +2611,41 @@ test('misiones: la marca sigue al Diario y cada pedido tiene su escena al lado',
   const camionero = MAPS.baltasar.npcs.find((o) => o.script === 'fv' && o.fvId === 'frontera');
   assert.equal(camionero.look, 'camionero');
 });
+
+test('editor de mapas: ve los mismos mapas que el juego, con lo que el juego pone solo', async () => {
+  const { MAPS, MAP_ORIGINALS, MAP_EDITED } = await import('../src/data/maps.ts');
+  const { MAP_OVERRIDES } = await import('../src/data/map-overrides.js');
+  const { gameExtras } = await import('../src/data/map-edits.ts');
+  const { workingMap } = await import('../src/map-editor/working.ts');
+  const { TILE_INFO } = await import('../src/gfx/tiles.ts');
+  const { LOOKS } = await import('../src/gfx/characters.ts');
+  // looks the game draws by itself (world.ts): the PP fog machine, its relay mast and a ball on the ground
+  const DRAWN_APART = new Set(['machine', 'repetidora', 'ball']);
+  // crates of the Fray Bentos gym (gym-layouts.ts): the game has no drawing for them yet either (they show the floor)
+  const NO_PIECE = new Set(['Ϛ', 'Ϝ', 'Ϟ']);
+  const pos = (list) => list.map((o) => `${o.x},${o.y}`).sort().join(' ');
+  for (const [id, m] of Object.entries(MAPS)) {
+    // every map of the game is in the editor's list
+    assert.ok(MAP_ORIGINALS[id] && MAP_EDITED[id], `${id}: el editor no tiene este mapa`);
+    // the editor rebuilds the map exactly as the game applies its changes (applyMapEdits)
+    const W = workingMap(MAP_ORIGINALS[id], MAP_OVERRIDES[id] ?? {});
+    const snap = MAP_EDITED[id];
+    assert.deepEqual(W.tiles.map((r) => r.join('')), snap.tiles, `${id}: el editor arma otras casillas que el juego`);
+    assert.equal(pos(W.npcs.filter((n) => !n.removed)), pos([...snap.npcs.values()]), `${id}: el editor pone la gente en otro lado`);
+    assert.equal(pos(W.items.filter((i) => !i.removed)), pos([...snap.items]), `${id}: el editor pone los objetos en otro lado`);
+    // and what the game adds after that is all in the extras the editor draws in orange
+    const X = gameExtras(m, snap);
+    const rows = W.tiles.map((r) => [...r]);
+    for (const t of X.tiles) rows[t.y][t.x] = t.ch;
+    assert.deepEqual(rows.map((r) => r.join('')), m.tiles, `${id}: el juego cambia casillas que el editor no ve`);
+    assert.equal(snap.npcs.size - X.gone.length + X.npcs.length, (m.npcs ?? []).length, `${id}: el juego pone gente que el editor no ve`);
+    assert.equal(snap.items.size + X.items.length, (m.items ?? []).length, `${id}: el juego pone objetos que el editor no ve`);
+    // every piece and every person of the game can be drawn by the editor (a piece registered only in the game would not)
+    for (const ch of new Set(m.tiles.join('') + (m.top ?? []).join(''))) if (ch !== ' ' && !NO_PIECE.has(ch)) assert.ok(TILE_INFO[ch], `${id}: la pieza "${ch}" no está en la paleta del editor (TILE_INFO)`);
+    for (const n of m.npcs ?? []) if (n.look && !String(n.look).startsWith('animal:') && !DRAWN_APART.has(n.look)) assert.ok(LOOKS[n.look], `${id}: el editor no sabe dibujar el look "${n.look}"`);
+  }
+  // the editor shows the fingerposts and the scenery of the missions (the stranded truck)
+  const all = Object.entries(MAPS).map(([id, m]) => gameExtras(m, MAP_EDITED[id]));
+  assert.ok(all.some((x) => x.tiles.some((t) => TILE_INFO[t.ch]?.name?.includes('poste indicador'))), 'faltan los postes indicadores en lo que muestra el editor');
+  assert.ok(all.some((x) => x.tiles.some((t) => t.ch === 'ᚠ')), 'falta el camión varado en lo que muestra el editor');
+});

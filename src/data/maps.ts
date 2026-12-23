@@ -773,7 +773,7 @@ import { WALL_CAPS, TILE_INFO } from '../gfx/tiles.ts';
 import { MAP_OVERRIDES } from './map-overrides.js';
 import { effectiveOverrides } from './map-probe.ts';
 import { varyDoors, setDoorSides } from './door-variety.ts';
-import { applyMapEdits, npcKeys } from './map-edits.ts';
+import { applyMapEdits, npcKeys, snapAfterEdits, type EditedSnap } from './map-edits.ts';
 import { scatterDecor } from './decor.ts';
 import { REPRESA_OUTDOOR, REPRESA_INTERIOR } from './represa.ts';
 
@@ -1635,6 +1635,8 @@ export const MAP_ORIGINALS = Object.fromEntries(Object.entries(MAPS).map(([id, m
   }];
 }));
 applyMapEdits(MAPS, EDITS);
+// Foto del mapa con los cambios del editor y antes de lo que el juego agrega solo (lo que sigue): el editor muestra la diferencia.
+export const MAP_EDITED: Record<string, EditedSnap> = Object.fromEntries(Object.entries(MAPS).map(([id, m]) => [id, snapAfterEdits(m)]));
 addGorritiNet(OUTDOOR); // la red del PP en la costa este de Isla Gorriti
 addGorritiScene(OUTDOOR); // «El canto de Gorriti»: la piedra alta, el campamento, el PP y la gente de la isla
 varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same result where it already ran)

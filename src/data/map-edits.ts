@@ -82,6 +82,47 @@ export function applyMapEdits(maps, edits) {
 }
 
 /** Same or bigger map (grown in the editor): rectangular, and the same number of doors and signs. */
+/**
+ * Lo que el juego agrega o cambia solo, después de los cambios del editor de mapas: postes indicadores, escenas de los
+ * pedidos, gente de los favores y mini historias, peajes, mojones, nadadores, el barco de Fray Bentos... El editor lo
+ * muestra encima de su copia de trabajo (sin dejarlo editar), así ve el mapa igual que el juego.
+ * `snap` es la foto tomada justo después de aplicar los cambios del editor (snapAfterEdits).
+ */
+export type EditedSnap = { tiles: string[]; top?: string[]; npcs: Map<any, { x: number; y: number }>; items: Set<any>; warps: Set<any> };
+export type GameExtras = {
+  tiles: { x: number; y: number; ch: string; was: string }[];
+  top: { x: number; y: number; ch: string }[];
+  npcs: any[];                              // gente o animales que el juego pone (con su condición, si la tienen)
+  moved: { from: { x: number; y: number }; npc: any }[]; // gente del mapa que el juego corre de lugar
+  gone: { x: number; y: number; npc: any }[];            // gente del mapa que el juego saca
+  items: any[];
+  warps: any[];
+};
+export function snapAfterEdits(m: any): EditedSnap {
+  return {
+    tiles: [...m.tiles], top: m.top ? [...m.top] : undefined,
+    npcs: new Map((m.npcs ?? []).map((n) => [n, { x: n.x, y: n.y }])),
+    items: new Set(m.items ?? []), warps: new Set(m.warps ?? []),
+  };
+}
+export function gameExtras(m: any, snap: EditedSnap | undefined): GameExtras {
+  const out: GameExtras = { tiles: [], top: [], npcs: [], moved: [], gone: [], items: [], warps: [] };
+  if (!m || !snap) return out;
+  const same = m.tiles.length === snap.tiles.length && m.tiles[0]?.length === snap.tiles[0]?.length;
+  if (same) m.tiles.forEach((r, y) => { const a = [...r], b = [...snap.tiles[y]]; a.forEach((ch, x) => { if (ch !== b[x]) out.tiles.push({ x, y, ch, was: b[x] }); }); });
+  if (m.top && same) m.top.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== ' ' && ch !== snap.top?.[y]?.[x]) out.top.push({ x, y, ch }); }));
+  const now = new Set(m.npcs ?? []);
+  for (const n of m.npcs ?? []) {
+    const was = snap.npcs.get(n);
+    if (!was) out.npcs.push(n);
+    else if (was.x !== n.x || was.y !== n.y) out.moved.push({ from: was, npc: n });
+  }
+  for (const [n, at] of snap.npcs) if (!now.has(n)) out.gone.push({ ...at, npc: n });
+  out.items = (m.items ?? []).filter((it) => !snap.items.has(it));
+  out.warps = (m.warps ?? []).filter((w) => !snap.warps.has(w));
+  return out;
+}
+
 export function fitsGrown(before, after, extra?: { doors?: unknown[]; signs?: unknown[] }) {
   // doors and signs may be added or removed when the patch carries their full lists (one entry per tile)
   const doorsOk = count(after, 'D') === count(before, 'D') || (Array.isArray(extra?.doors) && extra.doors.length === count(after, 'D'));
