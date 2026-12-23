@@ -13,7 +13,7 @@ Las de las leyendas tienen su propia página: [Las cinco leyendas](leyendas.md).
 | La soga del escalador | Fray Bentos | Soga | No |
 | El cuaderno de Quiroga | Salto | Abre el gimnasio de Salto | Sí |
 | La canoa del Cuareim | Artigas | Canoa | Sí |
-| Las bicicletas que no llegan | Tacuarembó | Bicicleta | No |
+| Las bicicletas que no llegan | Tacuarembó | Bicicleta | Sí |
 | El potro del domador | Tacuarembó | Guantes de Domador | Sí |
 | La vendimia | Canelones | Abre el gimnasio de Canelones | Sí |
 

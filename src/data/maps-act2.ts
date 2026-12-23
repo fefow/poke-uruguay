@@ -6,6 +6,7 @@ import { city, route, wildList, fishList, teamOf, fitToMap } from './map-gen.ts'
 import { iceRoom, ICE_START, ICE_STAIRS } from './ice-room.ts';
 import { parkTiles, PARK, CONTEST_CITY } from './events.ts';
 import { mapBand, gymAce } from './route.ts';
+import { buildCiclovia, CIC_TRAINERS } from './ciclovia.ts';
 
 // ---------------------------------------------------------------- helpers
 export const tr = (spot, look, id, name, cls, types, levels, [intro, lose, after], opts: any = {}) => ({
@@ -44,8 +45,9 @@ const TAC = city({
   exits: { w: 6, e: 6, s: 14, n: 14 },
 });
 // ---------------------------------------------------------------- CICLOVÍA (bicycle only)
-// A long paved cycle path north of Tacuarembó: you are on the bike the whole way, trainers block it and the end has a reward.
-const CIC = route({ seed: 'ciclovia', w: 16, h: 62, axis: 'v', from: 8, to: 8, path: 'c', grass: [[2, 3, 3]], ponds: [], trees: 8, rocks: 4, flowers: 30, gates: [16, 28, 40], signs: 0 });
+// The road from Tacuarembó to Tupambaé: a long winding cycle path drawn in ciclovia.ts, full of riders.
+const CIC = buildCiclovia();
+const CIC_BAND = mapBand('ciclovia') ?? [41, 44];
 // ---------------------------------------------------------------- RUTA 30: Tacuarembó -> Rivera
 // Short and tidy: a customs post (fence line with one opening) before the border city.
 const R30 = route({ seed: 'ruta30', w: 30, h: 14, axis: 'h', from: 6, to: 7, grass: [[3, 3, 4]], ponds: [], trees: 6, treeChar: '#', flowers: 4, gates: [12] });
@@ -143,7 +145,6 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
       'GIMNASIO DE TACUAREMBÓ\nLíder: Ramón, ministro de Ganadería. Tipo Planta.',
     ],
     exits: {
-      n: { to: 'ciclovia', req: 'got_bici', deny: ['Al norte empieza la Ciclovía, un camino pavimentado larguísimo.', 'Un cartel dice: "Solo bicicletas".'] },
       e: { to: 'ruta30', req: 'badge5', deny: ['El camino al este lleva a Rivera.', 'Un guardia te frena: "Sólo pasan entrenadores con la Medalla Tacuarembó".'] },
     },
     enc: { rate: 0.1, list: wildList(FOREST, 40, 43, 8, 'tac') },
@@ -160,16 +161,24 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
   },
 
   ciclovia: {
-    name: 'Ciclovía', music: 'route', bg: 'field', bikeOnly: true, tiles: CIC.tiles,
-    exits: { s: { to: 'tacuarembo' } },
-    enc: { rate: 0.08, list: wildList(['volador', 'electrico'], 44, 47, 5, 'cic') },
+    name: 'Ciclovía de Tacuarembó', music: 'route', bg: 'field', bikeOnly: true, tiles: CIC.tiles, signs: CIC.signs,
+    exits: {},
+    enc: { rate: 0.1, list: wildList(['volador', 'electrico', 'planta', 'bicho', 'normal'], CIC_BAND[0], CIC_BAND[1], 9, 'cic') },
+    fish: fishList(CIC_BAND[0], CIC_BAND[1], 'cic'),
     npcs: [
-      tr(CIC.gateSpots[0], 'ciclista', 'cic_a', 'Nicolás', 'Ciclista', ['volador', 'electrico'], [44, 45], ['¡Carrera! Si me ganás, seguís.', 'Me pasaste por encima.', 'Más adelante hay más ciclistas.'], { gate: true, sight: 4, dir: 'down' }),
-      tr(CIC.gateSpots[1], 'ciclista', 'cic_b', 'Camila', 'Ciclista', ['electrico', 'normal'], [45, 46], ['Esta ciclovía es mía. Pagá peaje con un combate.', 'Buen ritmo.', 'Al final hay alguien esperando.'], { gate: true, sight: 4, dir: 'down' }),
-      tr(CIC.gateSpots[2], 'ciclista', 'cic_c', 'Tomás', 'Ciclista', ['volador', 'normal'], [46, 47], ['El último tramo es el más duro.', 'Estaba difícil.', 'Ya casi llegás.'], { gate: true, sight: 4, dir: 'down' }),
-      { x: CIC.walk[3].x, y: CIC.walk[3].y + 1, look: 'ciclista', dir: 'down', script: 'gift_ciclovia' },
+      ...CIC_TRAINERS.map(([x, y, dir, look, id, name, cls, types, off, texts, gate]) => {
+        const hi = CIC_BAND[1] + off;
+        return tr({ x, y }, look, id, name, cls, types, [hi - 1, hi], texts, { dir, sight: 4, ...(gate ? { gate: true } : {}) });
+      }),
+      npc(17, 142, 'ciclista', ['Desde que cortaron la ruta vieja, a Tupambaé se va por acá: monte, arroyo, campo, sierras y bañado.', 'Es larga. A mitad de camino hay un parador con agua y sombra.'], { dir: 'right', name: 'Ciclista' }),
+      { x: 28, y: 60, look: 'campesina', dir: 'down', name: 'Puestera del parador', script: 'cic_parador' },
+      { x: 26, y: 4, look: 'ciclista', dir: 'down', script: 'gift_ciclovia' },
     ],
-    items: [{ ...CIC.itemSpots[0], item: 'dulce_de_leche', id: 'cic_item1' }],
+    items: [
+      { x: 6, y: 126, item: 'dulce_de_leche', id: 'cic_item1' },
+      { x: 5, y: 77, item: 'ultraesfera', id: 'cic_item2' },
+      { x: 35, y: 38, item: 'mate_dulce', id: 'cic_item3' },
+    ],
   },
 
   ruta30: {

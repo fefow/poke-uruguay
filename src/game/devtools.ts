@@ -56,7 +56,7 @@ function progressTo(k) {
   if (passed('salto')) set('represa_clear');
   if (passed('artigas')) { set('got_canoa'); give('canoa'); }
   if (passed('artigas')) set('torre_clear', 'tw_e1', 'tw_e2', 'tw_e3');
-  if (passed('tacuarembo')) { set('got_guantes'); give('guantes'); }
+  if (passed('tacuarembo')) { set('got_guantes', 'got_bici'); give('guantes'); give('bici'); }
   if (passed('quebrada')) { set('quebrada_clear', 'ev_qb_ayudante', 'got_pluma'); give('pluma_azul'); }
   if (passed('paloma')) { set('cabo_clear', 'lamp_returned', 'got_farol'); give('farol'); }
   if (passed('piriapolis')) set('obs_clear');

@@ -775,6 +775,7 @@ import { effectiveOverrides } from './map-probe.ts';
 import { varyDoors, setDoorSides } from './door-variety.ts';
 import { applyMapEdits, npcKeys, snapAfterEdits, gameExtras, applyGameEdits, type EditedSnap, type GameExtras } from './map-edits.ts';
 import { scatterDecor } from './decor.ts';
+import { CIC_SOUTH_X, CIC_H } from './ciclovia.ts';
 import { REPRESA_OUTDOOR, REPRESA_INTERIOR } from './represa.ts';
 
 export const OUTDOOR: Record<string, MapDef> = { ...BASE_OUTDOOR, ...ACT2_OUTDOOR, ...SAFARI_MAPS, ...ROUTE_OUTDOOR, ...REPRESA_OUTDOOR };
@@ -920,8 +921,8 @@ INTERIOR.control_ciclovia = MAPS.control_ciclovia = room([
   name: 'Control de la Ciclovía',
   theme: 'aduana',
   warps: [
-    { x: 5, y: 0, to: 'ciclovia', tx: 8, ty: 60, dir: 'up', req: 'got_bici', sfx: 'door', deny: ['Por la Ciclovía solo se circula en bicicleta.'] },
-    { x: 6, y: 0, to: 'ciclovia', tx: 8, ty: 60, dir: 'up', req: 'got_bici', sfx: 'door', deny: ['Por la Ciclovía solo se circula en bicicleta.'] },
+    { x: 5, y: 0, to: 'ciclovia', tx: CIC_SOUTH_X, ty: CIC_H - 2, dir: 'up', req: 'got_bici', sfx: 'door', deny: ['Por la Ciclovía solo se circula en bicicleta.'] },
+    { x: 6, y: 0, to: 'ciclovia', tx: CIC_SOUTH_X + 1, ty: CIC_H - 2, dir: 'up', req: 'got_bici', sfx: 'door', deny: ['Por la Ciclovía solo se circula en bicicleta.'] },
   ],
   triggers: [{ x: 5, y: 2, w: 2, h: 1, script: 'ciclovia_check', cond: (f) => !f.got_bici }],
   reads: { '2,0': ['Escudo de Tránsito de Tacuarembó. «Ciclovía Norte: acceso exclusivo para bicicletas.»'] },
@@ -1370,8 +1371,26 @@ for (const caveId of ['r_palmitas_mercedes', 'r_piriapolis_minas']) {
       }
       (tac.signs ??= []).splice(signIdx, 0, 'CONTROL DE LA CICLOVÍA\nAcceso exclusivo para bicicletas.\nNorte ↑ Ciclovía de Tacuarembó');
     }
+    // the old road south ends in a fence: it was cut, and a sign sends travellers to the Ciclovía
+    {
+      const h = tac.tiles.length;
+      const roadX = [...tac.tiles[h - 2]].findIndex((c, x) => c === '=' && tac.tiles[h - 1][x] !== '=');
+      const g2 = tac.tiles.map((r) => [...r]);
+      if (roadX > 0 && g2[h - 2][roadX + 1] === '.') {
+        g2[h - 2][roadX] = 'F';
+        g2[h - 2][roadX + 1] = 'S';
+        tac.tiles = g2.map((r) => r.join(''));
+        let k = 0;
+        for (let y = 0; y < h; y++) for (let x = 0; x < g2[y].length; x++) if (g2[y][x] === 'S' && (y < h - 2 || (y === h - 2 && x < roadX + 1))) k++;
+        tac.signs.splice(k, 0, 'RUTA VIEJA A TUPAMBAÉ\nCortada al tránsito.\nDesvío: Ciclovía de Tacuarembó, al norte ↑ (solo bicicletas).');
+      }
+    }
     delete cic.exits?.s;
-    cic.warps = [...(cic.warps ?? []), { x: 8, y: 61, to: 'control_ciclovia', tx: 5, ty: 1, dir: 'down', sfx: 'door' }];
+    const bottom = cic.tiles.length - 1;
+    cic.warps = [...(cic.warps ?? []), ...[CIC_SOUTH_X, CIC_SOUTH_X + 1].map((x) => ({ x, y: bottom, to: 'control_ciclovia', tx: 5, ty: 1, dir: 'down', sfx: 'door' }))];
+    // the Ciclovía is the road to Tupambaé: the medal of Tacuarembó opens it at the far end, where a police officer waits
+    const north = Object.keys(cic.exits ?? {}).find((k) => cic.exits[k].to === 'tupambae');
+    if (north) cic.exits[north] = { ...cic.exits[north], req: openFlag('tacuarembo'), deny: ['El camino a Tupambaé está cerrado.', 'Dicen que en Tacuarembó alguien sabe cuándo se abre. Más no sé.'] };
   }
 }
 

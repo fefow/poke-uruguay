@@ -71,7 +71,6 @@ Pasan una sola vez y son opcionales:
 - **Payada** (San José de Mayo).
 - **Torneo del Club de Remo** (Mercedes): el remero Gustavo, la remera Paula y el comodoro Aldo.
 - **Tesoro del marinero** (Rocha).
-- **Carrera de la Ciclovía** (al norte de Tacuarembó, en bicicleta).
 - **Concurso de Bichos** (Canelones).
 - **Trueques** y **adivinos** en varias ciudades.
 - **La llamada de candombe** (Montevideo).

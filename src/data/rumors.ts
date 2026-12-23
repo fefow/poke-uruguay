@@ -19,7 +19,7 @@ export const RUMORS: Record<string, [string, string]> = {
   salto: ['Desde la represa dicen que el agua anda rara. Ya van tres noches de luces.', 'El que manda en el gimnasio de acá decide, de hecho, a quién se le abre el camino al norte.'],
   artigas: ['Los mineros de la cooperativa están furiosos: alguien se lleva las geodas en bolsas.', 'Un minero jura que el ladrón se esconde justo donde termina el pueblo.'],
   rivera: ['En la frontera siempre hubo controles, pero esta semana pusieron más.', 'El gimnasio militar forma a la gente que después da las órdenes en el camino.'],
-  tacuarembo: ['En el predio de la Patria Gaucha se instaló gente de gris repartiendo folletos de sus máquinas de niebla.', 'Dicen que el paso al sur lo cuida quien mejor conoce la tierra. Y esa es la del gimnasio.'],
+  tacuarembo: ['En el predio de la Patria Gaucha se instaló gente de gris repartiendo folletos de sus máquinas de niebla.', 'Dicen que el camino a Tupambaé lo abre quien mejor conoce la tierra. Y esa es la del gimnasio.'],
   melo: ['Las Luces Malas se ven cada noche más cerca de la torre.', 'El pueblo respiraría si alguien apagara lo que hay arriba de esa torre.'],
   quebrada: ['Cada noche bajan camiones grises hacia Lascano. Nadie los frena.', 'En el gimnasio de roca dicen que Lavalleja jamás dejaría pasar a un cobarde. Su gente piensa igual.'],
   rocha: ['La laguna amaneció tapada de niebla y los flamencos se fueron.', 'Un guardaparque anda preocupado por alguien que vigila la salida hacia la costa.'],
