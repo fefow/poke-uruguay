@@ -74,7 +74,7 @@ Cuando una misión que ya tenés anotada en el Diario (un favor que te pidieron 
 
 - Cada criatura tiene uno o dos tipos. Atacar con un tipo fuerte contra el rival hace el doble; ver la [tabla de tipos](tipos.md). En combate, la efectividad solo se muestra contra especies que ya atrapaste.
 - **Velocidad de combate** ×1, ×2 o ×3 en Opciones. `Espacio` mantenido también acelera.
-- **Repartir Exp** (equipable): si una criatura lo lleva, la experiencia se reparte entre todo el equipo.
+- **Repartir Exp** (equipable): si una criatura lo lleva, la experiencia se reparte entre todo el equipo. Al terminar el combate aparece un aviso breve con «Nombre - EXP» de cada criatura que ganó, que se cierra solo a los 2 segundos.
 - Las criaturas tienen **naturaleza** (25 distintas) y un **rasgo** que se ve en combate.
 - Los entrenadores te ven si pasás dentro de su vista: al aire libre miran alrededor, adentro solo hacia donde están mirando. Si te ven, caminan hasta vos.
 
