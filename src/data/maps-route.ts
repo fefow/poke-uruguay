@@ -117,9 +117,9 @@ STOPS.forEach((st, k) => {
   const dx = (b.lon - a.lon) * 0.82, dy = b.lat - a.lat;
   LEG_DIR[k] = Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'e' : 'w') : (dy > 0 ? 'n' : 's');
 });
-// Some legs head a fixed way: Paso del Río reaches Tacuarembó from the east, and Tacuarembó leaves north through the
-// Ciclovía (the only road to Tupambaé, ridden on the bike from the police control at the top of the city).
-const LEG_OVERRIDE = { tranqueras: 'w', tacuarembo: 'n' };
+// Some legs head a fixed way: Paso del Río reaches Tacuarembó from the east, and Tacuarembó leaves south through the
+// Ciclovía (the only road to Tupambaé, ridden downhill on the bike from the police control at the bottom of the city).
+const LEG_OVERRIDE = { tranqueras: 'w', tacuarembo: 's' };
 for (const [stop, dir] of Object.entries(LEG_OVERRIDE)) LEG_DIR[OWNER[stop]] = dir;
 /** Side of `mapId` the road to the next map leaves through. */
 const dirOf = (mapId) => LEG_DIR[OWNER[mapId]];

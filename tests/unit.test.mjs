@@ -324,20 +324,14 @@ test('tiles drawn with see-through parts keep their chosen ground', async () => 
 test('ruta: de Colonia se llega a Montevideo siguiendo las salidas, y cada ciudad bloquea el camino hacia adelante', async () => {
   const { OUTDOOR } = await import('../src/data/maps.ts');
   const { CHAIN, STOPS, STOP_INDEX, openFlag } = await import('../src/data/route.ts');
-  const { INTERIOR } = await import('../src/data/maps.ts');
   for (let i = 0; i < CHAIN.length - 1; i++) {
     const a = OUTDOOR[CHAIN[i]];
-    if (CHAIN[i] === 'tacuarembo') {
-      // Tacuarembó leaves through the Ciclovía control (a door), and the medal is checked at the far end of the Ciclovía
-      assert.ok(a.doors.includes('control_ciclovia') && INTERIOR.control_ciclovia.warps.every((w) => w.to === 'ciclovia'));
-      assert.ok(OUTDOOR.ciclovia.warps.some((w) => w.to === 'control_ciclovia'));
-      assert.ok(Object.values(OUTDOOR.ciclovia.exits).find((e) => e.to === 'tupambae')?.req === openFlag('tacuarembo'));
-      continue;
-    }
     const fwd = Object.values(a.exits).find((e) => e.to === CHAIN[i + 1]);
     const back = Object.values(OUTDOOR[CHAIN[i + 1]].exits).find((e) => e.to === CHAIN[i]);
     assert.ok(fwd && back, `${CHAIN[i]} y ${CHAIN[i + 1]} no están conectados en los dos sentidos`);
-    if (CHAIN[i] === 'ciclovia') continue;
+    // Tacuarembó's control asks for the bike; the medal is checked at the far end of the Ciclovía
+    if (CHAIN[i] === 'tacuarembo') { assert.equal(fwd.req, 'got_bici'); continue; }
+    if (CHAIN[i] === 'ciclovia') { assert.equal(fwd.req, openFlag('tacuarembo')); continue; }
     const stop = STOPS[STOP_INDEX[CHAIN[i]]];
     if (stop?.kind === 'city' && CHAIN[i] !== 'montevideo') assert.ok(fwd.req, `${CHAIN[i]} no bloquea el camino a ${CHAIN[i + 1]}`);
     if (stop?.kind === 'loc') assert.equal(fwd.req, undefined, `${CHAIN[i]} no debería bloquear`);
@@ -612,32 +606,38 @@ test('ciclovía: único camino de Tacuarembó a Tupambaé, larga, con entrenador
   const k = CHAIN.indexOf('ciclovia');
   assert.deepEqual(CHAIN.slice(k - 1, k + 2), ['tacuarembo', 'ciclovia', 'tupambae']);
   const tac = OUTDOOR.tacuarembo, cic = OUTDOOR.ciclovia;
-  // Tacuarembó only leaves east (Rivera) and through the control's door: no road edge reaches Tupambaé
-  assert.ok(!Object.values(tac.exits).some((e) => e.to === 'tupambae' || e.to === 'ciclovia'));
-  assert.ok(Object.values(INTERIOR.control_ciclovia.warps).every((w) => w.req === 'got_bici'));
-  const north = Object.values(cic.exits).find((e) => e.to === 'tupambae');
-  assert.ok(north && north.req === 'open_tacuarembo' && north.deny.length);
+  // Tupambaé is south of Tacuarembó: the city leaves south into the Ciclovía (bike only), which runs downhill to Tupambaé
+  assert.ok(!Object.values(tac.exits).some((e) => e.to === 'tupambae'));
+  assert.equal(tac.exits.s?.to, 'ciclovia');
+  assert.equal(tac.exits.s.req, 'got_bici');
+  assert.equal(cic.exits.n?.to, 'tacuarembo');
+  const south = cic.exits.s;
+  assert.ok(south && south.to === 'tupambae' && south.req === 'open_tacuarembo' && south.deny.length);
+  assert.ok(INTERIOR.control_ciclovia === undefined, 'el control es una casilla en la calle, sin interior');
+  const cop = tac.npcs.find((n) => n.blocker && n.script === 'ciclovia_check');
+  assert.ok(cop && cop.y === tac.tiles.length - 1 && cop.cond({}) && !cop.cond({ got_bici: true }), 'sin bici, el policía corta la calle al sur');
   assert.ok(Object.values(OUTDOOR.tupambae.exits).some((e) => e.to === 'ciclovia'));
   assert.ok(cic.bikeOnly && cic.tiles.length >= 140, 'la ciclovía es larga');
   assert.ok(cic.npcs.filter((n) => n.trainer).length >= 15, 'muchos entrenadores en la ciclovía');
   assert.equal(SCRIPTS.ev_carrera_juez, undefined, 'la carrera se quitó');
   assert.ok(!cic.npcs.some((n) => /carrera/.test(n.script ?? '')));
-  // the paving connects the south warp with the north exit without leaving walkable ground
+  // the paving connects the north entrance with the south exit without leaving walkable ground
   const W = cic.tiles[0].length, H = cic.tiles.length;
   const walk = (x, y) => cic.tiles[y]?.[x] !== undefined && !TILE_INFO[cic.tiles[y][x]]?.solid && cic.tiles[y][x] !== '~';
-  const start = cic.warps[0];
+  const start = { x: [...cic.tiles[0]].findIndex((c) => !TILE_INFO[c]?.solid), y: 0 };
+  assert.ok(start.x > 0);
   const seen = new Set([`${start.x},${start.y}`]); const q = [[start.x, start.y]];
   let reached = false;
   while (q.length) {
     const [x, y] = q.shift();
-    if (y === 0) reached = true;
+    if (y === H - 1) reached = true;
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx, ny = y + dy;
       if (nx < 0 || ny < 0 || nx >= W || ny >= H || seen.has(`${nx},${ny}`) || !walk(nx, ny)) continue;
       seen.add(`${nx},${ny}`); q.push([nx, ny]);
     }
   }
-  assert.ok(reached, 'de la largada se llega a la salida norte');
+  assert.ok(reached, 'de la largada (arriba) se llega bajando a la salida sur');
   assert.ok(MAPS.tupambae);
 });
 
@@ -2338,48 +2338,18 @@ test('v327: Planos / árbol de creación en el Diario y Canoa de 4 piezas con de
   assert.equal(S3.bag.canoa, 1);
 });
 
-test('v328: Control de la Ciclovía en Tacuarembó con policía en lugar de recluta PP', async () => {
-  const { OUTDOOR, INTERIOR } = await import('../src/data/maps.ts');
+test('v328/v366: Control de la Ciclovía al sur de Tacuarembó con policía de tránsito', async () => {
+  const { OUTDOOR } = await import('../src/data/maps.ts');
   const { SCRIPTS } = await import('../src/data/story.ts');
-
   const tac = OUTDOOR.tacuarembo;
-  assert.equal(tac.exits.n, undefined, 'Tacuarembó ya no tiene salida norte directa sin control');
+  const h = tac.tiles.length;
   assert.equal(tac.npcs.some((n) => n.blocker && n.look === 'grunt'), false, 'no hay recluta PP bloqueando en Tacuarembó');
-  assert.equal(tac.tiles[2][30], 'D', 'puerta del control en (30, 2)');
-  assert.equal(tac.tiles[3][30], '=', 'calle frente al control');
-  assert.match(tac.tiles[0].slice(28, 33), /^ҪҪҫҪҪ$/, 'Control de la Ciclovía usa techo propio distinto al de la Aduana');
-  assert.equal(/[ҚқҜҝҞ]/.test(tac.tiles.slice(0, 3).map((r) => r.slice(28, 33)).join('')), false, 'Control de la Ciclovía no usa tiles de Aduana');
-  let doorIdx = 0;
-  for (let y = 0; y < tac.tiles.length; y++) {
-    for (let x = 0; x < tac.tiles[y].length; x++) {
-      if (x === 30 && y === 2) {
-        assert.equal(tac.doors[doorIdx], 'control_ciclovia', 'la puerta (30, 2) apunta a control_ciclovia');
-      }
-      if (tac.tiles[y][x] === 'D') doorIdx++;
-    }
-  }
-
-  const ctrl = INTERIOR.control_ciclovia;
-  assert.ok(ctrl, 'existe el interior control_ciclovia');
-  const cop = ctrl.npcs.find((n) => n.script === 'ciclovia_guard');
-  assert.ok(cop && cop.look === 'cop' && cop.name === 'Policía de tránsito');
-  const trig = ctrl.triggers.find((t) => t.script === 'ciclovia_check');
-  assert.ok(trig && trig.cond({ got_bici: false }) && !trig.cond({ got_bici: true }));
-  assert.equal(ctrl.warps.filter((w) => w.to === 'ciclovia' && w.req === 'got_bici').length, 2);
-
-  const cic = OUTDOOR.ciclovia;
-  assert.equal(cic.exits.s, undefined);
-  assert.ok(cic.warps.some((w) => w.y === cic.tiles.length - 1 && w.to === 'control_ciclovia' && w.tx === 5 && w.ty === 1));
-
+  assert.ok(tac.tiles.slice(h - 4).some((r) => r.includes('ҪҪҫҪҪ')), 'la casilla del control está al sur de la ciudad');
+  assert.equal(tac.tiles.slice(0, 3).some((r) => /[ҪҫҬ]/.test(r)), false, 'ya no hay control al norte');
   const said = [];
-  let steppedBack = null;
-  await SCRIPTS.ciclovia_check({
-    say: async (lines, opts) => said.push({ lines, name: opts?.name }),
-    stepBack: async (dir) => { steppedBack = dir; },
-  });
+  await SCRIPTS.ciclovia_check({ say: async (lines, opts) => said.push({ lines, name: opts?.name }) });
   assert.equal(said[0].name, 'Policía de tránsito');
   assert.match(said[0].lines.join(' '), /bicicleta/i);
-  assert.equal(steppedBack, 'down');
 });
 
 test('v331: Criolla de la Patria Gaucha al aire libre (cercado, obstáculos, difusores, fogonero y banda con payada)', async () => {

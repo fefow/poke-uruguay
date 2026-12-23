@@ -6,7 +6,7 @@ import { city, route, wildList, fishList, teamOf, fitToMap } from './map-gen.ts'
 import { iceRoom, ICE_START, ICE_STAIRS } from './ice-room.ts';
 import { parkTiles, PARK, CONTEST_CITY } from './events.ts';
 import { mapBand, gymAce } from './route.ts';
-import { buildCiclovia, CIC_TRAINERS } from './ciclovia.ts';
+import { buildCiclovia, CIC_TRAINERS, cicAt } from './ciclovia.ts';
 
 // ---------------------------------------------------------------- helpers
 export const tr = (spot, look, id, name, cls, types, levels, [intro, lose, after], opts: any = {}) => ({
@@ -45,7 +45,7 @@ const TAC = city({
   exits: { w: 6, e: 6, s: 14, n: 14 },
 });
 // ---------------------------------------------------------------- CICLOVÍA (bicycle only)
-// The road from Tacuarembó to Tupambaé: a long winding cycle path drawn in ciclovia.ts, full of riders.
+// The road from Tacuarembó south to Tupambaé, downhill: a long winding cycle path drawn in ciclovia.ts, full of riders.
 const CIC = buildCiclovia();
 const CIC_BAND = mapBand('ciclovia') ?? [41, 44];
 // ---------------------------------------------------------------- RUTA 30: Tacuarembó -> Rivera
@@ -170,14 +170,14 @@ export const ACT2_OUTDOOR: Record<string, MapDef> = {
         const hi = CIC_BAND[1] + off;
         return tr({ x, y }, look, id, name, cls, types, [hi - 1, hi], texts, { dir, sight: 4, ...(gate ? { gate: true } : {}) });
       }),
-      npc(17, 142, 'ciclista', ['Desde que cortaron la ruta vieja, a Tupambaé se va por acá: monte, arroyo, campo, sierras y bañado.', 'Es larga. A mitad de camino hay un parador con agua y sombra.'], { dir: 'right', name: 'Ciclista' }),
-      { x: 28, y: 60, look: 'campesina', dir: 'down', name: 'Puestera del parador', script: 'cic_parador' },
-      { x: 26, y: 4, look: 'ciclista', dir: 'down', script: 'gift_ciclovia' },
+      npc(cicAt(17, 142).x, cicAt(17, 142).y, 'ciclista', ['Desde que cortaron la ruta vieja, a Tupambaé se va por acá: monte, arroyo, campo, sierras y bañado.', 'Es larga. A mitad de camino hay un parador con agua y sombra.'], { dir: 'right', name: 'Ciclista' }),
+      { ...cicAt(28, 60), look: 'campesina', dir: 'up', name: 'Puestera del parador', script: 'cic_parador' },
+      { ...cicAt(26, 4), look: 'ciclista', dir: 'up', script: 'gift_ciclovia' },
     ],
     items: [
-      { x: 6, y: 126, item: 'dulce_de_leche', id: 'cic_item1' },
-      { x: 5, y: 77, item: 'ultraesfera', id: 'cic_item2' },
-      { x: 35, y: 38, item: 'mate_dulce', id: 'cic_item3' },
+      { ...cicAt(6, 126), item: 'dulce_de_leche', id: 'cic_item1' },
+      { ...cicAt(5, 77), item: 'ultraesfera', id: 'cic_item2' },
+      { ...cicAt(35, 38), item: 'mate_dulce', id: 'cic_item3' },
     ],
   },
 

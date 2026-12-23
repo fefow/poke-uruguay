@@ -1405,27 +1405,18 @@ export const SCRIPTS = {
 
 
   async ciclovia_guard(api) {
-    if (api.flag('got_bici')) {
-      return api.say([
-        'Bicicleta en regla. Adelante, el portón del norte te lleva directo a la Ciclovía.',
-        'Es larga: cruza el monte, el arroyo, el campo, las sierras y el bañado hasta Tupambaé. Cuidado con los ciclistas de la pista.',
-      ], { name: 'Policía de tránsito' });
-    }
     await api.say([
-      'Buenas. Este es el puesto de control de la Ciclovía de Tacuarembó.',
-      'Por reglamento de tránsito, hacia el norte solo se puede cruzar en bicicleta.',
-      'Desde que se cortó la ruta vieja, la Ciclovía es el único camino a Tupambaé.',
-      'Si todavía no tenés una, pasá por Bicicletería El Pedal, acá mismo en la ciudad.',
+      'Bicicleta en regla. Adelante: la calle baja derecho a la Ciclovía.',
+      'Es larga y casi toda en bajada: cruza el monte, el arroyo, el campo, las sierras y el bañado hasta Tupambaé. Cuidado con los ciclistas de la pista.',
     ], { name: 'Policía de tránsito' });
   },
 
   async ciclovia_check(api) {
     await api.say([
-      '¡Alto ahí! Por este control solo pasan bicicletas.',
-      'Al norte empieza la Ciclovía de Tacuarembó: es de uso exclusivo para ciclistas.',
-      'Cuando consigas bicicleta en El Pedal, podés cruzar sin problema.',
+      'Buenas. Este es el puesto de control de la Ciclovía de Tacuarembó.',
+      'Por reglamento de tránsito, desde acá hacia el sur solo se sigue en bicicleta.',
+      'Desde que se cortó la ruta vieja, la Ciclovía es el único camino a Tupambaé.',
     ], { name: 'Policía de tránsito' });
-    await api.stepBack('down');
   },
 
   async gift_ciclovia(api) {

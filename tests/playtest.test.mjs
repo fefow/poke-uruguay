@@ -162,8 +162,6 @@ test('playtest ruta completa: todas las ciudades (Carmelo + 19 destinos), locali
     if (id === 'carmelo') {
       const df = doorPos(m, 'casa_jugador');
       starts = [[df[0], df[1] + 1]];
-    } else if (id === 'ciclovia') {
-      starts = m.warps.filter((w) => w.to === 'control_ciclovia').map((w) => [w.x, w.y]); // ridden in from the control
     } else {
       const inSide = Object.entries(m.exits).find(([, e]) => e.to === prevId)[0];
       starts = edgeCells(m, inSide);
@@ -492,14 +490,6 @@ test('playtest ruta completa: todas las ciudades (Carmelo + 19 destinos), locali
       flags.badge12 = true;
     }
 
-    if (id === 'tacuarembo') {
-      // the road on is the Ciclovía, through the police control's door (bike required)
-      const seen = bfsOutdoor(m, starts, flags, { allow });
-      const cd = doorPos(m, 'control_ciclovia');
-      assert.ok(seen.has(`${cd[0]},${cd[1] + 1}`), 'Tacuarembó: control de la Ciclovía alcanzable');
-      assert.ok(MAPS.control_ciclovia.warps.every((w) => w.to === 'ciclovia' && !!flags[w.req]), 'Tacuarembó: con la bici se entra a la Ciclovía');
-      continue;
-    }
     if (nextId) {
       const outEx = Object.entries(m.exits).find(([, e]) => e.to === nextId);
       assert.ok(outEx, `${id} no tiene salida hacia ${nextId}`);
