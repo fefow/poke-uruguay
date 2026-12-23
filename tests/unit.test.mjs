@@ -2571,3 +2571,43 @@ test('v348: Cuerda huida: se vende, se guarda su punto de salida y todo edificio
   }
   assert.deepEqual(stuck, [], `edificios sin salida para la Cuerda huida: ${stuck.join(', ')}`);
 });
+
+test('misiones: la marca sigue al Diario y cada pedido tiene su escena al lado', async () => {
+  const { questMarks, questKeyOf } = await import('../src/data/quest-marks.ts');
+  const { MAPS } = await import('../src/data/maps.ts');
+  const { journalSections } = await import('../src/data/journal.ts');
+  const has = (f) => (k) => !!f[k];
+  // nada empezado: ninguna marca (las marcas no descubren misiones)
+  assert.equal(questMarks(has({})).size, 0);
+  // favor pedido: la marca va a quien tiene el próximo paso, y vuelve al que lo pidió al final
+  assert.deepEqual([...questMarks(has({ ev_fv_frontera_0: true })).keys()], ['fv:frontera:1']);
+  assert.deepEqual([...questMarks(has({ ev_fv_frontera_0: true, ev_fv_frontera_1: true })).keys()], ['fv:frontera:0']);
+  assert.equal(questMarks(has({ ev_fv_frontera_0: true, ev_fv_frontera_1: true, ev_fv_frontera_z: true })).size, 0);
+  // mini historia: el camionero del Paso del Río Tacuarembó cuando la Dueña de El Pedal ya contó lo que pasa
+  const bici = has({ ev_ms_bici_1: true });
+  assert.ok(questMarks(bici).has('ms:bici:camionero'));
+  const S = { flags: { has_starter: true, ev_ms_bici_1: true }, bag: {}, dex: { caught: [] } };
+  const row = journalSections(S).tabs[0].rows.find((r) => r.title === 'Las bicicletas que no llegan');
+  assert.ok(row && /Camionero \(Paso del Río Tacuarembó\)/.test(row.detail), 'el Diario dice a quién buscar y dónde');
+  // las personas marcables existen en sus mapas
+  const keys = new Set(Object.values(MAPS).flatMap((m) => (m.npcs ?? []).map(questKeyOf).filter(Boolean)));
+  for (const k of ['fv:frontera:1', 'ms:bici:camionero', 'fv:queso:2']) assert.ok(keys.has(k), k);
+  // la escena acompaña al texto: camión varado con baliza junto a los dos camioneros, tarros junto al almacenero
+  const near = (id, who, chars) => {
+    const m = MAPS[id];
+    const n = m.npcs.find((o) => o.name === who && (o.script === 'fv' || o.ms));
+    let found = '';
+    for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const c = m.tiles[n.y + dy]?.[n.x + dx]; if (c && chars.includes(c)) found += c; }
+    return found;
+  };
+  for (const id of ['tranqueras', 'baltasar']) {
+    const got = near(id, 'Camionero', 'ᚠᚡᚢᚣᚤ');
+    assert.ok([...'ᚠᚡᚢᚣᚤ'].every((c) => got.includes(c)), `camión y baliza junto al camionero en ${id}`);
+  }
+  assert.ok(near('trinidad', 'Almacenero', 'ᚥ'), 'tarros junto al almacenero');
+  assert.ok(near('rivera', 'Mecánico de la frontera', 'ᚨ'), 'cubiertas junto al mecánico');
+  // el camión se va con el camionero
+  assert.ok(MAPS.tranqueras.flagTiles.some((e) => e.flag === 'ev_ms_bici_4' && e.ch !== 'ᚢ'));
+  const camionero = MAPS.baltasar.npcs.find((o) => o.script === 'fv' && o.fvId === 'frontera');
+  assert.equal(camionero.look, 'camionero');
+});

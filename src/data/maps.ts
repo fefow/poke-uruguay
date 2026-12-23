@@ -1788,6 +1788,8 @@ import { addFingerposts } from './fingerposts.ts';
 export const FINGERPOSTS = addFingerposts(OUTDOOR, MAPS);
 import { aimRouteTrainers } from './route-folk.ts';
 aimRouteTrainers(OUTDOOR);
+import { registerPlaces } from './quest-marks.ts';
+registerPlaces(MAPS);
 
 // A trainer's class decides how the person looks (a Ciclista is drawn as a cyclist, not as an old man), and the person
 // shown in battle is the one met in the world: same look, whatever was written when the trainer was built.

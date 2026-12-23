@@ -47,6 +47,7 @@ import { EGG } from '../data/egg.ts';
 import { blueprintById, findBlueprintForItem, resolveBlueprint } from '../data/blueprints.ts';
 import { CRANE_DOCK, CRANE_EMPTY, CRANE_MOVING } from '../data/represa.ts';
 import { SCANNER_ON } from '../data/aduana.ts';
+import { questMarks, questKeyOf } from '../data/quest-marks.ts';
 import { canoeCanvas } from '../gfx/ui-icons.ts';
 import { fullText, sleepUntil, capital, weekday, dateText } from './calendar.ts';
 
@@ -192,6 +193,9 @@ function refreshEntities() {
     return prev ?? { def, i, x: def.x, y: def.y, ox: def.x, oy: def.y, dir: def.dir ?? 'down', visible: true, gone: typeof def.arrive === 'function' ? !!def.arrive(flagsObj()) : !!def.arrive, moving: false, t: 0, from: null, wanderAt: performance.now() + 1000 + worldRng.next() * 3000 };
   });
   for (const n of W_.npcs) n.visible = cond(n.def.cond) && !n.gone && !(n.def.gate && n.def.trainer && flag(`tr_${n.def.trainer.id}`));
+  // the person who holds the next step of a mission already in the Diario wears a mark over the head
+  const marks = questMarks((k) => !!flag(k));
+  for (const n of W_.npcs) n.mark = n.visible ? marks.get(questKeyOf(n.def) ?? '') ?? null : null;
   W_.items = (m.items ?? []).filter((it) => !flag(`it_${it.id}`));
   W_.legend = m.legend && cond(m.legend.cond) && !flag(m.legend.flag) ? m.legend : null;
 }
@@ -285,6 +289,9 @@ export function loadMap(id, x, y, dir = 'down') {
   playMusic(musicFor(id, m));
   setRenderer(fullView(drawWorld));
   if (changed && !m.indoor) showBanner(m);
+  // a mission of the Diario has its next step on this map: say so once the banner is gone
+  const here = changed ? [...new Set(W_.npcs.filter((n) => n.mark).map((n) => n.mark))] : [];
+  if (here.length) setTimeout(() => { if (W_.map === m) toast(`Misión del Diario en esta zona: ${here.join(' · ')}`, 4000); }, m.indoor ? 300 : 2400);
   // A note about what is going on in town right now (e.g. the day of the fiesta)
   const note = changed && !m.indoor ? (m as any).enterNote?.() : null;
   if (note) setTimeout(() => toast(note, 3500), 2200);
@@ -2610,6 +2617,14 @@ function drawWorld(g, t) {
     g.fillStyle = '#fff'; g.fillRect(ex, ey, 9, 11);
     g.fillStyle = '#1a1a24'; g.fillRect(ex + 3, ey + 2, 3, 5); g.fillRect(ex + 3, ey + 8, 3, 2);
   }
+  // mission marks: a gold bubble that bobs over whoever holds the next step of a mission in the Diario
+  for (const n of W_.npcs) {
+    if (!n.mark || !n.visible || W_.emote?.npc === n) continue;
+    const pos = entityPos(n);
+    const ex = Math.round(pos.x - cx) + 3;
+    const ey = Math.round(pos.y - cy) - 17 + (Math.floor(t / 400) % 2);
+    drawQuestMark(g, ex, ey);
+  }
   g.restore();
   if (!m.indoor) {
     const night = grade(g, cave ? 0 : undefined); // hour 0: the night grade, whatever the clock says
@@ -2697,7 +2712,7 @@ function drawWorld3DFrame(g, t) {
   // the same fog as the 2D map: a running PP machine is thickest, then the story fog, then the weather
   const fog = machines ? 'machine' : story ? 'story' : wx === 'fog' || (!m.dark && !m.indoor && plantRunning()) ? 'weather' : null;
   const userZ = Math.min(3, Math.max(1, Math.round(settings.mapZoom ?? 1)));
-  drawWorld3D({ map: m, tiles: W_.tiles, npcs: W_.npcs, items: W_.items, legend: W_.seaShow ?? W_.legend, seaRise: (L) => seaRise(L), murk, player: W_.player, emote: W_.emote, lit: !!W_.lit, bike: !!W_.bike, flash: W_.flash, look: state().player.look || 'player_m', fishing: W_.fishing ?? null, fog, weather: wx as any, ppFog: pp, checkpoint: state().checkpoint?.map === m.id ? state().checkpoint : null, zoom: userZ, entityPos, tileAt, fogRing: fogRoomRing() }, t);
+  drawWorld3D({ map: m, tiles: W_.tiles, npcs: W_.npcs, items: W_.items, legend: W_.seaShow ?? W_.legend, seaRise: (L) => seaRise(L), murk, player: W_.player, emote: W_.emote, marks: W_.npcs.filter((n) => n.mark && n.visible && W_.emote?.npc !== n), lit: !!W_.lit, bike: !!W_.bike, flash: W_.flash, look: state().player.look || 'player_m', fishing: W_.fishing ?? null, fog, weather: wx as any, ppFog: pp, checkpoint: state().checkpoint?.map === m.id ? state().checkpoint : null, zoom: userZ, entityPos, tileAt, fogRing: fogRoomRing() }, t);
   g.clearRect(0, 0, W, H);
   // La lluvia se dibuja en 3D en espacio de mundo; el rayo sigue iluminando toda la pantalla
   if (wx === 'storm') lightning(g, t);
@@ -2870,6 +2885,14 @@ function drawFog(g, t, alphaScale = 1) {
     g.beginPath(); g.ellipse(x + 34, y - 8, 56, 12, 0, 0, 7); g.fill();
   }
   g.restore();
+}
+
+/** The mission mark: a gold bubble with a dark outline and a «!», 11x13, with its tail pointing down at the person. */
+function drawQuestMark(g, x, y) {
+  g.fillStyle = '#3a2408'; g.fillRect(x, y + 1, 11, 9); g.fillRect(x + 1, y, 9, 11); g.fillRect(x + 4, y + 11, 3, 1); g.fillRect(x + 5, y + 12, 1, 1);
+  g.fillStyle = '#ffd23a'; g.fillRect(x + 1, y + 1, 9, 9); g.fillRect(x + 4, y + 10, 3, 1);
+  g.fillStyle = '#fff3a8'; g.fillRect(x + 2, y + 2, 2, 1);
+  g.fillStyle = '#3a2408'; g.fillRect(x + 4, y + 2, 3, 4); g.fillRect(x + 4, y + 7, 3, 2);
 }
 
 function entityPos(e) {

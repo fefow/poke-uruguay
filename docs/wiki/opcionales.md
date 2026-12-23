@@ -88,6 +88,8 @@ En cada ciudad hay un vecino que anda de un lado a otro y comenta alguna atracci
 
 Encargos chicos: alguien te pide que hables con una persona de otro pueblo (a veces dos) y al volver te da un premio. No tienen nada que ver con el Equipo PP. El Diario los anota.
 
+Cada persona de un favor tiene a la vista lo que cuenta: el camionero, su camión con la baliza; el quintero, los cajones de naranjas; el almacenero, los tarros de leche; el cartero, su buzón; el herrero, el yunque; el domador, su caballo; el pescador de la laguna, su bote; la apicultora, las colmenas; el vendedor de souvenirs, su puesto. Mientras el favor está en curso, la persona del próximo paso lleva el globo amarillo con «!» (ver [Misiones en la zona](como-jugar.md#misiones-en-la-zona)).
+
 :::spoiler Ver todos los favores
 {{auto:favores}}
 :::

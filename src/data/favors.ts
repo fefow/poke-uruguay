@@ -2,8 +2,13 @@
 // reward waits back where it began. They never touch the PP story. Flags are `ev_fv_<chain>_<step>` (ev_ prefix is
 // accepted by the save validator). Each person holds the whole chain in `npc.fv`, so one script serves them all.
 import { fitToMap } from './map-gen.ts';
+import { placeScene, TRUCK, type SceneProp } from './quest-props.ts';
 
-type Spot = { map: string; x: number; y: number; look: string; name: string };
+type Spot = {
+  map: string; x: number; y: number; look: string; name: string;
+  scene?: SceneProp[];  // what is going on with them, drawn beside them (quest-props.ts)
+  until?: string;       // gone from the map once this flag is set (somebody who was only passing through)
+};
 type Chain = {
   id: string;
   giver: Spot; mids: Spot[];
@@ -26,10 +31,10 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'queso', giver: { map: 'sanjose', x: 12, y: 18, look: 'campesina', name: 'Quesera' },
-    mids: [{ map: 'ecilda', x: 12, y: 6, look: 'gaucho', name: 'Tambero' }, { map: 'trinidad', x: 14, y: 22, look: 'clerk', name: 'Almacenero' }],
+    mids: [{ map: 'ecilda', x: 12, y: 6, look: 'gaucho', name: 'Tambero' }, { map: 'trinidad', x: 14, y: 22, look: 'almacenero', name: 'Almacenero', scene: [{ rows: ['ᚥᚥ'] }] }],
     ask: ['Mi queso de campo se está acabando y la leche buena no llega. El tambero de Ecilda me debe la última tanda.', 'Si pasás por ahí, recordale. Después andá a ver al almacenero de Trinidad, que sabe quién me compraba.'],
     wait: ['Con la leche que tengo no alcanza ni para el desayuno.'],
-    mid: [['¿La quesera de San José? Ya mandé los tarros con el carro de ayer, pero me olvidé de avisarle.', 'Pasá por Trinidad y decile al almacenero que los recoja en la parada.'], ['Los tarros de leche. Los dejaron en la parada ayer a la tarde.', 'Decile a ella que la plata la dejo cuando pase. Y que el queso salió bien este año.']],
+    mid: [['¿La quesera de San José? Ya mandé los tarros con el carro de ayer, pero me olvidé de avisarle.', 'Pasá por Trinidad y decile al almacenero que los recoja en la parada.'], ['Los tarros de leche son esos de acá al lado. Los dejaron en la parada ayer a la tarde.', 'Decile a ella que la plata la dejo cuando pase. Y que el queso salió bien este año.']],
     idle: ['Ordeñe temprano, venta tarde. Así se vive en el tambo.'], midAfter: ['Todo en orden. Que siga el queso.'],
     done: ['Llegó la leche, y con ella el recado. Gracias por hacer de chasqui. Llevate esto.'], after: ['Salió el queso más gordo del año. Se te va a recordar.'],
     reward: [['mate_dulce', 3]],
@@ -45,7 +50,7 @@ export const FAVORS: Chain[] = [
     reward: [['refuerzo_ataque', 2]],
   },
   {
-    id: 'carta', giver: { map: 'fraybentos', x: 10, y: 20, look: 'cop', name: 'Cartero' },
+    id: 'carta', giver: { map: 'fraybentos', x: 10, y: 20, look: 'cartero', name: 'Cartero', scene: [{ rows: ['Π'] }] },
     mids: [{ map: 'villasoriano', x: 12, y: 8, look: 'girl', name: 'Pescadora' }, { map: 'paysandu', x: 40, y: 24, look: 'oldman', name: 'Escribano' }],
     ask: ['Tengo una carta mal despachada. Va a nombre de una pescadora de Villa Soriano, pero la dirección se borró con el agua.', 'Preguntale por ella allá. Y después buscá al escribano de Paysandú, que sabe leer firmas viejas.'],
     wait: ['La carta quedó sin sello. Hay que entregarla en mano o se pierde.'],
@@ -55,7 +60,7 @@ export const FAVORS: Chain[] = [
     reward: [['superesfera', 3]],
   },
   {
-    id: 'cosecha', giver: { map: 'salto', x: 30, y: 16, look: 'gaucho', name: 'Quintero' },
+    id: 'cosecha', giver: { map: 'salto', x: 30, y: 16, look: 'gaucho', name: 'Quintero', scene: [{ rows: ['ᚦᚦ'] }] },
     mids: [{ map: 'belen', x: 10, y: 10, look: 'boy', name: 'Peón de quinta' }],
     ask: ['La cosecha de naranjas está lista y falta quien ayude a embolsar. Mi peón se fue a Belén y no volvió.', 'Fijate si anda por allá. Solo necesito saber si va a volver.'],
     wait: ['Las naranjas no esperan. Se pasan en tres días.'],
@@ -66,17 +71,17 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'frontera', giver: { map: 'artigas', x: 24, y: 28, look: 'maestra', name: 'Gemóloga' },
-    mids: [{ map: 'baltasar', x: 12, y: 8, look: 'sailor', name: 'Camionero' }],
-    ask: ['Esperaba un cargamento de amatistas y el camión no llegó. Salió de Baltasar Brum hace dos días.', 'Si lo encontrás, decile que no se preocupe por el retraso, pero que avise.'],
+    mids: [{ map: 'baltasar', x: 12, y: 8, look: 'camionero', name: 'Camionero', scene: TRUCK.map((p) => ({ ...p, gone: 'ev_fv_frontera_z' })), until: 'ev_fv_frontera_z' }],
+    ask: ['Esperaba un cargamento de amatistas y el camión no llegó. Salió de Tranqueras hace dos días.', 'Si lo encontrás, decile que no se preocupe por el retraso, pero que avise.'],
     wait: ['Sin esas piedras no puedo cerrar el pedido de la exposición.'],
-    mid: [['Se me pinchó una goma en el camino y perdí un día. Ya salgo para Artigas.', 'Decile a la gemóloga que mañana llego con todo.']],
+    mid: [['Se me recalentó el motor en el camino y tuve que parar acá con las balizas puestas. Ya se enfrió: salgo para Artigas.', 'Decile a la gemóloga que mañana llego con todo.']],
     idle: ['Manejo más de lo que duermo. Así es el oficio.'], midAfter: ['Ya salgo. Mañana estoy ahí.'],
     done: ['Llegó el camión y con él tus noticias. Una amatista de las buenas es para vos.'], after: ['La exposición salió espléndida.'],
     reward: [['piedra_amatista', 1]],
   },
   {
-    id: 'cuchilla', giver: { map: 'tacuarembo', x: 30, y: 16, look: 'gaucho', name: 'Domador' },
-    mids: [{ map: 'tranqueras', x: 12, y: 8, look: 'oldman', name: 'Herrero' }, { map: 'tupambae', x: 12, y: 8, look: 'boy', name: 'Aprendiz de peón' }],
+    id: 'cuchilla', giver: { map: 'tacuarembo', x: 30, y: 16, look: 'gaucho', name: 'Domador', scene: [{ npc: { look: 'animal:alazan', critter: true, dir: 'left', text: ['El caballo del domador levanta una pata: le falta una herradura.'] }, gone: 'ev_fv_cuchilla_z' }] },
+    mids: [{ map: 'tranqueras', x: 12, y: 8, look: 'obrero', name: 'Herrero', scene: [{ rows: ['ᚧ'] }] }, { map: 'tupambae', x: 12, y: 8, look: 'boy', name: 'Aprendiz de peón' }],
     ask: ['Mi caballo perdió una herradura en la cuchilla. Hay un herrero en Tranqueras que hace las mejores.', 'Pedile una de mi parte y después fijate si alguien en Tupambaé puede ayudarme con el arreo.'],
     wait: ['Con una pata sin herradura no hay doma que valga.'],
     mid: [['¿La herradura del domador? Ya la tengo forjada. Llevásela a Tupambaé, a su aprendiz.', 'Que no la pierda como la anterior.'], ['La herradura para el patrón. La llevo yo en cuanto termine el arreo.', 'Decile que ya casi estamos.']],
@@ -95,8 +100,8 @@ export const FAVORS: Chain[] = [
     reward: [['piedra_agata', 1]],
   },
   {
-    id: 'laguna', giver: { map: 'rocha', x: 22, y: 26, look: 'sailor', name: 'Pescador de laguna' },
-    mids: [{ map: 'lascano', x: 12, y: 8, look: 'gaucho', name: 'Guardafauna' }, { map: 'paloma', x: 12, y: 8, look: 'girl', name: 'Surfista' }],
+    id: 'laguna', giver: { map: 'rocha', x: 22, y: 26, look: 'pescador', name: 'Pescador de laguna', scene: [{ rows: ['β'] }] },
+    mids: [{ map: 'lascano', x: 12, y: 8, look: 'guardaparque', name: 'Guardafauna' }, { map: 'paloma', x: 12, y: 8, look: 'girl', name: 'Surfista' }],
     ask: ['Hay una tormenta en camino y mi bote está atado en lugar flojo. Aviso a los de Lascano y La Paloma, pero no llego a todos.', 'Pasales el aviso. Quien reciba el mensaje te lo agradece.'],
     wait: ['El cielo está raro. Esos dos tienen que saberlo.'],
     mid: [['Entendido, aviso a los guardas y aseguro los botes. Pasá por La Paloma, que allá hay gente en el agua.'], ['¿Tormenta? Ya mismo salgo del agua y aviso a los demás surfistas.', 'Decile al pescador que le debo una.']],
@@ -106,7 +111,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'cerro_mina', giver: { map: 'minas', x: 26, y: 24, look: 'oldman', name: 'Minero jubilado' },
-    mids: [{ map: 'piriapolis', x: 12, y: 8, look: 'boy', name: 'Vendedor de souvenirs' }],
+    mids: [{ map: 'piriapolis', x: 12, y: 8, look: 'boy', name: 'Vendedor de souvenirs', scene: [{ rows: ['ƈ'] }] }],
     ask: ['Dejé mi casco de minero en una carpa de Piriápolis. Era de mi padre y no lo quiero perder.', 'Preguntá por el vendedor de souvenirs. Seguro lo vio.'],
     wait: ['Treinta años en la mina y ese casco siempre me protegió.'],
     mid: [['¿Un casco amarillo con una raya roja? Lo guardé en la caja de objetos perdidos.', 'Tomalo y llevalo a Minas. Y decile al jubilado que la próxima, que lo anote.']],
@@ -125,7 +130,7 @@ export const FAVORS: Chain[] = [
     reward: [['mate_dulce', 4]],
   },
   {
-    id: 'costa', giver: { map: 'canelones', x: 28, y: 28, look: 'maestra', name: 'Apicultora' },
+    id: 'costa', giver: { map: 'canelones', x: 28, y: 28, look: 'campesina', name: 'Apicultora', scene: [{ rows: ['ה'] }] },
     mids: [{ map: 'sanramon', x: 12, y: 8, look: 'gaucho', name: 'Quintero' }, { map: 'laspiedras', x: 12, y: 8, look: 'girl', name: 'Vecina' }],
     ask: ['Mis abejas no están produciendo como siempre. Dicen que en San Ramón hay un quintero que usa un truco para mantener las colmenas.', 'Pasá a verlo. Si te regala algo, pasá también por Las Piedras: una vecina tiene el otro ingrediente.'],
     wait: ['Sin buena miel no hay negocio. Y ya ni sé cuánto aguantan.'],
@@ -135,8 +140,8 @@ export const FAVORS: Chain[] = [
     reward: [['superesfera', 2], ['mate_dulce', 2]],
   },
   {
-    id: 'ciudad', giver: { map: 'montevideo', x: 8, y: 23, look: 'clerk', name: 'Guardia del puerto' },
-    mids: [{ map: 'piriapolis', x: 8, y: 16, look: 'sailor', name: 'Viajante' }],
+    id: 'ciudad', giver: { map: 'montevideo', x: 8, y: 23, look: 'cop', name: 'Guardia del puerto' },
+    mids: [{ map: 'piriapolis', x: 8, y: 16, look: 'turista', name: 'Viajante' }],
     ask: ['Un viajante dejó un bolso en el puerto antes de salir hacia Piriápolis. Tiene papeles que va a necesitar.', 'Si lo encontrás, decile que pase a buscarlo antes de que cierre la oficina.'],
     wait: ['El bolso lleva dos días acá. Papeles de verdad, de esos que no se reponen.'],
     mid: [['¿Mi bolso? Qué cabeza la mía. Decile al guardia que ya paso por ahí.', 'Gracias por avisarme. Tomá, es de lo poco que tengo.']],
@@ -183,7 +188,7 @@ export function addFavors(OUTDOOR: Record<string, any>) {
   const put = (s: Spot, fvId: string, fvRole: number) => {
     const m = OUTDOOR[s.map];
     if (!m) return;
-    const list = [{ x: s.x, y: s.y, look: s.look, dir: 'down', name: s.name, script: 'fv', fvId, fvRole }];
+    const list: any[] = [{ x: s.x, y: s.y, look: s.look, dir: 'down', name: s.name, script: 'fv', fvId, fvRole, ...(s.until ? { cond: (f: Record<string, boolean>) => !f[s.until!] } : {}) }];
     const taken = new Set<string>((m.npcs ?? []).map((o) => `${o.x},${o.y}`));
     fitToMap(m.tiles, list, taken);
     // never stand on the trail itself (a person there could block a narrow passage): step onto open grass nearby
@@ -201,6 +206,7 @@ export function addFavors(OUTDOOR: Record<string, any>) {
       if (best) [n0.x, n0.y] = best;
     }
     (m.npcs ??= []).push(...list);
+    if (s.scene) placeScene(m, n0, s.scene);
   };
   for (const c of FAVORS) {
     put(c.giver, c.id, 0);

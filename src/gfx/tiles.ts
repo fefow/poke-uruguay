@@ -4886,3 +4886,90 @@ const SET_TILES = new Set(['c', '=', '_']);
     px(g, 0, 12, '#f4f2ec', T, 1); px(g, 0, 13, '#9a4a32', T, 3); px(g, 0, 15, '#5a2418', T, 1);
   };
 }
+
+// ---- Lo que cuenta la situación de una misión: el camión varado (2x2), la baliza, los tarros del tambo, los cajones
+// de naranjas, el yunque del herrero y la pila de cubiertas del taller (src/data/quest-props.ts los pone al lado de su gente).
+{
+  Object.assign(TILE_INFO, {
+    'ᚠ': { name: 'camión varado (arriba izquierda)', solid: true, over: true },
+    'ᚡ': { name: 'camión varado (arriba derecha)', solid: true, over: true },
+    'ᚢ': { name: 'camión varado (abajo izquierda)', solid: true, over: true },
+    'ᚣ': { name: 'camión varado (abajo derecha)', solid: true, over: true },
+    'ᚤ': { name: 'baliza triangular', solid: true, over: true },
+    'ᚥ': { name: 'tarros de leche', solid: true, over: true },
+    'ᚦ': { name: 'cajones de naranjas', solid: true, over: true },
+    'ᚧ': { name: 'yunque', solid: true, over: true },
+    'ᚨ': { name: 'pila de cubiertas', solid: true, over: true },
+  });
+  // El camión entero mide 32x32 (dos por dos casilleros), de costado mirando a la derecha: caja con lona azul, cabina
+  // blanca y el capó levantado con el motor a la vista. Cada casillero dibuja su cuarto corriendo el origen.
+  const truck = (g, ox: number, oy: number) => {
+    const P = (x: number, y: number, c: string, w = 1, h = 1) => px(g, x + ox, y + oy, c, w, h);
+    g.fillStyle = 'rgba(0,0,0,0.22)'; g.beginPath(); g.ellipse(16 + ox, 29 + oy, 15, 2.6, 0, 0, 7); g.fill();
+    // caja con lona
+    P(0, 7, OUTLINE, 19, 18); P(1, 8, '#2f6fb0', 17, 16); P(1, 8, '#4a8ad0', 17, 2);
+    for (const x of [5, 9, 13]) P(x, 10, '#245a92', 1, 14);
+    P(1, 22, '#1e4a7a', 17, 2);
+    // chasis
+    P(0, 24, OUTLINE, 32, 3); P(1, 24, '#4a4a54', 30, 2);
+    // cabina
+    P(18, 10, OUTLINE, 9, 15); P(19, 11, '#ece8de', 7, 13); P(20, 12, '#6ab0e0', 5, 5); P(20, 12, '#a8d8f4', 2, 1);
+    P(19, 18, '#c8c4ba', 7, 1); P(24, 19, '#8a8a94', 1, 2);
+    // motor a la vista y capó levantado
+    P(26, 16, OUTLINE, 6, 9); P(27, 17, '#3a3a44', 4, 7); P(27, 18, '#b0b4bc', 3, 2); P(28, 21, '#d0303a', 2, 1);
+    for (let i = 0; i < 7; i++) P(26 + Math.floor(i * 0.7), 15 - i, OUTLINE, 3, 2);
+    for (let i = 0; i < 6; i++) P(27 + Math.floor(i * 0.7), 14 - i, '#ece8de', 1, 1);
+    P(30, 23, '#ffb43a', 2, 1);
+    // ruedas
+    for (const cx of [6, 13, 26]) {
+      P(cx - 3, 25, OUTLINE, 7, 5); P(cx - 2, 24, OUTLINE, 5, 7);
+      P(cx - 2, 25, '#24242c', 5, 5); P(cx - 1, 26, '#9a9aa6', 3, 3); P(cx, 27, '#5a5a64', 1, 1);
+    }
+  };
+  Object.assign(DRAW, {
+    'ᚠ': (g) => truck(g, 0, 0),
+    'ᚡ': (g) => truck(g, -16, 0),
+    'ᚢ': (g) => truck(g, 0, -16),
+    'ᚣ': (g) => truck(g, -16, -16),
+    // Baliza: el triángulo rojo reflectivo que se pone detrás de un vehículo parado
+    'ᚤ': (g) => {
+      shade(g, 8, 14, 5, 1.2);
+      g.fillStyle = OUTLINE; g.beginPath(); g.moveTo(8, 3); g.lineTo(14, 14); g.lineTo(2, 14); g.fill();
+      g.fillStyle = '#e8303a'; g.beginPath(); g.moveTo(8, 5); g.lineTo(12.6, 13); g.lineTo(3.4, 13); g.fill();
+      g.fillStyle = '#ffd0c8'; g.beginPath(); g.moveTo(8, 8.5); g.lineTo(10, 12); g.lineTo(6, 12); g.fill();
+      px(g, 7, 6, '#ff8a80', 1, 2);
+    },
+    // Tarros de leche: tres tachos de aluminio con tapa
+    'ᚥ': (g) => {
+      shade(g, 8, 14, 7, 1.6);
+      for (const [x, y] of [[1, 6], [6, 4], [10, 7]] as [number, number][]) {
+        px(g, x, y + 2, OUTLINE, 6, 8); px(g, x + 1, y, OUTLINE, 4, 2);
+        px(g, x + 1, y + 3, '#c8ccd4', 4, 6); px(g, x + 1, y + 3, '#eef0f4', 1, 6); px(g, x + 4, y + 3, '#9aa0ac', 1, 6);
+        px(g, x + 2, y + 1, '#dfe2e8', 2, 1); px(g, x + 1, y + 6, '#9aa0ac', 4, 1);
+      }
+    },
+    // Cajones de naranjas: dos jaulas de madera, una arriba de la otra, llenas de fruta
+    'ᚦ': (g) => {
+      shade(g, 8, 14, 7, 1.5);
+      for (const [x, y] of [[1, 8], [5, 2]] as [number, number][]) {
+        px(g, x, y, OUTLINE, 10, 7); px(g, x + 1, y + 1, '#c89a5a', 8, 5); px(g, x + 1, y + 3, '#8a5a30', 8, 1);
+        for (let i = 0; i < 4; i++) { px(g, x + 1 + i * 2, y + 1, '#f08218', 2, 2); px(g, x + 1 + i * 2, y + 1, '#ffb44a', 1, 1); }
+      }
+      px(g, 11, 9, OUTLINE, 4, 6); px(g, 12, 10, '#f08218', 2, 2); px(g, 12, 12, '#d86a10', 2, 2);
+    },
+    // Yunque sobre un tronco
+    'ᚧ': (g) => {
+      shade(g, 8, 14, 5, 1.4);
+      px(g, 5, 9, OUTLINE, 6, 6); px(g, 6, 10, '#8a5a30', 4, 5); px(g, 6, 10, '#c89a5a', 4, 1);
+      px(g, 2, 4, OUTLINE, 13, 4); px(g, 3, 5, '#4a4a56', 11, 2); px(g, 3, 5, '#8a8a98', 11, 1);
+      px(g, 1, 5, OUTLINE, 2, 2); px(g, 6, 7, OUTLINE, 4, 3); px(g, 7, 7, '#3a3a46', 2, 2);
+    },
+    // Cubiertas de camión apiladas (taller de la frontera)
+    'ᚨ': (g) => {
+      shade(g, 8, 14, 6, 1.6);
+      for (const y of [10, 6, 2]) {
+        px(g, 2, y, OUTLINE, 12, 5); px(g, 3, y + 1, '#2a2a32', 10, 3); px(g, 5, y + 2, '#6a6a76', 6, 1); px(g, 3, y + 1, '#44444e', 10, 1);
+      }
+    },
+  });
+}

@@ -747,7 +747,7 @@ function placeFurn(tg: TexGeo, r: Rect, cv: HTMLCanvasElement, tx: number, ty: n
 // ---------------------------------------------------------------- construir el mapa
 interface WorldView {
   map: any; tiles: string[][] | string[]; npcs: any[]; items: any[]; legend: any; player: any;
-  emote: any; lit: boolean; bike: boolean; flash: number; look: string; zoom: number;
+  emote: any; marks?: any[]; lit: boolean; bike: boolean; flash: number; look: string; zoom: number;
   /** pesca en curso (caña, línea y boya en 3D) o null */
   fishing: Fishing3D | null;
   /** niebla: 'machine' (máquina del PP encendida, densa), 'story' (Cabo Polonio / Quebrada sin despejar), 'weather' (clima) */
@@ -2120,6 +2120,20 @@ function boardFor(keyObj: any, key: string, make: () => Board) {
   return b;
 }
 
+const markSprites: THREE.Sprite[] = [];
+let markTexture: THREE.Texture | null = null;
+/** Marca de misión: globo dorado con «!» (el mismo dibujo que en 2D). */
+function markTex() {
+  const c = document.createElement('canvas');
+  c.width = 11; c.height = 13;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#3a2408'; g.fillRect(0, 1, 11, 9); g.fillRect(1, 0, 9, 11); g.fillRect(4, 11, 3, 1); g.fillRect(5, 12, 1, 1);
+  g.fillStyle = '#ffd23a'; g.fillRect(1, 1, 9, 9); g.fillRect(4, 10, 3, 1);
+  g.fillStyle = '#fff3a8'; g.fillRect(2, 2, 2, 1);
+  g.fillStyle = '#3a2408'; g.fillRect(4, 2, 3, 4); g.fillRect(4, 7, 3, 2);
+  return texOf(c);
+}
+
 function emoteTex() {
   const c = document.createElement('canvas');
   c.width = 16; c.height = 20;
@@ -2373,6 +2387,23 @@ export function drawWorld3D(v: WorldView, t: number) {
     emoteSprite.visible = true;
     emoteSprite.position.set(ep.x / T + 0.5, 1.55, ep.y / T + 0.5);
   } else if (emoteSprite) emoteSprite.visible = false;
+  // marcas de misión sobre quien tiene el próximo paso de una misión del Diario
+  const marks = v.marks ?? [];
+  while (markSprites.length < marks.length) {
+    markTexture ??= markTex();
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: markTexture, depthTest: false, toneMapped: false }));
+    sp.scale.set(0.34, 0.4, 1);
+    sp.renderOrder = 10;
+    scene.add(sp);
+    markSprites.push(sp);
+  }
+  markSprites.forEach((sp, i) => {
+    const n = marks[i];
+    sp.visible = !!n;
+    if (!n) return;
+    const p = v.entityPos(n);
+    sp.position.set(p.x / T + 0.5, 1.5 + Math.sin(t / 260) * 0.04, p.y / T + 0.5);
+  });
 
   // ---- luz del día, arco solar y atmósfera
   const cave = !m.indoor && (m.theme === 'cueva' || !!m.dark); // las cuevas siempre están oscuras, sea la hora que sea

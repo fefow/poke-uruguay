@@ -3,7 +3,7 @@
 Una **mini historia** es una cadena de cosas para hacer en una ciudad y sus alrededores: alguien cuenta qué le pasó (inicio), hay que ir a dos o tres lugares (misión) y al final se consigue un objeto o se abre un camino (desenlace). No hay acertijos: la información está repartida entre varias personas.
 
 :::nota
-El **Diario** (tecla `L`) anota cada mini historia en curso, y la pestaña **Planos** muestra las piezas que faltan para armar una herramienta. Si encontrás una pieza antes de hablar con quien la necesita, igual queda anotada.
+El **Diario** (tecla `L`) anota cada mini historia en curso con a quién buscar y en qué lugar, y la persona del próximo paso lleva un globo amarillo con «!» ([Misiones en la zona](como-jugar.md#misiones-en-la-zona)). La pestaña **Planos** muestra las piezas que faltan para armar una herramienta. Si encontrás una pieza antes de hablar con quien la necesita, igual queda anotada.
 :::
 
 Las de las leyendas tienen su propia página: [Las cinco leyendas](leyendas.md). Los festivales están en [Festivales y opcionales](opcionales.md).
@@ -80,7 +80,7 @@ Los camiones de Rivera cruzan por el Paso del Río Tacuarembó.
 Al camión se le rompió algo que solo tiene un taller grande, del otro lado.
 :::
 :::solucion
-1. En el **Paso del Río Tacuarembó**, el **camionero** tiene el camión parado: se cortó la correa del motor.
+1. En el **Paso del Río Tacuarembó**, el **camionero** tiene el camión parado al costado del camino, con el capó levantado y la baliza puesta: se cortó la correa del motor.
 2. En **Rivera**, el **mecánico de la frontera** te da la **correa**.
 3. Llevásela al camionero: arranca hacia Tacuarembó.
 4. Volvé a El Pedal: los exhibidores se llenaron y la dueña te regala una **Bicicleta**.

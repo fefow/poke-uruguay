@@ -859,6 +859,62 @@ def('Ɩ', ({ parts, glow, lamp, x, y }) => {
   lamp(cx, 1.18, cz, 0xffe490, false);
 });
 
+// ---------------------------------------------------------------- lo que cuenta la situación de una misión
+// Camión varado (2x2 casilleros): el modelo entero sale del casillero de abajo a la izquierda; los otros tres no ponen nada.
+// Caja con lona azul, cabina blanca, capó levantado con el motor a la vista y las seis ruedas.
+def('ᚢ', ({ parts, metal, glass, x, y }) => {
+  const z = y, x0 = x;
+  put(parts, box(1.25, 0.95, 0.95), x0 + 0.68, 0.78, z, 0x2f6fb0, 0.05, x);
+  put(parts, box(1.27, 0.06, 0.97), x0 + 0.68, 1.27, z, 0x4a8ad0, 0.04, y);
+  for (const dx of [0.3, 0.68, 1.06]) put(parts, box(0.03, 0.9, 0.97), x0 + dx, 0.78, z, 0x245a92, 0.03);
+  put(metal, box(1.92, 0.12, 0.8), x0 + 1.0, 0.26, z, 0x3a3a44, 0.04);
+  put(parts, box(0.5, 0.82, 0.9), x0 + 1.55, 0.72, z, 0xece8de, 0.04, x + 1);
+  put(glass, box(0.04, 0.3, 0.76), x0 + 1.81, 0.9, z, 0x6ab0e0, 0);
+  put(glass, box(0.3, 0.26, 0.02), x0 + 1.58, 0.9, z + 0.46, 0x6ab0e0, 0);
+  put(glass, box(0.3, 0.26, 0.02), x0 + 1.58, 0.9, z - 0.46, 0x6ab0e0, 0);
+  put(parts, box(0.3, 0.32, 0.8), x0 + 1.95, 0.46, z, 0x3a3a44, 0.05);
+  put(metal, box(0.18, 0.1, 0.5), x0 + 1.95, 0.66, z, 0xb0b4bc, 0.04);
+  put(parts, box(0.05, 0.36, 0.82).rotateZ(-0.7), x0 + 2.0, 0.86, z, 0xece8de, 0.04);
+  for (const dx of [0.35, 0.8, 1.88]) for (const s of [-1, 1]) {
+    put(parts, cyl(0.17, 0.17, 0.12, 9).rotateX(Math.PI / 2), x0 + dx, 0.17, z + s * 0.42, 0x24242c, 0.04);
+    put(metal, cyl(0.08, 0.08, 0.13, 6).rotateX(Math.PI / 2), x0 + dx, 0.17, z + s * 0.42, 0x9a9aa6, 0.03);
+  }
+});
+def('ᚠᚡᚣ', () => true);
+// Baliza triangular roja sobre el suelo.
+def('ᚤ', ({ parts, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.55;
+  put(parts, tri2([-0.2, 0.02, 0], [0.2, 0.02, 0], [0, 0.36, -0.06]), cx, 0, cz, 0xe8303a, 0.02);
+  put(parts, box(0.36, 0.02, 0.1), cx, 0.01, cz + 0.04, 0x3a3a44, 0.02);
+});
+// Tarros de leche de aluminio, con tapa.
+def('ᚥ', ({ metal, x, y }) => {
+  for (const [dx, dz] of [[-0.24, 0.1], [0.05, -0.15], [0.26, 0.14]] as const) {
+    put(metal, cyl(0.13, 0.15, 0.44, 8), x + 0.5 + dx, 0.22, y + 0.5 + dz, 0xc8ccd4, 0.03);
+    put(metal, cyl(0.08, 0.12, 0.08, 8), x + 0.5 + dx, 0.48, y + 0.5 + dz, 0xdfe2e8, 0.03);
+  }
+});
+// Cajones de naranjas apilados.
+def('ᚦ', ({ parts, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  for (const [dx, h, dz] of [[-0.16, 0.14, 0.1], [0.12, 0.42, -0.08]] as const) {
+    put(parts, box(0.5, 0.28, 0.36), cx + dx, h, cz + dz, 0xc89a5a, 0.06, h * 10);
+    for (let i = 0; i < 4; i++) put(parts, sph(0.07, 5, 4), cx + dx - 0.16 + i * 0.11, h + 0.15, cz + dz, 0xf08218, 0.06, i);
+  }
+});
+// Yunque sobre un tronco.
+def('ᚧ', ({ parts, metal, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, cyl(0.18, 0.2, 0.36, 7), cx, 0.18, cz, 0x8a5a30, 0.06);
+  put(metal, box(0.5, 0.1, 0.22), cx, 0.44, cz, 0x4a4a56, 0.04);
+  put(metal, box(0.2, 0.1, 0.16), cx, 0.37, cz, 0x3a3a46, 0.04);
+  put(metal, cone(0.08, 0.2, 4).rotateZ(Math.PI / 2), cx - 0.33, 0.44, cz, 0x4a4a56, 0.04);
+});
+// Pila de cubiertas.
+def('ᚨ', ({ parts, x, y }) => {
+  for (let i = 0; i < 3; i++) put(parts, new THREE.TorusGeometry(0.25, 0.1, 5, 10).rotateX(Math.PI / 2), x + 0.5 + (i % 2) * 0.03, 0.1 + i * 0.19, y + 0.5, 0x2a2a32, 0.05, i);
+});
+
 // ---------------------------------------------------------------- poste indicador de los cruces (data/fingerposts.ts)
 // Poste de madera con una tablita verde de ruta por cada rumbo: cada tablita sale del poste hacia su lado del mundo
 // (este y oeste a lo ancho, norte y sur a lo hondo), termina en punta y lleva la franja blanca de la flecha en las
