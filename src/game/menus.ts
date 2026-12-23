@@ -153,7 +153,7 @@ export async function openPauseMenu() {
     entries.push(['Mochila', () => openBag({ mode: 'field' })]);
     entries.push(['Diario', openJournal]);
     if (hasItem('mapa_uruguay')) entries.push(['Mapa', openMap]);
-    if (hasItem('silbato')) entries.push(['Vuelo', async () => { flight = await pickFlight(); }]);
+    if (hasItem('silbato')) entries.push(['Volar', async () => { flight = await pickFlight(); }]);
     if (hasItem('bici')) entries.push(['Bicicleta', async () => {
       const { toggleBike, worldState } = await import('./world.ts');
       if (worldState.map?.indoor) { await say('Acá adentro no podés andar en bicicleta.'); return false; }

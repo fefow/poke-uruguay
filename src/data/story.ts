@@ -554,7 +554,7 @@ export const SCRIPTS = {
 
   async gift_vuelo(api) {
     if (api.flag('got_vuelo')) return api.say('El viento de Florida no para nunca. Con el hornero ya podés cruzar el país en un rato.', { name: 'Criador de horneros' });
-    await api.say(['Acá el viento llega de todos lados, y mis horneros aprendieron a usarlo.', 'Llevate este silbato. Si silbás, un hornero te lleva volando a cualquier ciudad que ya conozcas.', 'Se usa desde el menú, en la opción Vuelo. Eso sí: el hornero solo te obedece si ganaste la Medalla Florida.'], { name: 'Criador de horneros' });
+    await api.say(['Acá el viento llega de todos lados, y mis horneros aprendieron a usarlo.', 'Llevate este silbato. Si silbás, un hornero te lleva volando a cualquier ciudad que ya conozcas.', 'Se usa desde el menú, en la opción Volar. Eso sí: el hornero solo te obedece si ganaste la Medalla Florida.'], { name: 'Criador de horneros' });
     await api.give('silbato', 1);
     api.setFlag('got_vuelo');
   },
@@ -859,7 +859,7 @@ export const SCRIPTS = {
     await api.give(L.tm, 1);
     await api.say(['Tomá también esta MT. Enseña un movimiento nuevo a una criatura compatible.'], { name: L.name });
     if (npc.leader === 'boiso' && !api.flag('got_vuelo')) {
-      await api.say(['Y esto es para quien vuela de verdad: el Silbato del Hornero.', 'Si silbás, un hornero te lleva volando a cualquier ciudad que ya conozcas. Se usa desde el menú, en Vuelo.'], { name: L.name });
+      await api.say(['Y esto es para quien vuela de verdad: el Silbato del Hornero.', 'Si silbás, un hornero te lleva volando a cualquier ciudad que ya conozcas. Se usa desde el menú, en Volar.'], { name: L.name });
       await api.give('silbato', 1);
       api.setFlag('got_vuelo');
     }
