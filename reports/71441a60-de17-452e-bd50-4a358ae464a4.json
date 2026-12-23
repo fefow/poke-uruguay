@@ -1,769 +1,23 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-12-04T00:00:09.170Z",
-  "build": "a9ab6101da2b251d",
-  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
+  "exported": "2026-12-23T00:11:29.466Z",
+  "build": "5066900e8f0f1156",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
   "state": {
     "mode": "game",
-    "where": "artigas (20,25)",
+    "where": "gym_tac (14,10)",
     "party": [
       "capitan nv41 126PS",
-      "tejufogon nv55 154PS",
-      "butiazal nv43 122PS",
-      "patriarca nv44 148PS",
-      "cururu nv32 101PS",
-      "irupe nv33 97PS"
+      "tejufogon nv56 156PS",
+      "butiazal nv44 124PS",
+      "patriarca nv45 151PS",
+      "escuerzo nv34 123PS",
+      "irupe nv35 103PS"
     ],
     "badges": 5,
-    "playtime": 21208
+    "playtime": 26662
   },
   "entries": [
-    {
-      "t": "2026-11-30T15:53:49.537Z",
-      "level": "info",
-      "msg": "Batalla vs {rival}: teruterazo nv30, zorromonte nv31, yacaron nv31, carpinchon nv32",
-      "where": "r_baltasar_rivera (6,18)"
-    },
-    {
-      "t": "2026-11-30T15:53:53.867Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:81 faint \"¡Terogarra rival se debilitó!\" exp foeNext",
-      "where": "r_baltasar_rivera (6,18)"
-    },
-    {
-      "t": "2026-11-30T15:54:00.043Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:86 faint \"¡Zorromonte rival se debilitó!\" exp foeNext",
-      "where": "r_baltasar_rivera (6,18)"
-    },
-    {
-      "t": "2026-11-30T15:54:07.127Z",
-      "level": "info",
-      "msg": "Turno 3: move #3 | \"¡Tejufogón usó Golpe Karate!\" anim dmg1:78 \"¡Es súper eficaz!\" \"¡Yacarón rival usó Cascada!\" anim dmg0:60 \"¡Es súper eficaz!\"",
-      "where": "r_baltasar_rivera (6,18)"
-    },
-    {
-      "t": "2026-11-30T15:54:11.065Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Tejufogón usó Patada Baja!\" anim dmg1:15 \"¡Es súper eficaz!\" faint \"¡Yacarón rival se debilitó!\" exp foeNext",
-      "where": "r_baltasar_rivera (6,18)"
-    },
-    {
-      "t": "2026-11-30T15:54:18.491Z",
-      "level": "info",
-      "msg": "Turno 5: move #1 | \"¡Tejufogón usó Fogón!\" anim dmg1:64 \"No es muy eficaz…\" dmg0:21 \"Tejufogón también se lastimó.\" \"¡Carpinchal rival usó Excavar!\" anim dmg0:27 \"¡Es súper eficaz!\"",
-      "where": "r_baltasar_rivera (6,18)"
-    },
-    {
-      "t": "2026-11-30T15:54:23.099Z",
-      "level": "info",
-      "msg": "Turno 6: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:42 \"No es muy eficaz…\" \"¡Carpinchal rival usó Excavar!\" anim dmg0:7 \"¡Es súper eficaz!\" faint \"¡Tejufogón se debilitó!\" needSwitch",
-      "where": "r_baltasar_rivera (6,18)"
-    },
-    {
-      "t": "2026-11-30T15:54:30.479Z",
-      "level": "info",
-      "msg": "Turno 7: move #1 | \"¡Patriarca usó Golpe Cuerpo!\" anim dmg1:4 faint \"¡Carpinchal rival se debilitó!\" exp end",
-      "where": "r_baltasar_rivera (6,18)"
-    },
-    {
-      "t": "2026-11-30T15:54:34.426Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_baltasar_rivera (6,18)"
-    },
-    {
-      "t": "2026-11-30T15:54:51.638Z",
-      "level": "info",
-      "msg": "Entró a baltasar",
-      "where": "r_baltasar_rivera (0,18)"
-    },
-    {
-      "t": "2026-11-30T15:55:18.518Z",
-      "level": "info",
-      "msg": "Entró a artigas",
-      "where": "baltasar (0,10)"
-    },
-    {
-      "t": "2026-11-30T15:55:48.635Z",
-      "level": "info",
-      "msg": "Entró a poli_artigas",
-      "where": "artigas (18,22)"
-    },
-    {
-      "t": "2026-11-30T15:55:52.400Z",
-      "level": "info",
-      "msg": "Entró a artigas",
-      "where": "poli_artigas (5,7)"
-    },
-    {
-      "t": "2026-11-30T15:56:00.706Z",
-      "level": "info",
-      "msg": "Entró a baltasar",
-      "where": "artigas (63,22)"
-    },
-    {
-      "t": "2026-11-30T15:56:09.829Z",
-      "level": "info",
-      "msg": "Entró a r_baltasar_rivera",
-      "where": "baltasar (35,10)"
-    },
-    {
-      "t": "2026-11-30T15:56:13.644Z",
-      "level": "info",
-      "msg": "Batalla vs Antonella: novillo nv29, capataz nv29",
-      "where": "r_baltasar_rivera (10,19)"
-    },
-    {
-      "t": "2026-11-30T15:56:17.443Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Puma usó Barrida!\" anim dmg1:65 \"¡Es súper eficaz!\" \"¡Novillo rival usó Griterío!\" anim dmg0:14",
-      "where": "r_baltasar_rivera (10,19)"
-    },
-    {
-      "t": "2026-11-30T15:56:20.258Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Puma usó Barrida!\" anim dmg1:30 \"¡Es súper eficaz!\" faint \"¡Novillo rival se debilitó!\" exp foeNext",
-      "where": "r_baltasar_rivera (10,19)"
-    },
-    {
-      "t": "2026-11-30T15:56:28.820Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:72 \"¡Golpe crítico!\" \"¡Jabalí rival usó Puño Gaucho!\" anim dmg0:25",
-      "where": "r_baltasar_rivera (10,19)"
-    },
-    {
-      "t": "2026-11-30T15:56:30.742Z",
-      "level": "info",
-      "msg": "Turno 4: move #0 | \"¡Jabalí rival usó Ataque Rápido!\" anim dmg0:10 \"¡Puma usó Barrida!\" anim dmg1:14 faint \"¡Jabalí rival se debilitó!\" exp end",
-      "where": "r_baltasar_rivera (10,19)"
-    },
-    {
-      "t": "2026-11-30T15:56:35.298Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_baltasar_rivera (10,19)"
-    },
-    {
-      "t": "2026-11-30T15:56:43.576Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: no hay conexión con el servidor",
-      "where": "r_baltasar_rivera (10,21)",
-      "count": 2
-    },
-    {
-      "t": "2026-11-30T23:48:23.996Z",
-      "level": "info",
-      "msg": "Entró a r_baltasar_rivera",
-      "where": "title"
-    },
-    {
-      "t": "2026-11-30T23:48:31.245Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: se guardó hace un instante",
-      "where": "r_baltasar_rivera (3,20)"
-    },
-    {
-      "t": "2026-11-30T23:48:34.582Z",
-      "level": "info",
-      "msg": "Entró a baltasar",
-      "where": "r_baltasar_rivera (0,18)"
-    },
-    {
-      "t": "2026-11-30T23:48:51.094Z",
-      "level": "info",
-      "msg": "Entró a artigas",
-      "where": "baltasar (0,10)"
-    },
-    {
-      "t": "2026-11-30T23:49:34.722Z",
-      "level": "info",
-      "msg": "Entró a r_belen_artigas",
-      "where": "artigas (0,39)"
-    },
-    {
-      "t": "2026-11-30T23:50:13.145Z",
-      "level": "info",
-      "msg": "Entró a belen",
-      "where": "r_belen_artigas (0,14)"
-    },
-    {
-      "t": "2026-11-30T23:50:25.239Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "belen (14,21)"
-    },
-    {
-      "t": "2026-11-30T23:50:44.684Z",
-      "level": "info",
-      "msg": "Entró a radio_sal",
-      "where": "salto (31,24)"
-    },
-    {
-      "t": "2026-11-30T23:50:51.052Z",
-      "level": "info",
-      "msg": "Entró a radio_sal2",
-      "where": "radio_sal (20,1)"
-    },
-    {
-      "t": "2026-11-30T23:50:53.335Z",
-      "level": "info",
-      "msg": "Entró a radio_sal",
-      "where": "radio_sal2 (2,13)"
-    },
-    {
-      "t": "2026-11-30T23:50:58.322Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "radio_sal (4,11)"
-    },
-    {
-      "t": "2026-11-30T23:51:01.761Z",
-      "level": "info",
-      "msg": "Entró a gym_sal",
-      "where": "salto (38,24)"
-    },
-    {
-      "t": "2026-11-30T23:51:19.628Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "gym_sal (13,19)"
-    },
-    {
-      "t": "2026-11-30T23:51:30.755Z",
-      "level": "info",
-      "msg": "Entró a represa_ext",
-      "where": "salto (0,11)"
-    },
-    {
-      "t": "2026-11-30T23:51:41.552Z",
-      "level": "info",
-      "msg": "Entró a represa_1",
-      "where": "represa_ext (8,7)"
-    },
-    {
-      "t": "2026-11-30T23:51:48.680Z",
-      "level": "info",
-      "msg": "Entró a represa_2",
-      "where": "represa_1 (25,2)"
-    },
-    {
-      "t": "2026-11-30T23:52:09.628Z",
-      "level": "info",
-      "msg": "Entró a represa_1",
-      "where": "represa_2 (3,11)"
-    },
-    {
-      "t": "2026-11-30T23:52:22.625Z",
-      "level": "info",
-      "msg": "Entró a represa_ext",
-      "where": "represa_1 (13,16)"
-    },
-    {
-      "t": "2026-11-30T23:52:31.366Z",
-      "level": "info",
-      "msg": "Entró a salto",
-      "where": "represa_ext (39,11)"
-    },
-    {
-      "t": "2026-11-30T23:52:38.210Z",
-      "level": "info",
-      "msg": "Entró a belen",
-      "where": "salto (31,0)"
-    },
-    {
-      "t": "2026-11-30T23:52:41.767Z",
-      "level": "info",
-      "msg": "Entró a r_belen_artigas",
-      "where": "belen (23,11)"
-    },
-    {
-      "t": "2026-11-30T23:52:58.512Z",
-      "level": "info",
-      "msg": "Batalla salvaje: mulitron nv26",
-      "where": "r_belen_artigas (66,13)"
-    },
-    {
-      "t": "2026-11-30T23:53:00.822Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Puma usó Barrida!\" anim dmg1:54 \"¡Es súper eficaz!\" \"¡Mulacero salvaje usó Lanzarrocas!\" anim dmg0:4 \"No es muy eficaz…\"",
-      "where": "r_belen_artigas (66,13)"
-    },
-    {
-      "t": "2026-11-30T23:53:03.905Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Puma usó Barrida!\" anim dmg1:23 \"¡Es súper eficaz!\" faint \"¡Mulacero salvaje se debilitó!\" exp end",
-      "where": "r_belen_artigas (66,13)"
-    },
-    {
-      "t": "2026-11-30T23:53:07.653Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_belen_artigas (66,13)"
-    },
-    {
-      "t": "2026-11-30T23:53:09.134Z",
-      "level": "info",
-      "msg": "Batalla salvaje: mulitron nv27",
-      "where": "r_belen_artigas (72,11)"
-    },
-    {
-      "t": "2026-11-30T23:53:12.469Z",
-      "level": "info",
-      "msg": "Turno 1: move #0 | \"¡Puma usó Barrida!\" anim dmg1:50 \"¡Es súper eficaz!\" \"¡Mulacero salvaje usó Lanzarrocas!\" anim dmg0:5 \"No es muy eficaz…\"",
-      "where": "r_belen_artigas (72,11)"
-    },
-    {
-      "t": "2026-11-30T23:53:19.923Z",
-      "level": "info",
-      "msg": "Turno 2: ball | throw shakes \"¡Parecía capturado!\" \"¡Mulacero salvaje usó Facón!\" anim dmg0:18",
-      "where": "r_belen_artigas (72,11)"
-    },
-    {
-      "t": "2026-11-30T23:53:26.162Z",
-      "level": "info",
-      "msg": "Turno 3: ball | throw shakes \"¡Atrapaste a Mulacero!\" end",
-      "where": "r_belen_artigas (72,11)"
-    },
-    {
-      "t": "2026-11-30T23:53:28.583Z",
-      "level": "info",
-      "msg": "Fin de batalla: caught",
-      "where": "r_belen_artigas (72,11)"
-    },
-    {
-      "t": "2026-11-30T23:53:30.198Z",
-      "level": "info",
-      "msg": "Batalla salvaje: centollon nv26",
-      "where": "r_belen_artigas (73,11)"
-    },
-    {
-      "t": "2026-11-30T23:53:35.393Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:47 \"¡Centollón salvaje usó Danza Candombe!\" anim stat \"¡Subió el Ataque de Centollón salvaje!\" stat \"¡Subió la Velocidad de Centollón salvaje!\"",
-      "where": "r_belen_artigas (73,11)"
-    },
-    {
-      "t": "2026-11-30T23:53:41.046Z",
-      "level": "info",
-      "msg": "Turno 2: ball | throw shakes \"¡Atrapaste a Centollón!\" end",
-      "where": "r_belen_artigas (73,11)"
-    },
-    {
-      "t": "2026-11-30T23:53:43.466Z",
-      "level": "info",
-      "msg": "Fin de batalla: caught",
-      "where": "r_belen_artigas (73,11)"
-    },
-    {
-      "t": "2026-11-30T23:53:55.107Z",
-      "level": "info",
-      "msg": "Entró a artigas",
-      "where": "r_belen_artigas (99,14)"
-    },
-    {
-      "t": "2026-11-30T23:54:06.163Z",
-      "level": "info",
-      "msg": "Entró a baltasar",
-      "where": "artigas (63,31)"
-    },
-    {
-      "t": "2026-11-30T23:54:11.967Z",
-      "level": "info",
-      "msg": "Entró a r_baltasar_rivera",
-      "where": "baltasar (35,10)"
-    },
-    {
-      "t": "2026-11-30T23:54:17.425Z",
-      "level": "info",
-      "msg": "Batalla vs Martina: fragata nv29, lobomarino nv29",
-      "where": "r_baltasar_rivera (18,19)"
-    },
-    {
-      "t": "2026-11-30T23:54:22.808Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Fragata rival usó Ataque Ala!\" anim dmg0:32 \"¡Es súper eficaz!\" \"¡Puma usó Puño Gaucho!\" anim dmg1:35 \"No es muy eficaz…\"",
-      "where": "r_baltasar_rivera (18,19)"
-    },
-    {
-      "t": "2026-11-30T23:54:28.034Z",
-      "level": "info",
-      "msg": "Turno 2: switch #3 | \"¡Puma, volvé!\" recall send \"¡Adelante, Patriarca!\" \"¡Fragata rival usó Ataque Ala!\" anim dmg0:14",
-      "where": "r_baltasar_rivera (18,19)"
-    },
-    {
-      "t": "2026-11-30T23:54:31.221Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Fragata rival usó Ataque Ala!\" anim dmg0:19 \"¡Golpe crítico!\" \"¡Patriarca usó Golpe Cuerpo!\" anim dmg1:41 faint \"¡Fragata rival se debilitó!\" exp foeNext",
-      "where": "r_baltasar_rivera (18,19)"
-    },
-    {
-      "t": "2026-11-30T23:54:40.573Z",
-      "level": "info",
-      "msg": "Turno 4: move #1 | \"¡Patriarca usó Golpe Cuerpo!\" anim dmg1:72 \"¡Golpe crítico!\" statusAnim hud \"¡Lobo Marino rival está paralizado!\" \"¡Lobo Marino rival está paralizado! No se puede mover.\" statusAnim",
-      "where": "r_baltasar_rivera (18,19)"
-    },
-    {
-      "t": "2026-11-30T23:54:44.524Z",
-      "level": "info",
-      "msg": "Turno 5: move #1 | \"¡Patriarca usó Golpe Cuerpo!\" anim dmg1:23 faint \"¡Lobo Marino rival se debilitó!\" exp end",
-      "where": "r_baltasar_rivera (18,19)"
-    },
-    {
-      "t": "2026-11-30T23:54:49.225Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_baltasar_rivera (18,19)"
-    },
-    {
-      "t": "2026-11-30T23:54:52.613Z",
-      "level": "info",
-      "msg": "Batalla vs Matías: teruterazo nv28, monarca nv30",
-      "where": "r_baltasar_rivera (17,18)"
-    },
-    {
-      "t": "2026-11-30T23:54:58.967Z",
-      "level": "info",
-      "msg": "Turno 1: switch #1 | \"¡Puma, volvé!\" recall send \"¡Adelante, Tejufogón!\" \"¡Terogarra rival usó Chirrido!\" anim stat \"¡Bajó mucho la Defensa de Tejufogón!\"",
-      "where": "r_baltasar_rivera (17,18)"
-    },
-    {
-      "t": "2026-11-30T23:55:02.999Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:77 faint \"¡Terogarra rival se debilitó!\" exp foeNext",
-      "where": "r_baltasar_rivera (17,18)"
-    },
-    {
-      "t": "2026-11-30T23:55:10.560Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Tejufogón usó Parrillada!\" anim dmg1:91 \"¡Es súper eficaz!\" faint \"¡Monarca rival se debilitó!\" exp end",
-      "where": "r_baltasar_rivera (17,18)"
-    },
-    {
-      "t": "2026-11-30T23:55:15.900Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_baltasar_rivera (17,18)"
-    },
-    {
-      "t": "2026-11-30T23:55:30.982Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: no hay conexión con el servidor",
-      "where": "r_baltasar_rivera (17,18)",
-      "count": 2
-    },
-    {
-      "t": "2026-12-01T00:02:42.710Z",
-      "level": "info",
-      "msg": "Entró a r_baltasar_rivera",
-      "where": "title"
-    },
-    {
-      "t": "2026-12-01T00:02:47.916Z",
-      "level": "info",
-      "msg": "Batalla salvaje: pitogue nv28",
-      "where": "r_baltasar_rivera (23,18)"
-    },
-    {
-      "t": "2026-12-01T00:02:56.224Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "r_baltasar_rivera (23,18)"
-    },
-    {
-      "t": "2026-12-01T00:02:56.658Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "r_baltasar_rivera (23,18)"
-    },
-    {
-      "t": "2026-12-01T00:03:28.882Z",
-      "level": "info",
-      "msg": "Entró a baltasar",
-      "where": "r_baltasar_rivera (0,18)"
-    },
-    {
-      "t": "2026-12-01T00:03:42.409Z",
-      "level": "info",
-      "msg": "Entró a artigas",
-      "where": "baltasar (0,10)"
-    },
-    {
-      "t": "2026-12-01T00:04:01.486Z",
-      "level": "info",
-      "msg": "Entró a poli_artigas",
-      "where": "artigas (18,22)"
-    },
-    {
-      "t": "2026-12-01T00:04:15.301Z",
-      "level": "info",
-      "msg": "Entró a artigas",
-      "where": "poli_artigas (6,7)"
-    },
-    {
-      "t": "2026-12-01T00:04:22.702Z",
-      "level": "info",
-      "msg": "Entró a casa_artigas",
-      "where": "artigas (25,31)"
-    },
-    {
-      "t": "2026-12-01T00:04:26.402Z",
-      "level": "info",
-      "msg": "Entró a artigas",
-      "where": "casa_artigas (5,7)"
-    },
-    {
-      "t": "2026-12-01T00:04:35.298Z",
-      "level": "info",
-      "msg": "Entró a trinidad",
-      "where": "artigas (39,33)"
-    },
-    {
-      "t": "2026-12-01T00:04:45.092Z",
-      "level": "info",
-      "msg": "Entró a gym_trinidad",
-      "where": "trinidad (30,19)"
-    },
-    {
-      "t": "2026-12-01T00:05:59.145Z",
-      "level": "info",
-      "msg": "Entró a trinidad",
-      "where": "gym_trinidad (13,19)"
-    },
-    {
-      "t": "2026-12-01T00:06:08.689Z",
-      "level": "info",
-      "msg": "Entró a carmelo",
-      "where": "trinidad (29,23)"
-    },
-    {
-      "t": "2026-12-01T00:06:17.262Z",
-      "level": "info",
-      "msg": "Entró a ruta1",
-      "where": "carmelo (25,8)"
-    },
-    {
-      "t": "2026-12-01T00:06:20.168Z",
-      "level": "info",
-      "msg": "Entró a carmelo",
-      "where": "ruta1 (0,8)"
-    },
-    {
-      "t": "2026-12-01T00:06:22.677Z",
-      "level": "info",
-      "msg": "Entró a ruta1",
-      "where": "carmelo (25,8)"
-    },
-    {
-      "t": "2026-12-01T00:06:28.709Z",
-      "level": "info",
-      "msg": "Entró a colonia",
-      "where": "ruta1 (13,17)"
-    },
-    {
-      "t": "2026-12-01T00:06:56.084Z",
-      "level": "info",
-      "msg": "Batalla salvaje: mbigua nv5",
-      "where": "colonia (35,23)"
-    },
-    {
-      "t": "2026-12-01T00:06:59.082Z",
-      "level": "info",
-      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
-      "where": "colonia (35,23)"
-    },
-    {
-      "t": "2026-12-01T00:06:59.512Z",
-      "level": "info",
-      "msg": "Fin de batalla: run",
-      "where": "colonia (35,23)"
-    },
-    {
-      "t": "2026-12-01T00:07:05.613Z",
-      "level": "info",
-      "msg": "Entró a r_colonia_rosario",
-      "where": "colonia (43,16)"
-    },
-    {
-      "t": "2026-12-01T00:07:14.756Z",
-      "level": "info",
-      "msg": "Entró a mercedes",
-      "where": "r_colonia_rosario (3,18)"
-    },
-    {
-      "t": "2026-12-01T00:07:23.897Z",
-      "level": "info",
-      "msg": "Entró a gym_mercedes",
-      "where": "mercedes (24,20)"
-    },
-    {
-      "t": "2026-12-01T00:07:27.985Z",
-      "level": "info",
-      "msg": "Entró a mercedes",
-      "where": "gym_mercedes (13,19)"
-    },
-    {
-      "t": "2026-12-01T00:07:42.736Z",
-      "level": "info",
-      "msg": "Entró a shop_mercedes",
-      "where": "mercedes (31,20)"
-    },
-    {
-      "t": "2026-12-01T00:07:48.481Z",
-      "level": "info",
-      "msg": "Entró a mercedes",
-      "where": "shop_mercedes (4,7)"
-    },
-    {
-      "t": "2026-12-01T00:07:58.771Z",
-      "level": "info",
-      "msg": "Entró a fraybentos",
-      "where": "mercedes (36,8)"
-    },
-    {
-      "t": "2026-12-01T00:08:04.860Z",
-      "level": "info",
-      "msg": "Entró a gym_frb",
-      "where": "fraybentos (26,14)"
-    },
-    {
-      "t": "2026-12-01T00:08:07.564Z",
-      "level": "info",
-      "msg": "Entró a fraybentos",
-      "where": "gym_frb (13,19)"
-    },
-    {
-      "t": "2026-12-01T00:08:13.303Z",
-      "level": "info",
-      "msg": "Entró a anglo_1",
-      "where": "fraybentos (36,14)"
-    },
-    {
-      "t": "2026-12-01T00:08:27.210Z",
-      "level": "info",
-      "msg": "Entró a anglo_2",
-      "where": "anglo_1 (11,1)"
-    },
-    {
-      "t": "2026-12-01T00:08:37.156Z",
-      "level": "info",
-      "msg": "Entró a anglo_3",
-      "where": "anglo_2 (9,1)"
-    },
-    {
-      "t": "2026-12-01T00:08:42.564Z",
-      "level": "info",
-      "msg": "Entró a anglo_4",
-      "where": "anglo_3 (21,1)"
-    },
-    {
-      "t": "2026-12-01T00:08:49.893Z",
-      "level": "info",
-      "msg": "Entró a anglo_3",
-      "where": "anglo_4 (20,11)"
-    },
-    {
-      "t": "2026-12-01T00:08:55.590Z",
-      "level": "info",
-      "msg": "Entró a anglo_2",
-      "where": "anglo_3 (2,11)"
-    },
-    {
-      "t": "2026-12-01T00:09:02.362Z",
-      "level": "info",
-      "msg": "Entró a anglo_1",
-      "where": "anglo_2 (10,15)"
-    },
-    {
-      "t": "2026-12-01T00:09:12.077Z",
-      "level": "info",
-      "msg": "Entró a paysandu",
-      "where": "anglo_1 (3,3)"
-    },
-    {
-      "t": "2026-12-01T00:10:08.937Z",
-      "level": "info",
-      "msg": "Entró a baltasar",
-      "where": "paysandu (7,34)"
-    },
-    {
-      "t": "2026-12-01T00:10:17.816Z",
-      "level": "info",
-      "msg": "Entró a r_baltasar_rivera",
-      "where": "baltasar (35,10)"
-    },
-    {
-      "t": "2026-12-01T00:11:41.305Z",
-      "level": "info",
-      "msg": "Batalla salvaje: pitogue nv29",
-      "where": "r_baltasar_rivera (39,12)"
-    },
-    {
-      "t": "2026-12-01T00:11:45.393Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:17 \"No es muy eficaz…\" \"¡Pitogué salvaje usó Picadura!\" anim dmg0:9 \"No es muy eficaz…\"",
-      "where": "r_baltasar_rivera (39,12)"
-    },
-    {
-      "t": "2026-12-01T00:11:49.625Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:60 statusAnim hud \"¡Pitogué salvaje está paralizado!\" \"¡Pitogué salvaje usó Pico Taladro!\" anim dmg0:50 \"¡Es súper eficaz!\"",
-      "where": "r_baltasar_rivera (39,12)"
-    },
-    {
-      "t": "2026-12-01T00:11:53.123Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:7 faint \"¡Pitogué salvaje se debilitó!\" exp end",
-      "where": "r_baltasar_rivera (39,12)"
-    },
-    {
-      "t": "2026-12-01T00:11:57.630Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "r_baltasar_rivera (39,12)"
-    },
-    {
-      "t": "2026-12-01T00:12:35.262Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "r_baltasar_rivera (65,18)"
-    },
-    {
-      "t": "2026-12-01T00:12:44.958Z",
-      "level": "info",
-      "msg": "Entró a poli_riv",
-      "where": "rivera (27,8)"
-    },
-    {
-      "t": "2026-12-01T00:12:48.957Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "poli_riv (5,7)"
-    },
-    {
-      "t": "2026-12-01T00:12:52.393Z",
-      "level": "info",
-      "msg": "Entró a gym_riv",
-      "where": "rivera (16,8)"
-    },
-    {
-      "t": "2026-12-01T00:12:56.751Z",
-      "level": "info",
-      "msg": "Batalla vs Valentín: volante nv28, volante nv30",
-      "where": "gym_riv (11,14)"
-    },
-    {
-      "t": "2026-12-01T00:13:01.065Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:71 \"¡Golpe crítico!\" \"¡Gato Tigre rival usó Patada Baja!\" anim dmg0:22",
-      "where": "gym_riv (11,14)"
-    },
-    {
-      "t": "2026-12-01T00:13:03.988Z",
-      "level": "info",
-      "msg": "Turno 2: move #0 | \"¡Puma usó Barrida!\" anim dmg1:8 faint \"¡Gato Tigre rival se debilitó!\" exp foeNext",
-      "where": "gym_riv (11,14)"
-    },
     {
       "t": "2026-12-01T00:13:11.615Z",
       "level": "info",
@@ -2421,11 +1675,756 @@
       "where": "casa_artigas (2,7)"
     },
     {
-      "t": "2026-12-04T00:00:05.506Z",
+      "t": "2026-12-04T00:00:25.201Z",
       "level": "warn",
       "msg": "Autoguardado falló: se guardó hace un instante",
       "where": "artigas (16,14)",
+      "count": 3
+    },
+    {
+      "t": "2026-12-04T00:01:03.861Z",
+      "level": "info",
+      "msg": "Entró a belen",
+      "where": "artigas (33,22)"
+    },
+    {
+      "t": "2026-12-04T00:02:28.786Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "belen (7,12)"
+    },
+    {
+      "t": "2026-12-04T00:02:46.992Z",
+      "level": "info",
+      "msg": "Entró a casa_riv",
+      "where": "rivera (9,34)"
+    },
+    {
+      "t": "2026-12-04T00:02:51.911Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "casa_riv (3,7)"
+    },
+    {
+      "t": "2026-12-04T00:03:00.603Z",
+      "level": "info",
+      "msg": "Entró a casa_riv2",
+      "where": "rivera (55,34)"
+    },
+    {
+      "t": "2026-12-04T00:03:01.755Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "casa_riv2 (2,7)"
+    },
+    {
+      "t": "2026-12-04T23:45:32.512Z",
+      "level": "info",
+      "msg": "Entró a gorriti",
+      "where": "title"
+    },
+    {
+      "t": "2026-12-04T23:45:48.812Z",
+      "level": "info",
+      "msg": "Batalla salvaje: jotereal nv43",
+      "where": "gorriti (25,43)"
+    },
+    {
+      "t": "2026-12-04T23:45:53.915Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:92 \"¡Jote Real salvaje usó Ataque Ala!\" anim dmg0:24 heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (25,43)"
+    },
+    {
+      "t": "2026-12-04T23:45:59.641Z",
+      "level": "info",
+      "msg": "Turno 2: ball | throw shakes \"¡Casi! Faltó muy poco.\" \"¡Jote Real logró huir!\" end",
+      "where": "gorriti (25,43)"
+    },
+    {
+      "t": "2026-12-04T23:46:01.919Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "gorriti (25,43)"
+    },
+    {
+      "t": "2026-12-04T23:46:11.533Z",
+      "level": "info",
+      "msg": "Batalla salvaje: mantis nv45",
+      "where": "gorriti (25,40)"
+    },
+    {
+      "t": "2026-12-04T23:46:16.728Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:133 faint \"¡Mantis salvaje se debilitó!\" exp end",
+      "where": "gorriti (25,40)"
+    },
+    {
+      "t": "2026-12-04T23:46:19.674Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "gorriti (25,40)"
+    },
+    {
+      "t": "2026-12-04T23:46:48.383Z",
+      "level": "info",
+      "msg": "Batalla salvaje: mantis nv45",
+      "where": "gorriti (28,40)"
+    },
+    {
+      "t": "2026-12-04T23:46:53.074Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:91 \"¡Mantis salvaje usó Danza Candombe!\" anim stat \"¡Subió el Ataque de Mantis salvaje!\" stat \"¡Subió la Velocidad de Mantis salvaje!\" heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (28,40)"
+    },
+    {
+      "t": "2026-12-04T23:47:00.234Z",
+      "level": "info",
+      "msg": "Turno 2: ball | throw shakes \"¡Atrapaste a Mantis!\" end",
+      "where": "gorriti (28,40)"
+    },
+    {
+      "t": "2026-12-04T23:47:02.474Z",
+      "level": "info",
+      "msg": "Fin de batalla: caught",
+      "where": "gorriti (28,40)"
+    },
+    {
+      "t": "2026-12-04T23:47:04.364Z",
+      "level": "info",
+      "msg": "Batalla salvaje: mantis nv45",
+      "where": "gorriti (27,39)"
+    },
+    {
+      "t": "2026-12-04T23:47:10.386Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:132 faint \"¡Mantis salvaje se debilitó!\" exp end",
+      "where": "gorriti (27,39)"
+    },
+    {
+      "t": "2026-12-04T23:47:13.236Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "gorriti (27,39)"
+    },
+    {
+      "t": "2026-12-04T23:47:30.424Z",
+      "level": "info",
+      "msg": "Batalla salvaje: mantis nv43",
+      "where": "gorriti (28,40)"
+    },
+    {
+      "t": "2026-12-04T23:47:34.215Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "gorriti (28,40)"
+    },
+    {
+      "t": "2026-12-04T23:47:34.632Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "gorriti (28,40)"
+    },
+    {
+      "t": "2026-12-04T23:47:36.715Z",
+      "level": "info",
+      "msg": "Batalla salvaje: mantis nv43",
+      "where": "gorriti (25,39)"
+    },
+    {
+      "t": "2026-12-04T23:47:41.482Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "gorriti (25,39)"
+    },
+    {
+      "t": "2026-12-04T23:47:41.887Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "gorriti (25,39)"
+    },
+    {
+      "t": "2026-12-04T23:47:54.531Z",
+      "level": "info",
+      "msg": "Batalla salvaje: toro nv44",
+      "where": "gorriti (18,33)"
+    },
+    {
+      "t": "2026-12-04T23:47:57.848Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "gorriti (18,33)"
+    },
+    {
+      "t": "2026-12-04T23:47:58.577Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "gorriti (18,33)"
+    },
+    {
+      "t": "2026-12-04T23:48:00.610Z",
+      "level": "info",
+      "msg": "Batalla salvaje: mantis nv44",
+      "where": "gorriti (17,30)"
+    },
+    {
+      "t": "2026-12-04T23:48:04.685Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "gorriti (17,30)"
+    },
+    {
+      "t": "2026-12-04T23:48:05.117Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "gorriti (17,30)"
+    },
+    {
+      "t": "2026-12-04T23:48:14.271Z",
+      "level": "info",
+      "msg": "Batalla salvaje: mantis nv44",
+      "where": "gorriti (39,30)"
+    },
+    {
+      "t": "2026-12-04T23:48:18.586Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "gorriti (39,30)"
+    },
+    {
+      "t": "2026-12-04T23:48:19.057Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "gorriti (39,30)"
+    },
+    {
+      "t": "2026-12-04T23:48:35.740Z",
+      "level": "info",
+      "msg": "Batalla salvaje: mantis nv44",
+      "where": "gorriti (33,33)"
+    },
+    {
+      "t": "2026-12-04T23:48:40.090Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "gorriti (33,33)"
+    },
+    {
+      "t": "2026-12-04T23:48:40.514Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "gorriti (33,33)"
+    },
+    {
+      "t": "2026-12-04T23:48:56.051Z",
+      "level": "info",
+      "msg": "Batalla salvaje: dorado nv44",
+      "where": "gorriti (31,47)"
+    },
+    {
+      "t": "2026-12-04T23:48:59.927Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "gorriti (31,47)"
+    },
+    {
+      "t": "2026-12-04T23:49:00.352Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "gorriti (31,47)"
+    },
+    {
+      "t": "2026-12-04T23:49:08.253Z",
+      "level": "info",
+      "msg": "Batalla salvaje: ballenaplata nv50",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:49:21.780Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:116 \"¡Golpe crítico!\" \"¡Ballenaplata salvaje usó Ola del Plata!\" anim dmg0:28 \"No es muy eficaz…\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:49:29.500Z",
+      "level": "info",
+      "msg": "Turno 2: move #3 | \"¡Carpinchal usó Burbuja!\" \"¡Ballenaplata salvaje esquivó el ataque!\" \"¡Ballenaplata salvaje usó Canto Ballena!\" anim dmg0:50 heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:49:36.119Z",
+      "level": "info",
+      "msg": "Turno 3: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:31 \"No es muy eficaz…\" \"¡Ballenaplata salvaje usó Ola del Plata!\" anim dmg0:28 \"No es muy eficaz…\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:49:42.147Z",
+      "level": "info",
+      "msg": "Turno 4: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:28 \"No es muy eficaz…\" \"¡Ballenaplata salvaje usó Canto Ballena!\" anim dmg0:53 heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:49:47.183Z",
+      "level": "info",
+      "msg": "Turno 5: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:28 \"No es muy eficaz…\" \"¡Ballenaplata salvaje usó Ola del Plata!\" anim dmg0:28 \"No es muy eficaz…\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:49:56.362Z",
+      "level": "info",
+      "msg": "Turno 6: ball | throw shakes \"¡Parecía capturado!\" \"¡Ballenaplata salvaje usó Confusión!\" anim dmg0:39 \"¡Golpe crítico!\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:50:04.491Z",
+      "level": "info",
+      "msg": "Turno 7: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:28 \"No es muy eficaz…\" \"¡Ballenaplata salvaje usó Hidropulso!\" anim dmg0:20 \"No es muy eficaz…\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:50:12.867Z",
+      "level": "info",
+      "msg": "Turno 8: ball | throw shakes \"¡Se escapó de la Pokeball!\" \"¡Ballenaplata salvaje usó Ola del Plata!\" anim dmg0:28 \"No es muy eficaz…\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:50:20.466Z",
+      "level": "info",
+      "msg": "Turno 9: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:28 \"No es muy eficaz…\" \"¡Ballenaplata salvaje usó Confusión!\" anim dmg0:26 heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:50:26.876Z",
+      "level": "info",
+      "msg": "Turno 10: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:30 \"No es muy eficaz…\" \"¡Ballenaplata salvaje usó Ola del Plata!\" anim dmg0:49 \"¡Golpe crítico!\" \"No es muy eficaz…\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:50:36.779Z",
+      "level": "info",
+      "msg": "Turno 11: ball | throw shakes \"¡Se escapó de la Pokeball!\" \"¡Ballenaplata salvaje usó Confusión!\" anim dmg0:24 faint \"¡Carpinchal se debilitó!\" needSwitch heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:50:47.530Z",
+      "level": "info",
+      "msg": "Turno 12: ball | throw shakes \"¡Se escapó de la Pokeball!\" \"¡Ballenaplata salvaje usó Canto Ballena!\" anim dmg0:98 heal \"Lobo Fino recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:50:54.897Z",
+      "level": "info",
+      "msg": "Turno 13: ball | throw shakes \"¡Parecía capturado!\" \"¡Ballenaplata salvaje usó Hidropulso!\" anim dmg0:36 \"No es muy eficaz…\" heal \"Lobo Fino recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:51:05.103Z",
+      "level": "info",
+      "msg": "Turno 14: item | \"Usaste Alfajor Triple.\" \"¡Carpinchal se reanimó!\" \"¡Ballenaplata salvaje usó Confusión!\" anim dmg0:36 faint \"¡Lobo Fino se debilitó!\" needSwitch heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:51:14.733Z",
+      "level": "info",
+      "msg": "Turno 15: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:28 \"No es muy eficaz…\" \"¡Ballenaplata salvaje usó Hidropulso!\" anim dmg0:20 \"No es muy eficaz…\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:51:22.284Z",
+      "level": "info",
+      "msg": "Turno 16: ball | throw shakes \"¡Se escapó de la Pokeball!\" \"¡Ballenaplata salvaje usó Confusión!\" anim dmg0:28 heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:51:29.564Z",
+      "level": "info",
+      "msg": "Turno 17: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:43 \"¡Golpe crítico!\" \"No es muy eficaz…\" \"¡Ballenaplata salvaje usó Hidropulso!\" anim dmg0:21 \"No es muy eficaz…\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:51:39.698Z",
+      "level": "info",
+      "msg": "Turno 18: ball | throw shakes \"¡Se escapó de la Pokeball!\" \"¡Ballenaplata salvaje usó Canto Ballena!\" anim dmg0:54 heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:51:49.393Z",
+      "level": "info",
+      "msg": "Turno 19: ball | throw shakes \"¡Parecía capturado!\" \"¡Ballenaplata salvaje usó Canto Ballena!\" anim dmg0:81 \"¡Golpe crítico!\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:51:57.865Z",
+      "level": "info",
+      "msg": "Turno 20: ball | throw shakes \"¡Parecía capturado!\" \"¡Ballenaplata salvaje usó Hidropulso!\" anim dmg0:19 \"No es muy eficaz…\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:52:05.139Z",
+      "level": "info",
+      "msg": "Turno 21: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:31 \"No es muy eficaz…\" \"¡Ballenaplata salvaje usó Hidropulso!\" anim dmg0:20 \"No es muy eficaz…\" heal \"Carpinchal recuperó salud con Piel de Bañado.\" heal \"Ballenaplata salvaje recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:52:13.062Z",
+      "level": "info",
+      "msg": "Turno 22: ball | throw shakes \"¡Atrapaste a Ballenaplata!\" end",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:52:15.243Z",
+      "level": "info",
+      "msg": "Fin de batalla: caught",
+      "where": "gorriti (32,46)"
+    },
+    {
+      "t": "2026-12-04T23:54:57.636Z",
+      "level": "info",
+      "msg": "Batalla salvaje: mantis nv44",
+      "where": "gorriti (22,42)"
+    },
+    {
+      "t": "2026-12-04T23:55:05.775Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:126 faint \"¡Mantis salvaje se debilitó!\" exp end",
+      "where": "gorriti (22,42)"
+    },
+    {
+      "t": "2026-12-04T23:55:08.608Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "gorriti (22,42)"
+    },
+    {
+      "t": "2026-12-04T23:55:18.239Z",
+      "level": "info",
+      "msg": "Batalla salvaje: tormenton nv45",
+      "where": "gorriti (24,43)"
+    },
+    {
+      "t": "2026-12-04T23:55:23.276Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:137 faint \"¡Cisne de Cuello Negro salvaje se debilitó!\" exp end",
+      "where": "gorriti (24,43)"
+    },
+    {
+      "t": "2026-12-04T23:55:26.214Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "gorriti (24,43)"
+    },
+    {
+      "t": "2026-12-04T23:55:26.892Z",
+      "level": "info",
+      "msg": "Batalla salvaje: mantis nv44",
+      "where": "gorriti (24,44)"
+    },
+    {
+      "t": "2026-12-04T23:55:31.096Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Carpinchal usó Pistola Agua!\" anim dmg1:100 \"¡Mantis salvaje usó Zumbido!\" anim dmg0:13 heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (24,44)"
+    },
+    {
+      "t": "2026-12-04T23:55:35.184Z",
+      "level": "info",
+      "msg": "Turno 2: move #0 | \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:27 faint \"¡Mantis salvaje se debilitó!\" exp end",
+      "where": "gorriti (24,44)"
+    },
+    {
+      "t": "2026-12-04T23:55:37.755Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "gorriti (24,44)"
+    },
+    {
+      "t": "2026-12-04T23:55:51.689Z",
+      "level": "info",
+      "msg": "Batalla salvaje: toro nv43",
+      "where": "gorriti (28,30)"
+    },
+    {
+      "t": "2026-12-04T23:55:56.034Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Carpinchal usó Cascada!\" anim dmg1:105 \"¡Toro salvaje usó Mate Amargo!\" anim heal \"Toro salvaje recuperó energía.\"",
+      "where": "gorriti (28,30)"
+    },
+    {
+      "t": "2026-12-04T23:56:00.031Z",
+      "level": "info",
+      "msg": "Turno 2: move #3 | \"¡Carpinchal usó Burbuja!\" anim dmg1:75 stat \"¡Bajó la Velocidad de Toro salvaje!\" \"¡Toro salvaje usó Golpe Cuerpo!\" anim dmg0:22 heal \"Carpinchal recuperó salud con Piel de Bañado.\"",
+      "where": "gorriti (28,30)"
+    },
+    {
+      "t": "2026-12-04T23:56:04.743Z",
+      "level": "info",
+      "msg": "Turno 3: move #3 | \"¡Carpinchal usó Burbuja!\" anim dmg1:46 faint \"¡Toro salvaje se debilitó!\" exp end",
+      "where": "gorriti (28,30)"
+    },
+    {
+      "t": "2026-12-04T23:56:07.567Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "gorriti (28,30)"
+    },
+    {
+      "t": "2026-12-04T23:56:35.068Z",
+      "level": "info",
+      "msg": "Batalla salvaje: jotereal nv42",
+      "where": "gorriti (32,17)"
+    },
+    {
+      "t": "2026-12-04T23:56:48.808Z",
+      "level": "info",
+      "msg": "Turno 1: move #3 | \"¡Carpinchal usó Burbuja!\" anim dmg1:79 \"¡Jote Real salvaje usó Vendaval!\" anim dmg0:27",
+      "where": "gorriti (32,17)"
+    },
+    {
+      "t": "2026-12-04T23:56:58.313Z",
+      "level": "info",
+      "msg": "Turno 2: ball | throw shakes \"¡Casi! Faltó muy poco.\" \"¡Jote Real logró huir!\" end",
+      "where": "gorriti (32,17)"
+    },
+    {
+      "t": "2026-12-04T23:57:00.380Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "gorriti (32,17)"
+    },
+    {
+      "t": "2026-12-04T23:57:02.062Z",
+      "level": "info",
+      "msg": "Batalla salvaje: tormenton nv43",
+      "where": "gorriti (32,18)"
+    },
+    {
+      "t": "2026-12-04T23:57:06.353Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "gorriti (32,18)"
+    },
+    {
+      "t": "2026-12-04T23:57:06.727Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "gorriti (32,18)"
+    },
+    {
+      "t": "2026-12-05T00:12:49.405Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: no hay conexión con el servidor",
+      "where": "gorriti (32,21)"
+    },
+    {
+      "t": "2026-12-05T03:25:27.792Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "title"
+    },
+    {
+      "t": "2026-12-05T03:25:32.876Z",
+      "level": "info",
+      "msg": "Entró a tranqueras",
+      "where": "rivera (32,41)"
+    },
+    {
+      "t": "2026-12-05T03:25:36.135Z",
+      "level": "info",
+      "msg": "Entró a ruta30",
+      "where": "tranqueras (0,8)"
+    },
+    {
+      "t": "2026-12-05T03:25:51.512Z",
+      "level": "info",
+      "msg": "Batalla salvaje: mbigua nv9",
+      "where": "ruta30 (4,7)"
+    },
+    {
+      "t": "2026-12-05T03:25:55.408Z",
+      "level": "info",
+      "msg": "Turno 1: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:30 \"No es muy eficaz…\" faint \"¡Mbiguá salvaje se debilitó!\" exp end",
+      "where": "ruta30 (4,7)"
+    },
+    {
+      "t": "2026-12-05T03:26:00.417Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "ruta30 (4,7)"
+    },
+    {
+      "t": "2026-12-05T03:26:16.224Z",
+      "level": "info",
+      "msg": "Batalla salvaje: cururu nv31",
+      "where": "ruta30 (21,6)"
+    },
+    {
+      "t": "2026-12-05T03:26:23.431Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "ruta30 (21,6)"
+    },
+    {
+      "t": "2026-12-05T03:26:23.813Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "ruta30 (21,6)"
+    },
+    {
+      "t": "2026-12-05T03:26:26.691Z",
+      "level": "info",
+      "msg": "Entró a tranqueras",
+      "where": "ruta30 (29,7)"
+    },
+    {
+      "t": "2026-12-05T03:26:33.241Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "tranqueras (13,0)"
+    },
+    {
+      "t": "2026-12-05T03:26:39.063Z",
+      "level": "info",
+      "msg": "Entró a casa_riv",
+      "where": "rivera (9,34)"
+    },
+    {
+      "t": "2026-12-05T03:26:42.869Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "casa_riv (2,7)"
+    },
+    {
+      "t": "2026-12-05T03:27:31.223Z",
+      "level": "info",
+      "msg": "Entró a casa_riv2",
+      "where": "rivera (55,34)"
+    },
+    {
+      "t": "2026-12-05T03:27:38.010Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "casa_riv2 (3,7)"
+    },
+    {
+      "t": "2026-12-05T03:27:47.923Z",
+      "level": "info",
+      "msg": "Entró a aduana_riv",
+      "where": "rivera (28,34)"
+    },
+    {
+      "t": "2026-12-05T03:27:50.179Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "aduana_riv (11,14)"
+    },
+    {
+      "t": "2026-12-05T03:28:10.862Z",
+      "level": "info",
+      "msg": "Entró a casa_riv",
+      "where": "rivera (9,34)"
+    },
+    {
+      "t": "2026-12-05T03:28:17.333Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "casa_riv (3,7)"
+    },
+    {
+      "t": "2026-12-05T03:28:33.218Z",
+      "level": "info",
+      "msg": "Entró a poli_riv",
+      "where": "rivera (27,8)"
+    },
+    {
+      "t": "2026-12-05T03:28:36.933Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "poli_riv (5,7)"
+    },
+    {
+      "t": "2026-12-05T03:28:40.493Z",
+      "level": "info",
+      "msg": "Entró a shop_riv",
+      "where": "rivera (39,8)"
+    },
+    {
+      "t": "2026-12-21T15:13:50.642Z",
+      "level": "info",
+      "msg": "Entró a rivera",
+      "where": "shop_riv (3,7)",
       "count": 2
+    },
+    {
+      "t": "2026-12-21T15:20:45.505Z",
+      "level": "info",
+      "msg": "Entró a tranqueras",
+      "where": "rivera (32,41)"
+    },
+    {
+      "t": "2026-12-21T15:21:25.579Z",
+      "level": "info",
+      "msg": "Entró a ruta30",
+      "where": "tranqueras (0,8)"
+    },
+    {
+      "t": "2026-12-23T00:05:53.251Z",
+      "level": "info",
+      "msg": "Entró a gym_tac",
+      "where": "title"
+    },
+    {
+      "t": "2026-12-23T00:05:56.656Z",
+      "level": "info",
+      "msg": "Entró a tacuarembo",
+      "where": "gym_tac (14,19)"
+    },
+    {
+      "t": "2026-12-23T00:06:09.238Z",
+      "level": "info",
+      "msg": "Entró a poli_tac",
+      "where": "tacuarembo (23,24)"
+    },
+    {
+      "t": "2026-12-23T00:06:13.926Z",
+      "level": "info",
+      "msg": "Entró a tacuarembo",
+      "where": "poli_tac (5,7)"
+    },
+    {
+      "t": "2026-12-23T00:06:21.017Z",
+      "level": "info",
+      "msg": "Entró a bici_tac",
+      "where": "tacuarembo (24,34)"
+    },
+    {
+      "t": "2026-12-23T00:06:32.295Z",
+      "level": "info",
+      "msg": "Entró a tacuarembo",
+      "where": "bici_tac (7,9)"
+    },
+    {
+      "t": "2026-12-23T00:06:46.569Z",
+      "level": "info",
+      "msg": "Entró a poli_tac",
+      "where": "tacuarembo (23,24)"
+    },
+    {
+      "t": "2026-12-23T00:06:50.196Z",
+      "level": "info",
+      "msg": "Entró a tacuarembo",
+      "where": "poli_tac (5,7)"
+    },
+    {
+      "t": "2026-12-23T00:06:56.131Z",
+      "level": "info",
+      "msg": "Entró a gym_tac",
+      "where": "tacuarembo (38,34)"
+    },
+    {
+      "t": "2026-12-23T00:11:25.638Z",
+      "level": "warn",
+      "msg": "Autoguardado falló: se guardó hace un instante",
+      "where": "gym_tac (14,10)"
     }
   ]
 }
