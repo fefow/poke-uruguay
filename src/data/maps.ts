@@ -179,42 +179,6 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
     ],
   },
 
-  interbalnearia: {
-    name: 'Ruta Interbalnearia',
-    music: 'route',
-    bg: 'field',
-    tiles: [
-      '############################',
-      '#..,,,,..###...,,,,,,..###.#',
-      '#..,,,,..###...,,,,,,..###.#',
-      '#..,,,,.......p..,,,,......#',
-      '#...........==========.....#',
-      '#..=========........=....,,#',
-      '===...............S.=....,,#',
-      '=....,,,,,..p.......=......=',
-      '=....,,,,,...........=======',
-      '=....,,,,,..R.....p.......==',
-      '#.................,,,,,,...=',
-      '#..p....,,,,......,,,,,,...#',
-      '#.......,,,,......,,,,,,...#',
-      '#sssssssssssssssssssssssssp#',
-      '#sssssssssssssssssssssssssss',
-      '#~~~~~~~~~~~~~~~~~~~~~~~~~~#',
-      '#~~~~~~~~~~~~~~~~~~~~~~~~~~#',
-      '############################',
-    ],
-    signs: ['RUTA INTERBALNEARIA\n← Montevideo   Maldonado →\nAtlántida, Piriápolis y la costa de oro.'],
-    exits: { w: { to: 'montevideo' }, e: { to: 'piriapolis' } },
-    enc: { rate: 0.12, list: [['cardo', 11, 13, 6], ['comadreja', 10, 13, 22], ['pejerrey', 10, 12, 8], ['mulitin', 10, 13, 18], ['teruterito', 11, 13, 15], ['benteve', 11, 13, 15], ['yararita', 10, 12, 14], ['venadito', 11, 13, 10], ['mbigua', 12, 13, 6], ['gaviota', 11, 13, 12], ['cangrejo', 11, 13, 10], ['oveja', 10, 12, 12], ['chimango', 12, 13, 6], ['nimbo', 11, 13, 6], ['lechuza', 11, 13, 6], ['pibe', 11, 13, 6], ['coati', 11, 13, 6]] },
-    fish: [['pejerrey', 11, 13, 50], ['aguaviva', 11, 13, 30], ['anguila', 12, 13, 20]],
-    npcs: [
-      { x: 8, y: 4, look: 'swimmer', dir: 'down', sight: 3, trainer: TR('ib_a', 'Santi', 'Surfista', [['mbigua', 13], ['lobito', 13]], 260, 'Las olas en La Paloma están muy buenas, pero primero un combate.', 'Me revolcaron.', 'Andá a Maldonado: ahí está el segundo gimnasio.', 'swimmer') },
-      { x: 16, y: 7, look: 'girl', dir: 'left', sight: 4, trainer: TR('ib_b', 'Valentina', 'Campista', [['butia', 12], ['benteve', 13]], 220, 'Acampé en Atlántida toda la semana.', 'Perdí.', 'Comprá Repelente si querés evitar a las criaturas de los pastizales.', 'girl') },
-      { x: 24, y: 11, look: 'gaucho', dir: 'up', sight: 4, trainer: TR('ib_c', 'Don Rufino', 'Gaucho', [['mulitin', 13], ['nandulin', 13], ['zorrigris', 14]], 300, 'Nadie pasa sin enfrentarme primero.', 'Buen combate.', 'Contra la Mulita, nada mejor que el agua.', 'gaucho') },
-      { x: 5, y: 13, look: 'boy', text: ['Esa niebla no es natural. Unos hombres de gris la generan con máquinas.', 'Se hacen llamar Equipo PP.'] },
-    ],
-    items: [{ x: 26, y: 1, item: 'mate', id: 'ib_item1' }],
-  },
 
   punta: {
     name: 'Maldonado',
@@ -292,44 +256,6 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
     items: [{ x: 21, y: 1, item: 'ultraesfera', id: 'cp_item1' }],
   },
 
-  ruta8: {
-    name: 'Ruta 8',
-    music: 'route',
-    bg: 'field',
-    tiles: [
-      '######.......#############',
-      '#....#.......#.....,,,,..#',
-      '#.,,,.=======.......,,,,.#',
-      '#.,,,.=.............,,,,.#',
-      '#.,,,.=....###..#####....#',
-      '#.....=....###...........#',
-      '#..R..========.......R...#',
-      '#............=..,,,,,....#',
-      '#..,,,,,.....=..,,,,,..#.#',
-      '#..,,,,,..S..=..,,,,,..#.#',
-      '#..,,,,,.....=...........#',
-      '#~~~~~~~~bb~~=~~~~~~~~~~~#',
-      '#~~~~~~~~bb~~b~~~~~~~~~~~#',
-      '#.......=====...........##',
-      '#..q....=.....,,,,,,,....#',
-      '#.......=..R..,,,,,,,....#',
-      '#.,,,,..=.....,,,,,,,....#',
-      '#.,,,,..======...........#',
-      '#.,,,,.......=...........#',
-      '######.......=############',
-    ],
-    signs: ['RUTA 8 — Brigadier General Juan Antonio Lavalleja\n↑ Treinta y Tres / Quebrada de los Cuervos   ↓ Montevideo'],
-    exits: { s: { to: 'montevideo' }, n: { to: 'minas' } },
-    enc: { rate: 0.13, list: [['tala', 22, 24, 6], ['gatomontes', 22, 25, 15], ['venadito', 22, 24, 18], ['cotorrayo', 22, 24, 15], ['luciernito', 22, 24, 15], ['yararita', 23, 25, 15], ['yacarito', 22, 24, 12], ['zorrigris', 23, 25, 8], ['aguaraflama', 24, 24, 2], ['tamborilero', 23, 25, 8], ['boleador', 23, 25, 8], ['fanal', 23, 25, 8], ['tarantula', 23, 25, 8], ['viuda', 23, 25, 8], ['huron', 23, 25, 6], ['peon', 23, 25, 6], ['caudillo', 23, 25, 6]] },
-    fish: [['anguila', 22, 25, 40], ['camalote', 22, 25, 40], ['pejerrey', 22, 24, 20]],
-    npcs: [
-      { x: 15, y: 15, look: 'gaucho', dir: 'left', sight: 4, trainer: TR('r8_a', 'Don Ceferino', 'Gaucho', [['nanduro', 25], ['venadito', 24]], 500, 'Por la Ruta 8 solo pasan los que tienen coraje.', 'Está bien, pasaste.', 'Que te vaya bien en el camino.', 'gaucho') },
-      { x: 18, y: 7, look: 'girl', dir: 'down', sight: 3, trainer: TR('r8_b', 'Lucía B.', 'Naturalista', [['luciernito', 24], ['picaflorin', 25]], 480, 'Estudio a las criaturas luminosas de la zona.', 'Tenés mucha energía.', 'En la Quebrada viven Cuervos. Son de tipo Siniestro y Volador.', 'girl') },
-      { x: 7, y: 3, look: 'grunt', dir: 'right', sight: 5, trainer: TR('r8_g', 'Recluta PP', 'Equipo PP', [['yarara', 28], ['cuervon', 26]], 540, 'El jefe Brumario está por capturar al Cardenal Azul.', 'No.', 'Ya es tarde. Con el Cardenal Azul capturado, la niebla no se va a ir.', 'grunt') },
-      { x: 4, y: 14, look: 'oldman', text: ['Cuando sopla el pampero, el cielo queda despejado.', 'Dicen que lo trae una criatura enorme con alas de tormenta.'] },
-    ],
-    items: [{ x: 24, y: 1, item: 'mate_dulce', id: 'r8_item1' }],
-  },
 
   quebrada: {
     name: 'Treinta y Tres',
@@ -502,7 +428,7 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
     ],
     doors: [{ to: 'obs_1', req: 'quebrada_clear', deny: ['El viejo Observatorio del Cerro tiene la puerta clausurada con candados.', 'Un cartel dice: "Cerrado por seguridad. Proyecto Pampero".'] }, 'casa_pir', 'shop_pir'],
     signs: ['PIRIÁPOLIS\nBalneario fundado a principios del siglo XX. Al fondo se ve el Cerro San Antonio.'],
-    exits: { w: { to: 'interbalnearia' }, e: { to: 'punta' } },
+    exits: { e: { to: 'punta' } },
     enc: { rate: 0.1, list: [['pejerrey', 12, 14, 14], ['gaviota', 12, 14, 12], ['avispa', 12, 14, 14], ['chimango', 13, 15, 10], ['murcielago', 12, 14, 12], ['tatu', 12, 14, 12], ['carpintero', 13, 15, 12], ['tuco', 13, 15, 10]] },
     fish: [['pejerrey', 12, 15, 50], ['aguaviva', 12, 15, 30], ['anguila', 13, 15, 20]],
     npcs: [
@@ -577,7 +503,7 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
     ],
     doors: ['poli_min', 'shop_min', 'casa_min', { to: 'pp_1', req: (f) => f.quebrada_clear && f[badgeOf('punta')], deny: 'La puerta de la fábrica está sellada con candados. Hay mucha niebla en las sierras, y alguien adentro. Primero hay que despejar la niebla del este.' }],
     signs: ['MINAS\nCapital del departamento de Lavalleja. Entre sierras, cerros y el agua más pura del país.'],
-    exits: { s: { to: 'ruta8' }, n: { to: 'quebrada' }, w: { to: 'durazno', req: 'badge3', deny: 'Un camino de ceniza baja hacia el oeste. El aire quema: todavía no estás listo para ese calor.' } },
+    exits: { n: { to: 'quebrada' }, w: { to: 'durazno', req: 'badge3', deny: 'Un camino de ceniza baja hacia el oeste. El aire quema: todavía no estás listo para ese calor.' } },
     enc: { rate: 0.1, list: [['tatadios', 24, 26, 14], ['pararrayo', 25, 27, 10], ['cuchilla', 25, 27, 10], ['cerro', 25, 27, 10], ['pombero', 25, 27, 8], ['lobomarino', 26, 27, 6], ['gatomontes', 24, 26, 14], ['cotorrayo', 24, 26, 14], ['criollo', 25, 27, 6], ['candil', 25, 27, 6], ['tapir', 25, 27, 6], ['fosil', 25, 27, 6], ['guijarro', 24, 26, 8], ['geoda', 25, 27, 8], ['arenisca', 25, 27, 8]] },
     npcs: [
       { x: 7, y: 9, look: 'boy', dir: 'right', sight: 4, trainer: TR('min_a', 'Ramiro', 'Serrano', [['tatadios', 25], ['cerro', 26]], 520, 'Crecí entre estas sierras. Las conozco mejor que nadie.', 'Se nota que estás hecho para el camino.', 'Más adelante está la Quebrada de los Cuervos. El aire es distinto.', 'boy') },
@@ -1793,9 +1719,6 @@ varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same res
   // Ruta 21 (Carmelo - Colonia): flora ribereña y frasco olvidado en el claro norte
   addNpc('ruta1', { x: 23, y: 5, look: 'campesina', dir: 'left', name: 'Botánica Rosa', text: ['A orillas del arroyo San Juan crecen ceibos jóvenes y yuyos medicinales que poca gente reconoce.', 'Entre el pasto alto cerca del bosque siempre queda algún frasco olvidado por los viajantes.'] });
   addItem('ruta1', { x: 13, y: 1, item: 'te_marcela', id: 'ruta1_hid_flora', hidden: true });
-  // Ruta 8 (Montevideo - Minas / Treinta y Tres): puente del arroyo y claro escondido en las sierras
-  addNpc('ruta8', { x: 10, y: 14, look: 'pescador', dir: 'up', name: 'Observador del arroyo', text: ['Desde este puente se ven pasar bandadas sobre el arroyo y peces en las pozas claras.', 'Quien cruza río arriba o río abajo con una canoa suele encontrar orillas tranquilas y alguna sorpresa.'] });
-  addItem('ruta8', { x: 19, y: 15, item: 'dulce_de_leche', id: 'ruta8_hid_sierra', hidden: true });
   // Ruta 30 (Tacuarembó - Rivera): orilla oeste accesible con Canoa + tropero fronterizo
   addItem('ruta30', { x: 1, y: 8, item: 'piedra_agata', id: 'ruta30_canoa0' });
   addNpc('ruta30', { x: 6, y: 8, look: 'gaucho', dir: 'left', name: 'Tropero Leandro', text: ['Esta senda fronteriza cruza montes cerrados y pasos de arroyo que pocos mapas dibujan.', 'Del otro lado del agua, en la costa oeste, dicen que los antiguos troperos dejaron piedras brillantes.'] });

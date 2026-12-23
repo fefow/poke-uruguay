@@ -23,26 +23,29 @@ mapas a los que no lleva nada (huérfanos) y favores, mini historias o leyendas 
 
 ## Cómo correrlo (Windows, PowerShell o CMD)
 
-En la carpeta del juego (por ejemplo `C:\Users\fefo_\Downloads\pokemonX`), una sola vez:
+Playwright ya es una dependencia de desarrollo del proyecto. En la carpeta del juego
+(por ejemplo `C:\Users\fefo_\Downloads\pokemonX`), una sola vez:
 
 ```
-npm install
-npm i -g playwright
-npx playwright install chromium
+pnpm install
+pnpm exec playwright install chromium
 ```
 
 Después, cada vez:
 
 ```
-npm run bot:static
-npm run bot
+pnpm bot:static
+pnpm bot
 ```
 
-Opciones (van después de `--`):
+Con npm es lo mismo: `npm install`, `npx playwright install chromium`, `npm run bot:static`, `npm run bot`.
+
+Opciones (con npm van después de `--`):
 
 ```
+pnpm bot --maps colonia,lab --secs 30
+pnpm bot --profile inicio --seed 7 --limit 20 --workers 2 --trace
 npm run bot -- --maps colonia,lab --secs 30
-npm run bot -- --profile inicio --seed 7 --limit 20 --workers 2 --trace
 ```
 
 - `--maps` solo esos mapas · `--secs` segundos por mapa (12-20 va bien) · `--workers` pestañas en paralelo

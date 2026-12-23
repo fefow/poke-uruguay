@@ -136,8 +136,8 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'ciudad', giver: { map: 'montevideo', x: 8, y: 23, look: 'clerk', name: 'Guardia del puerto' },
-    mids: [{ map: 'interbalnearia', x: 12, y: 8, look: 'sailor', name: 'Viajante' }],
-    ask: ['Un viajante dejó un bolso en el puerto antes de salir hacia Interbalnearia. Tiene papeles que va a necesitar.', 'Si lo encontrás, decile que pase a buscarlo antes de que cierre la oficina.'],
+    mids: [{ map: 'piriapolis', x: 8, y: 16, look: 'sailor', name: 'Viajante' }],
+    ask: ['Un viajante dejó un bolso en el puerto antes de salir hacia Piriápolis. Tiene papeles que va a necesitar.', 'Si lo encontrás, decile que pase a buscarlo antes de que cierre la oficina.'],
     wait: ['El bolso lleva dos días acá. Papeles de verdad, de esos que no se reponen.'],
     mid: [['¿Mi bolso? Qué cabeza la mía. Decile al guardia que ya paso por ahí.', 'Gracias por avisarme. Tomá, es de lo poco que tengo.']],
     idle: ['Voy y vengo por la costa. Siempre me falta algo en la valija.'], midAfter: ['Ya voy para el puerto. Gracias.'],

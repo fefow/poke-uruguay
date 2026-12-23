@@ -94,9 +94,9 @@ export const PLACE_DEPT = deepFreeze({ ...Object.fromEntries(STOPS.map((st) => [
 // Zona (bioma) de cada mapa con criaturas salvajes.
 const DEPT_BIOME = Object.fromEntries(DEPARTMENTS.map((d) => [d.id, d.biome]));
 const BASE_MAP_BIOME = {
-  ruta1: ['campo'], rosario: ['playa'], interbalnearia: ['ciudad', 'playa'], piriapolis: ['playa'], punta: ['playa'], paloma: ['playa'], cabo: ['playa'],
-  ruta8: ['campo', 'ciudad'], minas: ['hielo', 'campo'], quebrada: ['campo', 'bosque'], quebrada_cuervos: ['bosque', 'campo'], durazno: ['magma'],
-  ruta5: ['campo', 'bosque'], tacuarembo: ['bosque'], ruta30: ['bosque'], rivera: ['bosque', 'ciudad'], ruta31: ['campo', 'bosque'], salto: ['campo', 'ciudad'],
+  ruta1: ['campo'], rosario: ['playa'], piriapolis: ['playa'], punta: ['playa'], paloma: ['playa'], cabo: ['playa'],
+  minas: ['hielo', 'campo'], quebrada: ['campo', 'bosque'], quebrada_cuervos: ['bosque', 'campo'], durazno: ['magma'],
+  tacuarembo: ['bosque'], ruta30: ['bosque'], rivera: ['bosque', 'ciudad'], salto: ['campo', 'ciudad'],
   ruta3: ['campo'], paysandu: ['campo'], ruta24: ['campo'], fraybentos: ['ciudad', 'campo'],
 };
 export const MAP_BIOME = deepFreeze({
