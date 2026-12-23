@@ -6,6 +6,17 @@ Las tablas salen de los datos del juego. Los precios son de referencia: no todos
 
 {{auto:objetos-curar}}
 
+## Cuerda huida
+
+Sirve para salir rápido de donde estás. Se usa desde la mochila, fuera de combate, y se gasta una por uso.
+
+- **En una cueva** te lleva a la entrada por donde entraste.
+- **En un gimnasio, una casa o cualquier edificio** te deja afuera, frente a la puerta. En los edificios de varios pisos te saca de una vez a la calle, sin importar en qué piso estés.
+- **Al aire libre** (ciudades, rutas, playas) no tiene efecto, y tampoco se gasta.
+- No funciona en combate, en Mi Zoo ni durante los concursos, en el barco ni dentro de la Liga.
+
+Se vende a $550 en los almacenes desde Fray Bentos en adelante y en la Casa del Campo del Shopping de Montevideo.
+
 ## Pokeballs
 
 {{auto:objetos-balls}}

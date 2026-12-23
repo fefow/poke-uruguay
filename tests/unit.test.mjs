@@ -2498,3 +2498,53 @@ test('wiki: se construye, sus enlaces llegan a una sección y acompaña la histo
     assert.ok(where.includes(title), `la wiki no cuenta la mini historia «${s.title}»`);
   }
 });
+
+test('v347: Cuerda huida: se vende, se guarda su punto de salida y todo edificio tiene salida a la calle', async () => {
+  const { MAPS, OUTDOOR, INTERIOR } = await import('../src/data/maps.ts');
+  const it = ITEMS.cuerda_huida;
+  assert.ok(it && it.escape && it.pocket === 'items' && it.price > 0, 'la Cuerda huida es un objeto de la mochila que se compra');
+  const shops = Object.values(MAPS).flatMap((m) => (m.npcs ?? []).filter((n) => n.script === 'shop' && (n.stock ?? []).includes('cuerda_huida')));
+  assert.ok(shops.length >= 5, `la venden varios almacenes (hay ${shops.length})`);
+
+  // Guardado: el punto de salida al aire libre se conserva; uno bajo techo o fuera del mapa se descarta
+  const s = newState({ name: 'Fefo', look: 'player_m' });
+  s.escape = { map: 'carmelo', x: 3, y: 3, dir: 'left' };
+  let r = validateSave(structuredClone(s));
+  assert.equal(r.ok, true, r.errors?.join('; '));
+  assert.deepEqual(r.data.escape, { map: 'carmelo', x: 3, y: 3, dir: 'left' });
+  s.escape = { map: 'casa_jugador', x: 1, y: 1, dir: 'down' };
+  assert.equal(validateSave(structuredClone(s)).data.escape, null);
+  s.escape = { map: 'carmelo', x: 9999, y: 0, dir: 'down' };
+  assert.equal(validateSave(structuredClone(s)).data.escape, null);
+
+  // Cada edificio llega a la calle siguiendo sus escaleras (exitTo) o la puerta por la que se entra. Los pisos que
+  // se unen solo por escaleras-portal usan el punto guardado al entrar (S.escape).
+  const isCave = (m) => !!m && !m.indoor && (m.theme === 'cueva' || !!m.dark);
+  const open = (m) => !!m && !m.indoor && !isCave(m);
+  const doorExit = {};
+  for (const [id, m] of Object.entries(OUTDOOR)) {
+    const doors = [];
+    m.tiles.forEach((row, y) => [...row].forEach((ch, x) => ch === 'D' && doors.push({ x, y })));
+    doors.forEach((d, i) => {
+      const def = m.doors?.[i];
+      const to = def && (typeof def === 'string' ? def : def.to);
+      if (to && INTERIOR[to] && !doorExit[to]) doorExit[to] = { map: id, x: d.x, y: d.y + 1 };
+    });
+  }
+  const PORTAL_FLOORS = new Set(['torre_2', 'torre_3']);
+  const stuck = [];
+  for (const id of Object.keys(INTERIOR)) {
+    if (PORTAL_FLOORS.has(id)) continue;
+    const seen = new Set();
+    let cur = id, ok = false;
+    while (MAPS[cur]?.indoor && !seen.has(cur)) {
+      seen.add(cur);
+      const ex = MAPS[cur].exitTo ?? doorExit[cur];
+      if (!ex) break;
+      if (open(MAPS[ex.map])) { ok = true; break; }
+      cur = ex.map;
+    }
+    if (!ok) stuck.push(id);
+  }
+  assert.deepEqual(stuck, [], `edificios sin salida para la Cuerda huida: ${stuck.join(', ')}`);
+});

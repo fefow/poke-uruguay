@@ -348,7 +348,7 @@ for (const m of Object.values(ACT2_OUTDOOR)) {
 }
 
 // ---------------------------------------------------------------- INTERIORS
-const shopStock = (extra = []) => ['superesfera', 'ultraesfera', 'mate_dulce', 'dulce_de_leche', 'chivito', 'alfajor', 'ruda', 'linimento', 'aloe', 'despertador', 'repelente', ...extra];
+const shopStock = (extra = []) => ['superesfera', 'ultraesfera', 'mate_dulce', 'dulce_de_leche', 'chivito', 'alfajor', 'ruda', 'linimento', 'aloe', 'despertador', 'repelente', 'cuerda_huida', ...extra];
 
 // gym interiors share the 12x12 plan with a leader at the back and a couple of trainers
 const gym = (name, theme, leaderLook, leaderKey, trainers) => room(GYM, {
