@@ -625,7 +625,7 @@ const BASE_INTERIOR: Record<string, MapDef> = {
       { x: 9, y: 6, look: 'clerk', dir: 'left', id: 'gonzalo_lab', name: 'Gonzalo', text: ['Soy Gonzalo, ayudante del Maestro Tabárez.', 'Estudiamos cómo las criaturas se adaptan al clima del Río de la Plata.'] },
       { x: 2, y: 6, look: 'biologo', dir: 'right', name: 'Martín', text: ['Soy Martín, ayudante del Maestro Tabárez.', 'Medimos el viento del Río de la Plata. El Maestro dice que el pampero tiene un ciclo, como si alguien lo trajera.'] },
       { x: 7, y: 1, look: 'rival', dir: 'down', id: 'rival_lab', cond: (f) => !f.rival1 },
-      // Almada comes back to work with his old teacher once he leaves the PP; Facu helps his uncle after the Liga
+      // Almada comes back to work with his old teacher once he leaves the PP; Paolo helps his uncle after the Liga
       { x: 8, y: 4, look: 'biologo', dir: 'left', name: 'Almada', cond: (f) => !!f.obs_clear, text: ['Soy Almada. Fui alumno del Maestro, me fui con Díaz y volví con el registro bajo el brazo.', 'El Maestro no me preguntó nada. Me señaló los instrumentos y dijo: "Hay viento para medir".', 'Si ves sierras donde de noche no canta ni un grillo, avisame. Tengo una medición que no logro explicar.'] },
       { x: 3, y: 4, look: 'rival', dir: 'right', name: '{rival}', cond: (f) => !!f.champion, script: 'rival_lab_post' },
     ],

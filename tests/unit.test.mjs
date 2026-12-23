@@ -950,7 +950,7 @@ test('Soldemayo: se atrapa en Florida, sobre la Piedra Alta, al terminar «El so
   assert.ok(!validateSave(s).errors.some((x) => /Soldemayo/.test(x)), validateSave(s).errors.join(', '));
 });
 
-test('historia: Facu aparece antes de Rivera, Olivera es el recluta de las tres ciudades y los ex PP vuelven al final', async () => {
+test('historia: Paolo aparece antes de Rivera, Olivera es el recluta de las tres ciudades y los ex PP vuelven al final', async () => {
   const { OUTDOOR, INTERIOR } = await import('../src/data/maps.ts');
   const { SCRIPTS } = await import('../src/data/story.ts');
   const r = OUTDOOR.r_baltasar_rivera.npcs.find((n) => n.script === 'rival_rivera');
@@ -1368,6 +1368,29 @@ test('shops: every shop counter is run by the same vendedor', async () => {
     if ((npc.clerkName ?? 'Vendedor') !== 'Vendedor') bad.push(`${id}: name ${npc.clerkName}`);
   }
   assert.ok(n > 15, `only ${n} shop keepers found`);
+  assert.deepEqual(bad, []);
+});
+
+test("looks: the mother's sprite is only for the player's mother", async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const bad = [];
+  let mothers = 0;
+  for (const [id, m] of Object.entries(MAPS)) for (const npc of m.npcs ?? []) {
+    if (npc.look !== 'mom') continue;
+    if (npc.script === 'mom') mothers++;
+    else bad.push(`${id}: ${npc.name ?? npc.trainer?.name ?? npc.script ?? `${npc.x},${npc.y}`}`);
+  }
+  assert.equal(mothers, 1, 'the mother stands in her house');
+  // people that only appear later (mini stories, favours, events, scenes, editor maps) are written in the data files
+  const { readFileSync, readdirSync } = await import('node:fs');
+  for (const f of readdirSync('src/data').filter((x) => /\.(ts|js)$/.test(x) && !x.startsWith('sprite-'))) {
+    readFileSync(`src/data/${f}`, 'utf8').split('\n').forEach((line, i) => {
+      if (!/["']mom["']/.test(line)) return;
+      if (f === 'maps.ts' && /script: 'mom'/.test(line)) return; // the mother herself
+      if (f === 'faces.ts' && /Madre: 'mom'/.test(line)) return; // her face in the dialog box
+      bad.push(`${f}:${i + 1}`);
+    });
+  }
   assert.deepEqual(bad, []);
 });
 

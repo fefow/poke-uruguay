@@ -15,3 +15,7 @@
 - Subir `VERSION` en `src/version.ts` en cada publicación.
 - `npx tsc --noEmit`, `npm test` y `npm run build` antes de empujar.
 - Las flags nuevas de historia deben aceptarse en la validación de partidas.
+
+## Sprites de personajes
+- El look `mom` es **solo** de la madre del protagonista (su casa y su cara en el diálogo). Ningún otro NPC, entrenador, mini historia, favor, evento, festival ni mapa del editor puede usarlo: elegir otro look que encaje (mujeres adultas: `maestra`, `campesina`, `artesana`, `abuela`, `turista`). La prueba «looks: the mother's sprite…» de `tests/unit.test.mjs` falla si aparece en otro lado.
+- Todo sprite de NPC es 16x17 (los de PixelLab se ajustan con `npc_box.py`).

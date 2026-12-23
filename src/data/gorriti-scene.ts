@@ -141,12 +141,12 @@ export function addGorritiScene(outdoor: Record<string, any>) {
     ['caught_ballenaplata', [[who('Guía de canoas'), 'El mar quedó planchado. Los de gris se fueron a toda máquina, sin la red.']]],
   ] });
   add([24, 39], { id: 'gor_nino', look: 'nino', name: 'Nene', wander: true, script: 'gor_charla', chats: [
-    [null, [[who('Nene'), '¡Mamá, los lobos marinos tienen bigotes!'], [who('Madre'), 'Sí. Y dientes. No te acerques.']]],
-    ['ev_ms_ballena_3', [[who('Nene'), '¡Una ballena de plata! ¡Mamá, la vi!'], [who('Madre'), 'Yo también. Ahora vení acá, que llueve.']]],
+    [null, [[who('Nene'), '¡Mamá, los lobos marinos tienen bigotes!'], [who('Turista'), 'Sí. Y dientes. No te acerques.']]],
+    ['ev_ms_ballena_3', [[who('Nene'), '¡Una ballena de plata! ¡Mamá, la vi!'], [who('Turista'), 'Yo también. Ahora vení acá, que llueve.']]],
   ] });
-  add([22, 38], { id: 'gor_madre', look: 'mom', name: 'Madre', script: 'gor_charla', chats: [
-    [null, [[who('Madre'), 'Vinimos por el día. Ojalá no nos agarre el mal tiempo a mitad del canal.']]],
-    ['ev_ms_ballena_3', [[who('Madre'), 'El cielo se puso negro en un minuto. Nunca vi una tormenta llegar así.']]],
+  add([22, 38], { id: 'gor_madre', look: 'turista', name: 'Turista', script: 'gor_charla', chats: [
+    [null, [[who('Turista'), 'Vinimos por el día. Ojalá no nos agarre el mal tiempo a mitad del canal.']]],
+    ['ev_ms_ballena_3', [[who('Turista'), 'El cielo se puso negro en un minuto. Nunca vi una tormenta llegar así.']]],
   ] });
   (m.npcs ??= []).push(...npcs);
 }

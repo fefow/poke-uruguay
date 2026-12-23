@@ -372,7 +372,7 @@ export async function newGameIntro() {
   await say(`Así que te llamás {player}. Un gusto.`, { name: 'Maestro Tabárez' });
   await say('Este es mi nieto. Compite con vos desde que eran niños. ¿Cómo se llamaba?', { name: 'Maestro Tabárez', keep: true });
   const rawR = await textInput('Nombre de tu rival', '', 'Nombre del rival');
-  S.rivalName = sanitizeName(rawR, 'Facu');
+  S.rivalName = sanitizeName(rawR, 'Paolo');
   await say(['Claro, {rival}. Cómo me pude olvidar.', '{player}, tu propia historia está por empezar.', 'Un camino largo te espera por todo el Uruguay. Vamos.'], { name: 'Maestro Tabárez' });
   await fadeOut(500);
 }

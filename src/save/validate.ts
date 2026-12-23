@@ -205,7 +205,7 @@ export function validateSave(d: any) {
     data: {
       version: 1,
       player: { name: sanitizeName(p.name), look: p.look, id: p.id, money: p.money },
-      rivalName: sanitizeName(d.rivalName, 'Facu'),
+      rivalName: d.rivalName === 'Facu' ? 'Paolo' : sanitizeName(d.rivalName, 'Paolo'),
       pos: { map: pos.map, x: pos.x, y: pos.y, dir: pos.dir },
       party,
       box,

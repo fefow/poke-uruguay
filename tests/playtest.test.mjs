@@ -543,8 +543,8 @@ test('playtest ruta completa: todas las ciudades (Carmelo + 19 destinos), locali
     }
     const est = MAPS.estadio;
     const seenPreRival = bfsIndoor(est, [[5, 11]], flags);
-    checkReach('estadio', seenPreRival, 5, 7, 'Facu (final)');
-    assert.ok(!seenPreRival.has('5,3'), 'estadio: Facu y el guardia bloquean hasta rival4');
+    checkReach('estadio', seenPreRival, 5, 7, 'Paolo (final)');
+    assert.ok(!seenPreRival.has('5,3'), 'estadio: Paolo y el guardia bloquean hasta rival4');
     flags.rival4 = true;
     const seenChampion = bfsIndoor(est, [[5, 11]], flags);
     checkReach('estadio', seenChampion, 5, 2, 'Campeón Obdulio');
@@ -938,7 +938,7 @@ test('playtest progresión de niveles: gimnasios, jefes, Liga, leyendas y combat
   winnable([['crinfuego', 66], ['tucoterra', 64], ['yacaron', 64], ['capitan', 64], ['ceibarbol', 64], ['venadalto', 63]], diazTeam, 'Dr. Díaz');
   const ligaParty = [['ceibarbol', 69], ['albatros', 66], ['yacaron', 66], ['capitan', 66], ['tucoterra', 66], ['venadalto', 65]];
   for (const E of ELITES) winnable(ligaParty, E.team, `Alto Mando ${E.name}`);
-  winnable(ligaParty, rivalTeamFor('ceibito', 5), 'Rival final (Facu)');
+  winnable(ligaParty, rivalTeamFor('ceibito', 5), 'Rival final (Paolo)');
   winnable([['ceibarbol', 71], ['albatros', 68], ['yacaron', 68], ['capitan', 68], ['tucoterra', 68], ['venadalto', 67]], CHAMPION(false).team, 'Campeón Obdulio');
   const brumarioFinal = MINI_STORIES.find((s) => s.id === 'cardenal').people.find((p) => p.key === 'brumario').acts[0].trainer.team;
   winnable(ligaParty, brumarioFinal, 'Brumario («El regreso del pampero»)');
