@@ -25,7 +25,12 @@ export function fitEl(el: HTMLElement) {
   // still too wide: break the line at the spaces (the card grows in height instead of cutting the name)
   el.style.whiteSpace = 'normal';
   el.style.overflow = 'visible';
-  if (el.scrollWidth > box) el.style.fontSize = `${Math.max(size * 0.4, (shrunk * box) / el.scrollWidth - 0.25).toFixed(2)}px`;
+  // text width is not exactly linear in font size (hinting, rounding): repeat until it fits
+  let cur = shrunk;
+  for (let i = 0; i < 8 && el.scrollWidth > box && cur > size * 0.25; i++) {
+    cur = Math.max(size * 0.25, (cur * box) / el.scrollWidth - 0.25);
+    el.style.fontSize = `${cur.toFixed(2)}px`;
+  }
 }
 
 export function fitAll(root: ParentNode = document) {
