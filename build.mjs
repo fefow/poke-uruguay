@@ -84,6 +84,10 @@ await writeFile('dist/text-editor.js', textEditor.outputFiles[0].text);
 await copyFile('styles/text-editor.css', 'dist/styles/text-editor.css');
 await writeFile('dist/texts.html', bust((await readFile('texts.html', 'utf8')).replace('src="src/text-editor/main.ts"', 'src="text-editor.js"')));
 
+// Wiki para jugadores (docs/wiki/*.md + tablas generadas desde los datos): dist/wiki/, enlazada desde el menú de pausa.
+const { buildWiki } = await import('./tools/wiki.mjs');
+const wiki = await buildWiki('dist/wiki');
+
 // Single file: CSS + JS inlined, no external files except Google Fonts.
 const body = html.split('<!--APP-->')[1].split('<!--/APP-->')[0];
 const single = `<title>Poke Uruguay</title>
@@ -100,4 +104,4 @@ ${js.replace(/<\/script/gi, '<\\/script')}
 </script>
 `;
 await writeFile('dist/urumon.html', single);
-console.log(`game.js ${(js.length / 1024).toFixed(1)} KB · urumon.html ${(single.length / 1024).toFixed(1)} KB`);
+console.log(`game.js ${(js.length / 1024).toFixed(1)} KB · urumon.html ${(single.length / 1024).toFixed(1)} KB · wiki ${Object.keys(wiki.pages).length} páginas`);
