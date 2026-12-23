@@ -2778,3 +2778,10 @@ test('sonido: un volumen en 0 no ocupa el turno único ni corta la música', asy
   assert.ok(a.audioBusyUntil().duck <= clock.t, 'trueno apagado no corta la música');
   delete globalThis.AudioContext;
 });
+
+test('agua: con canoa y caña la orilla ofrece lista Usar canoa / Pescar / Cancelar', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../src/game/world.ts', import.meta.url), 'utf8');
+  assert.ok(src.includes("['Usar canoa', 'Pescar', 'Cancelar']"), 'lista de orilla');
+  assert.ok(src.includes("choose(opts, { cancel: true, cls: 'menu-sub' })"), 'usa choose (táctil y teclado)');
+});

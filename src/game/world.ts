@@ -1327,8 +1327,13 @@ function interact() {
     if (tileAt(p.x, p.y) !== '~' && hasItem('canoa')) {
       if (flag(badgeOf('rivera'))) {
         return void runScript(async () => {
-          if (await ask('¿Querés usar la canoa?')) canoeStep = p.dir;
-          else if (hasItem('cana_pescar') || hasItem('cana_buena') || hasItem('cana_super')) await fish();
+          if (hasItem('cana_pescar') || hasItem('cana_buena') || hasItem('cana_super')) {
+            // both tools: short list (touch and keyboard); Cancelar does nothing
+            const opts = ['Usar canoa', 'Pescar', 'Cancelar'];
+            const r = await choose(opts, { cancel: true, cls: 'menu-sub' });
+            if (r === 0) canoeStep = p.dir;
+            else if (r === 1) await fish();
+          } else if (await ask('¿Querés usar la canoa?')) canoeStep = p.dir;
         });
       }
       return void runScript(async () => {
