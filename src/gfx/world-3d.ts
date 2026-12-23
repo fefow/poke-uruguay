@@ -378,7 +378,6 @@ type Kind = 'ground' | 'water' | 'tree' | 'palm' | 'bush' | 'rock' | 'cliff' | '
 const WATER = new Set(['~', 'ӫ', 'ϸ', 'Ϡ', 'Ӥ', 'Ӣ']);
 const CLIFF = new Set(['K', 'k', 'ϰ', 'ϱ', 'ϳ', 'ϲ', ...Object.values(WALL_CAPS).flat()]);
 const ROOF = new Set(['r', 'u', 'g', 'o', 'v', 'C', 'G', 'J', 'U', 'Ӡ']);
-const OPEN_GATES_3D = 'ᐄᐓ';
 const WALL = new Set(['ι', 'H', 'w', 'W', 'I', 't', 'h', 'j', 'a', 'd', 'Q', 'ӟ', 'ӡ']);
 const PATHS = new Set(['=', 'c', '_', '0', '-', ':', '/', 's', '?']);
 const kindCache = new Map<string, Kind>();
@@ -958,7 +957,6 @@ function build(v: WorldView) {
   const has3D = (c: string) => {
     const k = kindOf(c);
     if (k === 'flowers') return true; // las flores se arman en 3D (case 'flowers')
-    if (OPEN_GATES_3D.includes(c)) return true; // tranqueras abiertas de la Expo: el modelo ya está, sin su dibujo en el piso
     if (k !== 'ground' || !PROPS_3D[c]) return false;
     const th = theme ? (THEMES as any)[theme] : null;
     return !(th && Object.prototype.hasOwnProperty.call(th, c) && !sameInTheme(theme, c));

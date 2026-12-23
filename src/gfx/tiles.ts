@@ -181,26 +181,18 @@ export const TILE_INFO = {
   'ԟ': { name: 'tacurú', solid: true },
   'Ԡ': { name: 'chacra sembrada', solid: true },
   'Ӂ': { name: 'sandial', solid: true },
-  // Expo Rural (gimnasio de Tacuarembó, ver gym-layouts.ts mgapPlan)
-  'ᐁ': { name: 'aserrín de la pista de jura' },
-  'ᐂ': { name: 'baranda blanca de la pista', solid: true },
-  'ᐃ': { name: 'tranquera blanca cerrada', solid: true },
-  'ᐄ': { name: 'tranquera blanca abierta' },
-  'ᐑ': { name: 'baranda blanca de la pista (de costado)', solid: true },
-  'ᐒ': { name: 'tranquera blanca cerrada (de costado)', solid: true },
-  'ᐓ': { name: 'tranquera blanca abierta (de costado)' },
-  'ᐅ': { name: 'brete de equinos' },
-  'ᐆ': { name: 'brete de bovinos' },
-  'ᐇ': { name: 'brete de ovinos' },
-  'ᐈ': { name: 'tablero de la jura (sin cucarda)', solid: true },
-  'ᐉ': { name: 'tablero de la jura (con cucarda)', solid: true },
-  'ᐊ': { name: 'cama de paja del corral' },
-  'ᐋ': { name: 'puesto de artesanías', solid: true },
-  'ᐌ': { name: 'puesto del mate', solid: true },
-  'ᐍ': { name: 'parrilla con asado', solid: true },
-  'ᐎ': { name: 'tractor de exposición (atrás)', solid: true },
-  'ᐏ': { name: 'tractor de exposición (adelante)', solid: true },
-  'ᐐ': { name: 'comedero', solid: true },
+  // Vivero del MGAP (gimnasio de Tacuarembó, ver gym-layouts.ts mgapPlan)
+  'ᐔ': { name: 'agua de la acequia', solid: true },
+  'ᐕ': { name: 'estacas para el camalote', solid: true },
+  'ᐖ': { name: 'camalotal' },
+  'ᐗ': { name: 'tina de camalotes', solid: true },
+  'ᐘ': { name: 'ombú', solid: true },
+  'ᐙ': { name: 'ombú', solid: true },
+  'ᐚ': { name: 'ombú', solid: true },
+  'ᐛ': { name: 'ombú', solid: true },
+  'ᐜ': { name: 'pasto de la isla' },
+  'ᐝ': { name: 'cantero de plantas nativas', solid: true },
+  'ᐞ': { name: 'mesa de almácigos', solid: true },
   ϲ: { name: 'pared de roca', solid: true },
   ...Object.fromEntries(Object.values(WALL_CAPS).flat().map((c) => [c, { name: 'extremo de pared de roca', solid: true }])),
   λ: { name: 'desnivel', solid: true, ledge: true },
@@ -4750,146 +4742,105 @@ const SET_TILES = new Set(['c', '=', '_']);
 }
 
 
-// Expo Rural (Tacuarembó, planta): como la Rural del Prado. Pabellones de ladrillo con piso de baldosa, banderines en las
-// paredes, la pista de jura con aserrín y baranda blanca, bretes con su tablero (y la cucarda cuando el animal queda
-// jurado), corrales con cama de paja y comedero, puestos de artesanías y de mate, la parrilla del asado y un tractor de
-// exposición. Todas las piezas pintan su propio piso.
+// Vivero del MGAP (Tacuarembó, planta): un invernáculo de monte nativo. Camino de ladrillo, paredes de vidrio con marco
+// blanco, acequias de agua clara con su borde de piedra, las estacas donde va el camalote y el camalotal ya abierto,
+// tinas de camalotes, canteros de flores nativas, mesas de almácigos, la isla de pasto y el ombú (2x2). Todas las
+// piezas pintan su propio piso.
 {
   const t = (THEMES as any).gym_planta;
-  const tiles = (g) => {
-    px(g, 0, 0, '#d8ccb0', T, T);
-    px(g, 0, 7, '#bcae8e', T, 1); px(g, 0, 15, '#bcae8e', T, 1); px(g, 7, 0, '#bcae8e', 1, 7); px(g, 15, 8, '#bcae8e', 1, 7);
-    px(g, 2, 2, '#e4dac2', 3, 1); px(g, 10, 10, '#e4dac2', 3, 1);
-  };
-  const sawdust = (g, r?) => {
-    px(g, 0, 0, '#d6ae68', T, T);
-    for (let i = 0; i < 16; i++) px(g, r ? r.int(0, 15) : (i * 7) % 16, r ? r.int(0, 15) : (i * 11) % 16, i % 3 ? '#e6c484' : '#b88e4c', i % 4 ? 1 : 2, 1);
-  };
-  const straw = (g, r?) => {
-    px(g, 0, 0, '#d8b850', T, T);
-    for (let i = 0; i < 14; i++) { const x = r ? r.int(0, 13) : (i * 5) % 14, y = r ? r.int(0, 15) : (i * 7) % 16; px(g, x, y, i % 2 ? '#f0d878' : '#b89430', 3, 1); }
-    for (let i = 0; i < 4; i++) px(g, r ? r.int(1, 14) : 2 + i * 4, r ? r.int(1, 14) : 3 + i * 3, '#a88228', 1, 2);
-  };
   const brick = (g) => {
-    px(g, 0, 0, '#a8483a', T, 11);
-    for (let y = 0; y < 11; y += 3) { px(g, 0, y + 2, '#d8c8b0', T, 1); for (let x = (y % 6 ? 2 : 6); x < T; x += 8) px(g, x, y, '#d8c8b0', 1, 2); }
-    px(g, 1, 0, '#c8604c', 4, 1); px(g, 9, 3, '#c8604c', 4, 1);
-    px(g, 0, 11, '#f2ece0', T, 1); px(g, 0, 12, '#6a2e24', T, 3); px(g, 0, 15, '#3e1a14', T, 1);
+    px(g, 0, 0, '#9a4a32', T, T);
+    for (let y = 0; y < T; y += 4) {
+      px(g, 0, y, '#6e3020', T, 1);
+      for (let x = (y % 8 ? 0 : 4); x < T; x += 8) px(g, x, y, '#6e3020', 1, 4);
+      px(g, (y % 8 ? 2 : 6), y + 1, '#b8644a', 3, 1);
+    }
   };
-  const post = (g, x) => { px(g, x, 2, '#23162e', 3, 12); px(g, x + 1, 2, '#f8f6f0', 1, 11); px(g, x, 1, '#ffffff', 3, 1); };
-  const rail = (g, under) => {
-    under(g);
-    px(g, 0, 13, '#00000030', T, 2);
-    for (const y of [4, 9]) { px(g, 0, y, '#23162e', T, 3); px(g, 0, y, '#ffffff', T, 1); px(g, 0, y + 1, '#e8e4dc', T, 1); }
-    post(g, 1); post(g, 12);
+  const grass = (g, r?) => {
+    px(g, 0, 0, '#5aa83a', T, T);
+    for (let i = 0; i < 10; i++) { const x = r ? r.int(0, 14) : (i * 5) % 15, y = r ? r.int(1, 14) : (i * 7) % 15; px(g, x, y, i % 2 ? '#78c450' : '#3f8a2c', 1, 2); }
   };
-  const gate = (g, open: boolean) => {
-    sawdust(g);
-    post(g, 0); post(g, 13);
-    if (open) { px(g, 3, 1, '#23162e', 3, 13); px(g, 4, 1, '#ffffff', 1, 12); return; }
-    for (const y of [3, 7, 11]) { px(g, 3, y, '#23162e', 10, 2); px(g, 3, y, '#ffffff', 10, 1); }
-    for (let i = 0; i < 9; i++) px(g, 3 + i, 12 - i, '#e8e4dc', 2, 1);
-    px(g, 11, 6, '#d83a3a', 2, 3);
+  const water = (g, r?) => {
+    px(g, 0, 0, '#3a8ac8', T, T);
+    px(g, 0, 0, '#2a6aa0', T, 2);
+    for (let i = 0; i < 4; i++) { const x = r ? r.int(0, 11) : (i * 5) % 12, y = r ? r.int(3, 14) : 4 + i * 3; px(g, x, y, '#8ad0f0', 4, 1); }
   };
-  // los bretes: cama de paja entre dos tablones, con el dibujo de su categoría en una chapita
-  // de costado (la baranda que corre de norte a sur): un poste en el medio y los dos travesaños vistos de punta
-  const railV = (g, under) => {
-    under(g);
-    px(g, 6, 0, '#23162e', 4, T); px(g, 7, 0, '#ffffff', 1, T); px(g, 8, 0, '#e8e4dc', 1, T);
-    px(g, 5, 5, '#23162e', 6, 5); px(g, 6, 5, '#ffffff', 4, 1); px(g, 6, 6, '#f8f6f0', 3, 3);
-    px(g, 10, 1, '#00000030', 2, 14);
+  // la mata de camalote: hojas redondas brillantes y alguna flor lila
+  const camalote = (g, cx: number, cy: number) => {
+    for (const [dx, dy] of [[-2, -1], [2, -1], [0, 1], [-3, 2], [3, 2]]) { blob(g, cx + dx, cy + dy, 2.2, 1.8, OUTLINE); }
+    for (const [dx, dy] of [[-2, -1], [2, -1], [0, 1], [-3, 2], [3, 2]]) { blob(g, cx + dx, cy + dy, 1.6, 1.2, '#4aa83a'); px(g, Math.round(cx + dx - 1), Math.round(cy + dy - 1), '#9ae070', 1, 1); }
   };
-  const gateV = (g, open: boolean) => {
-    sawdust(g);
-    px(g, 6, 0, '#23162e', 4, 3); px(g, 7, 0, '#ffffff', 2, 2); px(g, 6, 13, '#23162e', 4, 3); px(g, 7, 13, '#ffffff', 2, 2);
-    if (open) { px(g, 1, 2, '#23162e', 5, 3); px(g, 1, 2, '#ffffff', 5, 1); return; }
-    for (const x of [5, 9]) { px(g, x, 3, '#23162e', 2, 10); px(g, x, 3, '#ffffff', 1, 10); }
-    px(g, 6, 7, '#d83a3a', 3, 2);
+  const ell = (g, cx: number, cy: number, rx: number, ry: number, col: string) => {
+    g.fillStyle = col;
+    for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+      const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry;
+      if (dx * dx + dy * dy <= 1) g.fillRect(x, y, 1, 1);
+    }
   };
-  const brete = (icon: (g) => void) => (g, r) => {
-    straw(g, r);
-    px(g, 0, 0, '#6a4424', 2, T); px(g, 14, 0, '#6a4424', 2, T); px(g, 1, 0, '#8a5e34', 1, T); px(g, 14, 0, '#8a5e34', 1, T);
-    px(g, 4, 1, '#23162e', 8, 7); px(g, 5, 2, '#f4efe2', 6, 5);
-    icon(g);
+  // el ombú entero (32x32): copa ancha y baja, tronco grueso y raíces que asoman
+  const ombu = (g) => {
+    ell(g, 16, 29, 13, 3, '#00000040');
+    px(g, 11, 18, OUTLINE, 10, 12); px(g, 12, 18, '#7a5a3a', 8, 11); px(g, 13, 18, '#9a7a52', 2, 10); px(g, 17, 20, '#5a3e26', 2, 8);
+    px(g, 8, 27, OUTLINE, 16, 3); px(g, 9, 27, '#7a5a3a', 14, 2); px(g, 10, 27, '#9a7a52', 3, 1); px(g, 19, 27, '#9a7a52', 3, 1);
+    ell(g, 16, 11, 15.5, 10.5, OUTLINE);
+    ell(g, 16, 11, 14.5, 9.5, '#2f7a2a');
+    for (const [x, y, rx] of [[9, 8, 5], [21, 7, 5.5], [15, 5, 5], [8, 14, 4.5], [24, 13, 4.5], [16, 12, 6]]) ell(g, x, y, rx, rx * 0.75, '#46a03a');
+    for (const [x, y] of [[7, 6], [13, 3], [20, 5], [6, 12], [22, 11], [14, 10]]) { px(g, x, y, '#7ad05a', 3, 1); px(g, x + 1, y + 1, '#7ad05a', 1, 1); }
+    for (const [x, y] of [[11, 16], [19, 17], [25, 15], [4, 15]]) px(g, x, y, '#1f5a1e', 3, 2);
   };
-  const horse = (g) => { px(g, 6, 3, '#8a5a3a', 3, 2); px(g, 9, 2, '#8a5a3a', 2, 3); px(g, 6, 5, '#5a3a22', 1, 1); px(g, 8, 5, '#5a3a22', 1, 1); px(g, 10, 2, '#2a1a10', 1, 2); };
-  const cow = (g) => { px(g, 6, 3, '#a8482a', 4, 3); px(g, 7, 4, '#f4f0e6', 2, 2); px(g, 5, 2, '#f4f0e6', 1, 1); px(g, 10, 2, '#f4f0e6', 1, 1); };
-  const sheep = (g) => { px(g, 6, 3, '#ffffff', 4, 3); px(g, 6, 3, '#d8d4c8', 4, 1); px(g, 9, 4, '#3a3a3a', 2, 2); px(g, 6, 6, '#3a3a3a', 1, 1); px(g, 9, 6, '#3a3a3a', 1, 1); };
-  const plaque = (won: boolean) => (g) => {
-    brick(g);
-    px(g, 3, 1, '#23162e', 10, 9); px(g, 4, 2, '#f4efe2', 8, 7); px(g, 5, 3, '#2a5a9a', 6, 1); px(g, 5, 5, '#9a9a9a', 6, 1); px(g, 5, 7, '#9a9a9a', 4, 1);
-    if (!won) { px(g, 7, 1, '#5a5a64', 2, 1); return; }
-    // la cucarda: roseta azul y blanca con centro dorado y dos cintas
-    px(g, 6, 7, '#2a5a9a', 2, 6); px(g, 9, 7, '#d83a3a', 2, 6); px(g, 6, 12, '#1a3a6a', 1, 1); px(g, 10, 12, '#a02a2a', 1, 1);
-    px(g, 5, 2, '#23162e', 7, 7); px(g, 6, 3, '#4a88d8', 5, 5); px(g, 6, 3, '#ffffff', 1, 1); px(g, 10, 7, '#ffffff', 1, 1); px(g, 7, 4, '#f2c02a', 3, 3); px(g, 8, 5, '#fff6b0', 1, 1);
-  };
-  const stand = (g, top: (g) => void, cloth: string, stripe: string) => {
-    tiles(g);
-    px(g, 0, 13, '#00000030', T, 2);
-    px(g, 0, 5, '#23162e', T, 9); px(g, 0, 6, cloth, T, 7); for (let x = 1; x < T; x += 4) px(g, x, 6, stripe, 2, 7);
-    px(g, 0, 4, '#8a5e34', T, 2); px(g, 0, 4, '#b07a44', T, 1);
-    top(g);
-  };
+  const quarter = (qx: number, qy: number) => (g, r?) => { grass(g, r); g.save(); g.translate(-qx * T, -qy * T); ombu(g); g.restore(); };
   const D: Record<string, (g, r?) => void> = {
-    'ᐁ': sawdust,
-    'ᐂ': (g) => rail(g, sawdust),
-    'ᐃ': (g) => gate(g, false),
-    'ᐑ': (g) => railV(g, sawdust),
-    'ᐒ': (g) => gateV(g, false),
-    'ᐓ': (g) => gateV(g, true),
-    'ᐄ': (g) => gate(g, true),
-    'ᐅ': brete(horse), 'ᐆ': brete(cow), 'ᐇ': brete(sheep),
-    'ᐈ': plaque(false), 'ᐉ': plaque(true),
-    'ᐊ': straw,
-    // ponchos doblados, un mate tallado y un rebenque arriba del puesto
-    'ᐋ': (g) => stand(g, (g2) => { px(g2, 1, 1, '#c83a2a', 5, 3); px(g2, 1, 2, '#f2c02a', 5, 1); px(g2, 7, 1, '#2a5a9a', 4, 3); px(g2, 7, 2, '#ffffff', 4, 1); px(g2, 12, 1, '#6a4424', 3, 3); px(g2, 13, 1, '#a8784a', 1, 1); }, '#7a3a2a', '#a8583a'),
-    // termos, paquetes de yerba y mates
-    'ᐌ': (g) => stand(g, (g2) => { px(g2, 1, 0, '#e8e8ea', 2, 4); px(g2, 1, 0, '#3a3a40', 2, 1); px(g2, 4, 1, '#3f8a34', 3, 3); px(g2, 4, 1, '#f2c02a', 3, 1); px(g2, 8, 1, '#3f8a34', 3, 3); px(g2, 8, 1, '#f2c02a', 3, 1); px(g2, 12, 2, '#8a5a2a', 3, 2); px(g2, 12, 2, '#5aa83a', 3, 1); px(g2, 14, 0, '#d8d8d8', 1, 2); }, '#2a6a3a', '#3f8a4a'),
-    'ᐍ': (g) => {
-      tiles(g);
-      px(g, 1, 13, '#00000040', 14, 2);
-      px(g, 1, 4, '#23162e', 14, 10); px(g, 2, 5, '#3a3a40', 12, 8);
-      for (let x = 2; x < 14; x += 2) px(g, x, 5, '#6a6a74', 1, 8);
-      px(g, 3, 6, '#a83a1a', 4, 2); px(g, 3, 6, '#d8703a', 4, 1); px(g, 8, 9, '#a83a1a', 5, 2); px(g, 8, 9, '#d8703a', 5, 1); px(g, 4, 10, '#8a2a14', 3, 2);
-      px(g, 2, 12, '#ff8a2a', 12, 1); px(g, 5, 12, '#ffd070', 2, 1); px(g, 10, 12, '#ffd070', 2, 1);
-      px(g, 6, 0, '#e8e4e080', 4, 3); px(g, 9, 1, '#e8e4e060', 3, 2);
+    'ᐔ': water,
+    // dos estacas de madera en el agua: acá va el camalote
+    'ᐕ': (g, r) => {
+      water(g, r);
+      for (const x of [1, 12]) { px(g, x, 3, OUTLINE, 3, 11); px(g, x + 1, 3, '#b87a44', 1, 10); px(g, x, 2, '#e8c888', 3, 1); px(g, x, 12, '#ffffff60', 3, 1); }
+      px(g, 4, 6, '#f4efe2', 8, 1); // la piola entre las dos
     },
-    'ᐎ': (g) => {
-      tiles(g);
-      px(g, 0, 14, '#00000040', T, 1);
-      px(g, 4, 1, '#23162e', 11, 6); px(g, 5, 2, '#5ac8e8', 4, 4); px(g, 10, 2, '#5ac8e8', 4, 4); px(g, 4, 1, '#c83a2a', 11, 1);
-      px(g, 1, 6, '#23162e', 15, 3); px(g, 2, 7, '#d83a2a', 14, 1);
-      px(g, 1, 6, '#23162e', 12, 10); px(g, 2, 7, '#2a2a30', 10, 8); px(g, 4, 9, '#4a4a54', 6, 4); px(g, 6, 10, '#f2c02a', 2, 2);
+    // el camalotal abierto: hojas de orilla a orilla, se pisa
+    'ᐖ': (g, r) => {
+      water(g, r);
+      for (let x = 0; x < T; x++) { const y0 = 3 + ((x * 7) % 3), y1 = 12 - ((x * 5) % 3); px(g, x, y0, '#3f8a2c', 1, y1 - y0 + 1); }
+      camalote(g, 4, 6); camalote(g, 11, 8);
+      px(g, 7, 4, '#b07ad8', 2, 2); px(g, 7, 4, '#e0c0f8', 1, 1); px(g, 13, 11, '#b07ad8', 2, 2);
     },
-    'ᐏ': (g) => {
-      tiles(g);
-      px(g, 0, 14, '#00000040', T, 1);
-      px(g, 0, 6, '#23162e', 13, 6); px(g, 0, 7, '#d83a2a', 12, 4); px(g, 0, 7, '#f27a5a', 12, 1); px(g, 9, 3, '#23162e', 2, 4); px(g, 9, 3, '#5a5a64', 1, 3);
-      for (let x = 1; x < 9; x += 2) px(g, x, 9, '#a82a1a', 1, 2);
-      px(g, 5, 10, '#23162e', 7, 6); px(g, 6, 11, '#2a2a30', 5, 4); px(g, 7, 12, '#f2c02a', 2, 2);
-      px(g, 12, 8, '#fff6b0', 2, 2);
+    // la tina de camalotes: media barrica con agua y matas verdes
+    'ᐗ': (g, r) => {
+      brick(g);
+      px(g, 1, 14, '#00000040', 14, 2);
+      px(g, 1, 4, OUTLINE, 14, 11); px(g, 2, 5, '#9a6a3a', 12, 9); for (const x of [4, 8, 12]) px(g, x, 5, '#7a4e28', 1, 9);
+      px(g, 1, 7, '#5a5a64', 14, 1); px(g, 1, 12, '#5a5a64', 14, 1);
+      px(g, 2, 4, '#3a8ac8', 12, 2);
+      camalote(g, 5, 3); camalote(g, 11, 3);
     },
-    'ᐐ': (g, r) => {
-      straw(g, r);
-      px(g, 1, 6, '#23162e', 14, 8); px(g, 2, 7, '#8a5e34', 12, 6); px(g, 3, 7, '#c8a050', 10, 3); px(g, 4, 7, '#e8c870', 3, 1); px(g, 2, 12, '#6a4424', 12, 1);
+    'ᐘ': quarter(0, 0), 'ᐙ': quarter(1, 0), 'ᐚ': quarter(0, 1), 'ᐛ': quarter(1, 1),
+    'ᐜ': grass,
+    // cantero de flores nativas: borde de ladrillo, tierra y flores de ceibo, margaritas y lavanda
+    'ᐝ': (g, r) => {
+      brick(g);
+      px(g, 1, 2, OUTLINE, 14, 13); px(g, 2, 3, '#c8784a', 12, 11); px(g, 3, 4, '#5a3a22', 10, 9);
+      for (const [x, y, c] of [[4, 5, '#d83a3a'], [9, 5, '#f2f0e8'], [6, 8, '#b07ad8'], [11, 9, '#d83a3a'], [4, 11, '#f2c02a'], [9, 11, '#f2f0e8']] as [number, number, string][]) {
+        px(g, x, y + 1, '#3f8a2c', 1, 2); px(g, x - 1, y, c, 3, 1); px(g, x, y - 1, c, 1, 3); px(g, x, y, '#fff6b0', 1, 1);
+      }
+    },
+    // mesa de almácigos: tablón sobre caballetes con bandejas de plantines
+    'ᐞ': (g, r) => {
+      brick(g);
+      px(g, 0, 14, '#00000040', T, 2);
+      px(g, 2, 11, OUTLINE, 2, 5); px(g, 12, 11, OUTLINE, 2, 5);
+      px(g, 0, 4, OUTLINE, T, 8); px(g, 0, 5, '#b8824c', T, 2); px(g, 0, 7, '#5a3a22', T, 4);
+      for (let x = 1; x < T; x += 3) { px(g, x, 6, '#3f8a2c', 2, 2); px(g, x, 5, '#78c450', 1, 1); px(g, x + 1, 4, '#78c450', 1, 1); }
     },
   };
   for (const [ch, fn] of Object.entries(D)) { DRAW[ch] = fn; t[ch] = fn; }
-  // el pabellón: baldosa, ladrillo, columnas de hierro, banderines y la alfombra roja del palco
-  t.Y = tiles;
-  t.floor = tiles; // fardos y rollos de pasto van sobre la baldosa, no sobre pasto
-  t.x = brick;
-  t['ϻ'] = (g) => {
-    brick(g);
-    px(g, 0, 2, '#3a3a40', T, 1);
-    const flags = ['#4a9ae0', '#ffffff', '#d83a3a', '#f2c02a'];
-    for (let i = 0; i < 4; i++) { const x = i * 4; g.fillStyle = flags[i]; g.beginPath(); g.moveTo(x, 3); g.lineTo(x + 4, 3); g.lineTo(x + 2, 8); g.closePath(); g.fill(); }
+  // el invernáculo: camino de ladrillo y paredes de vidrio con marco blanco y el verde del monte detrás
+  t.Y = brick;
+  t.floor = brick;
+  t.x = (g) => {
+    px(g, 0, 0, '#a8d8c8', T, T);
+    px(g, 0, 6, '#5a9a5a', T, 6); blob(g, 4, 6, 4, 3, '#4a8a4a'); blob(g, 12, 5, 4, 3, '#4a8a4a');
+    px(g, 2, 1, '#e8fff8', 3, 1); px(g, 10, 2, '#e8fff8', 2, 1);
+    px(g, 0, 0, '#f4f2ec', T, 1); px(g, 0, 0, '#f4f2ec', 1, T); px(g, 8, 0, '#f4f2ec', 1, T); px(g, 0, 8, '#f4f2ec', T, 1);
+    px(g, 0, 12, '#f4f2ec', T, 1); px(g, 0, 13, '#9a4a32', T, 3); px(g, 0, 15, '#5a2418', T, 1);
   };
-  t.N = (g) => {
-    tiles(g);
-    px(g, 3, 14, '#00000040', 10, 1);
-    px(g, 5, 2, '#23162e', 6, 13); px(g, 6, 2, '#2f5a3a', 4, 12); px(g, 6, 2, '#4a8a5a', 1, 12);
-    px(g, 4, 1, '#23162e', 8, 2); px(g, 4, 1, '#4a8a5a', 8, 1); px(g, 4, 13, '#23162e', 8, 2);
-  };
-  t.A = (g) => { px(g, 0, 0, '#a82a2a', T, T); px(g, 1, 0, '#f2c02a', 1, T); px(g, 14, 0, '#f2c02a', 1, T); px(g, 4, 6, '#c84a3a', 8, 1); px(g, 4, 11, '#c84a3a', 8, 1); };
 }

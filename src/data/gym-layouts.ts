@@ -250,123 +250,49 @@ function defensaPlan(): GymPlan {
 
 
 /**
- * MGAP (Tacuarembó, planta): la Expo Rural, al estilo de la Rural del Prado. Un hall de feria con puestos de artesanías,
- * mate y asado, una pista de jura con sus bretes frente al palco del ministro, y dos pabellones (bovinos al oeste, ovinos
- * al este) con corrales de exposición. Mecánica: cada animal de exposición se lleva de tiro hasta su brete en la pista
- * (el animal pisa las mismas casillas que el jugador, una atrás). Con el criollo del hall en su brete se abre el pabellón
- * de bovinos; con el novillo, el de ovinos; con la oveja, la tranquera del palco de Ramón.
+ * MGAP (Tacuarembó, planta): el Vivero del MGAP. Un invernáculo redondo de monte nativo: en el medio, en una isla de
+ * pasto, el ombú donde espera Ramón; alrededor, dos acequias en anillo con su anillo de canteros y mesas de almácigos.
+ * Es el único gimnasio con el líder en el centro y no al fondo: se ve desde la puerta y se llega dando vueltas hacia
+ * adentro. Mecánica: las acequias no se cruzan a pie. En cada anillo hay una tina de camalotes; con uno en brazos se lo
+ * pone en el agua entre las estacas y la mata se abre de orilla a orilla (se puede pisar). El cruce de afuera queda al
+ * norte, lejos de la puerta; el de adentro, al sur. Cada tina está del lado de un entrenador.
  */
-export const EXPO = {
-  PISTA: 'ᐁ', RAIL: 'ᐂ', GATE: 'ᐃ', GATE_OPEN: 'ᐄ', BRETE_EQ: 'ᐅ', BRETE_BO: 'ᐆ', BRETE_OV: 'ᐇ', PLAQUE: 'ᐈ', PLAQUE_WON: 'ᐉ',
-  RAIL_V: 'ᐑ', GATE_V: 'ᐒ', GATE_V_OPEN: 'ᐓ',
-  STRAW: 'ᐊ', CRAFTS: 'ᐋ', MATE: 'ᐌ', GRILL: 'ᐍ', TRACTOR_L: 'ᐎ', TRACTOR_R: 'ᐏ', TROUGH: 'ᐐ',
+export const VIVERO = {
+  ACEQUIA: 'ᐔ', STAKES: 'ᐕ', CAMALOTAL: 'ᐖ', TUB: 'ᐗ', OMBU: ['ᐘ', 'ᐙ', 'ᐚ', 'ᐛ'], GRASS: 'ᐜ', BED: 'ᐝ', SEEDLINGS: 'ᐞ',
 };
 function mgapPlan(): GymPlan {
-  const { g, rect, office, mat, out } = blank();
-  const E = EXPO;
-  office();
-  // la pared del fondo: banderines (ϻ) y los carteles de la jura sobre cada brete; la tranquera del palco en el medio
-  for (let x = 1; x <= 26; x++) g[5][x] = x % 2 ? 'ϻ' : 'x';
-  rect(13, 5, 14, 5, E.GATE);
-  for (const x of [9, 11, 16, 18]) g[5][x] = E.PLAQUE;
-  // pista de jura: aserrín, baranda blanca alrededor; los bretes en la baranda del norte, frente al palco
-  rect(8, 6, 19, 13, E.RAIL); rect(9, 7, 18, 12, E.PISTA);
-  g[6][9] = E.BRETE_EQ; g[6][11] = E.BRETE_BO; g[6][13] = E.PISTA; g[6][14] = E.PISTA; g[6][16] = E.BRETE_OV; g[6][18] = E.BRETE_BO;
-  g[13][13] = E.PISTA; g[13][14] = E.PISTA;                                   // entrada a la pista desde el hall
-  rect(8, 9, 8, 10, E.GATE); rect(19, 9, 19, 10, E.GATE);                     // tranqueras de los pabellones
-  // pabellón de bovinos (oeste) y de ovinos (este): pasillo de ladrillo y corrales con cama de paja
-  rect(1, 6, 7, 12, 'Y'); rect(20, 6, 26, 12, 'Y');
-  // corrales: cama de paja con comedero, cercados con la baranda blanca hacia el pasillo
-  const pen = (x1: number, x2: number, y1: number, y2: number, railX: number, railY: number, trough: [number, number]) => {
-    rect(x1, y1, x2, y2, E.STRAW);
-    rect(railX, Math.min(y1, railY), railX, Math.max(y2, railY), E.RAIL);
-    rect(Math.min(x1, railX), railY, Math.max(x2, railX), railY, E.RAIL);
-    g[trough[1]][trough[0]] = E.TROUGH;
-  };
-  pen(1, 3, 6, 7, 4, 8, [3, 6]); pen(1, 3, 12, 12, 4, 11, [3, 12]);
-  pen(24, 26, 6, 7, 23, 8, [24, 6]); pen(24, 26, 12, 12, 23, 11, [24, 12]);
-  g[6][7] = 'א'; g[12][7] = 'א'; g[12][6] = 'Ξ'; g[6][20] = 'א'; g[12][20] = 'א'; g[12][21] = 'Ξ';
-  // el hall de la feria
-  rect(1, 14, 26, 18, 'Y');
-  g[14][1] = E.CRAFTS; g[14][2] = E.CRAFTS; g[14][4] = E.MATE; g[14][5] = E.MATE;
-  g[17][1] = E.GRILL; g[17][2] = E.GRILL;
-  g[17][7] = E.TRACTOR_L; g[17][8] = E.TRACTOR_R;
-  g[14][20] = 'א'; g[14][21] = 'Ξ';
-  // el box de los criollos: dos caballos; la puerta del box queda abierta
-  rect(24, 14, 26, 15, E.STRAW); rect(23, 14, 23, 16, E.RAIL); rect(23, 16, 26, 16, E.RAIL); g[16][25] = E.GATE_OPEN;
-  g[17][19] = 'N'; g[17][10] = 'N';
-  g[14][9] = E.CRAFTS; g[14][10] = E.CRAFTS; g[14][17] = E.MATE; g[14][18] = E.MATE;
+  const { g, rect, mat, out } = blank();
+  const V = VIVERO;
+  const ring = (x1: number, y1: number, x2: number, y2: number, c: string) => { rect(x1, y1, x2, y1, c); rect(x1, y2, x2, y2, c); rect(x1, y1, x1, y2, c); rect(x2, y1, x2, y2, c); };
+  rect(1, 1, 26, 18, 'Y');                 // el camino de ladrillo del anillo de afuera
+  ring(4, 3, 23, 16, V.ACEQUIA);           // la acequia de afuera
+  ring(7, 6, 20, 13, V.ACEQUIA);           // la acequia de adentro
+  rect(8, 7, 19, 12, V.GRASS);             // la isla del ombú
+  rect(13, 7, 14, 8, V.OMBU[0]); g[7][14] = V.OMBU[1]; g[8][13] = V.OMBU[2]; g[8][14] = V.OMBU[3];
+  // los canteros redondean las esquinas de cada anillo: el invernáculo se ve redondo
+  for (const [x, y] of [[1, 1], [2, 1], [1, 2], [25, 1], [26, 1], [26, 2], [1, 18], [1, 17], [26, 18], [26, 17],
+    [5, 4], [22, 4], [5, 15], [22, 15], [8, 7], [19, 7], [8, 12], [19, 12], [10, 8], [17, 8]]) g[y][x] = V.BED;
+  // mesas de almácigos con plantines de monte nativo
+  for (const [x, y] of [[6, 1], [7, 1], [20, 1], [21, 1], [26, 7], [26, 8], [26, 11], [26, 12], [1, 13], [1, 14], [5, 9], [5, 10], [10, 15], [11, 15], [16, 15], [17, 15], [9, 10], [18, 10]]) g[y][x] = V.SEEDLINGS;
+  g[9][1] = V.TUB;                         // la tina de camalotes del anillo de afuera (oeste)
+  g[9][22] = V.TUB;                        // la del anillo de adentro (este)
   mat();
-  // la baranda que corre de norte a sur se dibuja de costado (y sus tranqueras también)
-  const along = (c: string | undefined) => c === E.RAIL || c === E.GATE || c === E.GATE_OPEN || c === 'x' || c === 'ϻ';
-  for (let y = 1; y < 19; y++) for (let x = 1; x < 27; x++) {
-    const c = g[y][x];
-    if (c !== E.RAIL && c !== E.GATE) continue;
-    if (along(g[y][x - 1]) || along(g[y][x + 1])) continue;
-    if ([E.RAIL, E.GATE, E.RAIL_V, E.GATE_V, 'x', 'ϻ', E.PLAQUE, E.PLAQUE_WON].includes(g[y - 1][x]) || [E.RAIL, E.GATE].includes(g[y + 1][x])) g[y][x] = c === E.RAIL ? E.RAIL_V : E.GATE_V;
-  }
+  const cross = (id: string, y: number) => ({ id, tiles: [[13, y], [14, y]] as [number, number][], closed: V.STAKES, open: V.CAMALOTAL, planted: id });
   const puzzle: Puzzle = {
-    gates: [
-      { id: 'P_BO', tiles: [[8, 9], [8, 10]], closed: E.GATE_V, open: E.GATE_V_OPEN, judged: 'EQ' },
-      { id: 'P_OV', tiles: [[19, 9], [19, 10]], closed: E.GATE_V, open: E.GATE_V_OPEN, judged: 'BO' },
-      { id: 'PALCO', tiles: [[13, 5], [14, 5]], closed: E.GATE, open: E.GATE_OPEN, judged: 'OV' },
-      { id: 'C_EQ', tiles: [[9, 5]], closed: E.PLAQUE, open: E.PLAQUE_WON, judged: 'EQ' },
-      { id: 'C_BO', tiles: [[11, 5]], closed: E.PLAQUE, open: E.PLAQUE_WON, judged: 'BO' },
-      { id: 'C_OV', tiles: [[16, 5]], closed: E.PLAQUE, open: E.PLAQUE_WON, judged: 'OV' },
-      { id: 'C_CAMPEON', tiles: [[18, 5]], closed: E.PLAQUE_WON, open: E.PLAQUE_WON },
-    ],
+    gates: [cross('NORTE', 3), cross('SUR', 13)],
     levers: [],
-    herds: [
-      { id: 'EQ', brete: [9, 6], name: 'el caballo criollo', kind: 'equinos' },
-      { id: 'BO', brete: [11, 6], name: 'el novillo Hereford', kind: 'bovinos' },
-      { id: 'OV', brete: [16, 6], name: 'la oveja Corriedale', kind: 'ovinos', f: true },
-    ],
-    goal: [13, 4],
+    tubs: [[1, 9], [22, 9]],
+    goal: [13, 10],
     hint: [
-      'Hoy es la jura de la Expo Rural. Ramón mira todo desde el palco y quiere ver cómo trata cada retador a los animales.',
-      'Cada animal de exposición tiene su brete en la pista. Hablale para tomarlo del cabestro: te sigue a un paso. Para dejarlo en el brete, entrá vos primero y salí por donde viniste.',
-      'Cuando un animal queda jurado le cuelgan la cucarda y se abre la tranquera del pabellón que sigue.',
+      'Ramón espera a la sombra del ombú, en la isla del medio. Las dos acequias que la rodean no se cruzan caminando.',
+      'En cada anillo hay una tina de camalotes. Un camalote puesto en el agua entre las estacas se abre de orilla a orilla y se puede pisar.',
     ],
   };
-  const critter = (x: number, y: number, sp: string, text: string, wander = true) => ({ x, y, look: `animal:${sp}`, dir: 'down', wander, critter: true, text: [text] });
-  const herd = (x: number, y: number, sp: string, id: string, text: string) => ({ x, y, look: `animal:${sp}`, dir: 'down', critter: true, herd: id, text: [text] });
   return {
-    tiles: out(), leader: { x: 13, y: 2 },
-    trainers: [{ x: 6, y: 7, dir: 'down' }, { x: 21, y: 7, dir: 'down' }],
-    guide: { x: 11, y: 17 },
+    tiles: out(), leader: { x: 13, y: 9 },
+    trainers: [{ x: 2, y: 6, dir: 'down' }, { x: 21, y: 6, dir: 'down' }],
+    guide: { x: 10, y: 18 },
     puzzle,
-    npcs: [
-      herd(25, 14, 'criollo', 'EQ', 'Un caballo criollo de exposición, cepillado y con la crin trenzada. Tiene el cabestro colgando.'),
-      herd(1, 10, 'novillo', 'BO', 'Un novillo Hereford de exposición, bañado y peinado para la jura. Está atado al palenque.'),
-      herd(26, 10, 'oveja', 'OV', 'Una oveja Corriedale de exposición, con el vellón recién esquilado en los bordes. Espera tranquila.'),
-      critter(24, 15, 'alazan', 'Un alazán del haras de Tacuarembó. Lo traen para el desfile, no para la jura.', false),
-      critter(18, 6, 'toro', 'El Gran Campeón de la Expo del año pasado. Tiene la cucarda tricolor colgada del brete.', false),
-      critter(2, 7, 'ternero', 'Un ternero de cabaña, todavía chico para la jura. Muge apenas te ve.'),
-      critter(1, 12, 'novillo', 'Un Aberdeen Angus negro, de los que se rematan esta tarde.'),
-      critter(25, 6, 'carnero', 'Un carnero Merino con los cuernos en espiral. Mira de costado.'),
-      critter(26, 12, 'oveja', 'Una oveja de la cabaña de al lado. Rumia y no se mueve.'),
-      { x: 12, y: 8, look: 'gaucho', dir: 'down', name: 'Jurado', text: ['Soy el jurado de la Expo. Acá se juzga cómo está criado cada animal, no quién lo trae.', 'El criollo va al brete de equinos, el novillo al de bovinos y la oveja al de ovinos. Cada brete tiene su cartel arriba.'] },
-      { x: 3, y: 15, look: 'girl', dir: 'up', name: 'Artesana', text: ['Ponchos de lana, mates de calabaza tallados y riendas de cuero trenzado. Todo hecho en Tacuarembó.'] },
-      { x: 5, y: 15, look: 'oldman', dir: 'up', name: 'Matero', text: ['Yerba, termos y bombillas. En la Rural no se camina sin el mate abajo del brazo.'] },
-      { x: 3, y: 17, look: 'gaucho', dir: 'left', name: 'Asador', text: ['Asado con cuero desde las seis de la mañana. Al ministro le guardo la mejor tira.'] },
-      { x: 16, y: 16, look: 'abuela', dir: 'up', name: 'Visitante', text: ['Vengo a la Expo todos los años desde que era chica. Lo mejor es la jura: hoy se ve quién crió bien a sus animales.'] },
-      { x: 9, y: 16, look: 'boy', dir: 'left', name: 'Gurí', text: ['¡Mirá el tractor de exposición! Dicen que ara solo una chacra entera en un día.'] },
-    ],
-    reads: {
-      '1,14': 'Puesto de artesanías: ponchos, mates tallados, cuchillos con cabo de asta y riendas trenzadas.',
-      '2,14': 'Puesto de artesanías: ponchos, mates tallados, cuchillos con cabo de asta y riendas trenzadas.',
-      '4,14': 'Puesto del mate: yerba de varias marcas, termos y bombillas de alpaca.',
-      '5,14': 'Puesto del mate: yerba de varias marcas, termos y bombillas de alpaca.',
-      '1,17': 'La parrilla del asado con cuero. El humo se siente en todo el hall.',
-      '2,17': 'La parrilla del asado con cuero. El humo se siente en todo el hall.',
-      '9,14': 'Puesto de quesos y dulces caseros de las estancias de la zona.',
-      '10,14': 'Puesto de quesos y dulces caseros de las estancias de la zona.',
-      '17,14': 'Puesto de la Sociedad de Fomento Rural: folletos de semillas, praderas y sanidad animal.',
-      '18,14': 'Puesto de la Sociedad de Fomento Rural: folletos de semillas, praderas y sanidad animal.',
-      '7,17': 'Un tractor nuevo, lustrado para la muestra de maquinaria agrícola.',
-      '8,17': 'Un tractor nuevo, lustrado para la muestra de maquinaria agrícola.',
-      '9,5': 'Brete de equinos.', '11,5': 'Brete de bovinos.', '16,5': 'Brete de ovinos.', '18,5': 'Gran Campeón del año pasado.',
-    },
   };
 }
 
@@ -564,7 +490,7 @@ export function layoutGym(m, i, id = '') {
   if (leader) { leader.x = lead.x; leader.y = lead.y; if (lead.dir) leader.dir = lead.dir; }
   trainers.forEach((n, k) => { const s = plan.trainers[k % plan.trainers.length]; n.x = fx(s.x); n.y = s.y; n.dir = mirror ? FLIP[s.dir] : s.dir; });
   if (guide) { guide.x = fx(plan.guide.x); guide.y = plan.guide.y; }
-  // la gente y los animales propios del plan (la Expo Rural): se agregan una sola vez, después del guía
+  // la gente propia del plan, si la tiene: se agrega una sola vez, después del guía
   for (const n of (plan as any).npcs ?? []) if (!(m.npcs ?? []).some((o) => o.x === n.x && o.y === n.y)) (m.npcs ??= []).push(n);
   // this gym's mechanism: the guide at the door tells what it is (never how to solve it), barriers wait for their guard
   const pz = (plan as any).puzzle as Puzzle | undefined;
