@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { paint, paintWind, at, box, rnd } from './world-3d.ts';
 import { TILE_INFO, SHIP_W, SHIP_H, SHIP_BASE } from './tiles.ts';
+import { POST_CHARS, POST_DIRS, POST_BITS, postMask } from '../data/fingerpost-chars.ts';
 
 export interface PropCtx {
   parts: THREE.BufferGeometry[];
@@ -913,3 +914,34 @@ def('ᚧ', ({ parts, metal, x, y }) => {
 def('ᚨ', ({ parts, x, y }) => {
   for (let i = 0; i < 3; i++) put(parts, new THREE.TorusGeometry(0.25, 0.1, 5, 10).rotateX(Math.PI / 2), x + 0.5 + (i % 2) * 0.03, 0.1 + i * 0.19, y + 0.5, 0x2a2a32, 0.05, i);
 });
+
+// ---------------------------------------------------------------- poste indicador de los cruces (data/fingerposts.ts)
+// Poste de madera con una tablita verde de ruta por cada rumbo: cada tablita sale del poste hacia su lado del mundo
+// (este y oeste a lo ancho, norte y sur a lo hondo), termina en punta y lleva la franja blanca de la flecha en las
+// dos caras. Más alto que una persona, para que se vea desde el cruce.
+const POST_ARM: Record<string, [number, number]> = { n: [0, -1], e: [1, 0], s: [0, 1], w: [-1, 0] };
+for (const c of POST_CHARS) {
+  const dirs = POST_DIRS.filter((d) => postMask(c) & POST_BITS[d]);
+  def(c, ({ parts, x, y }) => {
+    const cx = x + 0.5, cz = y + 0.55;
+    const seed = x * 3 + y;
+    // base de piedras, poste y tapita
+    put(parts, cyl(0.17, 0.2, 0.08, 6), cx, 0.04, cz, 0x8a8a92, 0.08, seed);
+    put(parts, cyl(0.06, 0.07, 1.36, 6), cx, 0.68, cz, 0xa8682e, 0.05, seed);
+    put(parts, cone(0.09, 0.1, 6), cx, 1.41, cz, 0x7a4a20, 0.04, seed);
+    dirs.forEach((d, i) => {
+      const [ax, az] = POST_ARM[d];
+      const yy = 1.2 - i * 0.2;
+      const L = 0.46, H = 0.15, D = 0.045;
+      const mx = cx + ax * (0.06 + L / 2), mz = cz + az * (0.06 + L / 2);
+      const ry = { e: 0, n: Math.PI / 2, w: Math.PI, s: -Math.PI / 2 }[d]; // todo se arma apuntando al este y se gira
+      // la tablita, un poco más oscura abajo, y la punta (un prisma de tres caras acostado)
+      put(parts, box(L, H, D), mx, yy, mz, 0x2e9a52, 0.04, seed + i, ry);
+      put(parts, box(L, 0.025, D + 0.004), mx, yy - H / 2 + 0.012, mz, 0x1c6e38, 0.03, seed + i, ry);
+      const tip = new THREE.CylinderGeometry(H / 2 + 0.005, H / 2 + 0.005, D, 3).rotateX(Math.PI / 2).rotateZ(Math.PI / 2);
+      put(parts, tip, cx + ax * (0.06 + L + 0.02), yy, cz + az * (0.06 + L + 0.02), 0x2e9a52, 0.04, seed + i, ry);
+      // la flecha blanca: franja en las dos caras
+      put(parts, box(L * 0.7, 0.035, D + 0.012), mx + ax * 0.02, yy + 0.005, mz + az * 0.02, 0xffffff, 0, 0, ry);
+    });
+  });
+}

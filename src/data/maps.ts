@@ -1783,6 +1783,9 @@ import { addTolls } from './toll.ts';
 addTolls(OUTDOOR);
 import { addCheckpoints } from './checkpoints.ts';
 addCheckpoints(OUTDOOR);
+// Postes indicadores con flechas en los cruces de camino de todos los mapas de afuera (fingerposts.ts).
+import { addFingerposts } from './fingerposts.ts';
+export const FINGERPOSTS = addFingerposts(OUTDOOR, MAPS);
 import { aimRouteTrainers } from './route-folk.ts';
 aimRouteTrainers(OUTDOOR);
 import { registerPlaces } from './quest-marks.ts';
