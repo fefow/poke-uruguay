@@ -48,8 +48,9 @@ export const FEMALE_OLD = [
 const TAKEN = new Set(['Facundo', 'Facu', 'Paolo', 'Tomás', 'Federico', 'Teófilo', 'Obdulio', 'Ramón', 'Sofía', 'Lucía', 'Elena',
   'Marta', 'Candelaria', 'Mariela', 'Zoraida', 'Estela', 'Dolores', 'Horacio']);
 
-/** Looks drawn as women (long hair in the character templates; the tourist is a girl in a pink swim ring; the explorer wears a green bush hat). Every other look is drawn as a man. */
-export const FEMALE_LOOKS = new Set(['girl', 'maestra', 'campesina', 'artesana', 'abuela', 'turista', 'exploradora', 'guardaparque']);
+/** Looks drawn as women (long hair in the character templates; the tourist is a girl in a pink swim ring; the explorer wears a green bush hat;
+ * the cyclist, redrawn in the editor, has a pink helmet and a long ponytail). Every other look is drawn as a man. */
+export const FEMALE_LOOKS = new Set(['girl', 'maestra', 'campesina', 'artesana', 'abuela', 'turista', 'exploradora', 'guardaparque', 'ciclista']);
 const OLD_LOOKS = new Set(['oldman', 'abuela', 'almacenero']);
 const HONOR_LOOKS = new Set(['gaucho', 'campesina', 'artesana', 'pescador', 'sailor', 'camionero', 'cartero', 'cocinero']);
 const OLD_CLASS = /veterano|baqueano|caballero|señora|señor|pulper|almacener|paisan|colono|capitán|capitana|astrónomo|ganadero|productor/i;
@@ -57,7 +58,7 @@ const OLD_CLASS = /veterano|baqueano|caballero|señora|señor|pulper|almacener|p
 const FEMALE_LOOK_FOR: Record<string, string> = {
   oldman: 'abuela', almacenero: 'abuela', gaucho: 'campesina', pescador: 'campesina', obrero: 'campesina',
   biologo: 'maestra', clerk: 'maestra', cocinero: 'artesana', estudiante: 'girl', turista: 'girl', boy: 'girl',
-  sailor: 'girl', ciclista: 'girl', camionero: 'girl', hincha: 'girl', cartero: 'girl', cop: 'maestra',
+  sailor: 'girl', camionero: 'girl', hincha: 'girl', cartero: 'girl', cop: 'maestra',
 };
 /** First names the trainers were written with that are women's names (the original writer's intent is kept). */
 const WRITTEN_FEMALE = new Set(['Agustina', 'Valentina', 'Sol', 'Lucía', 'Ofelia', 'Clara', 'Elena', 'Lorena', 'Marina',

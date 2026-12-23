@@ -11,6 +11,7 @@ import { BIOMES, DEPARTMENTS, PLACES } from './atlas.ts';
 import { TILE_INFO } from '../gfx/tiles.ts';
 import { SPECIES, CUSTOM_KEYS } from './species.ts';
 import { fitSpecies } from './levels.ts';
+import { FEMALE_LOOKS } from './trainer-names.ts';
 
 // Real road numbers of the legs (the map ids stay the same so saves keep working).
 // Localities: two local trainers and someone who has seen the PP pass by, so every stop of the trip has a fight and a clue.
@@ -175,6 +176,8 @@ const stockAt = (i) => (i < 9 ? ['esfera', 'te_marcela', 'ruda', 'alfajor']
       : ['ultraesfera', 'mate_dulce', 'dulce_de_leche', 'aloe', 'despertador', 'torta_frita', 'chivito', 'repelente_max', 'cuerda_huida', 'concentracion', 'refuerzo_precision']);
 
 const WORK_AT = { colonia: 'Soy empleado del puerto.', sanjose: 'Soy empleado de la intendencia.', trinidad: 'Soy soldado del centro de tropas.', mercedes: 'Soy socio del club de remo.', artigas: 'Soy minero de la cooperativa.' };
+// the same jobs said by a woman (house residents drawn with a woman's look)
+const WORK_AT_F = { colonia: 'Soy empleada del puerto.', sanjose: 'Soy empleada de la intendencia.', trinidad: 'Soy soldada del centro de tropas.', mercedes: 'Soy socia del club de remo.', artigas: 'Soy minera de la cooperativa.' };
 
 // Gyms of the cities that have one here (the older cities with a gym are built in maps-act2.js).
 const GYM_TYPE = { inc: 'tierra', correo: 'normal', boiso: 'volador', inavi: 'bicho' };
@@ -347,7 +350,7 @@ for (const [id, [kind, lines, place]] of Object.entries(NEW)) {
   if (isCity) ROUTE_INTERIOR[`poli_${id}`] = poli(`Policlínica de ${stop.name}`);
   if (isCity) ROUTE_INTERIOR[`shop_${id}`] = shop(`Almacén de ${stop.name}`, stockAt(i));
   if (id === 'colonia') ROUTE_INTERIOR.shop_colonia.npcs[0].script = 'shop_carta';
-  ROUTE_INTERIOR[`casa_${id}`] = room(HOUSE, { name: `Casa en ${stop.name}`, npcs: houseFolk(casaNpc(HOUSE_LOOKS[(i * 5 + 1) % HOUSE_LOOKS.length], isCity && place ? [WORK_AT[id] ?? `Trabajo en ${place}.`, lines[1]] : lines), i % 2 ? HOUSE_LOOKS[(i * 3 + 2) % HOUSE_LOOKS.length] : null, (DEPT_FOLK[stop.dept] ?? FOLK).slice(0, 2)) });
+  ROUTE_INTERIOR[`casa_${id}`] = room(HOUSE, { name: `Casa en ${stop.name}`, npcs: houseFolk(casaNpc(HOUSE_LOOKS[(i * 5 + 1) % HOUSE_LOOKS.length], isCity && place ? [(FEMALE_LOOKS.has(HOUSE_LOOKS[(i * 5 + 1) % HOUSE_LOOKS.length]) ? WORK_AT_F : WORK_AT)[id] ?? `Trabajo en ${place}.`, lines[1]] : lines), i % 2 ? HOUSE_LOOKS[(i * 3 + 2) % HOUSE_LOOKS.length] : null, (DEPT_FOLK[stop.dept] ?? FOLK).slice(0, 2)) });
   if (id === 'colonia') ROUTE_INTERIOR.casa_colonia.npcs.push({ x: 7, y: 5, look: 'clerk', dir: 'left', script: 'gift_mapa' });
   if (isCity) ROUTE_INTERIOR[`casa_${id}2`] = room(HOUSE, { name: `Otra casa en ${stop.name}`, npcs: houseFolk(casaNpc(HOUSE_LOOKS[(i * 5 + 4) % HOUSE_LOOKS.length], [lines[1], 'Cuando pasa gente de afuera, se anima el pueblo.']), HOUSE_LOOKS[(i * 5 + 9) % HOUSE_LOOKS.length], (DEPT_FOLK[stop.dept] ?? FOLK).slice(1, 3)) });
 }
