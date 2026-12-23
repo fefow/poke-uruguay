@@ -107,6 +107,9 @@ for (const m of TM_MOVES) {
 export const ITEMS: Record<string, Item> = deepFreeze(BASE_ITEMS);
 
 /** Key items and errand objects: one at most, never sold, never thrown away. */
+/** Field tools (MO): they work on their own at the moment of use (machete, canoa, guantes, soga, farol), so the bag does not list them. Only the Silbato (Volar) shows. */
+export const HIDDEN_TOOLS = new Set(['machete', 'canoa', 'guantes', 'soga', 'farol']);
+export const bagListed = (k: string) => !HIDDEN_TOOLS.has(k);
 export const isKeyItem = (k: string) => ITEMS[k]?.pocket === 'key' || ITEMS[k]?.pocket === 'quest';
 export const KEY_ITEMS = deepFreeze(Object.keys(ITEMS).filter(isKeyItem));
 export const MAX_STACK = 99;
