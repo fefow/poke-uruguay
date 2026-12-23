@@ -57,7 +57,7 @@ export const ROUTE_STORIES = {
   r_lascano_rocha: {
     gate: ['Guarda de tren', 'cop', 'Paso a nivel en reparación. Se abre cuando termines con los guardas del tramo.'],
     quest: ['Guarda Mario', 'cop', 'Perdí mi silbato en el pasto, por un claro. Sin él no puedo trabajar.', 'Mi silbato. Tomá una mano a cambio.', 'superesfera'],
-    fog: 'Una máquina de niebla junto a la vía. "Facu pasó por acá. Preguntó mucho." está anotado en la etiqueta.',
+    fog: 'Una máquina de niebla junto a la vía. "Paolo pasó por acá. Preguntó mucho." está anotado en la etiqueta.',
   },
   r_rocha_paloma: {
     gate: ['Salvavidas', 'swimmer', 'La playa está cerrada hasta que los bañistas dejen de pelear. Vencelos y pasás.'],

@@ -7,7 +7,7 @@
 - Cada lista se recorre entera antes de repetir un nombre, así que ningún nombre aparece más de dos veces en todo el juego.
 - El nombre sigue al sprite: a una mujer se le da nombre y oficio de mujer (Pescadora, Peona, Baqueana) y aspecto de mujer. Los entrenadores escritos como mujeres que tenían un aspecto de hombre (por ejemplo "Mariana, Peón" con sprite de gaucho) pasan a tener aspecto de mujer. Quedan 82 mujeres y 147 hombres.
 - No se tocan: reclutas PP, líderes de gimnasio, Alto Mando, Campeón, rival, jefes PP y personajes de historia llamados por título y apellido (Dr. Salazar, Ing. Ferrari, Técnica Moreira, Inspector Duarte, Capataz Olivera, Capataz Rivas, Escribano Olivera, Maitre Ibarra). Tampoco los tres rivales del torneo de remo de Mercedes ni los rivales de las mini historias.
-- Ningún entrenador comparte nombre con un líder, el Alto Mando, el Campeón o el rival (Facu).
+- Ningún entrenador comparte nombre con un líder, el Alto Mando, el Campeón o el rival (Paolo).
 - Los ids de entrenador no cambian, así que las partidas guardadas conservan las victorias.
 
 ## Habla regional (primera pasada)

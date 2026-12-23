@@ -1115,7 +1115,7 @@ export const SCRIPTS = {
     await api.npcWalkOff('tabarez_qb');
   },
 
-  // Before Rivera: Facu still measures for "the study" and will not hear that it is the PP. He goes to see the tower himself.
+  // Before Rivera: Paolo still measures for "the study" and will not hear that it is the PP. He goes to see the tower himself.
   async rival_rivera(api) {
     if (api.flag('rival7')) return;
     await api.npcApproach('rival_rivera'); // walks up from the road ahead, never pops in
@@ -1131,7 +1131,7 @@ export const SCRIPTS = {
     await api.npcWalkOff('rival_rivera');
   },
 
-  // After the Liga, in the laboratory: Facu works with his uncle and is always up for a rematch.
+  // After the Liga, in the laboratory: Paolo works with his uncle and is always up for a rematch.
   async rival_lab_post(api) {
     await api.say(['Con mi tío estamos revisando veinte años de registros del Proyecto Pampero. Todo lo que mandé al PP está acá, en estas carpetas.', 'No se arregla en una tarde, pero se arregla. Y vos, Campeón, ¿venís a ver si seguís siéndolo?'], { name: '{rival}' });
     if (!(await api.ask('¿Aceptás la revancha?'))) return;
@@ -1254,7 +1254,7 @@ export const SCRIPTS = {
     await api.say(['Dejo el Equipo PP. Voy a llevarle esto a Tabárez en persona.', 'Y esta MT era del observatorio: se usaba para medir los temblores del cerro.'], { name: 'Almada' });
     await api.give('mt_terremoto', 1);
     await api.npcLeave('almada');
-    await api.say(['Tu celular vibra. Primero un mensaje de Facu:', '"Mi tío me contó que Almada fue su mejor alumno. Si lo convenciste de volver, ya hiciste más que yo.', 'No pienso quedarme atrás. Nos vemos en el camino."']);
+    await api.say(['Tu celular vibra. Primero un mensaje de Paolo:', '"Mi tío me contó que Almada fue su mejor alumno. Si lo convenciste de volver, ya hiciste más que yo.', 'No pienso quedarme atrás. Nos vemos en el camino."']);
     await api.say(['Enseguida entra otro mensaje, del Maestro Tabárez:', '"Almada me llamó desde la ruta. Sé que Díaz estuvo ahí, {player}. No enfrentes solo la torre del puerto: juntá las medallas y el apoyo de cada ciudad. El país entero está mirando."']);
   },
 
@@ -1348,7 +1348,7 @@ export const SCRIPTS = {
     await api.say(['Sofía nos cortó la red de UTE y Candelaria el combustible. La Máquina Pampero solo tiene energía para una última descarga.', 'Dr. Díaz no quiere vender niebla: quiere apagar el viento para siempre. Lo supe tarde. Subí y detenelo.'], { name: 'Garúa' });
     await api.give('pan_casero', 2);
     await api.npcWalkOff('sede_garua');
-    // Facu llega a la sala de máquinas para cubrir la retaguardia y curar al equipo antes de la cúpula
+    // Paolo llega a la sala de máquinas para cubrir la retaguardia y curar al equipo antes de la cúpula
     await api.npcApproach('rival_sede2', 6);
     await api.say(['¡{player}! Alcancé a frenar a los refuerzos en la escalera de abajo.', 'Los líderes de cada ciudad hicieron su parte: sin camiones, sin combustible y sin red de UTE, Díaz está acorralado arriba.', 'Dejame atender a tus criaturas antes de subir a la cúpula.'], { name: '{rival}' });
     await api.healParty();
@@ -1356,11 +1356,11 @@ export const SCRIPTS = {
     await api.npcWalkOff('rival_sede2');
   },
 
-  /** Cúpula de la torre del puerto: Dr. Díaz, la Máquina Pampero, Facu, Tabárez y el Cardenal Azul. */
+  /** Cúpula de la torre del puerto: Dr. Díaz, la Máquina Pampero, Paolo, Tabárez y el Cardenal Azul. */
   async calima(api) {
     api.playerFaceNpc('calima');
     await api.say(['Así que sos vos.', 'Soy Dr. Díaz, fundador del Proyecto Pampero. Lo que ustedes llaman Equipo PP.', 'Mi idea es simple: el clima es un recurso. Con las torres, la niebla se vende por días, por zonas, por contrato.', 'El Cardenal Azul era un estorbo: cada vez que cruzaba el país, el pampero se llevaba mi niebla. En la Quebrada quise encerrarlo y me lo arruinaste.', 'Por eso esta máquina. Se alimenta del eco del viento que lleva tu compañero. Cuando lo llame, el Cardenal va a venir solo, y no va a volver a irse.'], { name: 'Dr. Díaz' });
-    // Facu climbs the stairs behind the player: he has been following the trail of the PP since the Quebrada.
+    // Paolo climbs the stairs behind the player: he has been following the trail of the PP since the Quebrada.
     await api.npcApproach('rival_sede', 6);
     await api.say(['¡{player}! Subí detrás tuyo, por la escalera de atrás.', 'Todo lo que le mandé al PP lo usó para armar esa máquina. Yo no sabía para qué era.', 'Si hay alguien que puede pararlo sos vos. Yo me quedo atrás: esta pelea es tuya.'], { name: '{rival}' });
     await api.say(['Llegaste con las doce medallas. Se nota que no te asustan las torres.', 'Pero no vas a apagarme a mí.'], { name: 'Dr. Díaz' });

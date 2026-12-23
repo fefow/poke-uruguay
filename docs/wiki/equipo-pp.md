@@ -164,7 +164,7 @@ Hace falta liberarlo para que Candelaria acepte el combate. Vencé a los recluta
 La sede final del PP. Se abre con las 12 medallas y la Fábrica de Minas liberada.
 
 :::solucion
-Tres pisos. Las escaleras se abren cuando vencés a los jefes de cada piso. Piso 1: **Bruma**. Piso 2: **Brumario** y **Garúa**, en dos tandas; después llega Facu, frena a los refuerzos y cura a tu equipo. Cúpula: el **Dr. Díaz**. Llevá curaciones: son muchos combates seguidos.
+Tres pisos. Las escaleras se abren cuando vencés a los jefes de cada piso. Piso 1: **Bruma**. Piso 2: **Brumario** y **Garúa**, en dos tandas; después llega Paolo, frena a los refuerzos y cura a tu equipo. Cúpula: el **Dr. Díaz**. Llevá curaciones: son muchos combates seguidos.
 :::
 
 ## Decisiones de niebla
