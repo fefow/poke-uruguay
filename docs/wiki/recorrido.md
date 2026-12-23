@@ -41,7 +41,7 @@ Las ciudades con gimnasio abren el camino a la siguiente cuando ganás la medall
 Tu madre te manda al laboratorio. Hablá con Tabárez antes de tocar nada.
 :::
 :::solucion
-Hablá con Tabárez y elegí una de las tres Pokeballs de la mesa: **Ceibo** (Planta), **Tejuchispa** (Fuego) o **Carpincho** (Agua). Facu elige la que le gana a la tuya y te desafía. Si intentás irte sin elegir, el ayudante Gonzalo te frena en la puerta. Después la salida al este (Ruta 1) queda abierta.
+Hablá con Tabárez y elegí una de las tres Pokeballs de la mesa: **Ceibo** (Planta), **Tejuchispa** (Fuego) o **Carpincho** (Agua). Paolo elige la que le gana a la tuya y te desafía. Si intentás irte sin elegir, el ayudante Gonzalo te frena en la puerta. Después la salida al este (Ruta 1) queda abierta.
 :::
 
 ## 2. Colonia del Sacramento
@@ -55,7 +55,7 @@ Tabárez tiene la PokeDex, pero antes te pide un favor. Hablá con la gente del 
 El vendedor del almacén de Colonia te da una **carta** para Tabárez. Volvé a **Carmelo** y entregásela: a cambio recibís la **PokeDex** y 5 Pokeballs. Ahora sí, la vecina de Colonia te deja pasar hacia Rosario.
 :::
 
-**Rosario (localidad):** en el **Bosque Grande** te espera Facu para una revancha corta. Un pescador cuenta de tres hermanos pescadores que regalan cañas (ver [Herramientas](herramientas.md#canas-de-pescar)).
+**Rosario (localidad):** en el **Bosque Grande** te espera Paolo para una revancha corta. Un pescador cuenta de tres hermanos pescadores que regalan cañas (ver [Herramientas](herramientas.md#canas-de-pescar)).
 
 ## 3. San José de Mayo
 
@@ -116,7 +116,7 @@ Para cortar el zarzal hace falta algo filoso. Lo tiene alguien que viaja en barc
 1. Ganá la medalla: ver [Gimnasios](gimnasios.md#3-fray-bentos-zoraida-centro-de-informacion-toxicologica-veneno).
 2. Entrá al **Frigorífico Anglo** (cuatro pisos, ver [Equipo PP](equipo-pp.md#frigorifico-anglo-fray-bentos)) y vencé a **Bruma**. Tabárez llega y te da el **Medidor de Niebla**.
 3. Un **obrero del Anglo** te da el **Ticket del Buquebus**.
-4. Subí al Buquebus en el muelle: Facu te espera en cubierta. El **capitán**, mareado, pide un **Mate**: llevale uno y te da el **Machete**.
+4. Subí al Buquebus en el muelle: Paolo te espera en cubierta. El **capitán**, mareado, pide un **Mate**: llevale uno y te da el **Machete**.
 5. Con el Machete y la medalla, cortá el zarzal del norte y seguí hacia Young.
 :::
 
@@ -158,10 +158,10 @@ Entrá a la **Torre de Niebla** y subí sus tres pisos hasta **Bruma** (ver [Equ
 **Objetivo:** ganar la Medalla Rivera a Mariela (Lucha).
 
 :::pista
-En la ruta antes de la ciudad, Facu está midiendo el viento. Esperá un combate.
+En la ruta antes de la ciudad, Paolo está midiendo el viento. Esperá un combate.
 :::
 :::solucion
-Vencé a Facu en la ruta. En el mismo camino hay una planta de niebla del PP con una manifestación: como en la ruta a Trinidad, los dos ex operarios dicen qué palanca va primero y cuál al final. En Rivera: gimnasio (ver [Gimnasios](gimnasios.md#5-rivera-mariela-ministerio-de-defensa-lucha)), la **Aduana** tomada por el PP (opcional, ver [Equipo PP](equipo-pp.md#aduana-rivera)) y **Mi Zoo**, el safari (ver [Opcionales](opcionales.md#mi-zoo-rivera)). El herrero y el mecánico de Rivera son parte de las mini historias de la Canoa y la Bicicleta.
+Vencé a Paolo en la ruta. En el mismo camino hay una planta de niebla del PP con una manifestación: como en la ruta a Trinidad, los dos ex operarios dicen qué palanca va primero y cuál al final. En Rivera: gimnasio (ver [Gimnasios](gimnasios.md#5-rivera-mariela-ministerio-de-defensa-lucha)), la **Aduana** tomada por el PP (opcional, ver [Equipo PP](equipo-pp.md#aduana-rivera)) y **Mi Zoo**, el safari (ver [Opcionales](opcionales.md#mi-zoo-rivera)). El herrero y el mecánico de Rivera son parte de las mini historias de la Canoa y la Bicicleta.
 :::
 
 ## 11. Paso del Río Tacuarembó y Tacuarembó (gimnasio 6)
@@ -248,7 +248,7 @@ Con el **Farol** y la Medalla Maldonado, la **Cueva de las Sierras** queda ilumi
 Gimnasio: ver [Gimnasios](gimnasios.md#9-florida-juan-m-boiso-lanza-volador). Después de la medalla, Boiso te regala el **Silbato del Hornero**: podés volar a cualquier ciudad que ya visitaste (tecla `H`). En la plaza, la leyenda del sol: [El sol de Piedra Alta](leyendas.md#soldemayo-el-sol).
 :::
 
-**Sarandí Grande:** Facu te espera para otro combate. La leyenda del árbol está acá: [La sombra del ombú](leyendas.md#ombu-el-arbol).
+**Sarandí Grande:** Paolo te espera para otro combate. La leyenda del árbol está acá: [La sombra del ombú](leyendas.md#ombu-el-arbol).
 
 ## 18. Durazno (gimnasio 10)
 
@@ -285,7 +285,7 @@ La Torre del puerto se abre con las doce medallas y con la Fábrica de Minas lib
 :::solucion
 1. Gimnasio en el **Palacio de la Luz**: ver [Gimnasios](gimnasios.md#12-montevideo-sofia-ute-electrico).
 2. En la Rambla, el hombre que viste en Mercedes te da un Chivito y señala el cielo sobre el puerto.
-3. **Torre del puerto** (Ciudad Vieja, junto al muelle), tres pisos: Bruma en el primero; Brumario y Garúa en el segundo (llega Facu y cura a tu equipo); el **Dr. Díaz** en la cúpula. Al vencerlo se apaga la niebla.
+3. **Torre del puerto** (Ciudad Vieja, junto al muelle), tres pisos: Bruma en el primero; Brumario y Garúa en el segundo (llega Paolo y cura a tu equipo); el **Dr. Díaz** en la cúpula. Al vencerlo se apaga la niebla.
 4. Se abre el **Estadio Centenario**: ver [Liga y después](post-liga.md).
 :::
 

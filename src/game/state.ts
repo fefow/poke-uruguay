@@ -12,7 +12,7 @@ export function newState({ name, look }) {
   S = {
     version: 1,
     player: { name, look, id: Math.floor(10000 + Math.random() * 89999), money: 3000 },
-    rivalName: 'Facu',
+    rivalName: 'Paolo',
     pos: { map: 'casa_jugador', x: 6, y: 5, dir: 'down' },
     party: [],
     box: [],
@@ -23,6 +23,7 @@ export function newState({ name, look }) {
     stats: { playtime: 0, steps: 0, battlesWon: 0, moneyEarned: 0, moneySpent: 0, caught: 0 },
     lastHeal: { map: 'casa_jugador', x: 6, y: 5 },
     repel: 0,
+    escape: null,
     daycare: null,
     egg: null,
     criadero: [],

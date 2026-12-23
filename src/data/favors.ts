@@ -25,7 +25,7 @@ export const FAVORS: Chain[] = [
     reward: [['superesfera', 2]],
   },
   {
-    id: 'queso', giver: { map: 'sanjose', x: 12, y: 18, look: 'mom', name: 'Quesera' },
+    id: 'queso', giver: { map: 'sanjose', x: 12, y: 18, look: 'campesina', name: 'Quesera' },
     mids: [{ map: 'ecilda', x: 12, y: 6, look: 'gaucho', name: 'Tambero' }, { map: 'trinidad', x: 14, y: 22, look: 'clerk', name: 'Almacenero' }],
     ask: ['Mi queso de campo se está acabando y la leche buena no llega. El tambero de Ecilda me debe la última tanda.', 'Si pasás por ahí, recordale. Después andá a ver al almacenero de Trinidad, que sabe quién me compraba.'],
     wait: ['Con la leche que tengo no alcanza ni para el desayuno.'],

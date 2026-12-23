@@ -251,6 +251,12 @@ export function loadMap(id, x, y, dir = 'down') {
   if (W_.map?.safari && !m.safari) safariStrip();
   const changed = W_.map?.id !== id;
   if (changed) logInfo(`Entró a ${id}`);
+  // Cuerda huida: going from the open world into a cave or a building, remember the spot it was entered from
+  // (it stays while the player goes on from cave to cave or floor to floor, and goes away back in the open world).
+  if (changed && W_.map && isOpenWorld(W_.map) && !isOpenWorld(m)) {
+    const p = W_.player;
+    S.escape = { map: W_.map.id, x: p.x, y: p.y, dir: BACK[p.dir] ?? 'down' };
+  } else if (isOpenWorld(m)) S.escape = null;
   if (!m.indoor) S.flags[`v_${id}`] = true;
   W_.map = m;
   // Thickets already cut with the machete stay cut (flag cl_<map>_<x>_<y>).
@@ -378,6 +384,41 @@ function fishTimer() {
 /** Caves (and dark outdoor tunnels) are always night-dark, unaffected by the in-game clock. */
 export function isCave(m) {
   return !!m && !m.indoor && (m.theme === 'cueva' || !!m.dark);
+}
+/** Open world: streets, routes, beaches (not inside a building nor a cave). The Cuerda huida does nothing here. */
+export const isOpenWorld = (m) => !!m && !m.indoor && !isCave(m);
+
+// ---------------------------------------------------------------- Cuerda huida
+const BACK = { up: 'down', down: 'up', left: 'right', right: 'left' };
+/** Places the Cuerda huida never works in, with what the player is told: the ship (it sails), the League (no way back). */
+const ESCAPE_DENY: [RegExp, string][] = [
+  [/^ferry_/, 'En el barco no tiene efecto: alrededor no hay más que agua.'],
+  [/^liga_/, 'En la Liga no hay vuelta atrás. La cuerda no tiene efecto.'],
+];
+/**
+ * Where the Cuerda huida leaves the player, or why it does nothing here. Buildings: down the stairs (exitTo of each floor)
+ * to the street, in front of the door. Caves (and buildings with no way to the street, like a room inside a cave): the
+ * spot of the open world from where the player came in, kept in S.escape when they went in.
+ */
+export function escapeTarget(): { to?: { map: string; x: number; y: number; dir: string }; deny?: string } {
+  const m = W_.map;
+  const S = state();
+  const no = 'Acá no tiene efecto. La Cuerda huida sirve dentro de cuevas y edificios.';
+  if (!m || isOpenWorld(m)) return { deny: no };
+  if (m.safari || S.safari || S.contest) return { deny: 'Durante la visita no se puede usar.' };
+  if (labGuard()) return { deny: 'Antes de irte, elegí a tu compañero.' };
+  if (m.noEscape) return { deny: m.noEscape === true ? no : m.noEscape };
+  const own = ESCAPE_DENY.find(([re]) => re.test(m.id));
+  if (own) return { deny: own[1] };
+  const seen = new Set<string>();
+  for (let cur: any = m; cur?.indoor && cur.exitTo && !seen.has(cur.id); cur = MAPS[cur.exitTo.map]) {
+    seen.add(cur.id);
+    const out: any = MAPS[cur.exitTo.map];
+    if (isOpenWorld(out)) return { to: { map: cur.exitTo.map, x: cur.exitTo.x, y: cur.exitTo.y, dir: 'down' } };
+  }
+  const e = S.escape;
+  if (e && isOpenWorld(MAPS[e.map])) return { to: { map: e.map, x: e.x, y: e.y, dir: e.dir ?? 'down' } };
+  return { deny: no };
 }
 
 /** Night under the open sky: people on streets and routes change what they say (indoors and in caves nothing changes). */
@@ -1686,6 +1727,15 @@ export async function runScript(fn) {
   input.clear();
   try {
     await fn();
+    // Cuerda huida used from the bag: once the menus are closed, out to the entrance
+    if (W_.escapeTo) {
+      const e = W_.escapeTo;
+      W_.escapeTo = null;
+      sfx('door');
+      await fadeOut(300);
+      loadMap(e.map, e.x, e.y, e.dir);
+      await fadeIn(300);
+    }
     // Lost a friendly (rival) match: after the scene, the party rests at the last place it healed (the mother's house by default).
     if (W_.sendHome) {
       W_.sendHome = false;

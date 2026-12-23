@@ -50,6 +50,7 @@ const BASE_ITEMS = {
   concentracion: { name: 'Concentración', pocket: 'items', price: 650, focus: true, desc: 'Solo en combate. La criatura activa pega golpes críticos mucho más seguido hasta que sea cambiada.' },
   repelente_super: { name: 'Super Repelente', pocket: 'items', price: 500, repel: 200, desc: 'Evita criaturas salvajes débiles por 200 pasos.' },
   repelente_max: { name: 'Repelente Máximo', pocket: 'items', price: 700, repel: 250, desc: 'Evita criaturas salvajes débiles por 250 pasos.' },
+  cuerda_huida: { name: 'Cuerda huida', pocket: 'items', price: 550, escape: true, desc: 'Una soga larga y bien atada. En una cueva te lleva a la entrada por donde entraste; en un gimnasio o un edificio, afuera, frente a la puerta. No tiene efecto al aire libre.' },
   repelente: { name: 'Repelente', pocket: 'items', price: 350, repel: 100, desc: 'Evita criaturas salvajes débiles por 100 pasos.' },
 
   carta_tabarez: { name: 'Carta de Tabárez', pocket: 'quest', price: 0, desc: 'Una carta cerrada que el almacenero de Colonia del Sacramento guardaba para el Maestro Tabárez.' },
