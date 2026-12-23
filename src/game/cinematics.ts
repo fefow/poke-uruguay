@@ -249,9 +249,9 @@ const SCENES: Record<string, { ms: number; draw: (g, t: number, p: number) => vo
   anglo_free: fogLifts({ ms: 9500, tower: true, bird: true, lines: [[0, 'Las últimas máquinas de niebla se apagan.'], [0.35, 'El Cardenal Azul vuelve a volar sobre el Río.'], [0.75, 'El cielo del Uruguay vuelve a ser de todos.']] }),
   represa_on: damLights([[0, 'Las compuertas de la represa se abren.'], [0.5, 'En la ciudad, las luces se prenden una por una.']], 8000),
   // Rival duels
-  rival_dusk_1: rivalDusk([[0, 'Facu se queda mirando el horizonte.'], [0.55, 'Los dos siguen camino hacia el Centenario.']], 7000),
-  rival_dusk_2: rivalDusk([[0, '“Ya no trabajo para nadie del PP.”'], [0.5, 'Facu asiente y camina a tu lado.']], 7500),
-  rival_dusk_final: rivalDusk([[0, 'Facu baja la mirada y sonríe.'], [0.45, '“Ganale al Campeón. Yo sigo entrenando.”'], [0.8, 'Arriba, la Liga espera.']], 8000),
+  rival_dusk_1: rivalDusk([[0, 'Paolo se queda mirando el horizonte.'], [0.55, 'Los dos siguen camino hacia el Centenario.']], 7000),
+  rival_dusk_2: rivalDusk([[0, '“Ya no trabajo para nadie del PP.”'], [0.5, 'Paolo asiente y camina a tu lado.']], 7500),
+  rival_dusk_final: rivalDusk([[0, 'Paolo baja la mirada y sonríe.'], [0.45, '“Ganale al Campeón. Yo sigo entrenando.”'], [0.8, 'Arriba, la Liga espera.']], 8000),
   // The Liga
   champion_won: leagueWon([[0, 'Tu nombre queda grabado en el Salón de la Fama.'], [0.45, '{player}, Campeón de la Liga Oriental.'], [0.85, 'El cielo todavía necesita quien lo cuide.']], 11000),
   // The China Zorrilla sails away from Fray Bentos' pier and disappears over the horizon.

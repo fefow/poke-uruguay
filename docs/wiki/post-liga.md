@@ -17,7 +17,7 @@ Cuatro rivales, uno detrás de otro (datos del juego):
 Para elegir qué llevar contra cada uno, mirá la [tabla de tipos](tipos.md).
 
 :::spoiler Quién espera después del Alto Mando (spoiler)
-Primero un duelo final con **Facu** (niveles 66 a 68, a la altura del Alto Mando). Después, el **Campeón**: es **Obdulio**, el hombre que miraba el río en Mercedes y te dio un Chivito en la Rambla. Te reconoce.
+Primero un duelo final con **Paolo** (niveles 66 a 68, a la altura del Alto Mando). Después, el **Campeón**: es **Obdulio**, el hombre que miraba el río en Mercedes y te dio un Chivito en la Rambla. Te reconoce.
 :::
 
 ## Después de ganar
@@ -27,7 +27,7 @@ El juego sigue. Esto es lo que se abre:
 - **El regreso del pampero:** el capítulo final de la historia, con el Cardenal Azul (abajo).
 - **Revanchas de Campeón:** los 12 líderes de gimnasio estrenan equipos completos de seis criaturas (niveles 71 a 78), con combate repetible. La primera victoria contra cada uno da 2 garrapiñadas; al vencer a los doce recibís una **Piedra Amatista**.
 - **Copa Centenario:** torneo repetible de tres rondas en la cancha del Estadio, con dos llaves de retadores que cambian. Las copas ganadas quedan en tu Ficha de entrenador y en el Diario. Una vez campeón, el encargado de la entrada te deja pasar directo a la cancha.
-- **Facu** trabaja en el laboratorio de Carmelo y acepta revancha cuando quieras, con un equipo más fuerte.
+- **Paolo** trabaja en el laboratorio de Carmelo y acepta revancha cuando quieras, con un equipo más fuerte.
 - **Completar la PokeDex:** ver [Criaturas](criaturas.md) y [Las cinco leyendas](leyendas.md).
 
 ## El regreso del pampero

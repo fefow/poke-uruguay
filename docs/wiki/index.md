@@ -17,7 +17,7 @@ Bienvenido a la wiki de **Poke Uruguay: La tierra de los charrúas**. Acá está
 
 ## De qué se trata
 
-Empezás en **Carmelo**, donde el **Maestro Tabárez** (ex director técnico, hoy estudia las criaturas del Uruguay) te da tu primer compañero. Tu rival es su sobrino, **Facu**. El viaje cruza el país de oeste a este y de norte a sur: 19 ciudades, una localidad entre cada par, y **12 gimnasios** cuyos líderes dirigen organismos del Estado o son figuras históricas de su ciudad.
+Empezás en **Carmelo**, donde el **Maestro Tabárez** (ex director técnico, hoy estudia las criaturas del Uruguay) te da tu primer compañero. Tu rival es su sobrino, **Paolo**. El viaje cruza el país de oeste a este y de norte a sur: 19 ciudades, una localidad entre cada par, y **12 gimnasios** cuyos líderes dirigen organismos del Estado o son figuras históricas de su ciudad.
 
 Mientras tanto, el **Equipo PP** vende niebla artificial, ocupa fábricas, torres y edificios clave, y la niebla tapa el cielo de pueblo en pueblo. Con las doce medallas se abre el **Estadio Centenario** y la Liga. Después hay más: el capítulo final de una de las leyendas, revanchas y una copa.
 
