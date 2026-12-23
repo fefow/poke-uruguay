@@ -1372,30 +1372,18 @@ export function openControls() {
 // ---------------------------------------------------------------- SAVE
 export async function openSave() {
   const S = state();
-  const saves = await listSaves().catch(() => []);
-  const bySlot = Object.fromEntries(saves.map((s) => [s.slot, s]));
-  const opts = Array.from({ length: SAVE_CONFIG.slots }, (_, i) => {
-    const s = bySlot[i + 1];
-    return { label: `Ranura ${i + 1}`, hint: s ? `${s.summary.name} · ${s.summary.badges}🏅 · ${formatTime(s.summary.playtime)}` : 'Vacía' };
-  });
-  const start = Math.max(0, (S.slot ?? 1) - 1);
-  await say('¿En qué ranura querés guardar?', { keep: true });
-  const i = await choose(opts, { cls: 'menu-slots', start });
-  closeDialog();
-  if (i < 0) return;
-  const slot = i + 1;
-  if (bySlot[slot] && slot !== S.slot && !(await ask('Esa ranura ya tiene una partida. ¿Sobrescribirla?'))) return;
+  // saves only into the slot this game was started or loaded from
+  const slot = S.slot;
+  if (!slot) { sfx('bump'); await say('Esta partida no tiene ranura: no se puede guardar.'); return; }
   try {
     S.saveCount++;
     await saveGame(slot, S);
-    S.slot = slot;
     sfx('save');
     await say(`{player} guardó la partida en la ranura ${slot}.`);
   } catch (err) {
     sfx('bump');
     if (err.backedUp) {
       // the server missed it, but this device holds the progress
-      S.slot = slot;
       await say([`No se pudo guardar online: ${err.message}.`, 'Tu progreso quedó guardado en este dispositivo y se vuelve a subir solo.']);
     } else {
       S.saveCount--;
