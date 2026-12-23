@@ -45,7 +45,7 @@ export const FEMALE_OLD = [
   'Lourdes', 'Rosario', 'Carmen', 'Sonia', 'Mabel', 'Blanca', 'Gloria', 'Stella', 'Nora', 'María del Carmen',
 ];
 // Names the player already knows from the story (leaders, Alto Mando, the rival): no trainer on the road shares them.
-const TAKEN = new Set(['Facundo', 'Facu', 'Tomás', 'Federico', 'Teófilo', 'Obdulio', 'Ramón', 'Sofía', 'Lucía', 'Elena',
+const TAKEN = new Set(['Facundo', 'Facu', 'Paolo', 'Tomás', 'Federico', 'Teófilo', 'Obdulio', 'Ramón', 'Sofía', 'Lucía', 'Elena',
   'Marta', 'Candelaria', 'Mariela', 'Zoraida', 'Estela', 'Dolores', 'Horacio']);
 
 /** Looks drawn as women (long hair in the character templates; the tourist is a girl in a pink swim ring; the explorer wears a green bush hat). Every other look is drawn as a man. */

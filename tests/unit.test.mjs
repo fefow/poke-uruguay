@@ -950,7 +950,7 @@ test('Soldemayo: se atrapa en Florida, sobre la Piedra Alta, al terminar «El so
   assert.ok(!validateSave(s).errors.some((x) => /Soldemayo/.test(x)), validateSave(s).errors.join(', '));
 });
 
-test('historia: Facu aparece antes de Rivera, Olivera es el recluta de las tres ciudades y los ex PP vuelven al final', async () => {
+test('historia: Paolo aparece antes de Rivera, Olivera es el recluta de las tres ciudades y los ex PP vuelven al final', async () => {
   const { OUTDOOR, INTERIOR } = await import('../src/data/maps.ts');
   const { SCRIPTS } = await import('../src/data/story.ts');
   const r = OUTDOOR.r_baltasar_rivera.npcs.find((n) => n.script === 'rival_rivera');

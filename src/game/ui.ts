@@ -53,7 +53,7 @@ export function fmt(text) {
   const s = state();
   return String(text)
     .replaceAll('{player}', s?.player.name ?? 'Jugador')
-    .replaceAll('{rival}', s?.rivalName ?? 'Facu');
+    .replaceAll('{rival}', s?.rivalName ?? 'Paolo');
 }
 
 const SPEEDS = { 1: 38, 2: 18, 3: 4 };
