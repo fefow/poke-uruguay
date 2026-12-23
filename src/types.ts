@@ -49,6 +49,8 @@ export interface GameState {
   lastHeal: Pos;
   /** Route marker last passed: where a blackout sends the player (party fully healed), until a Policlínica sets lastHeal again. */
   checkpoint?: Pos | null;
+  /** Cuerda huida: spot of the open world the current cave or building was entered from (null in the open world). */
+  escape?: Pos | null;
   repel: number;
   daycare: any;
   criadero: { uid: string; steps: number }[];

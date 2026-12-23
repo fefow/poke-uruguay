@@ -677,7 +677,7 @@ export function openBag({ mode = 'field', wild = false, active = -1, battler = n
           if (S.party.length >= PARTY_MAX && S.box.length >= 500) return say('¡No hay lugar para más criaturas!');
           return close({ item: key });
         }
-        if (it.repel) return say('¡No es momento de usar eso!');
+        if (it.repel || it.escape) return say('¡No es momento de usar eso!');
         if (it.held) return say('Se equipa fuera de combate.');
         if (it.tm || it.stone) return say('Mejor usala fuera de combate.');
         if (it.rareCandy) return say('Mejor usala fuera de combate.');
@@ -707,6 +707,15 @@ export function openBag({ mode = 'field', wild = false, active = -1, battler = n
         return;
       }
       if (r !== 0) return;
+      if (it.escape) {
+        const { escapeTarget, worldState } = await import('./world.ts');
+        const e = escapeTarget();
+        if (!e.to) return say(e.deny!);
+        removeItem(key, 1);
+        await say(`Usaste ${it.name}.`);
+        worldState.escapeTo = e.to; // the warp runs once the menus are closed (runScript)
+        return close(true);
+      }
       if (key === 'silbato') {
         const dest = await pickFlight();
         if (!dest) return;

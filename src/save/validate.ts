@@ -217,6 +217,8 @@ export function validateSave(d: any) {
       lastHeal: { map: lh.map, x: lh.x | 0, y: lh.y | 0 },
       checkpoint: d.checkpoint && MAPS[d.checkpoint.map] && isInt(d.checkpoint.x, 0, MAPS[d.checkpoint.map].tiles[0].length - 1) && isInt(d.checkpoint.y, 0, MAPS[d.checkpoint.map].tiles.length - 1) ? { map: d.checkpoint.map, x: d.checkpoint.x, y: d.checkpoint.y } : null,
       repel: isInt(d.repel, 0, 250) ? d.repel : 0,
+      // Cuerda huida: an open-world spot inside the map, else dropped (the rope then leaves buildings by their door only)
+      escape: d.escape && MAPS[d.escape.map] && !MAPS[d.escape.map].indoor && isInt(d.escape.x, 0, MAPS[d.escape.map].tiles[0].length - 1) && isInt(d.escape.y, 0, MAPS[d.escape.map].tiles.length - 1) ? { map: d.escape.map, x: d.escape.x, y: d.escape.y, dir: ['up', 'down', 'left', 'right'].includes(d.escape.dir) ? d.escape.dir : 'down' } : null,
       safari: validSafari ? { until: Math.floor(d.safari.until), ...(d.safari.contest ? { contest: true } : {}) } : null,
       contest: d.contest && Array.isArray(d.contest.uids) ? { uids: d.contest.uids.filter((u, k, a) => box.some((c) => c.uid === u) && a.indexOf(u) === k), ...(d.contest.fish ? { fish: true, until: Number.isFinite(d.contest.until) ? Math.floor(d.contest.until) : 0 } : {}) } : null,
       fiesta: d.fiesta && Number.isFinite(d.fiesta.t0) && d.fiesta.t0 >= 0 && d.fiesta.t0 <= st.playtime ? { t0: d.fiesta.t0 } : null,

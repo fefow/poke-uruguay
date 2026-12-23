@@ -1313,7 +1313,7 @@ makePPCave(OUTDOOR.r_palmitas_mercedes);
     ] },
     { id: 'shopping_2', name: 'Shopping de Montevideo · Primer piso', folk: ['hincha', ['Entrené tres meses con los suplementos de arriba y ni así le gané a mi primo.', 'Arriba hay una confitería que es una locura.']], stores: [
       [['refuerzo_ataque', 'refuerzo_defensa', 'refuerzo_especial', 'refuerzo_velocidad', 'refuerzo_precision', 'refuerzo_resistencia', 'concentracion'], 'vendedor', 'Vendedor', 'Suplementos para entrenadores. Todo con boleta.'],
-      [['repelente', 'repelente_super', 'repelente_max'], 'vendedor', 'Vendedor', 'Casa del Campo. Repelentes de todo tipo.'],
+      [['repelente', 'repelente_super', 'repelente_max', 'cuerda_huida'], 'vendedor', 'Vendedor', 'Casa del Campo. Repelentes de todo tipo, y cuerdas.'],
     ] },
     { id: 'shopping_3', name: 'Shopping de Montevideo · Confitería y joyas', folk: ['boy', ['Me gasté la mesada en una torta frita. Valió la pena.', 'El ascensor de este piso baja directo a la planta baja.']], stores: [
       [['alfajor', 'torta_frita', 'chivito', 'pan_casero', 'alfajor_triple'], 'vendedor', 'Vendedor', 'Confitería. Lo que cura, cura rico.'],
@@ -1601,10 +1601,10 @@ for (const [id, m] of Object.entries(OUTDOOR)) {
 const SHOP_TIERS = [
   [4, ['esfera', 'te_marcela', 'ruda', 'repelente']],
   [9, ['esfera', 'te_marcela', 'ruda', 'aloe', 'repelente', 'alfajor']],
-  [16, ['esfera', 'superesfera', 'te_marcela', 'mate', 'ruda', 'aloe', 'linimento', 'despertador', 'alfajor', 'repelente', 'refuerzo_ataque', 'refuerzo_defensa']],
-  [24, ['superesfera', 'mate', 'ruda', 'aloe', 'linimento', 'despertador', 'alfajor', 'repelente', 'repelente_super', 'refuerzo_ataque', 'refuerzo_defensa', 'refuerzo_especial', 'refuerzo_velocidad']],
-  [30, ['superesfera', 'ultraesfera', 'mate', 'mate_dulce', 'aloe', 'despertador', 'alfajor', 'torta_frita', 'repelente_super', 'refuerzo_precision', 'refuerzo_resistencia']],
-  [99, ['ultraesfera', 'mate_dulce', 'dulce_de_leche', 'aloe', 'despertador', 'torta_frita', 'chivito', 'repelente_max', 'concentracion', 'refuerzo_precision']],
+  [16, ['esfera', 'superesfera', 'te_marcela', 'mate', 'ruda', 'aloe', 'linimento', 'despertador', 'alfajor', 'repelente', 'cuerda_huida', 'refuerzo_ataque', 'refuerzo_defensa']],
+  [24, ['superesfera', 'mate', 'ruda', 'aloe', 'linimento', 'despertador', 'alfajor', 'repelente', 'repelente_super', 'cuerda_huida', 'refuerzo_ataque', 'refuerzo_defensa', 'refuerzo_especial', 'refuerzo_velocidad']],
+  [30, ['superesfera', 'ultraesfera', 'mate', 'mate_dulce', 'aloe', 'despertador', 'alfajor', 'torta_frita', 'repelente_super', 'cuerda_huida', 'refuerzo_precision', 'refuerzo_resistencia']],
+  [99, ['ultraesfera', 'mate_dulce', 'dulce_de_leche', 'aloe', 'despertador', 'torta_frita', 'chivito', 'repelente_max', 'cuerda_huida', 'concentracion', 'refuerzo_precision']],
 ];
 for (const stop of STOPS) {
   if (stop.kind !== 'city') continue;
