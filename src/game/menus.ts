@@ -160,13 +160,6 @@ export async function openPauseMenu() {
       await say(toggleBike());
       return true;
     }]);
-    if (hasItem('cana_super') || hasItem('cana_buena') || hasItem('cana_pescar')) {
-      entries.push(['Pescar', async () => {
-        const { useQuickRod } = await import('./world.ts');
-        setTimeout(() => { void useQuickRod(); }, 0);
-        return true;
-      }]);
-    }
     if (isDev()) entries.push(['Desarrollo', async () => { const { openDevMenu } = await import('./devtools.ts'); flight = await openDevMenu(); }]);
     entries.push([S.player.name, openCard]);
     entries.push(['Guardar', openSave]);
