@@ -1297,7 +1297,7 @@ const HELP: [string, string][] = [
   ['Ctrl + rueda, + / −, 0', 'Zoom, y zoom que entra entero'],
   ['Espacio + arrastrar, o rueda apretada', 'Moverse por el mapa'],
   ['H / P / C', 'Grilla, lo que no se pisa, cambios respecto al original'],
-  ['E', 'Mostrar u ocultar lo que el juego pone solo (en naranja: postes, escenas de pedidos, gente de favores…). Con Mover se corren; Supr los saca; en rojo lo sacado'], ,
+  ['E', 'Mostrar u ocultar lo que el juego pone solo (en naranja: postes, escenas de pedidos, gente de favores…). Con Mover se corren; Supr los saca; en rojo lo sacado'],
   ['Doble clic en una puerta', 'Abrir el mapa al que lleva'],
   ['Alt + ←', 'Volver al mapa anterior'],
   ['Ctrl+P', 'Buscar mapa'],
