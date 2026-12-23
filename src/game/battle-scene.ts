@@ -1319,14 +1319,19 @@ function expBar(c, lvl, exp, instant = false) {
 }
 
 async function awardExp(foe, leveled) {
-  for (const [c, share] of engine.expShares(foe)) {
-    if (c.level >= 100) continue;
-    // catch-up: beating something above your level pays more, so following the story keeps you near the trainers' levels
-    const amt = Math.floor(share * Math.min(1.6, Math.max(1, foe.level / c.level)));
+  // catch-up: beating something above your level pays more, so following the story keeps you near the trainers' levels
+  const gains = engine.expShares(foe)
+    .filter(([c]) => c.level < 100)
+    .map(([c, share]) => [c, Math.floor(share * Math.min(1.6, Math.max(1, foe.level / c.level)))]);
+  // Repartir Exp: one single message with every name and its EXP, instead of one message per creature
+  if (gains.length > 1) {
+    await say(gains.map(([c, amt]) => `${displayName(c)} +${amt} EXP`).join('   '), { battle: true, auto: 1600 });
+  }
+  for (const [c, amt] of gains) {
     const shown = c === engine.p.c;
     let lvl = c.level;
     if (shown) expBar(c, lvl, c.exp, true);
-    await say(`¡${displayName(c)} ganó ${amt} puntos de EXP!`, { battle: true, auto: 1000 });
+    if (gains.length === 1) await say(`¡${displayName(c)} ganó ${amt} puntos de EXP!`, { battle: true, auto: 1000 });
     const before = calcStats(c);
     const events = gainExp(c, amt);
     for (const ev of events) {
