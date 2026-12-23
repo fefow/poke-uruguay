@@ -26,7 +26,7 @@ También funciona con joystick. En el celular aparecen controles táctiles en pa
 
 ## El menú de pausa
 
-PokeDex, Equipo, Mochila, **Diario**, Mapa, Vuelo, Bicicleta y Pescar aparecen a medida que conseguís cada cosa. También están tu **Ficha de entrenador**, **Guardar**, **Opciones** y **Cuenta**.
+PokeDex, Equipo, Mochila, **Diario**, Mapa, Volar y Bicicleta aparecen a medida que conseguís cada cosa. También están tu **Ficha de entrenador**, **Guardar**, **Opciones** y **Cuenta**.
 
 ## Guardar la partida
 
