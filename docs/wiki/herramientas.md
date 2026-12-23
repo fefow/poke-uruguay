@@ -103,6 +103,8 @@ Son tres hermanos pescadores; cada uno da una caña mejor, en orden. En Rosario 
 
 Muestra dónde estás y los lugares que ya visitaste (tecla `T`).
 
+En la computadora se recorre con las flechas o con un clic sobre el mapa. En el celular se abre acercado sobre tu posición: tocá un lugar para ver sus datos, arrastrá con el dedo para moverte, y usá los botones **Anterior** y **Siguiente** para pasar por los lugares que ya visitaste, **Dónde estoy** para volver a tu posición y **Acercar/Alejar** para ver el país entero.
+
 :::spoiler Dónde se consigue
 La guía de turismo de **Colonia del Sacramento**, en una casa de la ciudad.
 :::
