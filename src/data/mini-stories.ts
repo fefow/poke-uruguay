@@ -10,6 +10,7 @@
 import { TILE_INFO } from '../gfx/tiles.ts';
 import { mapBand, badgeOf, gymAce } from './route.ts';
 import { teamOf } from './map-gen.ts';
+import { placeScene, TRUCK, type SceneProp } from './quest-props.ts';
 
 type Place = {
   map: string;
@@ -51,6 +52,7 @@ type Person = {
   part?: string;                // hidden once this part of the story is done (someone who goes away for good)
   closed?: string[];            // said while the story is not open yet (see Story.opens)
   after?: string;               // only on the map once this flag is set (someone who comes back once the PP is gone)
+  scene?: SceneProp[];          // what is going on with them, drawn beside them (quest-props.ts)
   lines: [number, string[]][];  // what they say from a stage on (the last one that applies)
   acts?: Act[];
 };
@@ -79,7 +81,7 @@ export const MINI_STORIES: Story[] = [
         ],
       },
       {
-        key: 'pescadora', at: { map: 'villasoriano', near: [8, 10] }, look: 'girl', name: 'Pescadora',
+        key: 'pescadora', at: { map: 'villasoriano', near: [8, 10] }, look: 'girl', name: 'Pescadora', scene: [{ rows: ['β'] }],
         lines: [[0, ['El río trae de todo. Hace unos días me encontré una soga de colores colgando de una piedra, río arriba.']], [2, ['Con la soga atada al bote no me animo a soltarla. Los cabos viejos se deshacen en la mano.']], [4, ['Los cabos nuevos aguantan cualquier correntada. Gracias.']]],
         acts: [
           { at: 1, say: ['¿Una soga de escalador? Sí, la tengo. La encontré colgando en la boca de una cueva.', 'Ahora es lo único que tengo para amarrar el bote: los cabos viejos se pudrieron con el agua.'] },
@@ -136,7 +138,7 @@ export const MINI_STORIES: Story[] = [
         ],
       },
       {
-        key: 'carpintero', at: { map: 'baltasar', near: [20, 8] }, look: 'obrero', name: 'Carpintero de ribera',
+        key: 'carpintero', at: { map: 'baltasar', near: [20, 8] }, look: 'obrero', name: 'Carpintero de ribera', scene: [{ rows: ['β'] }],
         lines: [[0, ['Calafateo cascos desde chico. Brea nunca me falta.']], [1, ['Calafateo cascos desde chico. Brea nunca me falta.']]],
         acts: [{ at: 1, part: 'brea', early: true, earlySay: ['Calafateo cascos desde chico y me sobra un tarro de brea caliente.', 'Llevátelo: si alguien anda arreglando un bote por el norte, le va a hacer falta.'], say: ['¿Un casco rajado en Artigas? Eso se arregla con brea caliente.', 'Llevate este tarro. Que no se enfríe en el camino.'], give: 'brea' }],
       },
@@ -146,12 +148,12 @@ export const MINI_STORIES: Story[] = [
         acts: [{ at: 1, part: 'remos', early: true, earlySay: ['Esta mañana la corriente trajo unos remos con iniciales talladas en el mango.', 'Llevátelos por si encontrás al dueño río arriba. Acá no los usa nadie.'], say: ['¿Son de un pescador de Artigas? Tienen las iniciales talladas en el mango.', 'Llevaselos. Acá no los usa nadie.'], give: 'remos' }],
       },
       {
-        key: 'aserrador', at: { map: 'r_belen_artigas', from: 'artigas', frac: 0.35 }, look: 'obrero', name: 'Aserrador',
+        key: 'aserrador', at: { map: 'r_belen_artigas', from: 'artigas', frac: 0.35 }, look: 'obrero', name: 'Aserrador', scene: [{ rows: ['τ'] }],
         lines: [[0, ['Corto madera de ceibo curado para botes y tranqueras de toda la zona.']]],
         acts: [{ at: 1, part: 'tablas', early: true, earlySay: ['¿Tablas de ceibo curado? Justo saqué un par livianas para cascos de río.', 'Llevátelas, seguro te sirven si armás una embarcación.'], say: ['¿Tablas livianas para recomponer una canoa en Artigas? Tengo estas de ceibo curado.', 'Con dos de estas el casco queda firme. Llevátelas.'], give: 'tablas_ceibo' }],
       },
       {
-        key: 'herrero', at: { map: 'rivera', near: [18, 22] }, look: 'oldman', name: 'Herrero fronterizo',
+        key: 'herrero', at: { map: 'rivera', near: [18, 22] }, look: 'obrero', name: 'Herrero fronterizo', scene: [{ rows: ['ᚧ'] }],
         lines: [[0, ['Forjo herrajes y clavos de bronce para los botes del norte. El bronce no se pudre en el río.']]],
         acts: [{ at: 1, part: 'clavos', early: true, earlySay: ['¿Clavos de bronce? Son los mejores para madera que va al agua, no se oxidan nunca.', 'Tomá este puñado por si te toca armar algo más adelante.'], say: ['¿Clavos para el casco de una canoa en Artigas? Para el agua solo sirve el bronce.', 'Llevate estos, están recién templados.'], give: 'clavos_bronce' }],
       },
@@ -174,7 +176,7 @@ export const MINI_STORIES: Story[] = [
         ],
       },
       {
-        key: 'camionero', at: { map: 'tranqueras', near: [10, 8] }, look: 'camionero', name: 'Camionero', show: [0, 4],
+        key: 'camionero', at: { map: 'tranqueras', near: [10, 8] }, look: 'camionero', name: 'Camionero', show: [0, 4], scene: TRUCK.map((q) => ({ ...q, gone: 'ev_ms_bici_4' })),
         lines: [[0, ['Llevo bicicletas para Tacuarembó, y el camión no arranca.']], [2, ['Una correa así no la tiene cualquiera. Hace falta un taller grande.']]],
         acts: [
           { at: 1, say: ['¿Te manda la de El Pedal? Decile que no me olvidé de ella.', 'Se cortó la correa del motor justo al cruzar el paso. Una correa así no se consigue en un pueblo.'] },
@@ -182,7 +184,7 @@ export const MINI_STORIES: Story[] = [
         ],
       },
       {
-        key: 'mecanico', at: { map: 'rivera', near: [40, 24] }, look: 'obrero', name: 'Mecánico de la frontera',
+        key: 'mecanico', at: { map: 'rivera', near: [40, 24] }, look: 'obrero', name: 'Mecánico de la frontera', scene: [{ rows: ['ᚨ'] }],
         lines: [[0, ['Arreglo camiones de los dos lados de la frontera. Repuestos tengo de todo.']]],
         acts: [{ at: 2, say: ['¿Una correa para el camión de las bicicletas? Lo conozco, pasa todas las semanas.', 'Tomá, es la medida justa. Ya me la pagará cuando vuelva.'], give: 'correa' }],
       },
@@ -785,7 +787,9 @@ export function addMiniStories(OUTDOOR: Record<string, any>, INTERIOR: Record<st
       }
       const at = spot(m, p.at);
       if (!at) continue;
-      (m.npcs ??= []).push({ x: at[0], y: at[1], look: p.look, dir: p.dir ?? 'down', ...role, cond, ...(p.animal ? { critter: true } : {}) });
+      const def = { x: at[0], y: at[1], look: p.look, dir: p.dir ?? 'down', ...role, cond, ...(p.animal ? { critter: true } : {}) };
+      (m.npcs ??= []).push(def);
+      if (p.scene) placeScene(m, def, p.scene);
     }
     if (s.gym) {
       const m = OUTDOOR[s.gym.map];

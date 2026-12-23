@@ -4,6 +4,7 @@ import { ITEMS } from './items.ts';
 import { FAVORS } from './favors.ts';
 import { MINI_STORIES, stageOf } from './mini-stories.ts';
 import { LEYENDAS } from './leyendas.ts';
+import { questSteps, placeName } from './quest-marks.ts';
 import { STOPS, GYM_STOPS, badgeOf } from './route.ts';
 import { fogReading } from './toxicity.ts';
 import { FIESTA_NAME, fiestaDay } from './fiesta.ts';
@@ -141,6 +142,23 @@ export function journalSections(S: any): JournalReport {
       tag: 'En mochila',
       tone: 'active',
       detail: ITEMS[k].desc,
+    });
+  }
+
+  // Mini historias en curso (los festivales y las leyendas tienen su propia pestaña): a quién buscar y dónde
+  const legendStories = new Set(LEYENDAS.map((L) => L.story?.match(/^ev_ms_([a-z]+)_/)?.[1]).filter(Boolean));
+  for (const q of questSteps(has)) {
+    if (q.kind !== 'story' || q.festival) continue;
+    const ms = MINI_STORIES.find((m) => m.title === q.title);
+    if (!ms || legendStories.has(ms.id)) continue;
+    const st = stageOf(ms, has);
+    const told = ms.people[0]?.lines?.slice().reverse().find(([from]) => from <= st)?.[1]?.[0];
+    const next = q.who.filter((w) => w.name).map((w) => `${w.name} (${placeName(w.map)})`);
+    missionRows.push({
+      title: q.title,
+      tag: 'En curso',
+      tone: 'active',
+      detail: [told, next.length ? `Próximo paso: ${next.join(' o ')}.` : ''].filter(Boolean).join(' '),
     });
   }
 
