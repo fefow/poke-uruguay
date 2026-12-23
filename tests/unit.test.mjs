@@ -2499,7 +2499,7 @@ test('wiki: se construye, sus enlaces llegan a una sección y acompaña la histo
   }
 });
 
-test('v347: Cuerda huida: se vende, se guarda su punto de salida y todo edificio tiene salida a la calle', async () => {
+test('v348: Cuerda huida: se vende, se guarda su punto de salida y todo edificio tiene salida a la calle', async () => {
   const { MAPS, OUTDOOR, INTERIOR } = await import('../src/data/maps.ts');
   const it = ITEMS.cuerda_huida;
   assert.ok(it && it.escape && it.pocket === 'items' && it.price > 0, 'la Cuerda huida es un objeto de la mochila que se compra');
