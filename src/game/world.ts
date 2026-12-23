@@ -164,7 +164,7 @@ function applyGp() {
 
 let canoeGo = false; // true for the single step that boards the canoe
 let canoeStep: string | null = null; // direction to step onto the water once the question's script is over
-function solidAt(x, y, { ignorePlayer = false, self = null, player = false, walls = false } = {}) {
+export function solidAt(x, y, { ignorePlayer = false, self = null, player = false, walls = false } = {}) {
   const ch = tileAt(x, y);
   if (ch == null) return true;
   // With the canoe, the player can sail on water.
