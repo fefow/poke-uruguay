@@ -166,12 +166,12 @@ export const MINI_STORIES: Story[] = [
     people: [
       {
         key: 'duena', at: { map: 'bici_tac', replace: 'gift_tac' }, look: 'artesana', name: 'Dueña',
-        lines: [[1, ['El local sin bicicletas parece un galpón. Ojalá aparezca ese camión.']], [5, ['Al norte de la ciudad empieza la Ciclovía. Solo se entra en bicicleta. Usala desde el menú.']]],
+        lines: [[1, ['El local sin bicicletas parece un galpón. Ojalá aparezca ese camión.']], [5, ['Al sur de la ciudad empieza la Ciclovía. Solo se entra en bicicleta. Usala desde el menú.']]],
         acts: [
           { at: 0, blueprint: 'bici', say: ['Bienvenido a El Pedal. Hace veinte años que armo bicicletas para el norte.', 'El camión que trae las bicicletas desde Rivera tenía que llegar ayer, y no apareció. No tengo una sola para mostrar.'] },
           {
             at: 4, say: ['¡Llegó el camión! El chofer me contó lo que hiciste.', 'Esta quedó para vos: va cuatro veces más rápido que caminando.'],
-            grant: ['bici', 'got_bici'], then: ['Se usa desde el menú. Bajo techo no se puede, y en combate no cambia nada.', 'Al norte de la ciudad hay una Ciclovía. Solo se entra en bicicleta.'],
+            grant: ['bici', 'got_bici'], then: ['Se usa desde el menú. Bajo techo no se puede, y en combate no cambia nada.', 'Al sur de la ciudad hay una Ciclovía. Solo se entra en bicicleta.'],
           },
         ],
       },

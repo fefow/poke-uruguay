@@ -190,7 +190,7 @@ export const BLUEPRINTS: BlueprintDef[] = [
     title: 'Bicicleta de El Pedal',
     unknownTitle: 'Plano ??? (Ruta norte)',
     craftPlace: 'Dueña de El Pedal · Tacuarembó',
-    summary: 'Permite moverse cuatro veces más rápido y entrar a la Ciclovía al norte de Tacuarembó.',
+    summary: 'Permite moverse cuatro veces más rápido y entrar a la Ciclovía al sur de Tacuarembó.',
     unknownHint: 'Un repuesto pesado para camiones del norte. Alguien en Tacuarembó o el paso lo espera.',
     done: (f, bag) => !!(f.got_bici || bag.bici),
     known: (f) => hasAny(f, 'ev_bp_bici', 'ev_ms_bici_1', 'ev_ms_bici_2', 'ev_ms_bici_3', 'ev_ms_bici_4', 'got_bici'),
