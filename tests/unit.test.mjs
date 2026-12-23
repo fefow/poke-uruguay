@@ -1371,6 +1371,29 @@ test('shops: every shop counter is run by the same vendedor', async () => {
   assert.deepEqual(bad, []);
 });
 
+test("looks: the mother's sprite is only for the player's mother", async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const bad = [];
+  let mothers = 0;
+  for (const [id, m] of Object.entries(MAPS)) for (const npc of m.npcs ?? []) {
+    if (npc.look !== 'mom') continue;
+    if (npc.script === 'mom') mothers++;
+    else bad.push(`${id}: ${npc.name ?? npc.trainer?.name ?? npc.script ?? `${npc.x},${npc.y}`}`);
+  }
+  assert.equal(mothers, 1, 'the mother stands in her house');
+  // people that only appear later (mini stories, favours, events, scenes, editor maps) are written in the data files
+  const { readFileSync, readdirSync } = await import('node:fs');
+  for (const f of readdirSync('src/data').filter((x) => /\.(ts|js)$/.test(x) && !x.startsWith('sprite-'))) {
+    readFileSync(`src/data/${f}`, 'utf8').split('\n').forEach((line, i) => {
+      if (!/["']mom["']/.test(line)) return;
+      if (f === 'maps.ts' && /script: 'mom'/.test(line)) return; // the mother herself
+      if (f === 'faces.ts' && /Madre: 'mom'/.test(line)) return; // her face in the dialog box
+      bad.push(`${f}:${i + 1}`);
+    });
+  }
+  assert.deepEqual(bad, []);
+});
+
 test('dialog face: the person you talk to shows their own map sprite', async () => {
   const { faceLook, setTalker, setFaceLookup, FACES } = await import('../src/data/faces.ts');
   try {

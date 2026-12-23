@@ -351,7 +351,7 @@ const weatherSel = h('select', { class: 'ed-input', onchange: () => edit(() => {
   WEATHERS.map(([v, n]) => h('option', { value: v, text: n })));
 const groundSel = h('select', { class: 'ed-input', title: 'Suelo que se ve detrás de árboles, arbustos y piezas con transparencia en este mapa', onchange: () => edit(() => { S.W.ground = groundSel.value; }) },
   TILE_BACKGROUNDS.map(([v, n]) => h('option', { value: v, text: v === 'auto' ? 'Automático (pasto, o el suelo de al lado)' : n })));
-const addLook = h('select', { class: 'ed-input' }, Object.keys(LOOKS).filter((k) => !k.startsWith('leader_') && !k.startsWith('player') && k !== 'rival').map((k) => h('option', { value: k, text: k, selected: k === 'oldman' })));
+const addLook = h('select', { class: 'ed-input' }, Object.keys(LOOKS).filter((k) => !k.startsWith('leader_') && !k.startsWith('player') && k !== 'rival' && k !== 'mom').map((k) => h('option', { value: k, text: k, selected: k === 'oldman' })));
 function mapSelect(value, onchange) {
   const ids = Object.keys(MAPS).sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'es'));
   return h('select', { class: 'ed-input', onchange: (ev) => onchange(ev.target.value) }, ids.map((id) => h('option', { value: id, text: `${nameOf(id)} (${id})`, selected: id === value })));

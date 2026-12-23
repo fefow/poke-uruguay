@@ -11,7 +11,7 @@ const solid = (c) => c === undefined || !!TILE_INFO[c]?.solid;
 export const ROUTE_STORIES = {
   ruta1: {
     gate: ['Peón de campo', 'gaucho', 'Esta tranquera es de don Eusebio. Pasa quien le gana a los peones; si no, a la ciudad no se va.'],
-    quest: ['Doña Nelly', 'mom', 'Se me cayó el termo por el pasto. Buscalo en un claro, entre la hierba alta.', 'Mi termo. Gracias, {player}. Llevate esto para el camino.', 'mate'],
+    quest: ['Doña Nelly', 'abuela', 'Se me cayó el termo por el pasto. Buscalo en un claro, entre la hierba alta.', 'Mi termo. Gracias, {player}. Llevate esto para el camino.', 'mate'],
     fog: 'Un tubo viejo suelta humo gris. Una etiqueta dice: "Niebla Pampa S.A. · prueba de mercado".',
   },
   r_colonia_rosario: {
@@ -26,7 +26,7 @@ export const ROUTE_STORIES = {
   },
   r_ecilda_trinidad: {
     gate: ['Carretero', 'gaucho', 'El camino se cierra más adelante: carreta atravesada. Mis ayudantes la mueven si los vencés.'],
-    quest: ['Rosa, la quesera', 'mom', 'Dejé un queso por ahí, entre la hierba. Si lo encontrás, avisame.', 'Mi queso, y entero. Te regalo algo para la ruta.', 'mate'],
+    quest: ['Rosa, la quesera', 'campesina', 'Dejé un queso por ahí, entre la hierba. Si lo encontrás, avisame.', 'Mi queso, y entero. Te regalo algo para la ruta.', 'mate'],
     fog: 'Una bomba de humo esconde el monte. La nota dice: "Los vecinos piden menos niebla. Subir presión."',
   },
   r_villasoriano_fraybentos: {
@@ -41,7 +41,7 @@ export const ROUTE_STORIES = {
   },
   r_baltasar_rivera: {
     gate: ['Contrabandista arrepentido', 'boy', 'Yo vigilaba este paso para otros. Si me ganás, te dejo; si no, sigo.'],
-    quest: ['Doña Cirila', 'mom', 'Se me cayó el rosario en la hierba. Buscalo en un claro.', 'Mi rosario. Que tengas buen viaje.', 'superesfera'],
+    quest: ['Doña Cirila', 'maestra', 'Se me cayó el rosario en la hierba. Buscalo en un claro.', 'Mi rosario. Que tengas buen viaje.', 'superesfera'],
     fog: 'Una caja escondida suelta humo. La etiqueta dice: "Rivera: probar con la frontera cerrada".',
   },
   r_tupambae_melo: {
@@ -71,7 +71,7 @@ export const ROUTE_STORIES = {
   },
   r_sarandi_durazno: {
     gate: ['Chofer de ómnibus', 'cop', 'Cortaron el camino por un accidente de tránsito. Pasá cuando venzas a los curiosos.'],
-    quest: ['Doña Inés', 'mom', 'Perdí mi canasta con alfajores. Debe estar en un claro de la hierba.', 'La canasta. Un alfajor para vos.', 'mate_dulce'],
+    quest: ['Doña Inés', 'artesana', 'Perdí mi canasta con alfajores. Debe estar en un claro de la hierba.', 'La canasta. Un alfajor para vos.', 'mate_dulce'],
     fog: 'Una caja de niebla junto a un poste. Dice: "Durazno: apagar la refinería, nadie lo nota".',
   },
   r_sanramon_canelones: {
@@ -101,7 +101,7 @@ export const ROUTE_STORIES = {
   },
   ruta3: {
     gate: ['Remero del club', 'sailor', 'El camino está cortado por la crecida. Cuando los remeros se despejen, pasás.'],
-    quest: ['Doña Hilda', 'mom', 'Dejé una cesta de tortas fritas en el pasto. Si la encontrás, un premio.', 'Mi cesta. Qué buenas, ¿verdad? Tomá.', 'mate_dulce'],
+    quest: ['Doña Hilda', 'abuela', 'Dejé una cesta de tortas fritas en el pasto. Si la encontrás, un premio.', 'Mi cesta. Qué buenas, ¿verdad? Tomá.', 'mate_dulce'],
     fog: 'Máquina de niebla entre juncos. "Paysandú: crear mito del río embrujado".',
   },
   ruta24: {
@@ -184,17 +184,17 @@ const ROUTE_LEGENDS: Record<string, [string, string, string[], [string, number]?
   ruta1: ['Don Eusebio', 'gaucho', ['Esta tranquera la levantó mi abuelo con postes de ñandubay. Todavía no se pudrió ni uno.', 'Dicen que antes del pueblo, acá pasaban las tropas de carretas rumbo a la costa.']],
   r_colonia_rosario: ['Farero retirado', 'oldman', ['Desde esta curva se ve el faro. De niño contaba cuántas veces giraba la luz por noche.', 'En las noches sin viento, el río suena distinto.'], ['esfera', 2]],
   r_rosario_sanjose: ['Hachero Anselmo', 'gaucho', ['Este monte era mucho más espeso. Los eucaliptos vinieron después, con los inmigrantes.', 'Si oís un golpe seco en la noche, no es un fantasma: es un ñandubay que se parte de viejo.']],
-  r_ecilda_trinidad: ['Carretera Dora', 'mom', ['Mi marido hacía carros. Hoy hacemos ruedas para turistas, pero me gusta oír el eje cantar.', 'En los días de calor, la sombra del único ombú de la ruta es el mejor negocio del lugar.'], ['mate', 2]],
+  r_ecilda_trinidad: ['Carretera Dora', 'abuela', ['Mi marido hacía carros. Hoy hacemos ruedas para turistas, pero me gusta oír el eje cantar.', 'En los días de calor, la sombra del único ombú de la ruta es el mejor negocio del lugar.'], ['mate', 2]],
   r_villasoriano_fraybentos: ['Balsero Ismael', 'sailor', ['Antes de las lanchas había balsas con caballos. Mi bisabuelo cruzó a Soriano cuarenta años seguidos.', 'Cuando el río crece, la balsa se queda amarrada y los pájaros se meten en el pasto como en casa.']],
   r_belen_artigas: ['Arrocero Julián', 'boy', ['Acá todo arroz es de frontera: un poco de acá, un poco de allá y el agua de ninguno.', 'Las garzas siguen al tractor como si fuera su dueño.'], ['mate_dulce', 2]],
-  r_baltasar_rivera: ['Vendedora de dulces', 'mom', ['Mi tía cruzaba a Brasil por el campo, con la canasta en la cabeza. Nunca perdió un dulce.', 'La frontera es una línea en un mapa; acá es el almuerzo de todos los días.']],
+  r_baltasar_rivera: ['Vendedora de dulces', 'artesana', ['Mi tía cruzaba a Brasil por el campo, con la canasta en la cabeza. Nunca perdió un dulce.', 'La frontera es una línea en un mapa; acá es el almuerzo de todos los días.']],
   r_tupambae_melo: ['Alambrador Gerardo', 'gaucho', ['Cuatro hilos de alambre, tres varillas y una vida entera de cuchilla. Eso es mi trabajo.', 'En la loma se juntan nubes antes que en ningún lado. Mirá cómo vienen.']],
   r_cerrochato_quebrada: ['Maestra Elba', 'maestra', ['Cerro Chato queda en tres departamentos al mismo tiempo. Los chicos aprenden la historia de todos.', 'Si ves una luz baja en la madrugada, es el arrocero revisando la compuerta.'], ['esfera', 3]],
   r_lascano_rocha: ['Guardafauna Mirta', 'cop', ['Los bañados de acá alojan más aves que personas en todo el departamento.', 'No pises la orilla blanda: hay carpinchos que duermen el día entero y no les gusta el sobresalto.']],
   r_rocha_paloma: ['Pescador Ariel', 'sailor', ['Cuando la laguna se abre al mar, el agua cambia de color. Mi hijo dice que es magia; yo digo que es sal.', 'Las gaviotas conocen los horarios de las lanchas mejor que yo.'], ['superesfera', 1]],
   r_casupa_florida: ['Arriero Nicanor', 'gaucho', ['Este tramo lo marcaron las tropas hace más de cien años. El camino sigue donde las pezuñas lo dejaron.', 'Una tarde vi cruzar un ñandú con crías y paré el carro para dejarlos pasar.']],
   r_sarandi_durazno: ['Herrero Telmo', 'oldman', ['Mi forja no apaga nunca del todo: dejo brasas para la madrugada.', 'Los rieles viejos se oyen a cuatro leguas cuando pasa el tren.']],
-  r_sanramon_canelones: ['Quintera Berta', 'mom', ['Acá el vino sale de mala gana y el tomate de buena. Es cuestión de suelos.', 'En diciembre, la ruta se llena de puestos de verdura. Se oye hasta el pregón.'], ['mate_dulce', 2]],
+  r_sanramon_canelones: ['Quintera Berta', 'campesina', ['Acá el vino sale de mala gana y el tomate de buena. Es cuestión de suelos.', 'En diciembre, la ruta se llena de puestos de verdura. Se oye hasta el pregón.'], ['mate_dulce', 2]],
   ruta8: ['Peón de estancia', 'gaucho', ['Pasé toda mi vida en este campo y todavía encuentro algún rincón que no conocía.', 'A las seis de la tarde, la luz en esta cuchilla es dorada. Lástima que dura poco.']],
   ruta5: ['Gaucho viajero', 'gaucho', ['Siempre llevo yerba de más. En la ruta, alguien siempre necesita un mate.', 'Hay cosas que se aprenden caminando: dónde está el pozo, quién tiene perro, cuándo cambia el viento.'], ['mate', 3]],
   ruta30: ['Pescador del arroyo', 'sailor', ['Este arroyo cambia de humor con las lluvias. Hoy está manso; mañana quién sabe.', 'En la orilla de enfrente hay un viejo sauce donde dejé mi primer anzuelo.']],
@@ -293,7 +293,7 @@ export function addRouteStory(m, id) {
 // ---------------------------------------------------------------- parajes
 const RANCHO = ['rrrrr', 'rrrrr', 'HwwwH'];
 const PARAJE_FOLK: [string, string, string[]][] = [
-  ['Doña Ramona', 'mom', ['Esta posta es de mi familia desde hace tres generaciones.', 'Acá paran los carreros, los viajantes y ahora hasta los entrenadores.']],
+  ['Doña Ramona', 'campesina', ['Esta posta es de mi familia desde hace tres generaciones.', 'Acá paran los carreros, los viajantes y ahora hasta los entrenadores.']],
   ['Don Teodoro', 'gaucho', ['Si el camino te parece largo, es que lo estás mirando con apuro.', 'Los arroyos de esta ruta bajan con ganas después de la lluvia.']],
   ['Viajante Marcos', 'boy', ['Hago esta ruta una vez por semana y siempre veo algo distinto.', 'Hay un guardián en el paso al que le gustan los acertijos.']],
   ['Maestra rural Inés', 'maestra', ['Doy clase a seis chicos en el rancho del fondo.', 'Les enseño a mirar el campo antes de salir a contarlo.']],
