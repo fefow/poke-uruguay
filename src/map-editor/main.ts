@@ -2,13 +2,13 @@
 // the game builds, and stores the changes in src/data/map-overrides.js, which the game applies on top of
 // its generated maps (see data/map-edits.js). Work in progress is kept in this browser; "Guardar en el juego"
 // commits the file to GitHub (redeploys Pages).
-import { OUTDOOR, INTERIOR, MAPS, MAP_ORIGINALS, MAP_EDITED } from '../data/maps.ts';
+import { OUTDOOR, INTERIOR, MAPS, MAP_ORIGINALS, MAP_EDITED, gamePlaced } from '../data/maps.ts';
 import { CHAIN, STOPS } from '../data/route.ts';
 import { mount3D, drawWorld3D, has3D } from '../gfx/world-3d.ts';
 import { moveMat, moveFacadeDoor, autoSide, doorSide, sideOfMat, KEEP, type Side } from '../data/door-variety.ts';
 import { DRAFTS_KEY } from '../data/map-probe.ts';
 import { MAP_OVERRIDES } from '../data/map-overrides.js';
-import { mapEditsSource, parseMapEditsSource, gameExtras, type GameExtras } from '../data/map-edits.ts';
+import { mapEditsSource, parseMapEditsSource, gameThings, editThings, thingsPatch, type GameExtras, type GameThing } from '../data/map-edits.ts';
 import { ITEMS, isKeyItem } from '../data/items.ts';
 import { cellCanvas } from '../gfx/edges.ts';
 import { tileCanvas, topCanvas, groundFor, drawBuildingTrim, drawElevation, themeOf, cliffAt, elevAt, TILE_INFO, T, registerCustomTile, TILE_BACKGROUNDS } from '../gfx/tiles.ts';
@@ -18,6 +18,7 @@ import { setOverrides } from '../gfx/overrides.ts';
 import { charSprite, LOOKS } from '../gfx/characters.ts';
 import { drawItem } from '../gfx/items.ts';
 import { h, safeStorage } from '../core/util.ts';
+import { postMask } from '../data/fingerpost-chars.ts';
 import { devToken, isDev, unlockDev, checkToken, lockDev } from '../core/devauth.ts';
 import { workingMap, layerGrid, countOf, cellsOf, normDoor, doorOut } from './working.ts';
 import { captureStamp, applyStampExtras, transformStamp, parseLibrary, type Stamp, type Transform } from './stamps.ts';
@@ -63,14 +64,63 @@ function persist() {
 const patchOf = (id) => (id in drafts ? drafts[id] : base[id]) ?? null;
 
 /** The map as the editor works on it (working.ts): the original plus its patch, with removed things kept (hidden). */
-const working = (id, patch?) => workingMap(MAP_ORIGINALS[id], patch ?? patchOf(id) ?? {}, S.doorTo);
+const working = (id, patch?) => {
+  const p = patch ?? patchOf(id) ?? {};
+  const W = workingMap(MAP_ORIGINALS[id], p, S.doorTo);
+  W.game = gameWorking(id, p.game); // lo que el juego pone solo, con lo que el editor corrió o sacó
+  return W;
+};
+/** What the game places by itself in a map, with the editor's `game` changes (moved, taken out) on top. */
+const gameWorking = (id, g?): GameThing[] => editThings(gameThings(gamePlaced(id)), g);
 
 // ---------------------------------------------------------------- what the game adds by itself
 // After the editor's changes the game places more things when it builds each map (maps.ts, after MAP_EDITED): fingerposts,
 // the scenery of mission people, favour and mini-story people, tolls, checkpoints, swimmers, the Fray Bentos ship...
-// The editor shows them over its working copy (orange, read only) so the map looks as in the game. A cell the user
+// The editor shows them over its working copy (dashed orange) so the map looks as in the game. With Mover they can be
+// moved or taken out (Supr): that goes in the patch's `game` part, which the game applies after placing them
+// (applyGameEdits). Taken-out things show as a dashed red square where they were, to bring them back. A cell the user
 // has repainted in a draft shows the user's piece: the game places its things again when it loads the new map.
 const gameOn = () => S.showGame && !!S.X && S.W.tiles.length === MAP_EDITED[S.id].tiles.length && S.W.tiles[0].length === MAP_EDITED[S.id].tiles[0].length;
+/** S.X as the game ends up with it after the editor's moves: built from S.Xraw (as the game places it) and S.W.game. */
+function shownExtras(): GameExtras | null {
+  const raw = S.Xraw as GameExtras | null;
+  if (!raw) return null;
+  const th: GameThing[] = S.W?.game ?? [];
+  const on = (k) => th.filter((t) => t.kind === k && !t.removed);
+  const still = (t) => t.x === t.x0 && t.y === t.y0;
+  return {
+    tiles: on('tile').map((t) => ({ x: t.x, y: t.y, ch: t.ch, was: still(t) ? t.was : S.W.tiles[t.y]?.[t.x] })),
+    top: on('top').map((t) => ({ x: t.x, y: t.y, ch: t.ch })),
+    npcs: on('npc').map((t) => ({ ...t.npc, x: t.x, y: t.y, dir: t.dir ?? t.npc.dir, thing: t })),
+    items: on('item').map((t) => ({ ...t.item, x: t.x, y: t.y, thing: t })),
+    moved: raw.moved, gone: raw.gone, warps: raw.warps,
+  };
+}
+/** The game's thing on a cell that Mover picks: a person or object first, then the encima piece, then the ground piece;
+ * or one taken out from there (to bring it back). */
+function gameThingAt(x: number, y: number): GameThing | null {
+  if (!gameOn()) return null;
+  const th: GameThing[] = S.W.game ?? [];
+  const order = ['npc', 'item', 'top', 'tile'];
+  const here = th.filter((t) => !t.removed && t.x === x && t.y === y && (t.kind !== 'tile' || S.X.tiles.some((c) => c.x === x && c.y === y && gameTile(x, y))));
+  here.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+  return here[0] ?? th.find((t) => t.removed && t.x0 === x && t.y0 === y) ?? null;
+}
+const thingName = (t: GameThing) => (t.kind === 'npc' ? gameNpcName(t.npc) : t.kind === 'item' ? ITEMS[t.item.item]?.name ?? t.item.item : TILE_INFO[t.ch]?.name ?? t.ch);
+/** Whether a thing of the game can go to this cell. */
+function gameFits(t: GameThing, x: number, y: number): string | null {
+  const ch = S.W.tiles[y]?.[x];
+  if (ch === undefined) return 'Fuera del mapa.';
+  if (t.kind === 'tile' || t.kind === 'top') {
+    if (t.kind === 'tile' && (ch === 'D' || ch === 'S')) return 'Ahí hay una puerta o un cartel.';
+    if ((S.W.game as GameThing[]).some((o) => o !== t && !o.removed && o.kind === t.kind && o.x === x && o.y === y)) return 'Ahí ya hay otra cosa que pone el juego.';
+    return null;
+  }
+  if (t.kind === 'npc' && t.npc.look === 'swimmer') { if (ch !== '~') return 'El nadador solo puede estar sobre agua.'; }
+  else if (solidCell(S.W, x, y) || SOLID(shownRows()[y][x])) return 'Ahí no se puede parar.';
+  if (occupied(x, y) || (S.W.game as GameThing[]).some((o) => o !== t && !o.removed && (o.kind === 'npc' || o.kind === 'item') && o.x === x && o.y === y)) return 'Esa casilla ya está ocupada.';
+  return null;
+}
 /** The piece the game puts on this cell, if any (and the cell still has what the game expected under it). */
 function gameTile(x: number, y: number): string | null {
   if (!gameOn()) return null;
@@ -100,6 +150,7 @@ function gameAt(x: number, y: number): string | null {
   const top = S.X.top.find((c) => c.x === x && c.y === y);
   if (top) out.push(TILE_INFO[top.ch]?.name ?? top.ch);
   for (const n of gamePeople().npcs) if (n.x === x && n.y === y) out.push(`${gameNpcName(n)}${n.cond ? ' (solo en un momento de la historia)' : ''}`);
+  for (const t of S.W.game ?? []) if (t.removed && t.x0 === x && t.y0 === y) out.push(`${thingName(t)} (sacado)`);
   for (const it of S.X.items) if (it.x === x && it.y === y) out.push(ITEMS[it.item]?.name ?? it.item);
   for (const w of S.X.warps) if (w.x === x && w.y === y) out.push(`paso a ${nameOf(w.to)}`);
   return out.length ? out.join(', ') : null;
@@ -161,6 +212,8 @@ function diff(id, W) {
   if (W.weather && W.weather !== 'random') p.weather = W.weather;
   if (W.ground && W.ground !== 'auto') p.ground = W.ground;
   if (W.doorSide) p.doorSide = W.doorSide; // lado elegido para la puerta de este edificio (door-variety.ts)
+  const gp = thingsPatch(W.game ?? []);
+  if (gp) p.game = gp; // lo que el juego pone solo, corrido o sacado
   return Object.keys(p).length ? p : null;
 }
 
@@ -177,8 +230,9 @@ const S: any = {
   pasting: false, // the clipboard follows the pointer until a click places it
   recent: loadJSON(RECENT_KEY, []) as string[],
   showSolid: false, showChanges: false, onlyEdited: false,
-  showGame: true, // lo que el juego pone solo (postes, escenas de pedidos, gente de favores...), en naranja y sin editar
-  X: null as GameExtras | null, // eso mismo, para el mapa abierto
+  showGame: true, // lo que el juego pone solo (postes, escenas de pedidos, gente de favores...), en naranja; con Mover se corren o se sacan
+  X: null as GameExtras | null, // eso mismo, para el mapa abierto, como queda con lo que se corrió o sacó (shownExtras)
+  Xraw: null as GameExtras | null, // y como lo pone el juego
   pan: null, spaceDown: false, lastPaint: null, smart: true, stroke: [],
   history: new Map(), // id -> { undo, redo } so switching maps keeps each map's undo
   back: [] as string[], // maps opened before this one (Volver)
@@ -279,7 +333,7 @@ const toolbar = h('div', { class: 'me-toolbar' },
   h('label', { class: 'me-check', title: 'Tecla H' }, gridChk, ' Grilla'),
   h('label', { class: 'me-check', title: 'Marca en rojo lo que no se pisa (tecla P)' }, solidChk, ' Paso'),
   h('label', { class: 'me-check', title: 'Marca las casillas distintas al mapa original (tecla C)' }, changesChk, ' Cambios'),
-  h('label', { class: 'me-check', title: 'Muestra en naranja lo que el juego pone solo al cargar el mapa: postes indicadores, escenas de los pedidos, gente de favores y mini historias, peajes, mojones... No se edita acá (tecla E)' }, gameChk, ' Del juego'),
+  h('label', { class: 'me-check', title: 'Muestra en naranja lo que el juego pone solo al cargar el mapa: postes indicadores, escenas de los pedidos, gente de favores y mini historias, peajes, mojones... Con Mover se eligen: arrastrar los corre, Supr los saca (tecla E)' }, gameChk, ' Del juego'),
   h('label', { class: 'me-check', title: 'Pincel inteligente (tecla J): al pintar agua, árboles, pastizal, camino o arena, completa los huecos de una casilla y une las esquinas sueltas para que cada borde tenga su pieza' }, smartChk, ' Inteligente'),
   view3dBtn, fitBtn, zoomSel);
 const stage = h('div', { class: 'me-stage' }, canvas);
@@ -598,6 +652,7 @@ function renderInspector() {
   if (!sel) { inspector.replaceChildren(h('p', { class: 'ed-hint', text: 'Elegí una persona, objeto, puerta, cartel o paso con la herramienta Mover, o desde la lista de abajo.' })); return; }
   const r = sel.ref;
   const rows = [];
+  if (sel.type === 'game') { inspector.replaceChildren(...gameInspector(r)); return; }
   if (sel.type === 'door' || sel.type === 'sign' || sel.type === 'warp') {
     rows.push(h('p', {}, h('b', { text: { door: 'Puerta', sign: 'Cartel', warp: 'Paso (escalera)' }[sel.type] }), ` · casilla ${r.x},${r.y}`));
     if (sel.type === 'sign') {
@@ -650,6 +705,33 @@ function renderInspector() {
   inspector.replaceChildren(...rows);
 }
 
+/** The inspector of something the game places by itself (a fingerpost, a mission truck, a favour person...). */
+function gameInspector(t: GameThing) {
+  const KIND = { tile: 'Pieza', top: 'Pieza de encima', npc: 'Persona', item: 'Objeto' };
+  const rows: any[] = [h('p', {}, h('b', { text: thingName(t) }), ` · ${KIND[t.kind]} que pone el juego solo`)];
+  const moved = t.x !== t.x0 || t.y !== t.y0;
+  rows.push(h('p', { class: 'ed-hint', text: t.removed ? `Sacada: el juego la ponía en ${t.x0},${t.y0}.` : `Casilla ${t.x},${t.y}${moved ? ` (el juego la ponía en ${t.x0},${t.y0})` : ''}.` }));
+  if (t.locked) {
+    rows.push(h('p', { class: 'ed-hint', text: `No se corre ni se saca: ${t.locked}.` }));
+    return rows;
+  }
+  if (t.kind === 'npc' && !t.removed) {
+    const dir = h('select', { class: 'ed-input', onchange: () => edit(() => { t.dir = dir.value; }) }, DIRS.map(([d, n]) => h('option', { value: d, text: n, selected: d === (t.dir ?? t.npc.dir ?? 'down') })));
+    rows.push(h('label', { class: 'me-field' }, 'Mira hacia', dir));
+  }
+  const notes: string[] = [];
+  if (t.keep) notes.push(`Se puede correr pero no sacar: ${t.keep}.`);
+  if (t.kind === 'tile' && postMask(t.ch)) notes.push('Es un poste indicador: lleva con él el texto de su cruce. Para un poste nuevo en otro cruce, pintalo con el pincel y el juego le escribe los rumbos.');
+  if (t.kind === 'npc' && (t.npc.script || t.npc.cond || t.npc.arrive)) notes.push('Es parte de una escena o aparece solo en un momento de la historia: después de correrla, probala en el juego (tecla T).');
+  if (t.kind === 'tile' && (MAPS[S.id].flagTiles ?? []).some((f) => (f.x === t.x && f.y === t.y) || (f.x === t.x0 && f.y === t.y0))) notes.push('Se va sola en un momento de la historia: al correrla, se va desde su nuevo lugar.');
+  notes.push('El juego la vuelve a poner sola si cambia lo que hay debajo; lo corrido o sacado acá se guarda aparte y se aplica después.');
+  for (const n of notes) rows.push(h('p', { class: 'ed-hint', text: n }));
+  rows.push(h('div', { class: 'me-row' },
+    t.removed ? btn('Volver a poner', () => edit(() => { t.removed = false; t.x = t.x0; t.y = t.y0; })) : t.keep ? null : btn('Sacar', () => removeSel(), { class: 'ed-btn me-danger' }),
+    !t.removed && moved ? btn('A su lugar', () => edit(() => { t.x = t.x0; t.y = t.y0; })) : null));
+  return rows;
+}
+
 // ---------------------------------------------------------------- drawing
 function draw() {
   const W = S.W;
@@ -661,6 +743,7 @@ function draw() {
   canvas.height = hgt * T * Z;
   g.imageSmoothingEnabled = false;
   g.setTransform(Z, 0, 0, Z, 0, 0);
+  S.X = shownExtras();
   const rows = shownRows();
   for (let y = 0; y < hgt; y++) for (let x = 0; x < wid; x++) g.drawImage(m.indoor ? tileCanvas(rows[y][x], 0, m.theme, groundFor(rows, x, y, S.W.ground, m.theme)) : cellCanvas(rows, x, y, 0, themeOf(MAPS[S.id], rows[y][x]), groundFor(rows, x, y, S.W.ground, m.theme), S.W.ground), x * T, y * T);
   if (!m.indoor) { drawElevation(g, { elev: W.elev }, rows, 0, 0, wid - 1, hgt - 1, 0, 0); drawBuildingTrim(g, rows, 0, 0, wid - 1, hgt - 1, 0, 0, m.theme); }
@@ -697,6 +780,13 @@ function draw() {
     const cells = new Map<string, { x: number; y: number }>();
     for (const c of [...S.X.tiles.filter((t) => gameTile(t.x, t.y)), ...S.X.top, ...GP.npcs, ...S.X.items, ...S.X.warps]) cells.set(`${c.x},${c.y}`, c);
     for (const c of cells.values()) g.strokeRect(c.x * Zg + 1.5, c.y * Zg + 1.5, Zg - 3, Zg - 3);
+    // what the editor took out: dashed red where the game used to put it (Mover + clic to bring it back)
+    g.strokeStyle = 'rgba(255,70,70,.95)';
+    for (const t of (W.game ?? []) as GameThing[]) {
+      if (!t.removed) continue;
+      g.strokeRect(t.x0 * Zg + 1.5, t.y0 * Zg + 1.5, Zg - 3, Zg - 3);
+      g.beginPath(); g.moveTo(t.x0 * Zg + 4, t.y0 * Zg + 4); g.lineTo(t.x0 * Zg + Zg - 4, t.y0 * Zg + Zg - 4); g.stroke();
+    }
     g.setLineDash([]);
   }
   // exits and doors, labelled at screen size so they stay readable at any zoom
@@ -792,7 +882,7 @@ function draw() {
 }
 
 // ---------------------------------------------------------------- editing
-const snap = () => JSON.stringify({ tiles: S.W.tiles, top: S.W.top, coll: S.W.coll, elev: S.W.elev, npcs: S.W.npcs, items: S.W.items, weather: S.W.weather, ground: S.W.ground, doorSide: S.W.doorSide, shift: S.W.shift, doors: S.W.doors, signs: S.W.signs, warps: S.W.warps });
+const snap = () => JSON.stringify({ tiles: S.W.tiles, top: S.W.top, coll: S.W.coll, elev: S.W.elev, npcs: S.W.npcs, items: S.W.items, weather: S.W.weather, ground: S.W.ground, doorSide: S.W.doorSide, shift: S.W.shift, doors: S.W.doors, signs: S.W.signs, warps: S.W.warps, game: thingsPatch(S.W.game ?? []) });
 function pushUndo() {
   S.undo.push(snap());
   if (S.undo.length > MAX_UNDO) S.undo.shift();
@@ -800,6 +890,7 @@ function pushUndo() {
 }
 function restoreSnap(json) {
   const o = JSON.parse(json);
+  o.game = gameWorking(S.id, o.game);
   S.W = o;
   weatherSel.value = o.weather ?? 'random';
   groundSel.value = o.ground ?? 'auto';
@@ -887,7 +978,9 @@ function entityAt(x, y) {
   const d = S.W.doors.find((o) => o.x === x && o.y === y);
   if (d) return { type: 'door', ref: d };
   const sg = S.W.signs.find((o) => o.x === x && o.y === y);
-  return sg ? { type: 'sign', ref: sg } : null;
+  if (sg) return { type: 'sign', ref: sg };
+  const gt = gameThingAt(x, y);
+  return gt ? { type: 'game', ref: gt } : null;
 }
 const occupied = (x, y, except?) => [...S.W.npcs, ...S.W.items].some((o) => o !== except && !o.removed && o.x === x && o.y === y);
 function select(type, ref) {
@@ -901,8 +994,10 @@ const LOCKED_FALLBACK = (ch) => (ch === 'D' || ch === 'S' ? '.' : ch);
 function removeSel() {
   const r = S.sel?.ref;
   if (!r) return;
+  if (S.sel.type === 'game' && (r.locked || r.keep)) return status(r.locked ? `No se puede sacar: ${r.locked}.` : `No se puede sacar: ${r.keep}. Se puede correr.`, 'warn');
   edit(() => {
-    if (S.sel.type === 'warp') S.W.warps.splice(S.W.warps.indexOf(r), 1);
+    if (S.sel.type === 'game') { if (r.locked || r.keep) return; r.removed = true; }
+    else if (S.sel.type === 'warp') S.W.warps.splice(S.W.warps.indexOf(r), 1);
     else if (S.sel.type === 'door' || S.sel.type === 'sign') S.W.tiles[r.y][r.x] = LOCKED_FALLBACK(S.tile);
     else if (r.kind === 'added') S.W.npcs.splice(S.W.npcs.indexOf(r), 1);
     else if (r.added) S.W.items.splice(S.W.items.indexOf(r), 1);
@@ -1202,7 +1297,7 @@ const HELP: [string, string][] = [
   ['Ctrl + rueda, + / −, 0', 'Zoom, y zoom que entra entero'],
   ['Espacio + arrastrar, o rueda apretada', 'Moverse por el mapa'],
   ['H / P / C', 'Grilla, lo que no se pisa, cambios respecto al original'],
-  ['E', 'Mostrar u ocultar lo que el juego pone solo (en naranja: postes, escenas de pedidos, gente de favores…)'],
+  ['E', 'Mostrar u ocultar lo que el juego pone solo (en naranja: postes, escenas de pedidos, gente de favores…). Con Mover se corren; Supr los saca; en rojo lo sacado'],
   ['Doble clic en una puerta', 'Abrir el mapa al que lleva'],
   ['Alt + ←', 'Volver al mapa anterior'],
   ['Ctrl+P', 'Buscar mapa'],
@@ -1273,7 +1368,7 @@ canvas.addEventListener('pointerdown', (ev) => {
     const e = entityAt(c.x, c.y);
     if (!e) { S.sel = null; draw(); renderEntities(); renderInspector(); return; }
     select(e.type, e.ref);
-    if (e.type === 'npc' || e.type === 'item' || e.type === 'warp') S.drag = { ref: e.ref, before: snap(), moved: false };
+    if (e.type === 'npc' || e.type === 'item' || e.type === 'warp' || (e.type === 'game' && !e.ref.removed && !e.ref.locked)) S.drag = { ref: e.ref, before: snap(), moved: false };
     return;
   }
   if (S.tool === 'fill') {
@@ -1311,7 +1406,7 @@ canvas.addEventListener('pointermove', (ev) => {
   const pr = c && S.problems.find((q) => q.x === c.x && q.y === c.y);
   if (pr) hoverEl.textContent += ` · ⚠ ${pr.msg}`;
   const gm = c && gameAt(c.x, c.y);
-  if (gm) hoverEl.textContent += ` · lo pone el juego: ${gm} (no se edita acá)`;
+  if (gm) hoverEl.textContent += ` · lo pone el juego: ${gm} (con Mover se corre o se saca)`;
   if (S.shape) { S.shape.to = cellClamped(ev); S.shape.border = ev.shiftKey; }
   if (S.painting && c && S.tool === 'paint') {
     const from = S.lastPaint ?? c;
@@ -1320,7 +1415,11 @@ canvas.addEventListener('pointermove', (ev) => {
     S.stroke.push(...more);
     S.lastPaint = c;
   }
-  if (S.drag && c && (c.x !== S.drag.ref.x || c.y !== S.drag.ref.y)) {
+  if (S.drag && c && (c.x !== S.drag.ref.x || c.y !== S.drag.ref.y) && S.sel?.type === 'game') {
+    const why = gameFits(S.drag.ref, c.x, c.y);
+    if (why) status(why, 'warn');
+    else { S.drag.ref.x = c.x; S.drag.ref.y = c.y; S.drag.moved = true; }
+  } else if (S.drag && c && (c.x !== S.drag.ref.x || c.y !== S.drag.ref.y)) {
     if (S.drag.ref.look === 'swimmer' && S.W.tiles[c.y][c.x] !== '~') status('El nadador solo puede estar sobre agua.', 'warn');
     else if ((S.drag.ref.look === 'swimmer' || !solidCell(S.W, c.x, c.y)) && !occupied(c.x, c.y, S.drag.ref)) { S.drag.ref.x = c.x; S.drag.ref.y = c.y; S.drag.moved = true; }
   }
@@ -1369,6 +1468,12 @@ function nudge(dx, dy) {
   const r = S.sel?.ref;
   if (!r || r.removed) return;
   const x = r.x + dx, y = r.y + dy;
+  if (S.sel.type === 'game') {
+    if (r.locked) return status(`No se puede correr: ${r.locked}.`, 'warn');
+    const why = gameFits(r, x, y);
+    if (why) return status(why, 'warn');
+    return edit(() => { r.x = x; r.y = y; });
+  }
   const t = S.W.tiles[y]?.[x];
   if (t === undefined) return;
   if (r.look === 'swimmer' ? t !== '~' : SOLID(t)) return status('Ahí no se puede parar.', 'warn');
@@ -1556,7 +1661,8 @@ function openMap(id, remember = false) {
   }
   S.id = id;
   S.W = working(id);
-  S.X = gameExtras(MAPS[id], MAP_EDITED[id]);
+  S.Xraw = gamePlaced(id);
+  S.X = shownExtras();
   S.sel = null;
   S.area = null;
   S.shape = null;
@@ -1582,8 +1688,8 @@ function openMap(id, remember = false) {
   liveReview();
   stage.scrollTo(0, 0);
   sizeInfo.textContent = `Ahora: ${S.W.tiles[0].length}×${S.W.tiles.length} casillas.`;
-  const nG = S.X.tiles.length + S.X.top.length + S.X.npcs.length + S.X.moved.length + S.X.items.length + S.X.warps.length;
-  status(`${nameOf(id)}: ${S.W.tiles[0].length}×${S.W.tiles.length} casillas.${nG ? ` En naranja, ${nG} cosa${nG === 1 ? '' : 's'} que el juego pone solo (tecla E).` : ''}`);
+  const nG = S.Xraw.tiles.length + S.Xraw.top.length + S.Xraw.npcs.length + S.Xraw.moved.length + S.Xraw.items.length + S.Xraw.warps.length;
+  status(`${nameOf(id)}: ${S.W.tiles[0].length}×${S.W.tiles.length} casillas.${nG ? ` En naranja, ${nG} cosa${nG === 1 ? '' : 's'} que el juego pone solo (tecla E; con Mover se corren o se sacan).` : ''}`);
 }
 
 function syncPending() {

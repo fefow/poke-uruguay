@@ -2649,3 +2649,47 @@ test('editor de mapas: ve los mismos mapas que el juego, con lo que el juego pon
   assert.ok(all.some((x) => x.tiles.some((t) => TILE_INFO[t.ch]?.name?.includes('poste indicador'))), 'faltan los postes indicadores en lo que muestra el editor');
   assert.ok(all.some((x) => x.tiles.some((t) => t.ch === 'ᚠ')), 'falta el camión varado en lo que muestra el editor');
 });
+
+test('editor de mapas: lo que el juego pone solo se corre o se saca y el juego lo respeta', async () => {
+  const { snapAfterEdits, gameExtras, gameThings, editThings, thingsPatch, applyGameEdits, gameNpcKeys } = await import('../src/data/map-edits.ts');
+  const { MAPS, MAP_EDITED, gamePlaced } = await import('../src/data/maps.ts');
+  // a small map: the game adds a fingerpost (with its text), a truck that leaves with the story, a person and an item
+  const build = () => {
+    const m = { tiles: ['.....', '.....', '.....'], npcs: [{ x: 0, y: 0, look: 'oldman' }], items: [], posts: {} };
+    const snap = snapAfterEdits(m);
+    m.tiles = ['P....', '..T..', '.....'];
+    m.posts = { '0,0': 'Norte: Rosario' };
+    m.flagTiles = [{ flag: 'ya_fue', x: 2, y: 1, ch: '.' }];
+    m.npcs.push({ x: 4, y: 2, look: 'gaucho', name: 'Capataz', script: 'capataz' });
+    m.items.push({ x: 3, y: 0, item: 'mate', id: 'it_juego' });
+    return { m, snap };
+  };
+  const g = { tiles: { '0,0': { ch: 'P', x: 1, y: 2 }, '2,1': { ch: 'T', x: 4, y: 0 } }, npcs: { 's:capataz': { x: 3, y: 2, dir: 'left' } }, items: { it_juego: { remove: true } } };
+  const { m, snap } = build();
+  applyGameEdits(m, snap, g);
+  assert.deepEqual(m.tiles, ['....T', '.....', '.P...']);
+  assert.deepEqual(m.posts, { '1,2': 'Norte: Rosario' }, 'el poste se lleva su texto');
+  assert.deepEqual(m.flagTiles, [{ flag: 'ya_fue', x: 4, y: 0, ch: '.' }], 'lo que se va con la historia se va desde su nuevo lugar');
+  assert.deepEqual([m.npcs[1].x, m.npcs[1].y, m.npcs[1].dir], [3, 2, 'left']);
+  assert.equal(m.items.length, 0);
+  assert.equal(m.npcs[0].x, 0, 'la gente del mapa no se toca');
+  // the editor builds the same patch back from its things, and an entry whose piece changed is skipped
+  const b2 = build();
+  const things = editThings(gameThings(gameExtras(b2.m, b2.snap)), g);
+  assert.deepEqual(thingsPatch(things), g);
+  const b3 = build();
+  applyGameEdits(b3.m, b3.snap, { tiles: { '0,0': { ch: 'X', remove: true } } });
+  assert.deepEqual(b3.m.tiles, ['P....', '..T..', '.....'], 'si el juego ahora pone otra pieza ahí, el cambio no se aplica');
+  // a person of a mission can be moved but never taken out
+  const b4 = build();
+  applyGameEdits(b4.m, b4.snap, { npcs: { 's:capataz': { remove: true } } });
+  assert.ok(b4.m.npcs.some((n) => n.script === 'capataz'), 'la gente de una misión no se saca');
+  // toll plazas are built as a whole: their pieces are locked
+  assert.ok(gameThings({ tiles: [{ x: 0, y: 0, ch: 'Ѳ', was: '=' }], top: [], npcs: [], items: [], moved: [], gone: [], warps: [] })[0].locked);
+  // in the real maps every person the game adds has its own name (a patch never moves two people at once)
+  for (const [id] of Object.entries(MAPS)) {
+    const keys = gameNpcKeys(gamePlaced(id).npcs);
+    assert.equal(new Set(keys).size, keys.length, `${id}: dos personas del juego con el mismo nombre`);
+    assert.ok(MAP_EDITED[id]);
+  }
+});
