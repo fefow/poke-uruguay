@@ -2778,3 +2778,21 @@ test('sonido: un volumen en 0 no ocupa el turno único ni corta la música', asy
   assert.ok(a.audioBusyUntil().duck <= clock.t, 'trueno apagado no corta la música');
   delete globalThis.AudioContext;
 });
+
+test('entrenadores: el aspecto coincide con el género del nombre (mujer con aspecto de mujer, hombre con aspecto de hombre)', async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const { FEMALE_LOOKS, MALE_YOUNG, MALE_OLD, FEMALE_YOUNG, FEMALE_OLD } = await import('../src/data/trainer-names.ts');
+  const male = new Set([...MALE_YOUNG, ...MALE_OLD]), female = new Set([...FEMALE_YOUNG, ...FEMALE_OLD]);
+  const bad = [];
+  for (const [id, m] of Object.entries(MAPS)) for (const n of m.npcs ?? []) {
+    const t = n.trainer;
+    if (!t || n.leader) continue;
+    const look = t.look ?? n.look;
+    if (look === 'swimmer') continue;
+    const first = String(t.name ?? '').replace(/^(Don|Doña)\s+/, '');
+    if (male.has(first) && FEMALE_LOOKS.has(look)) bad.push(`${id}: ${t.name} (hombre) con aspecto de mujer '${look}'`);
+    if (female.has(first) && !FEMALE_LOOKS.has(look)) bad.push(`${id}: ${t.name} (mujer) con aspecto de hombre '${look}'`);
+  }
+  assert.deepEqual(bad, []);
+  assert.ok(FEMALE_LOOKS.has('ciclista'), 'la ciclista del editor tiene casco rosa y cola de caballo');
+});

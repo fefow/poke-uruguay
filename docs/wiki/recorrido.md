@@ -184,7 +184,7 @@ El puesto de control del norte de la ciudad deja pasar solo bicicletas. En la ci
 A la dueña de la bicicletería le falta un camión que viene de Rivera.
 :::
 :::solucion
-Conseguí la **Bicicleta** con [Las bicicletas que no llegan](mini-historias.md#las-bicicletas-que-no-llegan). Con la bici, entrá al **Control de la Ciclovía** (la casilla celeste arriba de todo) y cruzá el portón norte. La Ciclovía es larga y va en curvas: monte de eucaliptos, el arroyo con un puente angosto, el campo, un **parador** a mitad de camino (la puestera cura a tu equipo), las sierras y un bañado con pasarela de madera. Hay unos diecisiete entrenadores, dos de ellos parados en el puente y en la pasarela: para seguir hay que ganarles. En el mirador del final, un ciclista veterano te regala algo. La salida a Tupambaé se abre con la Medalla Tacuarembó.
+Conseguí la **Bicicleta** con [Las bicicletas que no llegan](mini-historias.md#las-bicicletas-que-no-llegan). Con la bici, entrá al **Control de la Ciclovía** (la casilla celeste arriba de todo) y cruzá el portón norte. La Ciclovía es larga y va en curvas: monte de eucaliptos, el arroyo con un puente angosto, el campo, un **parador** a mitad de camino (la puestera cura a tu equipo), las sierras y un bañado con pasarela de madera. Hay unos diecisiete entrenadores, dos de ellos parados en el puente y en la pasarela: para seguir hay que ganarles. En el mirador del final, una ciclista veterana te regala algo. La salida a Tupambaé se abre con la Medalla Tacuarembó.
 :::
 
 **Antes de irte:** conseguí los **Guantes de Domador** con [El potro del domador](mini-historias.md#el-potro-del-domador). Hacen falta en la ruta a Melo.
