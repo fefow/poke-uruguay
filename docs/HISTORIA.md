@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-12-25 (v372)
+> Última actualización: 2026-12-25 (v373)
 >
 > Para jugadores: la wiki (`docs/wiki/`, publicada en `/wiki/`) cuenta lo mismo con pistas graduales y sin spoilers a la vista. Cada cambio de este documento también actualiza la wiki.
 >
