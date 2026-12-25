@@ -148,7 +148,7 @@ function pixelsOf(e) {
   const o = live()[e.key];
   const px = o && o.w === e.w && o.h === e.h ? decodeSprite(o) : null;
   if (px) return px;
-  if (e.kind === 'char' && e.frame === 3) { // pose 4 is a copy of pose 1 until drawn
+  if (e.kind === 'char' && e.frame) { // a pose not drawn yet is a copy of pose 1 (standing), as in the game
     const z = live()[`char:${e.look}|${e.dir}|0`];
     const zp = z && z.w === e.w && z.h === e.h ? decodeSprite(z) : null;
     if (zp) return zp;

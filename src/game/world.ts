@@ -474,17 +474,27 @@ export function updateWorld(dt, now) {
   for (const n of W_.npcs) updateNpc(n, now, dt);
   if (W_.scriptRunning) return;
 
-  if (!p.moving && spin()) return;
+  let carry = -1;
   if (p.moving) {
     p.t += dt;
-    if (p.t >= p.dur) {
-      p.moving = false;
-      p.t = 0;
-      W_.stepEndAt = now;
-      onStep();
-    }
-    return;
+    if (p.t < p.dur) return;
+    carry = p.t - p.dur; // time already spent on the next tile
+    p.moving = false;
+    p.t = 0;
+    W_.stepEndAt = now;
+    onStep();
+    if (W_.scriptRunning || p.moving) return;
   }
+  // Holding a direction chains the next step in this same frame, with the time left over from the last one: no
+  // frame stands still between tiles (that hitch showed most when running or on the bicycle).
+  playerControl(now);
+  if (carry > 0 && p.moving && p.t === 0) p.t = Math.min(carry, p.dur / 2);
+}
+
+function playerControl(now) {
+  const p = W_.player;
+  if (!p.moving && spin()) return;
+  if (p.moving) return;
   if (input.busy) return;
   if (canoeStep) {
     const d = canoeStep;
@@ -1145,8 +1155,10 @@ function npcStep(n, dx, dy) {
     n.x += dx;
     n.y += dy;
     n.moving = true;
-    n.t = 0;
     n.dur = WALK_MS;
+    // a step that follows another one right away (same frame) starts with the time left over from it
+    n.t = n.endAt === W_.anim ? Math.min(n.carry ?? 0, WALK_MS / 2) : 0;
+    n.step = (n.step ?? 0) + 1; // alternates the left and right foot
     n.onDone = res;
   });
 }
@@ -1223,6 +1235,8 @@ function updateNpc(n, now, dt) {
     n.t += dt;
     if (n.t >= n.dur) {
       n.moving = false;
+      n.carry = n.t - n.dur;
+      n.endAt = W_.anim;
       n.onDone?.();
       n.onDone = null;
     }
