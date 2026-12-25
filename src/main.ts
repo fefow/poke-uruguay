@@ -40,7 +40,7 @@ const $ = (s) => document.querySelector(s);
 let mode = 'loading';
 let qaHeadless = false; // QA builds: the bug bot (tools/bug-bot) turns drawing off, it only reads the game state
 /* global __QA__ */
-if (typeof __QA__ !== 'undefined' && __QA__) window.__qa = { MAPS, validateSave, tileCanvas, titleRenderer, keys: DEX_ORDER, pamperoFrame, creatureSprite, updateWorld, poisonTick, charSprite, newState, setState, input, SCRIPTS, scriptApi, menus, battle, loadMap, worldState, state, runScript, say, setFlag: (k) => (state().flags[k] = true), createCreature, saveGame, addMon: (sp, lv) => state().party.push(createCreature(sp, lv)), enterGame: () => enterGame(), bot: { solidAt, TILE_INFO, collAt, inBattle: battle.inBattle, mode: () => mode, headless: (v) => (qaHeadless = !!v) } };
+if (typeof __QA__ !== 'undefined' && __QA__) window.__qa = { MAPS, validateSave, tileCanvas, titleRenderer, keys: DEX_ORDER, pamperoFrame, creatureSprite, updateWorld, poisonTick, charSprite, newState, setState, input, SCRIPTS, scriptApi, menus, battle, loadMap, worldState, state, runScript, say, setFlag: (k) => (state().flags[k] = true), createCreature, saveGame, addMon: (sp, lv) => state().party.push(createCreature(sp, lv)), enterGame: () => enterGame(), newGameIntro, bot: { solidAt, TILE_INFO, collAt, inBattle: battle.inBattle, mode: () => mode, headless: (v) => (qaHeadless = !!v) } };
 
 // ---------------------------------------------------------------- bug log
 installErrorCapture();

@@ -2,6 +2,7 @@
 import { W, H, W as CW, H as CH, FW, FH, OX, OY, setRenderer, fullView, text } from '../gfx/screen.ts';
 import { creatureSprite, SPRITE } from '../gfx/creatures.ts';
 import { charSprite } from '../gfx/characters.ts';
+import { drawPortrait, preloadPortrait } from '../gfx/trainer-portraits.ts';
 import { DEX_ORDER, SPECIES, STARTERS } from '../data/species.ts';
 import { preloadIntroVfx, drawVfx, drawIntroBg } from '../gfx/intro-vfx.ts';
 import { pamperoAt, PAMPERO_W, PAMPERO_H } from '../gfx/pampero.ts';
@@ -336,6 +337,7 @@ export async function playCinematic() {
 
 // ---------------------------------------------------------------- INTRO
 export async function newGameIntro() {
+  preloadPortrait('prof');
   if (!cinematicSeen) await playCinematic();
   let showProf = true;
   let mon = null;
@@ -351,7 +353,8 @@ export async function newGameIntro() {
     }
     g.fillStyle = '#8ac8f0'; g.fillRect(124, 20, 72, 52); g.fillStyle = '#5a4a3a'; g.fillRect(122, 18, 76, 3); g.fillRect(122, 71, 76, 3); g.fillRect(122, 18, 3, 56); g.fillRect(195, 18, 3, 56); g.fillRect(158, 18, 4, 56);
     g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(128, 24, 12, 4);
-    if (showProf) g.drawImage(charSprite('prof', 'down', 0), 0, 0, 16, 17, 112, 52, 96, 102);
+    // Tabárez: his large portrait at native size, feet on the floor line (map sprite at 6x while it loads)
+    if (showProf && !drawPortrait(g, 'prof', 160, 154)) g.drawImage(charSprite('prof', 'down', 0), 0, 0, 16, 17, 112, 52, 96, 102);
     if (mon) g.drawImage(creatureSprite(mon), 210, 80 + Math.sin(t / 300) * 2, 80, 80);
   });
   playMusic('town');
