@@ -5,6 +5,7 @@
 // El canvas 2D queda encima, transparente, para la lluvia, la niebla y los efectos de pantalla.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { CUSTOM } from '../data/custom-content.js';
 import { T, TILE_INFO, THEMES, tileCanvas, topCanvas, tileWithoutGround, groundFor, WALL_CAPS, elevAt, dropSides, cliffAt, themeOf, tollBoardCanvas, TOLL_BOARD_H } from './tiles.ts';
 import { TOLL_FLOOR, TOLL_ROOF, TOLL_H, TOLL_V, TOLL_BOARD, tollZone } from '../data/toll-chars.ts';
 import { PROPS_3D, type PropCtx } from './props-3d.ts';
@@ -398,6 +399,7 @@ const CLIFF = new Set(['K', 'k', 'ϰ', 'ϱ', 'ϳ', 'ϲ', ...Object.values(WALL_C
 const ROOF = new Set(['r', 'u', 'g', 'o', 'v', 'C', 'G', 'J', 'U', 'Ӡ']);
 const WALL = new Set(['ι', 'H', 'w', 'W', 'I', 't', 'h', 'j', 'a', 'd', 'Q', 'ӟ', 'ӡ']);
 const PATHS = new Set(['=', 'c', '_', '0', '-', ':', '/', 's', '?']);
+const GROUP_PIECES = new Set<string>(((CUSTOM as any).tiles ?? []).filter((t: any) => t.grp).map((t: any) => t.ch));
 const kindCache = new Map<string, Kind>();
 function kindOf(ch: string): Kind {
   let k = kindCache.get(ch);
@@ -984,7 +986,8 @@ function build(v: WorldView) {
     const th = theme ? (THEMES as any)[theme] : null;
     return !(th && Object.prototype.hasOwnProperty.call(th, c) && !sameInTheme(theme, c));
   };
-  const plainGround = (c: string) => (kindOf(c) === 'ground' || kindOf(c) === 'door') && !has3D(c);
+  // las piezas de un dibujo grande del editor (puente, etc.) no son suelo liso: si se usaran de fondo de las flores vecinas, el dibujo se repite
+  const plainGround = (c: string) => (kindOf(c) === 'ground' || kindOf(c) === 'door') && !has3D(c) && !GROUP_PIECES.has(c);
   const groundColor = (x: number, y: number) => {
     const c = tiles[y][x];
     const k = kindOf(c);
