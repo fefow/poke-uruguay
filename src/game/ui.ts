@@ -7,7 +7,6 @@ import { sfx } from '../core/audio.ts';
 import { settings, state } from './state.ts';
 import { charSprite } from '../gfx/characters.ts';
 import { faceLook } from '../data/faces.ts';
-import { drawBust, preloadPortrait } from '../gfx/trainer-portraits.ts';
 import { isTouch } from '../core/touchpad.ts';
 
 // Fixed tints for the main voices; any other speaker gets a stable hue from its name.
@@ -28,7 +27,6 @@ let dialog, dialogText, dialogName, dialogArrow, dialogFace;
 
 export function mountUI(el) {
   root = el;
-  preloadPortrait('prof'); // Tabárez speaks with his bust (decoded ahead so the first line already shows it)
   dialogName = h('div', { class: 'dialog-name', hidden: true });
   dialogText = h('p', { class: 'dialog-text' });
   dialogArrow = h('span', { class: 'dialog-arrow', 'aria-hidden': 'true', text: '▼' });
@@ -83,12 +81,9 @@ export async function say(text, opts: { battle?: boolean; keep?: boolean; [k: st
     dialog.style.setProperty('--who-bg', who ? `oklch(0.97 0.025 ${who.hue})` : '');
     dialogFace.hidden = !who?.look;
     if (who?.look) {
-      if (!drawBust(dialogFace, who.look)) {
-        dialogFace.width = 16; dialogFace.height = 17;
-        const g = dialogFace.getContext('2d');
-        g.clearRect(0, 0, 16, 17);
-        g.drawImage(charSprite(who.look, 'down', 0), 0, 0);
-      }
+      const g = dialogFace.getContext('2d');
+      g.clearRect(0, 0, 16, 17);
+      g.drawImage(charSprite(who.look, 'down', 0), 0, 0);
     }
     dialogArrow.hidden = true;
     dialogText.textContent = '';
