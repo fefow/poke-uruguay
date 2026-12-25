@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-12-25 (v371)
+> Última actualización: 2026-12-25 (v373)
 >
 > Para jugadores: la wiki (`docs/wiki/`, publicada en `/wiki/`) cuenta lo mismo con pistas graduales y sin spoilers a la vista. Cada cambio de este documento también actualiza la wiki.
 >
@@ -33,7 +33,7 @@ Notas de lectura: los campos `order` y `badge` dentro de `LEADERS` son heredados
 
 ## Premisa
 
-- El **Maestro Tabárez** (ex director técnico, hoy estudia las criaturas del Uruguay) tiene su laboratorio en Carmelo. Su sobrino y tu rival es **Paolo**; si le hablás en el laboratorio antes de elegir inicial, te contesta «Que miras bobeta».
+- El **Maestro Tabárez** (ex director técnico, hoy estudia las criaturas del Uruguay) tiene su laboratorio en Carmelo. Su sobrino y tu rival es **Paolo**; su hermana **Magdalena** está en la casa de él y, al conocerte, se presenta como «la hermana de Paolo» y te regala un Té Marcela. Si le hablás a Paolo en el laboratorio antes de elegir inicial, te contesta «Que miras bobeta».
 - El **Cardenal Azul** (especie `pamperon`) trae el viento **pampero**: cuando cruza el país el cielo se limpia y la niebla se va.
 - Tabárez y el **Dr. Díaz** estudiaron años ese ciclo en el Observatorio del Cerro (Piriápolis): el **Proyecto Pampero**. Díaz quiso vender el clima (si el Cardenal no vuela, la niebla se queda y se cobra), Tabárez se negó y Díaz se fue. De ahí nace el **Equipo PP**.
 - El PP vende niebla artificial, controla máquinas de niebla y plantas (frigorífico, represa, torres, fábricas) y se apoderó de edificios clave.

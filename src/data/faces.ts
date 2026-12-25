@@ -6,7 +6,7 @@
 /** Fixed faces for characters with their own look. A person on the map with one of these names must use that look (unit test). */
 export const FACES: Record<string, string> = {
   'Maestro Tabárez': 'prof', Madre: 'mom', Enfermera: 'nurse', Comerciante: 'clerk', Dueño: 'clerk', Vendedor: 'vendedor', Boletero: 'boletero', Guardaparque: 'guardaparque', Intendente: 'intendente', 'Director Etchebarne': 'director_radio', Policía: 'cop',
-  Marinero: 'sailor', Surfista: 'turista', Abuelo: 'oldman', Vecina: 'girl', Vecino: 'oldman', Hermana: 'girl',
+  Marinero: 'sailor', Surfista: 'turista', Abuelo: 'oldman', Vecina: 'girl', Vecino: 'oldman', Magdalena: 'girl',
   Sofía: 'leader_ute', Lucía: 'leader_ose', 'Juan A. Lavalleja': 'leader_lavalleja', Candelaria: 'leader_ancap',
   Elena: 'leader_inc', Marta: 'leader_correo', 'Juan M. Boiso Lanza': 'leader_boiso', Tomás: 'leader_inavi', Ramón: 'leader_mgap', Mariela: 'leader_defensa', 'Horacio Quiroga': 'leader_quiroga', Zoraida: 'leader_dark', Capitán: 'ferry_captain',
   Biólogo: 'biologo', Almada: 'biologo', 'Recluta Olivera': 'grunt', Olivera: 'grunt', 'Ciclista veterana': 'ciclista', Farero: 'keeper', 'Dr. Díaz': 'calima', Bruma: 'bruma', Brumario: 'brumario',
@@ -17,7 +17,7 @@ export const FACES: Record<string, string> = {
  * Names many different townsfolk share (each one keeps the look they have on the map). Their FACES entry is only
  * used when nobody with that name is on screen. Olivera left the PP: on the map he wears work clothes.
  */
-export const SHARED_NAMES: ReadonlySet<string> = new Set(['Vecino', 'Vecina', 'Abuelo', 'Hermana', 'Surfista', 'Policía', 'Comerciante', 'Dueño', 'Marinero', 'Olivera']);
+export const SHARED_NAMES: ReadonlySet<string> = new Set(['Vecino', 'Vecina', 'Abuelo', 'Surfista', 'Policía', 'Comerciante', 'Dueño', 'Marinero', 'Olivera']);
 
 type Person = { name?: string; look?: string; critter?: boolean; trainer?: { name?: string } };
 const lookOf = (p?: Person | null) => (p && p.look && p.look !== 'ball' && !p.critter ? p.look : undefined);
