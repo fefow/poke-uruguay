@@ -13,7 +13,7 @@ import { ITEMS, isKeyItem } from '../data/items.ts';
 import { T, TILE_INFO, tileCanvas, topCanvas, collAt, groundUnder, groundFor, drawBuildingTrim, drawElevation, themeOf, tollBoardCanvas, TOLL_BOARD_H } from '../gfx/tiles.ts';
 import { TOLL_ROOF, tollZone } from '../data/toll-chars.ts';
 import { cellCanvas } from '../gfx/edges.ts';
-import { charSprite, protestSprite, SIGN_ROWS } from '../gfx/characters.ts';
+import { charSprite, protestSprite, SIGN_ROWS, walkPose } from '../gfx/characters.ts';
 import { creatureSprite, creatureIcon } from '../gfx/creatures.ts';
 import { overworldCreature } from '../gfx/overworld-creatures.ts';
 // the overworld draws the whole canvas (FW x FH fills the window), not only the 480x270 safe area
@@ -480,17 +480,27 @@ export function updateWorld(dt, now) {
   for (const n of W_.npcs) updateNpc(n, now, dt);
   if (W_.scriptRunning) return;
 
-  if (!p.moving && spin()) return;
+  let carry = -1;
   if (p.moving) {
     p.t += dt;
-    if (p.t >= p.dur) {
-      p.moving = false;
-      p.t = 0;
-      W_.stepEndAt = now;
-      onStep();
-    }
-    return;
+    if (p.t < p.dur) return;
+    carry = p.t - p.dur; // time already spent on the next tile
+    p.moving = false;
+    p.t = 0;
+    W_.stepEndAt = now;
+    onStep();
+    if (W_.scriptRunning || p.moving) return;
   }
+  // Holding a direction chains the next step in this same frame, with the time left over from the last one: no
+  // frame stands still between tiles (that hitch showed most when running or on the bicycle).
+  playerControl(now);
+  if (carry > 0 && p.moving && p.t === 0) p.t = Math.min(carry, p.dur / 2);
+}
+
+function playerControl(now) {
+  const p = W_.player;
+  if (!p.moving && spin()) return;
+  if (p.moving) return;
   if (input.busy) return;
   if (canoeStep) {
     const d = canoeStep;
@@ -1151,8 +1161,10 @@ function npcStep(n, dx, dy) {
     n.x += dx;
     n.y += dy;
     n.moving = true;
-    n.t = 0;
     n.dur = WALK_MS;
+    // a step that follows another one right away (same frame) starts with the time left over from it
+    n.t = n.endAt === W_.anim ? Math.min(n.carry ?? 0, WALK_MS / 2) : 0;
+    n.step = (n.step ?? 0) + 1; // alternates the left and right foot
     n.onDone = res;
   });
 }
@@ -1229,6 +1241,8 @@ function updateNpc(n, now, dt) {
     n.t += dt;
     if (n.t >= n.dur) {
       n.moving = false;
+      n.carry = n.t - n.dur;
+      n.endAt = W_.anim;
       n.onDone?.();
       n.onDone = null;
     }
@@ -2527,10 +2541,8 @@ function drawWorld(g, t) {
     if (!player && n.def.look === 'repetidora') { drawRelay(g, sx, sy, t); continue; }
     let look = player ? state().player.look : n.def.look;
     if (look === 'swimmer' && tileAt(n.x, n.y) !== '~') look = 'turista'; // swimmers only show in the water
-    const frameIdx = n.moving ? ((n.step ?? Math.floor(n.t / 100)) % 2) + 1 : 0;
-    // Four poses per direction: contact (1 or 2) in the first half of a tile, then a passing pose (0 or 3, alternating).
     const rowing = !!player && tileAt(n.x, n.y) === '~'; // in the canoe the legs stay still: the player is rowing
-    const f = rowing ? 0 : player && p.moving ? (p.t < p.dur / 2 ? (p.step % 2) + 1 : (p.step % 2 ? 3 : 0)) : n.moving ? frameIdx : 0;
+    const f = rowing ? 0 : walkPose(n);
     if (!player && typeof look === 'string' && look.startsWith('animal:')) {
       // creatures seen in the distance: they wander but cannot be fought or caught
       // taking off (npcFlyOff): it climbs away to the north-east while its shadow fades on the ground

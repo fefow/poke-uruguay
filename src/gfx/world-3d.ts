@@ -13,7 +13,7 @@ import { stairLift } from '../data/stairs.ts';
 import { checkpointModel, animateCheckpoints, resetCheckpoints } from './checkpoint-3d.ts';
 import { SOIL, FURROW } from '../data/gym-puzzles.ts';
 import { cellCanvas, pieceKey } from './edges.ts';
-import { charSprite, protestSprite } from './characters.ts';
+import { charSprite, protestSprite, walkPose } from './characters.ts';
 import { drawGroundBall } from './items.ts';
 import { creatureSprite } from './creatures.ts';
 import { seaLegendCanvas, SEA_W, SEA_H, SEA_WL } from './sea-legend.ts';
@@ -2144,11 +2144,8 @@ function emoteTex() {
 }
 
 /** Pose de caminata, igual que en el mapa 2D. */
-function poseOf(n: any, player: boolean, rowing: boolean) {
-  if (rowing) return 0;
-  if (player && n.moving) return n.t < n.dur / 2 ? (n.step % 2) + 1 : n.step % 2 ? 3 : 0;
-  if (n.moving) return ((n.step ?? Math.floor(n.t / 100)) % 2) + 1;
-  return 0;
+function poseOf(n: any, _player: boolean, rowing: boolean) {
+  return rowing ? 0 : walkPose(n);
 }
 
 const dirYaw = (d: string) => (d === 'up' ? Math.PI / 2 : d === 'left' ? Math.PI : d === 'down' ? -Math.PI / 2 : 0);
