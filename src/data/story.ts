@@ -376,11 +376,11 @@ export const SCRIPTS = {
 
   async rival_sister(api) {
     if (!api.flag('got_map_gift')) {
-      await api.say(['Hola, {player}. {rival} ya salió para el laboratorio.', 'Siempre quiere ser el primero en todo.', 'Tomá, llevate esto para el viaje.'], { name: 'Hermana' });
+      await api.say(['Hola, {player}. Soy Magdalena, la hermana de {rival}.', '{rival} ya salió para el laboratorio.', 'Siempre quiere ser el primero en todo.', 'Tomá, llevate esto para el viaje.'], { name: 'Magdalena' });
       await api.give('te_marcela', 1);
       api.setFlag('got_map_gift');
     } else {
-      await api.say(['Mucha suerte en el viaje. Si ves a {rival}, decile que llame a casa.'], { name: 'Hermana' });
+      await api.say(['Mucha suerte en el viaje. Si ves a {rival}, decile que llame a casa.'], { name: 'Magdalena' });
     }
   },
 

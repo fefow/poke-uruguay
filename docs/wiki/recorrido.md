@@ -38,7 +38,7 @@ Las ciudades con gimnasio abren el camino a la siguiente cuando ganás la medall
 **Objetivo:** conseguir tu primer compañero en el laboratorio del Maestro Tabárez.
 
 :::pista
-Tu madre te manda al laboratorio. Hablá con Tabárez antes de tocar nada.
+Tu madre te manda al laboratorio. Hablá con Tabárez antes de tocar nada. Si pasás por la casa de Paolo, su hermana **Magdalena** te regala un Té Marcela para el viaje.
 :::
 :::solucion
 Hablá con Tabárez y elegí una de las tres Pokeballs de la mesa: **Ceibo** (Planta), **Tejuchispa** (Fuego) o **Carpincho** (Agua). Paolo elige la que le gana a la tuya y te desafía. Si intentás irte sin elegir, el ayudante Gonzalo te frena en la puerta. Después la salida al este (Ruta 1) queda abierta.

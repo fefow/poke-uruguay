@@ -527,7 +527,7 @@ const BASE_INTERIOR: Record<string, MapDef> = {
   casa_rival: room(HOUSE, {
     name: 'Casa de {rival}',
     npcs: [
-      { x: 6, y: 4, look: 'girl', dir: 'left', script: 'rival_sister' },
+      { x: 6, y: 4, look: 'girl', dir: 'left', name: 'Magdalena', script: 'rival_sister' },
       { x: 1, y: 2, look: 'rival', dir: 'down', cond: (f) => f.champion, text: ['Campeón. Volví a casa a entrenar.', 'La próxima vez en el Centenario te gano yo.'] },
     ],
   }),
