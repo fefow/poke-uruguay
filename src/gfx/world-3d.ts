@@ -208,26 +208,9 @@ function initAtmosphere() {
   scene.add(moteMesh);
 }
 
-const STORE = 'pu-vista-3d';
-let enabled = (() => { try { return localStorage.getItem(STORE) !== '0'; } catch { return true; } })();
-export const is3D = () => enabled && !!renderer;
-export function toggle3D() {
-  enabled = !enabled;
-  try { localStorage.setItem(STORE, enabled ? '1' : '0'); } catch { /* sin almacenamiento */ }
-  return enabled;
-}
-/** Hay 3D en este equipo (WebGL anduvo) y la vista elegida: la usan las opciones y el botón del celular. */
-export const has3D = () => !!renderer;
-export const view3DOn = () => enabled;
-/** Cambia de vista como la tecla V (opciones, botón 3D/2D del celular) y avisa con el cartelito. */
-export function switchView() {
-  const on = toggle3D();
-  badge(on ? 'Vista 3D' : 'Vista 2D');
-  for (const f of viewListeners) f(on);
-  return on;
-}
-const viewListeners: ((on: boolean) => void)[] = [];
-export const onViewChange = (f: (on: boolean) => void) => { viewListeners.push(f); };
+/** El mundo se ve solo en 3D: hay vista si WebGL anduvo en este equipo. */
+export const is3D = () => !!renderer;
+export const has3D = is3D;
 
 export function mount3D(host: HTMLElement) {
   try {
@@ -268,31 +251,12 @@ export function mount3D(host: HTMLElement) {
       scene.add(l);
     }
     initAtmosphere();
-    addEventListener('keydown', (e) => {
-      if (e.code !== 'KeyV' || e.repeat || (e.target as HTMLElement)?.tagName === 'INPUT') return;
-      switchView();
-    });
     return true;
   } catch (e) {
-    console.warn('Three.js no disponible, queda la vista 2D', e);
+    console.warn('Three.js no disponible: este equipo no puede mostrar el mundo 3D', e);
     renderer = null;
     return false;
   }
-}
-
-function badge(text: string) {
-  const host = document.getElementById('screen');
-  if (!host) return;
-  let b = document.getElementById('vista-badge');
-  if (!b) {
-    b = document.createElement('div');
-    b.id = 'vista-badge';
-    host.append(b);
-  }
-  b.textContent = `${text} · tecla V`;
-  b.classList.remove('show');
-  void b.offsetWidth;
-  b.classList.add('show');
 }
 
 /** true si el mundo 3D se dibujó en este cuadro (main.ts muestra su canvas y apaga el de Pixi). */
@@ -323,6 +287,60 @@ export function fitCamera(cam: THREE.PerspectiveCamera, base: number) {
   cam.aspect = aspect;
   cam.fov = fov;
   cam.updateProjectionMatrix();
+}
+
+// ---------------------------------------------------------------- editor de mapas
+/** Capa del editor (grilla, selección, marcas): un canvas del tamaño del mapa pegado al suelo, siempre visible encima. */
+let overlay: { mesh: THREE.Mesh; tex: THREE.CanvasTexture; c: HTMLCanvasElement; w: number; h: number } | null = null;
+export function setEditorOverlay(c: HTMLCanvasElement, w: number, h: number) {
+  if (!scene) return;
+  if (overlay && (overlay.c !== c || overlay.w !== w || overlay.h !== h || overlay.tex.image.width !== c.width || overlay.tex.image.height !== c.height)) {
+    scene.remove(overlay.mesh);
+    overlay.mesh.geometry.dispose();
+    (overlay.mesh.material as THREE.Material).dispose();
+    overlay.tex.dispose();
+    overlay = null;
+  }
+  if (!overlay) {
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.magFilter = THREE.LinearFilter;
+    tex.minFilter = THREE.LinearMipmapLinearFilter; // con mipmaps las líneas finas (la grilla) no se pierden de lejos
+    tex.generateMipmaps = true;
+    tex.anisotropy = renderer?.capabilities.getMaxAnisotropy() ?? 1;
+    const geo = new THREE.PlaneGeometry(w, h);
+    geo.rotateX(-Math.PI / 2);
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(w / 2, 0.02, h / 2);
+    mesh.renderOrder = 1000;
+    mesh.frustumCulled = false;
+    overlay = { mesh, tex, c, w, h };
+    scene.add(mesh);
+  }
+  overlay.tex.needsUpdate = true;
+}
+const _ray = new THREE.Raycaster();
+const _ndc = new THREE.Vector2();
+const _ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const _hit = new THREE.Vector3();
+/** Punto del suelo (en casillas, con decimales) bajo un punto de la pantalla en coordenadas -1..1, o null. */
+export function pickGround(nx: number, ny: number): { x: number; y: number } | null {
+  if (!camera) return null;
+  _ndc.set(nx, ny);
+  _ray.setFromCamera(_ndc, camera);
+  return _ray.ray.intersectPlane(_ground, _hit) ? { x: _hit.x, y: _hit.z } : null;
+}
+/** Distancia de la cámara del editor para que entre un mapa de w x h casillas entero. */
+export function editorFitDist(w: number, h: number) {
+  const fovT = Math.tan(((camera?.fov ?? FOV) * Math.PI) / 360), aspect = camera?.aspect ?? 16 / 9;
+  return Math.max((w + 2) / (2 * fovT * aspect), ((h + 2) * Math.sin(EDITOR_PITCH)) / (2 * fovT), 6);
+}
+/** Cuántas casillas del suelo recorre un píxel de la pantalla (alto de la vista en píxeles) a esa distancia: para arrastrar. */
+export function editorTilesPerPixel(dist: number, viewPx: number) {
+  const fovT = Math.tan(((camera?.fov ?? FOV) * Math.PI) / 360);
+  const k = (2 * dist * fovT) / viewPx;
+  return { x: k, z: k / Math.sin(EDITOR_PITCH) }; // hacia el fondo el suelo se ve acortado
 }
 
 export function drew3DThisFrame(now: number) {
@@ -766,7 +784,12 @@ interface WorldView {
   murk?: number;
   entityPos: (e: any) => { x: number; y: number };
   tileAt: (x: number, y: number) => string | null;
+  /** editor de mapas: cámara libre (centro en casillas y distancia), de día, sin niebla y sin el jugador */
+  editor?: EditorCam | null;
 }
+export interface EditorCam { x: number; z: number; dist: number }
+/** Inclinación de la cámara del editor (~57°): se ve el mapa casi desde arriba sin perder el volumen. */
+const EDITOR_PITCH = 1.0;
 
 // ---------------------------------------------------------------- peaje (ver data/toll.ts)
 let tollRoof: { mat: THREE.MeshStandardMaterial; k: number } | null = null;
@@ -2407,7 +2430,7 @@ export function drawWorld3D(v: WorldView, t: number) {
 
   // ---- luz del día, arco solar y atmósfera
   const cave = !m.indoor && (m.theme === 'cueva' || !!m.dark); // las cuevas siempre están oscuras, sea la hora que sea
-  const hr = cave ? 0 : skyHour();
+  const hr = v.editor ? 12 : cave ? 0 : skyHour();
   // Curvas suaves de amanecer, atardecer y noche (sin saltos bruscos)
   const night = cave ? 1 : (1 - smoothstep(5.0, 7.6, hr)) + smoothstep(18.6, 21.0, hr);
   const dusk = cave ? 0 : Math.max(
@@ -2444,7 +2467,7 @@ export function drawWorld3D(v: WorldView, t: number) {
     if (dusk > 0.01) waterGlintCol.value.lerp(_sunDusk, dusk * 0.55);
     if (night > 0.01) waterGlintCol.value.lerp(_fogNight, night * 0.72);
   }
-  const px = ppos.x / T + 0.5, pz = ppos.y / T + 0.5;
+  const px = v.editor ? v.editor.x : ppos.x / T + 0.5, pz = v.editor ? v.editor.z : ppos.y / T + 0.5; // el editor: sol y sombras donde mira
   // Arco solar dinámico según hora del día (mañana desde el este, mediodía alto, tarde desde el oeste)
   const dayT = Math.max(0, Math.min(1, (hr - 6) / 13));
   const sunAng = (dayT - 0.5) * 1.45;
@@ -2593,6 +2616,7 @@ export function drawWorld3D(v: WorldView, t: number) {
     _fogObj.far = 1000;
   }
   if (ring) scene.background = _fogCol;
+  if (v.editor) { _fogObj.near = 999; _fogObj.far = 1000; } // el editor ve todo el mapa
   let tx = px, tz = pz;
   if (indoor) {
     // Interiores: cámara más alta y empinada, alejada lo justo para que entre la sala entera (como en 2D). En salas
@@ -2616,7 +2640,18 @@ export function drawWorld3D(v: WorldView, t: number) {
     _want.set(tx, dist * 0.95, tz + dist * 0.78);
     _look.set(tx, 0.4, tz + 0.2);
   }
-  // Como en 2D, la cámara va pegada al jugador: si se arrastra detrás, el personaje se desliza por la pantalla al
+  if (v.editor) {
+    // editor de mapas: la cámara va donde la llevan (sin suavizar), el jugador no se ve
+    const e = v.editor;
+    _look.set(e.x, 0, e.z);
+    _want.set(e.x, e.dist * Math.sin(EDITOR_PITCH), e.z + e.dist * Math.cos(EDITOR_PITCH));
+    camReady = false;
+    pb.root.visible = false;
+    if (seatBoard) seatBoard.root.visible = false;
+  }
+  if (overlay && overlay.mesh.parent !== scene) scene.add(overlay.mesh);
+  if (overlay) overlay.mesh.visible = !!v.editor;
+  // La cámara va pegada al jugador: si se arrastra detrás, el personaje se desliza por la pantalla al
   // caminar y vuelve al centro al frenar. Solo los saltos grandes (zoom, salas que se encuadran) se suavizan.
   if (!camReady) { camPos.copy(_want); camLook.copy(_look); prevWant.copy(_want); prevLook.copy(_look); camReady = true; }
   camPos.add(_delta.subVectors(_want, prevWant)); camLook.add(_delta.subVectors(_look, prevLook)); // sigue el paso del jugador tal cual

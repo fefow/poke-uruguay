@@ -138,29 +138,6 @@ function turned(src: HTMLCanvasElement): HTMLCanvasElement {
 }
 
 let turnedFrom: HTMLCanvasElement | null = null, turnedCanoe: HTMLCanvasElement | null = null;
-const flips = new Map<string, HTMLCanvasElement>();
-/**
- * The canoe under the player, turned to where they look: the side drawing for right (mirrored for left), the
- * front drawing for up (upside down for down).
- */
-export function canoeCanvas(dir: string): HTMLCanvasElement {
-  const side = dir === 'left' || dir === 'right';
-  const src = uiIconCanvas(side ? 'canoa_agua' : 'canoa_agua_v');
-  if (dir === 'right' || dir === 'up') return src;
-  const k = `${dir}|${src.width}x${src.height}`;
-  let c = flips.get(k);
-  if (!c || (c as any).src !== src) {
-    c = document.createElement('canvas');
-    c.width = src.width;
-    c.height = src.height;
-    const g = c.getContext('2d');
-    if (side) { g.translate(src.width, 0); g.scale(-1, 1); } else { g.translate(0, src.height); g.scale(1, -1); }
-    g.drawImage(src, 0, 0);
-    (c as any).src = src;
-    flips.set(k, c);
-  }
-  return c;
-}
 
 const cache = new Map<string, HTMLCanvasElement>();
 /** Canvas for an on-screen piece (the editor's drawing if there is one). Battle balls default to the bag icon. */
