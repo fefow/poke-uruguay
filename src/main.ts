@@ -89,7 +89,7 @@ async function boot() {
   mountScreen($('#view'));
   const pixiOk = await mountPixi($('#view'), $('#screen'));
   const has3D = mount3D($('#screen'));
-  // Prueba visual 3D: cuando el mundo se dibujó en 3D, se ve su canvas con el 2D transparente encima; si no (batallas, menús), sigue Pixi.
+  // El mundo y los combates se dibujan en 3D: se ve su canvas con el 2D transparente encima; en menús, título y escenas sigue Pixi.
   setAfterRender(() => {
     const on = has3D && drew3DThisFrame(performance.now());
     $('#screen').classList.toggle('three-on', on);

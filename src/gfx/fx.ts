@@ -54,15 +54,6 @@ export function backdrop(g) {
   g.drawImage(bgCanvas, 0, 0);
 }
 
-/** Drop shadow around the visible map rectangle when it floats on the backdrop. */
-export function mapGlow(g, x, y, w, h) {
-  g.save();
-  g.shadowColor = 'rgba(0,0,0,0.65)';
-  g.shadowBlur = 14;
-  g.fillStyle = '#000';
-  g.fillRect(x, y, w, h);
-  g.restore();
-}
 
 /** Slow drifting light motes (pollen, dust, fireflies at night). */
 const MOTES = Array.from({ length: 22 }, (_, i) => ({ x: (i * 97) % W, y: (i * 53) % H, s: 0.4 + ((i * 7) % 5) / 6, p: i * 1.7 }));

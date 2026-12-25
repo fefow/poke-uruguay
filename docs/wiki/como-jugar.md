@@ -18,11 +18,12 @@
 | `H` | Silbato del Hornero (volar) |
 | `C` | Pescar con la mejor caña que tengas |
 | `P` | Mostrar u ocultar el panel del equipo |
-| `V` | Cambiar entre la vista 3D y la 2D |
 | `N` | Música sí o no |
 | `O` | Opciones |
 
 También funciona con joystick. En el celular aparecen controles táctiles en pantalla (el juego se juega con el teléfono acostado).
+
+El mundo y los combates se ven en 3D. Hace falta un navegador con aceleración por hardware (WebGL) activada; si no la tiene, el juego avisa en lugar de mostrar el mapa.
 
 ## El menú de pausa
 

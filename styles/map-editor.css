@@ -17,9 +17,9 @@
   & .me-fit { margin-left: auto; }
 }
 .me-check { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; cursor: pointer; }
-.me-stage { flex: 1; min-height: 0; overflow: auto; padding: 12px; border-radius: 12px;
+.me-stage { flex: 1; min-height: 0; overflow: hidden; border-radius: 12px; position: relative;
   background: radial-gradient(80% 80% at 50% 40%, var(--panel-2), var(--bg)); }
-.me-canvas { display: block; margin: auto; image-rendering: pixelated; cursor: crosshair; box-shadow: 0 10px 40px oklch(0 0 0 / 0.5); touch-action: none;
+.me-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none;
   &[data-tool='move'] { cursor: grab; }
   &[data-tool='pick'] { cursor: copy; }
   &[data-tool='fill'] { cursor: cell; }
@@ -98,11 +98,7 @@
   & dd { margin: 0; color: var(--muted); }
 }
 
-.me-3d { flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr auto auto; gap: 8px; }
-.me-3d[hidden] { display: none; }
-.me-3d-canvas { min-height: 0; position: relative; }
-.me-3d-pad { display: flex; gap: 6px; justify-content: center; }
-.me-3d-hint { margin: 0; text-align: center; }
+.me-no3d { margin: 0; padding: 40px; text-align: center; color: var(--muted); }
 .me-stamps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 260px; overflow: auto; }
 .me-stamp { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .me-stamp span { flex: 1; min-width: 0; overflow-wrap: anywhere; }

@@ -10,20 +10,15 @@ import { encounterList, waterTable, tileBiome, parkZone } from '../data/encounte
 import { badgeOf, STOPS, STOP_INDEX } from '../data/route.ts';
 import { TYPES } from '../data/types.ts';
 import { ITEMS, isKeyItem } from '../data/items.ts';
-import { T, TILE_INFO, tileCanvas, topCanvas, collAt, groundUnder, groundFor, drawBuildingTrim, drawElevation, themeOf, tollBoardCanvas, TOLL_BOARD_H } from '../gfx/tiles.ts';
-import { TOLL_ROOF, tollZone } from '../data/toll-chars.ts';
-import { cellCanvas } from '../gfx/edges.ts';
-import { charSprite, protestSprite, SIGN_ROWS, walkPose } from '../gfx/characters.ts';
-import { creatureSprite, creatureIcon } from '../gfx/creatures.ts';
-import { overworldCreature } from '../gfx/overworld-creatures.ts';
+import { T, TILE_INFO,  collAt } from '../gfx/tiles.ts';
+import {  creatureIcon } from '../gfx/creatures.ts';
 // the overworld draws the whole canvas (FW x FH fills the window), not only the 480x270 safe area
 import { FW as W, FH as H, setRenderer, getRenderer, fullView, text as ctext } from '../gfx/screen.ts';
 import { CONTEST_CITY, contestScore } from '../data/events.ts';
-import { vignette, shadow, backdrop, mapGlow, motes, grade, weatherAt, rain, lightning } from '../gfx/fx.ts';
+import { vignette,   weatherAt,  lightning } from '../gfx/fx.ts';
 import { fogReading } from '../data/toxicity.ts';
 import { PLACES, ROUTES, DEPARTMENTS, PLACE_DEPT } from '../data/atlas.ts';
-import { seaLegendCanvas, SEA_W, SEA_H, SEA_WL } from '../gfx/sea-legend.ts';
-import { setFx, nightLevel, pixiActive } from '../gfx/pixi-layer.ts';
+import {  nightLevel } from '../gfx/pixi-layer.ts';
 import { is3D, drawWorld3D } from '../gfx/world-3d.ts';
 import { input } from '../core/input.ts';
 import { sfx, playMusic, jingle, setAmbience, skippableWait } from '../core/audio.ts';
@@ -42,13 +37,12 @@ import { natureOf, NATURES } from '../data/natures.ts';
 import { MOVES } from '../data/moves.ts';
 import { runBattle, learnFlow } from './battle-scene.ts';
 import { openPauseMenu, openShop, openPC, openParty } from './menus.ts';
-import { drawGroundBall, drawPickBall, itemIcon } from '../gfx/items.ts';
+import {  drawPickBall, itemIcon } from '../gfx/items.ts';
 import { EGG } from '../data/egg.ts';
 import { blueprintById, findBlueprintForItem, resolveBlueprint } from '../data/blueprints.ts';
 import { CRANE_DOCK, CRANE_EMPTY, CRANE_MOVING } from '../data/represa.ts';
 import { SCANNER_ON } from '../data/aduana.ts';
 import { questMarks, questKeyOf } from '../data/quest-marks.ts';
-import { canoeCanvas } from '../gfx/ui-icons.ts';
 import { fullText, sleepUntil, capital, weekday, dateText } from './calendar.ts';
 
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -1487,13 +1481,6 @@ function foggyHere() {
   return activeMachines().length > 0 || (m.id === 'cabo' && !flag('cabo_clear')) || ((m.id === 'quebrada' || m.id === 'quebrada_cuervos') && !flag('quebrada_clear'));
 }
 
-// Tiles that give light to the WebGL layer: [dy = height of the glow inside the tile, radius in logical px, colour, strength].
-const LIGHT_TILES = {
-  '|': { dy: 3, r: 30, color: 0xffd890, s: 0.7 },
-  'Σ': { dy: 4, r: 30, color: 0xffd890, s: 0.7 },
-  'П': { dy: 8, r: 26, color: 0xff9a40, s: 0.85, always: true },
-  w: { dy: 8, r: 16, color: 0xffe0a0, s: 0.45 },
-};
 
 // Rematches: a common trainer belongs to the first gym ahead of their map (everything before Trinidad
 // belongs to Trinidad's medal) and only offers a rematch once you hold the medal two gyms later.
@@ -2450,263 +2437,21 @@ function drawWorld(g, t) {
   const m = W_.map;
   if (!m) return;
   if (is3D()) { drawWorld3DFrame(g, t); return; }
-  const p = W_.player;
-  const ppos = entityPos(p);
-  const mw = m.w * T;
-  const mh = m.h * T;
-  // Interiors are zoomed so the room always covers the whole canvas (the camera scrolls the rest).
-  // whole-number zoom only: a fractional one makes some art pixels 2 px wide and others 3 (eyes shrink, lines break)
-  // The "Zoom del mapa" option (1 normal, 2 close) also applies outdoors and never goes below what a room needs.
-  const userZ = Math.min(3, Math.max(1, Math.round(settings.mapZoom ?? 1)));
-  const Z = m.indoor ? Math.max(userZ, Math.min(3, Math.max(1, Math.round(Math.max(W / mw, H / mh))))) : userZ;
-  const VW = W / Z;
-  const VH = H / Z;
-  // camera
-  let cx = ppos.x + T / 2 - VW / 2;
-  let cy = ppos.y + T / 2 - VH / 2;
-  cx = mw <= VW ? (mw - VW) / 2 : Math.max(0, Math.min(mw - VW, cx));
-  cy = mh <= VH ? (mh - VH) / 2 : Math.max(0, Math.min(mh - VH, cy));
-  cx = Math.round(cx);
-  cy = Math.round(cy);
-  backdrop(g);
-  g.save();
-  g.scale(Z, Z);
-  if (mw < VW || mh < VH) mapGlow(g, Math.max(0, -cx), Math.max(0, -cy), Math.min(mw, VW), Math.min(mh, VH));
-  const frame = Math.floor(t / 400);
-  // Caves are always dark: the clock never brightens them (day and night only change the outside).
-  const cave = isCave(m);
-  const night0 = cave ? 1 : nightLevel();
-  const x0 = Math.max(0, Math.floor(cx / T));
-  const y0 = Math.max(0, Math.floor(cy / T));
-  const x1 = Math.min(m.w - 1, Math.ceil((cx + VW) / T));
-  const y1 = Math.min(m.h - 1, Math.ceil((cy + VH) / T));
-  for (let y = y0; y <= y1; y++) {
-    const row = W_.tiles[y];
-    for (let x = x0; x <= x1; x++) g.drawImage(m.indoor ? tileCanvas(row[x], frame, m.theme, groundFor(W_.tiles, x, y, m.ground, m.theme)) : cellCanvas(W_.tiles, x, y, frame, themeOf(m, row[x]), groundFor(W_.tiles, x, y, m.ground, m.theme), m.ground), x * T - cx, y * T - cy);
-  }
-  if (!m.indoor) { drawElevation(g, m, W_.tiles, x0, y0, x1, y1, cx, cy); drawBuildingTrim(g, W_.tiles, x0, y0, x1, y1, cx, cy, m.theme); }
-  if (!m.indoor) { drawShoreFoam(g, frame, t, x0, y0, x1, y1, cx, cy); drawCastShadows(g, x0, y0, x1, y1, cx, cy); }
-  // a murky sea (Ballenaplata up): the water goes grey-green and dark, with whitecaps running across it
-  const murkW = m.indoor ? 0 : murkNow();
-  if (murkW > 0.01) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-    const ch = W_.tiles[y][x];
-    if (ch !== '~' && ch !== 'ӫ') continue;
-    g.fillStyle = `rgba(28,44,48,${0.5 * murkW})`;
-    g.fillRect(x * T - cx, y * T - cy, T, T);
-    const k = (Math.sin(x * 1.9 + y * 0.7 - t / 260) + Math.sin(y * 2.3 - t / 410)) * 0.5;
-    if (k > 0.78) { g.fillStyle = `rgba(220,232,236,${0.7 * murkW})`; g.fillRect(x * T - cx + ((x * 5 + y * 3) % 9), y * T - cy + ((x * 7 + y) % 12), 5, 1); }
-  }
-  // light sources for the WebGL layer: street lamps, fires and (at night) lit windows
-  {
-    const lights = [];
-    if (pixiActive()) {
-      for (let y = y0; y <= y1; y++) {
-        const row = W_.tiles[y];
-        for (let x = x0; x <= x1; x++) {
-          const ch = row[x];
-          const L = LIGHT_TILES[ch];
-          if (L && (L.always || night0 > 0.2)) lights.push({ x: ((x * T - cx) + 8) * Z, y: ((y * T - cy) + L.dy) * Z, r: L.r * Z, color: L.color, strength: L.s });
-        }
-      }
-    }
-    setFx(!m.indoor && !m.dark, night0, lights.slice(0, 48));
-  }
-  // ground items
-  for (const it of W_.items) {
-    if (it.hidden) continue; // hidden in a rock or a tree: found only by checking that spot
-    shadow(g, it.x * T - cx + 8, it.y * T - cy + 13, 5, 2);
-    drawGroundBall(g, it.x * T - cx, it.y * T - cy - 1);
-  }
-  // legend
-  const L = W_.seaShow ?? W_.legend;
-  if (L?.sea) {
-    // a sea legend: the water line crosses its body (see gfx/sea-legend.ts), drawn a bit larger than a person
-    const k = 0.6, w = Math.round(SEA_W * k), hh = Math.round(SEA_H * k);
-    g.drawImage(seaLegendCanvas(L.species, seaRise(L), t, '2d'), Math.round(L.x * T - cx + T / 2 - w / 2), Math.round(L.y * T - cy + 12 - SEA_WL * k), w, hh);
-  } else if (L) {
-    const spr = creatureSprite(L.species);
-    const bob = Math.sin(t / 300) * 2;
-    g.drawImage(spr, L.x * T - cx - 8, L.y * T - cy - 18 + bob, 32, 32);
-  }
-  // entities sorted by y
-  const ents: any[] = W_.npcs.filter((n) => n.visible).map((n) => ({ n, pos: entityPos(n) }));
-  ents.push({ n: p, pos: ppos, player: true });
-  ents.sort((a, b) => a.pos.y - b.pos.y);
-  for (const { n, pos, player } of ents) {
-    const sx = Math.round(pos.x - cx);
-    const sy = Math.round(pos.y - cy);
-    if (!player && n.def.look === null) continue;
-    if (!player && n.def.look === 'ball') { drawBallIcon(g, sx + 8, sy + 6); continue; }
-    if (!player && n.def.look === 'machine') { drawFogMachine(g, sx, sy, t); continue; }
-    if (!player && n.def.look === 'repetidora') { drawRelay(g, sx, sy, t); continue; }
-    let look = player ? state().player.look : n.def.look;
-    if (look === 'swimmer' && tileAt(n.x, n.y) !== '~') look = 'turista'; // swimmers only show in the water
-    const rowing = !!player && tileAt(n.x, n.y) === '~'; // in the canoe the legs stay still: the player is rowing
-    const f = rowing ? 0 : walkPose(n);
-    if (!player && typeof look === 'string' && look.startsWith('animal:')) {
-      // creatures seen in the distance: they wander but cannot be fought or caught
-      // taking off (npcFlyOff): it climbs away to the north-east while its shadow fades on the ground
-      const fk = n.fly ? Math.min(1, (performance.now() - n.fly.t0) / n.fly.ms) : 0;
-      const flyX = Math.round(fk * 48), flyY = Math.round(fk * fk * 170);
-      const ow = overworldCreature(look.slice(7), !!n.moving || !!n.fly, t);
-      const sr = ow ? Math.max(6, ow.width * 0.36) : 6;
-      shadow(g, sx + 8, sy + 13, sr * (1 - fk), sr * 0.4 * (1 - fk));
-      const hop = n.moving ? Math.abs(Math.sin(t / 90)) * 2 : n.fly ? Math.round(Math.abs(Math.sin(t / 70)) * 3) : 0;
-      g.save();
-      if (fk) g.globalAlpha = 1 - fk * 0.7;
-      if (ow) {
-        // its own map sprite (faces right): feet on the tile, mirrored when it walks left
-        const ox = sx + 8 - Math.floor(ow.width / 2) + flyX, oy = sy + 14 - ow.height - Math.round(hop / 2) - flyY;
-        if (n.dir === 'left') { g.translate(ox * 2 + ow.width, 0); g.scale(-1, 1); }
-        g.drawImage(ow, ox, oy);
-      } else if (n.dir === 'right') { g.translate(sx + 20, 0); g.scale(-1, 1); g.drawImage(creatureSprite(look.slice(7)), -flyX, sy - 7 - hop - flyY, 24, 24); }
-      else g.drawImage(creatureSprite(look.slice(7)), sx - 4 + flyX, sy - 7 - hop - flyY, 24, 24); // battle sprite (faces left)
-      g.restore();
-      continue;
-    }
-    shadow(g, sx + 8, sy + 13, 5.5, 2.2);
-    // Jumping down a ledge: the sprite arcs up while its shadow stays on the ground.
-    const hopK = player && p.moving && p.from && p.y - p.from.y === 2 ? Math.min(1, p.t / p.dur) : -1;
-    const lift = hopK >= 0 ? Math.round(Math.sin(hopK * Math.PI) * 7) : 0;
-    if (player && tileAt(p.x, p.y) === '~') {
-      // wake behind the canoe while paddling
-      if (p.moving) {
-        const [wx, wy] = DIRS[p.dir];
-        const k = (t / 260) % 1;
-        g.strokeStyle = `rgba(255,255,255,${0.6 * (1 - k)})`;
-        g.lineWidth = 1;
-        g.beginPath(); g.ellipse(sx + 8 - wx * (8 + k * 6), sy + 12 - wy * (6 + k * 5), 4 + k * 5, 2 + k * 2, 0, 0, 7); g.stroke();
-      }
-      // editable: 'ui:canoa_agua' (side) and 'ui:canoa_agua_v' (front); it turns with the paddler
-      const side = p.dir === 'left' || p.dir === 'right';
-      g.drawImage(canoeCanvas(p.dir), Math.round(side ? sx - 4 : sx), Math.round(side ? sy + 4 : sy - 4));
-    }
-    if (player && W_.bike) drawBike(g, sx, sy, n.dir);
-    if (!player && n.def.sign != null && look !== 'swimmer') g.drawImage(protestSprite(look, n.dir, f, n.def.sign), sx, sy - 4 - SIGN_ROWS); // protester with a placard
-    else {
-      const spr = charSprite(look, n.dir, f);
-      g.drawImage(spr, sx, sy - 4 - (spr.height - 17) - (player && W_.bike ? 2 : 0) - lift); // tall looks (gym leaders) grow upwards
-    }
-    // Tall grass covers your feet, also while walking through it: the tile you are mostly on decides.
-    const half = n.moving && n.from && n.t / n.dur < 0.5;
-    const tx = half ? n.from.x : n.x;
-    const ty = half ? n.from.y : n.y;
-    if (TILE_INFO[tileAt(tx, ty)]?.enc && lift === 0) {
-      const sway = n.moving ? 1 : 0;
-      g.drawImage(tileCanvas(','), 0, 10, 16, 6, sx, sy + 10 + sway, 16, 6 - sway);
-    }
-  }
-  // Leaves kicked up when stepping into tall grass.
-  if (W_.rustle) {
-    const age = t - (W_.rustle.t0 ??= t);
-    if (age > 360) W_.rustle = null;
-    else {
-      const q = age / 360;
-      const bx = W_.rustle.x * T - cx + 8, by = W_.rustle.y * T - cy + 10;
-      for (const [vx, vy, c] of [[-6, -7, '#3f9a3a'], [5, -8, '#6cc04a'], [-3, -10, '#2f7a2e'], [7, -5, '#8ad860']] as [number, number, string][]) {
-        g.fillStyle = c;
-        g.fillRect(Math.round(bx + vx * q), Math.round(by + vy * q + 10 * q * q), 2, 1);
-      }
-    }
-  }
-  // The "encima" layer: treetops, roofs and arches drawn over people, as the top layer of a classic map.
-  const underToll = !!m.toll && tollZone(m.toll, p.x, p.y);
-  if (m.top) {
-    for (let y = y0; y <= y1; y++) {
-      const row = m.top[y];
-      if (!row) continue;
-      for (let x = x0; x <= x1; x++) {
-        const ch = row[x];
-        if (!ch || ch === ' ' || !TILE_INFO[ch]) continue;
-        // a toll's roof goes see-through while the player walks under it (its lights still show)
-        if (underToll && TOLL_ROOF.has(ch)) { g.globalAlpha = 0.42; g.drawImage(topCanvas(ch, frame, m.theme), x * T - cx, y * T - cy); g.globalAlpha = 1; continue; }
-        g.drawImage(topCanvas(ch, frame, m.theme), x * T - cx, y * T - cy);
-      }
-    }
-  }
-  // the blue board with the toll's name, up on its legs
-  if (m.toll?.board) g.drawImage(tollBoardCanvas(m.toll.name), m.toll.board.x * T - cx, m.toll.board.y * T + 4 - TOLL_BOARD_H - cy);
-  if (W_.fishing) drawFishing(g, cx, cy, t);
-  if (W_.emote) {
-    const pos = entityPos(W_.emote.npc);
-    const ex = Math.round(pos.x - cx) + 4;
-    const ey = Math.round(pos.y - cy) - 16;
-    g.fillStyle = '#fff'; g.fillRect(ex, ey, 9, 11);
-    g.fillStyle = '#1a1a24'; g.fillRect(ex + 3, ey + 2, 3, 5); g.fillRect(ex + 3, ey + 8, 3, 2);
-  }
-  // mission marks: a gold bubble that bobs over whoever holds the next step of a mission in the Diario
-  for (const n of W_.npcs) {
-    if (!n.mark || !n.visible || W_.emote?.npc === n) continue;
-    const pos = entityPos(n);
-    const ex = Math.round(pos.x - cx) + 3;
-    const ey = Math.round(pos.y - cy) - 17 + (Math.floor(t / 400) % 2);
-    drawQuestMark(g, ex, ey);
-  }
-  g.restore();
-  if (!m.indoor) {
-    const night = grade(g, cave ? 0 : undefined); // hour 0: the night grade, whatever the clock says
-    if (!pixiActive()) motes(g, t, { night });
-    if (!m.dark && m.theme !== 'cueva') {
-      const wx = mapWx(m);
-      const murk = murkNow();
-      const pp = fogReading(state().flags).pct / 100;
-      if (murk > 0.01) { g.fillStyle = `rgba(14,24,38,${0.34 * murk})`; g.fillRect(0, 0, W, H); }
-      if (wx === 'rain') rain(g, t, false);
-      else if (wx === 'storm') { rain(g, t * 1.4, true); lightning(g, t); }
-      if (wx === 'fog' || plantRunning()) {
-        drawFog(g, t, 0.45 + 0.55 * pp);
-        g.fillStyle = `rgba(205,212,222,${0.12 + 0.14 * pp})`; g.fillRect(0, 0, W, H);
-      } else if (pp > 0.25) {
-        g.fillStyle = `rgba(196,204,214,${(pp - 0.25) * 0.14})`; g.fillRect(0, 0, W, H);
-        if (pp >= 0.6) drawFog(g, t, (pp - 0.55) * 0.7);
-      }
-    }
-    if ((m.id === 'cabo' && !flag('cabo_clear')) || ((m.id === 'quebrada' || m.id === 'quebrada_cuervos') && !flag('quebrada_clear'))) {
-      const pp = fogReading(state().flags).pct / 100;
-      drawFog(g, t, 0.5 + 0.5 * pp);
-    }
-    // A PP fog machine that is still running fills its zone with thick fog: almost nothing shows except its lit panel.
-    const machines = activeMachines();
-    if (machines.length && !m.dark) {
-      const px0 = (ppos.x - cx + T / 2) * Z, py0 = (ppos.y - cy + T / 2) * Z;
-      const gr = g.createRadialGradient(px0, py0, T * 1.2 * Z, px0, py0, T * 4 * Z);
-      gr.addColorStop(0, 'rgba(196,204,216,0.35)');
-      gr.addColorStop(1, 'rgba(196,204,216,0.93)');
-      g.fillStyle = gr; g.fillRect(0, 0, W, H);
-      drawFog(g, t);
-      g.save(); g.scale(Z, Z); drawMachineGlows(g, t, cx, cy, machines); g.restore();
-    }
-  }
-  const ring = fogRoomRing();
-  if (ring) {
-    // Torre de Niebla: the blowing emitters fill the room; each one shut opens the view a little more
-    const px0 = (ppos.x - cx + T / 2) * Z, py0 = (ppos.y - cy + T / 2) * Z;
-    const gr = g.createRadialGradient(px0, py0, T * ring[0] * Z, px0, py0, T * ring[1] * Z);
-    gr.addColorStop(0, 'rgba(204,210,220,0.2)');
-    gr.addColorStop(1, 'rgba(204,210,220,0.96)');
-    g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    drawFog(g, t);
-  }
-  if (m.dark && !W_.lit) {
-    const px0 = (ppos.x - cx + T / 2) * Z, py0 = (ppos.y - cy + T / 2) * Z;
-    const gr = g.createRadialGradient(px0, py0, T * 1.3 * Z, px0, py0, T * 3.8 * Z);
-    gr.addColorStop(0, 'rgba(6,6,16,0)');
-    gr.addColorStop(1, 'rgba(6,6,16,0.97)');
-    g.fillStyle = gr;
-    g.fillRect(0, 0, W, H);
-  } else if (cave) {
-    // a cave without the need for a lamp (or one already lit) is still dim: the light fades a few tiles from the player
-    const px0 = (ppos.x - cx + T / 2) * Z, py0 = (ppos.y - cy + T / 2) * Z;
-    const gr = g.createRadialGradient(px0, py0, T * 2.5 * Z, px0, py0, T * 7.5 * Z);
-    gr.addColorStop(0, 'rgba(6,6,16,0.12)');
-    gr.addColorStop(1, 'rgba(6,6,16,0.78)');
-    g.fillStyle = gr;
-    g.fillRect(0, 0, W, H);
-  }
-  if (m.dark && !m.indoor) { g.save(); g.scale(Z, Z); drawMachineGlows(g, t, cx, cy, activeMachines()); g.restore(); }
-  vignette(g, m.indoor ? 0.7 : 1);
-  boltFlash(g);
-  if (W_.flash) { g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); }
+  noWebGL(g);
+}
+
+/** El mundo se ve solo en 3D: sin WebGL en el equipo, un aviso en lugar del mapa. */
+function noWebGL(g) {
+  g.fillStyle = '#0b0f14';
+  g.fillRect(0, 0, W, H);
+  g.fillStyle = '#f2f4f8';
+  g.textAlign = 'center';
+  g.font = '600 14px system-ui, sans-serif';
+  g.fillText('Este equipo no puede mostrar el mundo 3D.', W / 2, H / 2 - 8);
+  g.font = '11px system-ui, sans-serif';
+  g.fillStyle = '#aab4c4';
+  g.fillText('Activá la aceleración por hardware (WebGL) del navegador o probá con otro navegador.', W / 2, H / 2 + 12);
+  g.textAlign = 'left';
 }
 
 /** A lightning bolt a scene asked for (api.thunder): a white flash that fades in a fraction of a second. */
@@ -2718,7 +2463,7 @@ function boltFlash(g) {
   g.fillRect(0, 0, W, H);
 }
 
-// Prueba visual 3D: el mundo lo dibuja Three.js; el canvas 2D queda transparente encima para lluvia, rayos y destellos.
+// El mundo lo dibuja Three.js (no hay vista 2D); el canvas 2D queda transparente encima para lluvia, rayos y destellos.
 function drawWorld3DFrame(g, t) {
   const m = W_.map;
   const wx = m.dark || m.indoor || m.theme === 'cueva' ? 'clear' : mapWx(m);
@@ -2749,123 +2494,9 @@ function drawWorld3DFrame(g, t) {
   if (W_.flash) { g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); }
 }
 
-const SHADOW_CASTERS = { '#': 7.5, q: 7.5, p: 6, R: 5 };
-/** Trees and rocks drop a soft shadow on the open ground right below them, which grounds them in the scene. */
-function drawCastShadows(g, x0, y0, x1, y1, cx, cy) {
-  const tiles = W_.tiles;
-  g.fillStyle = 'rgba(12,30,18,0.2)';
-  for (let y = y0; y <= y1; y++) {
-    for (let x = x0; x <= x1; x++) {
-      const rx = SHADOW_CASTERS[tiles[y][x]];
-      if (!rx) continue;
-      const below = tiles[y + 1]?.[x];
-      if (below === undefined || TILE_INFO[below]?.solid || TILE_INFO[below]?.over) continue;
-      g.beginPath();
-      g.ellipse(x * T - cx + 9, (y + 1) * T - cy + 2, rx, 3, 0, 0, 7);
-      g.fill();
-    }
-  }
-}
 
-/** Soft white foam that laps along every shore (water next to land): drawn over the ground pass, under objects. */
-function drawShoreFoam(g, frame, t, x0, y0, x1, y1, cx, cy) {
-  const tiles = W_.tiles;
-  const isWater = (x, y) => tiles[y]?.[x] === '~' || groundUnder(tiles, x, y) === '~'; // boats and reeds in the water count as water
-  for (let y = y0; y <= y1; y++) {
-    for (let x = x0; x <= x1; x++) {
-      if (tiles[y][x] !== '~') continue;
-      const px = x * T - cx, py = y * T - cy;
-      const lap = 0.5 + 0.5 * Math.sin(t / 520 + x * 0.9 + y * 0.6);
-      const a = 0.28 + 0.34 * lap;
-      g.fillStyle = `rgba(255,255,255,${a})`;
-      const off = Math.round(lap); // the wave creeps 1px toward the water and back
-      // [dx, dy, edge rectangle] for each side that touches land
-      if (tiles[y - 1]?.[x] !== undefined && !isWater(x, y - 1)) for (let i = 1; i < T - 1; i += 3) g.fillRect(px + i, py + off, 2, 1);
-      if (tiles[y + 1]?.[x] !== undefined && !isWater(x, y + 1)) for (let i = 2; i < T - 1; i += 3) g.fillRect(px + i, py + T - 1 - off, 2, 1);
-      if (tiles[y]?.[x - 1] !== undefined && !isWater(x - 1, y)) for (let i = 1; i < T - 1; i += 3) g.fillRect(px + off, py + i, 1, 2);
-      if (tiles[y]?.[x + 1] !== undefined && !isWater(x + 1, y)) for (let i = 2; i < T - 1; i += 3) g.fillRect(px + T - 1 - off, py + i, 1, 2);
-    }
-  }
-}
 
-/** Wheels and frame under the rider. */
-function drawBike(g, sx, sy, dir) {
-  const side = dir === 'left' || dir === 'right';
-  g.fillStyle = '#1a1a24';
-  if (side) {
-    for (const cx of [sx + 2, sx + 14]) { g.beginPath(); g.arc(cx, sy + 12, 3.6, 0, 7); g.fill(); g.fillStyle = '#9aa0b8'; g.beginPath(); g.arc(cx, sy + 12, 1.6, 0, 7); g.fill(); g.fillStyle = '#1a1a24'; }
-    g.fillStyle = '#d83a3a'; g.fillRect(sx + 3, sy + 7, 10, 2);
-  } else {
-    g.fillRect(sx + 6, sy + 8, 4, 9);
-    g.fillStyle = '#9aa0b8'; g.fillRect(sx + 7, sy + 10, 2, 5);
-    g.fillStyle = '#d83a3a'; g.fillRect(sx + 3, sy + 6, 10, 1);
-  }
-}
 
-/** Rod, line and bobber while fishing: cast arc, idle bobbing with ripples, a bite splash, or reeling in empty. */
-function drawFishing(g, cx, cy, t) {
-  const f = W_.fishing;
-  f.t0 ??= t;
-  const age = t - f.t0;
-  const ppos = entityPos(W_.player);
-  const hx = Math.round(ppos.x - cx) + 8 + f.dx * 4;
-  const hy = Math.round(ppos.y - cy) + 6 + f.dy * 2;
-  const tipx = hx + f.dx * 8 + (f.dx ? 0 : 3);
-  const tipy = hy + f.dy * 8 - 6;
-  // rod
-  g.fillStyle = '#6a4a2a';
-  for (let i = 0; i <= 8; i++) g.fillRect(Math.round(hx + (tipx - hx) * (i / 8)), Math.round(hy + (tipy - hy) * (i / 8)), 1, 1);
-  const wx = f.tx * T - cx + 8;
-  const wy = f.ty * T - cy + 9;
-  let bx = wx, by = wy, dip = 0, slack = 0;
-  if (f.phase === 'cast') {
-    const q = Math.min(1, age / 450);
-    bx = tipx + (wx - tipx) * q;
-    by = tipy + (wy - tipy) * q - Math.sin(q * Math.PI) * 14;
-  } else if (f.phase === 'wait') {
-    by += Math.sin(age / 380) * 0.8;
-  } else if (f.phase === 'bite') {
-    dip = Math.abs(Math.sin(age / 70)) * 3 + 1;
-    by += dip;
-  } else if (f.phase === 'nothing') {
-    const q = Math.max(0, (age - 500) / 550);
-    bx = wx + (tipx - wx) * Math.min(1, q);
-    by = wy + (tipy - wy) * Math.min(1, q) - Math.sin(Math.min(1, q) * Math.PI) * 6;
-    slack = 3;
-  }
-  // line
-  g.fillStyle = 'rgba(255,255,255,0.8)';
-  const steps = 14;
-  for (let i = 0; i <= steps; i++) {
-    const q = i / steps;
-    g.fillRect(Math.round(tipx + (bx - tipx) * q), Math.round(tipy + (by - tipy) * q + Math.sin(q * Math.PI) * slack), 1, 1);
-  }
-  const landed = f.phase !== 'cast' || age > 450;
-  const afloat = f.phase === 'wait' || f.phase === 'bite' || (f.phase === 'nothing' && age < 500);
-  if (landed && afloat) {
-    // ripples
-    const r = ((age / 700) % 1);
-    g.strokeStyle = `rgba(255,255,255,${0.55 * (1 - r)})`;
-    g.lineWidth = 1;
-    g.beginPath(); g.ellipse(wx, wy + 1, 2 + r * 7, 1 + r * 3, 0, 0, 7); g.stroke();
-    if (f.phase === 'bite') {
-      g.strokeStyle = 'rgba(255,255,255,0.8)';
-      const r2 = (age / 260) % 1;
-      g.beginPath(); g.ellipse(wx, wy + 1, 3 + r2 * 9, 1.5 + r2 * 4, 0, 0, 7); g.stroke();
-      g.fillStyle = '#d8f0ff';
-      for (const [ox, oy] of [[-4, -3], [4, -4], [0, -6], [-6, -1], [6, -1]]) g.fillRect(Math.round(wx + ox * (0.5 + (age / 260) % 1 * 0.6)), Math.round(wy + oy * (0.5 + (age / 260) % 1 * 0.7)), 1, 1);
-    }
-  }
-  // bobber
-  g.fillStyle = '#f8f8f8'; g.fillRect(Math.round(bx) - 1, Math.round(by) - 1, 3, 3);
-  g.fillStyle = '#e0263a'; g.fillRect(Math.round(bx) - 1, Math.round(by) - 2, 3, 2);
-  g.fillStyle = '#1a1a24'; g.fillRect(Math.round(bx) - 2, Math.round(by) - 1, 1, 1); g.fillRect(Math.round(bx) + 2, Math.round(by) - 1, 1, 1);
-  if (f.phase === 'bite') {
-    const ex = Math.round(ppos.x - cx) + 4, ey = Math.round(ppos.y - cy) - 18;
-    g.fillStyle = '#fff'; g.fillRect(ex, ey, 9, 11);
-    g.fillStyle = '#1a1a24'; g.fillRect(ex + 3, ey + 2, 3, 5); g.fillRect(ex + 3, ey + 8, 3, 2);
-  }
-}
 
 /** A PP fog plant on this road that the protest wants shut (see addLeverGate): it veils the zone like a foggy day. */
 function plantRunning() {
@@ -2877,17 +2508,6 @@ function activeMachines() {
   return W_.npcs.filter((n) => n.def.script === 'route_fog' && n.def.doneFlag && !flag(n.def.doneFlag));
 }
 
-/** The lit panel of each running machine, drawn over the fog (or the darkness of a cave). */
-function drawMachineGlows(g, t, cx, cy, machines) {
-  for (const n of machines) {
-    const pos = entityPos(n), sx = Math.round(pos.x - cx), sy = Math.round(pos.y - cy);
-    const pulse = 0.55 + 0.25 * Math.sin(t / 260);
-    const glow = g.createRadialGradient(sx + 12, sy + 10, 1, sx + 12, sy + 10, 26);
-    glow.addColorStop(0, `rgba(255,70,60,${pulse})`); glow.addColorStop(1, 'rgba(255,70,60,0)');
-    g.fillStyle = glow; g.fillRect(sx - 20, sy - 18, 64, 64);
-    drawFogMachine(g, sx, sy, t);
-  }
-}
 
 function drawFog(g, t, alphaScale = 1) {
   g.save();
@@ -2904,13 +2524,6 @@ function drawFog(g, t, alphaScale = 1) {
   g.restore();
 }
 
-/** The mission mark: a gold bubble with a dark outline and a «!», 11x13, with its tail pointing down at the person. */
-function drawQuestMark(g, x, y) {
-  g.fillStyle = '#3a2408'; g.fillRect(x, y + 1, 11, 9); g.fillRect(x + 1, y, 9, 11); g.fillRect(x + 4, y + 11, 3, 1); g.fillRect(x + 5, y + 12, 1, 1);
-  g.fillStyle = '#ffd23a'; g.fillRect(x + 1, y + 1, 9, 9); g.fillRect(x + 4, y + 10, 3, 1);
-  g.fillStyle = '#fff3a8'; g.fillRect(x + 2, y + 2, 2, 1);
-  g.fillStyle = '#3a2408'; g.fillRect(x + 4, y + 2, 3, 4); g.fillRect(x + 4, y + 7, 3, 2);
-}
 
 function entityPos(e) {
   if (e.moving && e.from) {
@@ -2920,37 +2533,7 @@ function entityPos(e) {
   return { x: e.x * T, y: e.y * T };
 }
 
-/** PP fog machine: a grey box with a vent that puffs smoke. */
-function drawFogMachine(g, sx, sy, t) {
-  shadow(g, sx + 8, sy + 14, 7, 2.4);
-  g.fillStyle = '#4a4a5a'; g.fillRect(sx + 1, sy + 4, 14, 10);
-  g.fillStyle = '#7a7a8a'; g.fillRect(sx + 1, sy + 4, 14, 3);
-  g.fillStyle = '#2a2a3a'; g.fillRect(sx + 3, sy + 9, 6, 4);
-  g.fillStyle = Math.floor(t / 400) % 2 ? '#ff5a4a' : '#c83a3a'; g.fillRect(sx + 11, sy + 9, 2, 2);
-  g.fillStyle = Math.floor(t / 400) % 2 ? '#5aff7a' : '#2a8a44'; g.fillRect(sx + 11, sy + 6, 2, 2); g.fillStyle = '#ffd24a'; g.fillRect(sx + 4, sy + 5, 2, 1);
-  const k = (t / 400) % 1;
-  g.fillStyle = `rgba(210,215,225,${0.7 - k * 0.6})`;
-  g.beginPath(); g.arc(sx + 8 + Math.sin(t / 300) * 2, sy + 2 - k * 7, 2.5 + k * 2.5, 0, 7); g.fill();
-}
 
-/** PP relay (repetidora): a lattice mast on a tin box, a dish and a blue light that blinks with the call it repeats. */
-function drawRelay(g, sx, sy, t) {
-  shadow(g, sx + 8, sy + 14, 7, 2.4);
-  g.fillStyle = '#3a3e4a'; g.fillRect(sx + 2, sy + 8, 12, 7);
-  g.fillStyle = '#6a7080'; g.fillRect(sx + 2, sy + 8, 12, 2);
-  g.fillStyle = '#c8b84a'; g.fillRect(sx + 4, sy + 11, 3, 2);
-  g.fillStyle = '#8a90a0'; g.fillRect(sx + 7, sy - 12, 2, 20);
-  g.fillStyle = '#5a6070';
-  for (let y = -10; y < 8; y += 4) { g.fillRect(sx + 6, sy + y, 4, 1); }
-  g.fillStyle = '#b8c0cc'; g.fillRect(sx + 9, sy - 6, 4, 3); g.fillRect(sx + 12, sy - 7, 1, 5);
-  const on = Math.floor(t / 350) % 2 === 0;
-  g.fillStyle = on ? '#6ac8ff' : '#2a5a8a'; g.fillRect(sx + 7, sy - 14, 2, 2);
-  if (on) {
-    const k = (t / 350) % 1;
-    g.strokeStyle = `rgba(106,200,255,${0.6 - k * 0.5})`; g.lineWidth = 1;
-    g.beginPath(); g.arc(sx + 8, sy - 13, 3 + k * 5, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
-  }
-}
 
 function drawBallIcon(g, x, y) { drawPickBall(g, x, y); }
 

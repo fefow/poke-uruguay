@@ -4,25 +4,24 @@
 // commits the file to GitHub (redeploys Pages).
 import { OUTDOOR, INTERIOR, MAPS, MAP_ORIGINALS, MAP_EDITED, gamePlaced } from '../data/maps.ts';
 import { CHAIN, STOPS } from '../data/route.ts';
-import { mount3D, drawWorld3D, has3D } from '../gfx/world-3d.ts';
+import { mount3D, drawWorld3D, setEditorOverlay, pickGround, editorFitDist, editorTilesPerPixel } from '../gfx/world-3d.ts';
 import { moveMat, moveFacadeDoor, autoSide, doorSide, sideOfMat, KEEP, type Side } from '../data/door-variety.ts';
 import { DRAFTS_KEY } from '../data/map-probe.ts';
 import { MAP_OVERRIDES } from '../data/map-overrides.js';
 import { mapEditsSource, parseMapEditsSource, gameThings, editThings, thingsPatch, type GameExtras, type GameThing } from '../data/map-edits.ts';
 import { ITEMS, isKeyItem } from '../data/items.ts';
-import { cellCanvas } from '../gfx/edges.ts';
-import { tileCanvas, topCanvas, groundFor, drawBuildingTrim, drawElevation, themeOf, cliffAt, elevAt, TILE_INFO, T, registerCustomTile, TILE_BACKGROUNDS } from '../gfx/tiles.ts';
+import { tileCanvas, topCanvas, cliffAt, elevAt, TILE_INFO, T, registerCustomTile, TILE_BACKGROUNDS } from '../gfx/tiles.ts';
 import { CUSTOM } from '../data/custom-content.js';
 import { SPRITE_OVERRIDES } from '../data/sprite-overrides.js';
 import { setOverrides } from '../gfx/overrides.ts';
-import { charSprite, LOOKS } from '../gfx/characters.ts';
+import { LOOKS } from '../gfx/characters.ts';
 import { drawItem } from '../gfx/items.ts';
 import { h, safeStorage } from '../core/util.ts';
 import { postMask } from '../data/fingerpost-chars.ts';
 import { devToken, isDev, unlockDev, checkToken, lockDev } from '../core/devauth.ts';
 import { workingMap, layerGrid, countOf, cellsOf, normDoor, doorOut } from './working.ts';
 import { captureStamp, applyStampExtras, transformStamp, parseLibrary, type Stamp, type Transform } from './stamps.ts';
-import { rectBetween, rectCells, lineCells, brushCells, copyRegion, pasteStamp, paintCells, replaceAll, changedCells, fitZoom, smartSmooth } from './ops.ts';
+import { rectBetween, rectCells, lineCells, brushCells, copyRegion, pasteStamp, paintCells, replaceAll, changedCells, smartSmooth } from './ops.ts';
 
 const REPO = 'fefow/poke-uruguay';
 const FILE = 'src/data/map-overrides.js';
@@ -219,7 +218,7 @@ function diff(id, W) {
 
 // ---------------------------------------------------------------- editor state
 const S: any = {
-  id: null, W: null, tool: 'paint', tile: '.', zoom: 2, grid: true, brush: 1,
+  id: null, W: null, tool: 'paint', tile: '.', zoom: 2, cam: { x: 0, z: 0, dist: 28 }, grid: true, brush: 1,
   sel: null, // { type: 'npc'|'item', ref }
   drag: null, painting: false, hover: null, undo: [], redo: [], problems: [], filter: '', tileFilter: '',
   area: null, // selected rectangle { x, y, w, h } (tool Selección)
@@ -294,9 +293,9 @@ const side = h('aside', { class: 'ed-side' }, search, h('label', { class: 'me-ch
 const canvas = h('canvas', { class: 'me-canvas' });
 const g = canvas.getContext('2d');
 const hoverEl = h('p', { class: 'me-hover' });
-const zoomSel = h('select', { class: 'ed-input me-zoom', title: 'Ctrl + rueda del mouse también cambia el zoom', onchange: () => setZoom(+zoomSel.value) },
+const zoomSel = h('select', { class: 'ed-input me-zoom', title: 'La rueda del mouse también acerca o aleja la cámara', onchange: () => setZoom(+zoomSel.value) },
   ZOOMS.map((z) => h('option', { value: z, text: `Zoom ×${z}`, selected: z === S.zoom })));
-const fitBtn = btn('Ajustar', () => setZoom(fitZoom(S.W.tiles[0].length, S.W.tiles.length, T, stage.clientWidth - 24, stage.clientHeight - 24)), { class: 'ed-btn ed-mini me-fit', title: 'El zoom entero más grande en el que entra el mapa entero (tecla 0)' });
+const fitBtn = btn('Ajustar', () => fitView(), { class: 'ed-btn ed-mini me-fit', title: 'Aleja la cámara hasta que entra el mapa entero (tecla 0)' });
 const gridChk = h('input', { type: 'checkbox', checked: S.grid, onchange: () => { S.grid = gridChk.checked; draw(); } });
 const solidChk = h('input', { type: 'checkbox', onchange: () => { S.showSolid = solidChk.checked; draw(); } });
 const smartChk = h('input', { type: 'checkbox', checked: true, onchange: () => { S.smart = smartChk.checked; } });
@@ -325,7 +324,6 @@ const TOOLS = [
   ['pick', 'Cuentagotas', 'I', 'Toma la pieza de una casilla. También con clic derecho o Alt + clic.'],
   ['move', 'Mover / elegir', 'V', 'Elegí y arrastrá personas y objetos. Las flechas los corren una casilla.'],
 ];
-const view3dBtn = btn('Vista 3D', () => setView3D(!v3.on), { class: 'ed-btn ed-mini', title: 'Mira el mapa en 3D con tus cambios sin guardar (tecla 3)' });
 const toolbar = h('div', { class: 'me-toolbar' },
   TOOLS.map(([id, label, key, tip]) => (toolBtns[id] = h('button', { class: 'ed-btn ed-mini', type: 'button', title: tip, onclick: () => setTool(id) }, label, ' ', h('kbd', { text: key })))),
   h('span', { class: 'me-sep' }),
@@ -335,19 +333,13 @@ const toolbar = h('div', { class: 'me-toolbar' },
   h('label', { class: 'me-check', title: 'Marca las casillas distintas al mapa original (tecla C)' }, changesChk, ' Cambios'),
   h('label', { class: 'me-check', title: 'Muestra en naranja lo que el juego pone solo al cargar el mapa: postes indicadores, escenas de los pedidos, gente de favores y mini historias, peajes, mojones... Con Mover se eligen: arrastrar los corre, Supr los saca (tecla E)' }, gameChk, ' Del juego'),
   h('label', { class: 'me-check', title: 'Pincel inteligente (tecla J): al pintar agua, árboles, pastizal, camino o arena, completa los huecos de una casilla y une las esquinas sueltas para que cada borde tenga su pieza' }, smartChk, ' Inteligente'),
-  view3dBtn, fitBtn, zoomSel);
-const stage = h('div', { class: 'me-stage' }, canvas);
-// ---------------------------------------------------------------- vista 3D del mapa (con los cambios sin guardar)
-const v3 = { on: false, mounted: false, ok: true, raf: 0, rev: 0, cam: { x: 0, y: 0 } };
-const v3host = h('div', { class: 'me-3d-canvas' });
-const v3hint = h('p', { class: 'ed-hint me-3d-hint', text: 'Flechas o WASD mueven la cámara (el muñeco marca dónde mira). Es solo para mirar: para editar volvé a la vista 2D (tecla 3).' });
-const v3pad = h('div', { class: 'me-3d-pad' },
-  ...[['◀', -1, 0], ['▲', 0, -1], ['▼', 0, 1], ['▶', 1, 0]].map(([t, dx, dy]) => h('button', { class: 'ed-btn ed-mini', type: 'button', text: t, onclick: () => moveCam(dx as number, dy as number) })));
-const panel3d = h('div', { class: 'me-3d', hidden: true }, v3host, v3pad, v3hint);
-function moveCam(dx: number, dy: number) {
-  const wid = S.W.tiles[0].length, hgt = S.W.tiles.length;
-  v3.cam = { x: Math.max(0, Math.min(wid - 1, v3.cam.x + dx)), y: Math.max(0, Math.min(hgt - 1, v3.cam.y + dy)) };
-}
+  fitBtn, zoomSel);
+// ---------------------------------------------------------------- vista 3D del mapa: se edita directo sobre ella
+// El mundo se ve solo en 3D (como en el juego). La grilla, la selección y las marcas se dibujan en `canvas`
+// (fuera de la página, del tamaño del mapa) y van pegadas al suelo de la escena; el clic se ubica en el suelo.
+const v3host = h('div', { class: 'me-canvas' });
+const stage = h('div', { class: 'me-stage' }, v3host);
+const v3 = { ok: false, raf: 0, rev: 0, view: null as any, viewRev: -1, builtAt: 0, dirty: true };
 /** Lo mismo que arma el juego para dibujar el mundo, pero con el mapa de trabajo del editor. */
 function view3D() {
   const W = S.W, rows = shownRows();
@@ -356,39 +348,66 @@ function view3D() {
   const GP = gamePeople();
   const npcs = [...W.npcs.filter((n) => !n.removed && !GP.hidden.has(`${n.x},${n.y}`)), ...GP.npcs].map((n) => ({ def: { look: n.look, sign: null }, x: n.x, y: n.y, dir: n.dir ?? 'down', visible: true, moving: false, t: 0, dur: 1, from: null }));
   const items = [...W.items.filter((i) => !i.removed), ...(gameOn() ? S.X.items : [])].map((i) => ({ x: i.x, y: i.y, item: i.item, id: i.id, hidden: !!i.hidden }));
-  const player = { x: v3.cam.x, y: v3.cam.y, dir: 'down', moving: false, from: null, t: 0, dur: 1 };
+  const player = { x: -99, y: -99, dir: 'down', moving: false, from: null, t: 0, dur: 1 }; // fuera del mapa: no se ve ni aclara edificios
   const entityPos = (e) => ({ x: e.x * T, y: e.y * T });
   const tileAt = (x, y) => (x < 0 || y < 0 || x >= m.w || y >= m.h ? null : rows[y][x]);
-  return { map: m, tiles: rows, npcs, items, legend: null, player, emote: null, lit: true, bike: false, flash: 0, look: 'player_m', fishing: null, fog: null, weather: 'clear' as const, checkpoint: null, zoom: 1, entityPos, tileAt };
+  return { map: m, tiles: rows, npcs, items, legend: null, player, emote: null, lit: true, bike: false, flash: 0, look: 'player_m', fishing: null, fog: null, weather: 'clear' as const, checkpoint: null, zoom: 1, entityPos, tileAt, editor: S.cam };
 }
 function frame3D(t: number) {
-  if (!v3.on) return;
-  try { drawWorld3D(view3D() as any, t); } catch (e) { console.warn('Vista 3D', e); status('La vista 3D falló con este mapa: mirá la consola.', 'warn'); setView3D(false); return; }
+  v3.raf = requestAnimationFrame(frame3D);
+  if (!S.W) return;
+  // la escena se rearma con lo pintado; mientras se arrastra el pincel, a lo sumo cinco veces por segundo
+  if (v3.viewRev !== v3.rev || (v3.dirty && (!S.painting || t - v3.builtAt > 200))) {
+    v3.view = view3D();
+    v3.viewRev = v3.rev;
+    v3.builtAt = t;
+    v3.dirty = false;
+  }
+  try { drawWorld3D(v3.view, t); } catch (e) { console.warn('Vista 3D', e); status('La vista 3D falló con este mapa: mirá la consola.', 'warn'); cancelAnimationFrame(v3.raf); }
+}
+function mountView() {
+  v3.ok = mount3D(v3host);
+  const cv = v3host.querySelector('canvas') as HTMLCanvasElement | null;
+  if (cv) Object.assign(cv.style, { width: '100%', height: '100%', objectFit: 'contain', display: 'block' });
+  if (!v3.ok) { v3host.append(h('p', { class: 'me-no3d', text: 'Este navegador no puede mostrar 3D (WebGL): activá la aceleración por hardware o probá con otro navegador.' })); return; }
   v3.raf = requestAnimationFrame(frame3D);
 }
-function setView3D(on: boolean) {
-  if (on && !v3.mounted) {
-    v3.mounted = true;
-    v3.ok = mount3D(v3host);
-    const cv = v3host.querySelector('canvas') as HTMLCanvasElement | null;
-    if (cv) Object.assign(cv.style, { width: '100%', height: '100%', objectFit: 'contain', display: 'block', background: '#0b0f14', borderRadius: '12px' });
-  }
-  if (on && !v3.ok) { status('Este navegador no tiene WebGL: no hay vista 3D.', 'warn'); return; }
-  v3.on = on;
-  stage.hidden = on;
-  panel3d.hidden = !on;
-  view3dBtn.classList.toggle('is-primary', on);
-  cancelAnimationFrame(v3.raf);
-  if (on) {
-    const c = probeCell();
-    v3.cam = { x: c.x, y: c.y };
-    v3.rev++;
-    v3.raf = requestAnimationFrame(frame3D);
-    status('Vista 3D: así se ve el mapa con tus cambios sin guardar. Flechas para mover la cámara.', 'ok');
-  } else { draw(); status(`${nameOf(S.id)}: vista 2D.`); }
+/** Píxeles de la imagen 3D dentro de su caja (va con object-fit: contain, puede haber franjas). */
+function viewRect() {
+  const cv = v3host.querySelector('canvas') as HTMLCanvasElement | null;
+  const r = (cv ?? v3host).getBoundingClientRect();
+  const ar = cv ? cv.width / cv.height : 16 / 9;
+  const w = Math.min(r.width, r.height * ar), hh = w / ar;
+  return { left: r.left + (r.width - w) / 2, top: r.top + (r.height - hh) / 2, width: w, height: hh };
+}
+/** Casilla del suelo bajo el puntero (con decimales), o null fuera de la imagen. */
+function groundAt(ev): { x: number; y: number } | null {
+  const r = viewRect();
+  const nx = ((ev.clientX - r.left) / r.width) * 2 - 1, ny = -(((ev.clientY - r.top) / r.height) * 2 - 1);
+  if (Math.abs(nx) > 1 || Math.abs(ny) > 1) return null;
+  return pickGround(nx, ny);
+}
+const camDist = (z: number) => 56 / z;
+/** La cámara mira al centro del mapa desde donde entra entero (o desde lo más lejos que se ve bien). */
+function fitView() {
+  if (!S.W) return;
+  const wid = S.W.tiles[0].length, hgt = S.W.tiles.length;
+  S.cam = { x: wid / 2, z: hgt / 2, dist: Math.min(editorFitDist(wid, hgt), 64) }; // los mapas muy largos (rutas) no entran enteros: se recorren con W A S D
+  syncZoomSel();
+}
+function syncZoomSel() {
+  let best = ZOOMS[0];
+  for (const z of ZOOMS) if (Math.abs(camDist(z) - S.cam.dist) < Math.abs(camDist(best) - S.cam.dist)) best = z;
+  S.zoom = best;
+  zoomSel.value = String(best);
+}
+function panCam(dx: number, dz: number) {
+  const wid = S.W.tiles[0].length, hgt = S.W.tiles.length;
+  S.cam.x = Math.max(0, Math.min(wid, S.cam.x + dx));
+  S.cam.z = Math.max(0, Math.min(hgt, S.cam.z + dz));
 }
 const helpEl = h('div', { class: 'me-help', hidden: true });
-const center = h('main', { class: 'me-center' }, toolbar, stage, panel3d, hoverEl, statusEl, helpEl);
+const center = h('main', { class: 'me-center' }, toolbar, stage, hoverEl, statusEl, helpEl);
 
 const tileSearch = h('input', { class: 'ed-input', type: 'search', placeholder: 'Buscar pieza…', oninput: () => { S.tileFilter = tileSearch.value.toLowerCase(); renderPalette(); } });
 const current = h('div', { class: 'me-current' });
@@ -738,18 +757,20 @@ function draw() {
   if (!W) return;
   const m = MAPS[S.id];
   const hgt = W.tiles.length, wid = W.tiles[0].length;
-  const Z = S.zoom, Zt0 = T;
-  canvas.width = wid * T * Z;
-  canvas.height = hgt * T * Z;
+  // Only the marks: the map itself is the 3D scene under this canvas (see frame3D). Up to 3 texture pixels per
+  // art pixel, never past 4096 px a side (what every graphics card takes).
+  const Z = Math.max(1, Math.min(3, Math.floor(4096 / (Math.max(wid, hgt) * T)))), Zt0 = T;
+  v3.dirty = true;
+  if (canvas.width !== wid * T * Z || canvas.height !== hgt * T * Z) { canvas.width = wid * T * Z; canvas.height = hgt * T * Z; }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, canvas.width, canvas.height);
   g.imageSmoothingEnabled = false;
   g.setTransform(Z, 0, 0, Z, 0, 0);
   S.X = shownExtras();
   const rows = shownRows();
-  for (let y = 0; y < hgt; y++) for (let x = 0; x < wid; x++) g.drawImage(m.indoor ? tileCanvas(rows[y][x], 0, m.theme, groundFor(rows, x, y, S.W.ground, m.theme)) : cellCanvas(rows, x, y, 0, themeOf(MAPS[S.id], rows[y][x]), groundFor(rows, x, y, S.W.ground, m.theme), S.W.ground), x * T, y * T);
-  if (!m.indoor) { drawElevation(g, { elev: W.elev }, rows, 0, 0, wid - 1, hgt - 1, 0, 0); drawBuildingTrim(g, rows, 0, 0, wid - 1, hgt - 1, 0, 0, m.theme); }
-  for (const it of W.items) {
-    if (it.removed) continue;
-    g.globalAlpha = it.hidden ? 0.5 : 1; // hidden in the scenery: the game does not draw it
+  for (const it of W.items) { // hidden in the scenery: the game (and the 3D view) does not draw it
+    if (it.removed || !it.hidden) continue;
+    g.globalAlpha = 0.6;
     drawItem(g, it.item, it.x * T, it.y * T - 1);
     g.globalAlpha = 1;
   }
@@ -759,20 +780,11 @@ function draw() {
     g.fillStyle = '#ffe05a'; g.font = '8px sans-serif'; g.fillText('⇅', w.x * Zt0 + 4, w.y * Zt0 + 12);
   }
   const GP = gamePeople();
-  if (gameOn()) for (const it of S.X.items) { g.globalAlpha = 0.85; drawItem(g, it.item, it.x * T, it.y * T - 1); g.globalAlpha = 1; }
-  for (const n of [...W.npcs, ...GP.npcs]) {
-    if (n.removed) continue;
-    if (!GP.npcs.includes(n) && GP.hidden.has(`${n.x},${n.y}`)) continue; // the game moves this person away or takes them out
-    let spr = null;
-    try { if (n.look && !String(n.look).startsWith('animal:')) spr = charSprite(n.look, n.dir ?? 'down', 0); } catch { spr = null; }
-    if (spr) g.drawImage(spr, n.x * T, n.y * T - 2 - (spr.height - 17)); // tall looks (gym leaders) grow upwards
-    else { g.fillStyle = n.kind === 'critter' ? 'rgba(200,140,60,.85)' : 'rgba(255,255,255,.7)'; g.fillRect(n.x * T + 4, n.y * T + 4, 8, 8); }
+  for (const n of [...W.npcs, ...GP.npcs]) { // people with no figure (a spot that only talks): a square, so they can be picked
+    if (n.removed || n.look) continue;
+    if (!GP.npcs.includes(n) && GP.hidden.has(`${n.x},${n.y}`)) continue;
+    g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(n.x * T + 4, n.y * T + 4, 8, 8);
   }
-  // the "encima" layer over people (faded while painting another layer, so the ground stays visible)
-  g.globalAlpha = S.layer === 'top' || S.layer === 'tiles' ? 1 : 0.45;
-  W.top.forEach((r, y) => r.forEach((ch, x) => { if (ch !== ' ' && TILE_INFO[ch]) g.drawImage(topCanvas(ch, 0, m.theme), x * T, y * T); }));
-  if (gameOn()) for (const c of S.X.top) if (W.top[c.y]?.[c.x] === ' ' && TILE_INFO[c.ch]) g.drawImage(topCanvas(c.ch, 0, m.theme), c.x * T, c.y * T);
-  g.globalAlpha = 1;
   g.setTransform(1, 0, 0, 1, 0, 0);
   if (gameOn()) { // what the game puts by itself: dashed orange, so it reads as "not editable here"
     const Zg = T * Z;
@@ -808,8 +820,8 @@ function draw() {
   }
   for (const d of W.doors) tag(d.to ? nameOf(d.to) : '¿?', d.x * S1 + S1 / 2, d.y * S1 - 18, '#fff');
   for (const w of W.warps) tag(`⇅ ${nameOf(w.to)}`, w.x * S1 + S1 / 2, w.y * S1 - 18, '#ffe05a');
-  if (S.grid && Z >= 2) {
-    g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1;
+  if (S.grid) {
+    g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = Z; // on the 3D ground (seen from afar) a thin line fades out
     g.beginPath();
     for (let x = 0; x <= wid; x++) { g.moveTo(x * T * Z + 0.5, 0); g.lineTo(x * T * Z + 0.5, hgt * T * Z); }
     for (let y = 0; y <= hgt; y++) { g.moveTo(0, y * T * Z + 0.5); g.lineTo(wid * T * Z, y * T * Z + 0.5); }
@@ -879,6 +891,7 @@ function draw() {
     const b = brushCells(S.hover, size)[0];
     g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1; g.strokeRect(b.x * Zt + 0.5, b.y * Zt + 0.5, size * Zt - 1, size * Zt - 1);
   }
+  setEditorOverlay(canvas, wid, hgt);
 }
 
 // ---------------------------------------------------------------- editing
@@ -1262,25 +1275,24 @@ function doorTarget(x, y) {
   return S.W.doors.find((d) => d.x === x && d.y === y)?.to ?? null;
 }
 
-function setZoom(z, anchor?: { clientX: number; clientY: number }) {
+function setZoom(z) {
   z = Math.max(ZOOMS[0], Math.min(ZOOMS[ZOOMS.length - 1], Math.round(z)));
-  if (z === S.zoom) { zoomSel.value = String(z); return; }
-  const r = stage.getBoundingClientRect();
-  const ax = anchor ? anchor.clientX - r.left : stage.clientWidth / 2, ay = anchor ? anchor.clientY - r.top : stage.clientHeight / 2;
-  const cr = canvas.getBoundingClientRect();
-  const mx = (r.left + ax - cr.left) / S.zoom, my = (r.top + ay - cr.top) / S.zoom; // map pixel under the anchor
   S.zoom = z;
   zoomSel.value = String(z);
-  draw();
-  const cr2 = canvas.getBoundingClientRect();
-  stage.scrollLeft += cr2.left + mx * z - (r.left + ax);
-  stage.scrollTop += cr2.top + my * z - (r.top + ay);
+  S.cam.dist = camDist(z);
+}
+/** Rueda del mouse: acerca o aleja la cámara de a poco, hacia el punto bajo el puntero. */
+function wheelZoom(ev: WheelEvent) {
+  const before = groundAt(ev);
+  const k = ev.deltaY < 0 ? 1 / 1.15 : 1.15;
+  S.cam.dist = Math.max(camDist(ZOOMS[ZOOMS.length - 1]) * 0.6, Math.min(camDist(ZOOMS[0]) * 1.6, S.cam.dist * k));
+  if (before) { S.cam.x += (before.x - S.cam.x) * (1 - k); S.cam.z += (before.y - S.cam.z) * (1 - k); panCam(0, 0); }
+  syncZoomSel();
 }
 
 const HELP: [string, string][] = [
   ['B / L / R / G / M / I / V', 'Pincel, Línea, Rectángulo, Rellenar, Selección, Cuentagotas, Mover'],
   ['T', 'Probar este mapa en el juego, con tus cambios sin guardar'],
-  ['3', 'Vista 3D del mapa con tus cambios (flechas mueven la cámara; 3 o Esc vuelve)'],
   ['K', 'Cambiar de capa: Suelo, Encima, Colisión'],
   ['[ y ]', 'Achicar o agrandar el pincel'],
   ['J', 'Pincel inteligente: completa huecos y esquinas del agua, árboles, pastizal, camino y arena'],
@@ -1292,10 +1304,10 @@ const HELP: [string, string][] = [
   ['Ctrl+C / Ctrl+X / Ctrl+V', 'Copiar, cortar y pegar la zona marcada (también entre mapas)'],
   ['X / Y / R al pegar', 'Espejar, dar vuelta, girar'],
   ['Supr', 'Rellenar la zona marcada con la pieza, o borrar la persona u objeto elegido'],
-  ['Flechas', 'Correr una casilla la persona u objeto elegido'],
+  ['Flechas', 'Correr una casilla la persona u objeto elegido (sin nada elegido, mueven la cámara)'],
   ['Esc', 'Cancelar el pegado o soltar la selección'],
-  ['Ctrl + rueda, + / −, 0', 'Zoom, y zoom que entra entero'],
-  ['Espacio + arrastrar, o rueda apretada', 'Moverse por el mapa'],
+  ['Rueda, + / −, 0', 'Acercar o alejar la cámara, y alejarla hasta que entra el mapa entero'],
+  ['Espacio + arrastrar, rueda apretada, W A S D', 'Mover la cámara por el mapa'],
   ['H / P / C', 'Grilla, lo que no se pisa, cambios respecto al original'],
   ['E', 'Mostrar u ocultar lo que el juego pone solo (en naranja: postes, escenas de pedidos, gente de favores…). Con Mover se corren; Supr los saca; en rojo lo sacado'],
   ['Doble clic en una puerta', 'Abrir el mapa al que lleva'],
@@ -1313,46 +1325,44 @@ function toggleHelp(force?: boolean) {
 
 // ---------------------------------------------------------------- mouse and keys
 function cellAt(ev) {
-  const r = canvas.getBoundingClientRect();
-  const x = Math.floor((ev.clientX - r.left) / (T * S.zoom));
-  const y = Math.floor((ev.clientY - r.top) / (T * S.zoom));
+  const p = groundAt(ev);
+  if (!p) return null;
+  const x = Math.floor(p.x), y = Math.floor(p.y);
   return S.W?.tiles[y]?.[x] === undefined ? null : { x, y };
 }
 /** Same as cellAt, but clamped to the map (for shapes dragged past the edge). */
 function cellClamped(ev) {
-  const r = canvas.getBoundingClientRect();
-  const x = Math.floor((ev.clientX - r.left) / (T * S.zoom));
-  const y = Math.floor((ev.clientY - r.top) / (T * S.zoom));
-  return { x: Math.max(0, Math.min(S.W.tiles[0].length - 1, x)), y: Math.max(0, Math.min(S.W.tiles.length - 1, y)) };
+  const p = groundAt(ev) ?? { x: S.lastPaint?.x ?? 0, y: S.lastPaint?.y ?? 0 };
+  return { x: Math.max(0, Math.min(S.W.tiles[0].length - 1, Math.floor(p.x))), y: Math.max(0, Math.min(S.W.tiles.length - 1, Math.floor(p.y))) };
 }
-canvas.addEventListener('contextmenu', (ev) => ev.preventDefault());
+v3host.addEventListener('contextmenu', (ev) => ev.preventDefault());
 stage.addEventListener('pointerdown', (ev) => {
   if (ev.button === 1 || (ev.button === 0 && S.spaceDown)) {
     ev.preventDefault();
     stage.setPointerCapture(ev.pointerId);
-    S.pan = { x: ev.clientX, y: ev.clientY, sl: stage.scrollLeft, st: stage.scrollTop };
+    S.pan = { x: ev.clientX, y: ev.clientY, cx: S.cam.x, cz: S.cam.z };
     stage.classList.add('is-panning');
   }
 }, { capture: true });
 stage.addEventListener('pointermove', (ev) => {
   if (!S.pan) return;
-  stage.scrollLeft = S.pan.sl - (ev.clientX - S.pan.x);
-  stage.scrollTop = S.pan.st - (ev.clientY - S.pan.y);
+  const k = editorTilesPerPixel(S.cam.dist, viewRect().height);
+  S.cam.x = S.pan.cx; S.cam.z = S.pan.cz;
+  panCam(-(ev.clientX - S.pan.x) * k.x, -(ev.clientY - S.pan.y) * k.z);
 });
 const endPan = () => { if (S.pan) { S.pan = null; stage.classList.remove('is-panning'); } };
 stage.addEventListener('pointerup', endPan);
 stage.addEventListener('pointercancel', endPan);
 stage.addEventListener('wheel', (ev) => {
-  if (!(ev.ctrlKey || ev.metaKey)) return;
   ev.preventDefault();
-  setZoom(S.zoom + (ev.deltaY < 0 ? 1 : -1), ev);
+  wheelZoom(ev);
 }, { passive: false });
 
-canvas.addEventListener('pointerdown', (ev) => {
+v3host.addEventListener('pointerdown', (ev) => {
   if (S.pan || ev.button === 1) return;
   const c = cellAt(ev);
   if (!c) return;
-  canvas.setPointerCapture(ev.pointerId);
+  v3host.setPointerCapture(ev.pointerId);
   if (S.pasting) {
     if (ev.button === 2) { stopPaste(); return; }
     let n = 0;
@@ -1392,7 +1402,7 @@ canvas.addEventListener('pointerdown', (ev) => {
   S.lastPaint = c;
   draw();
 });
-canvas.addEventListener('pointermove', (ev) => {
+v3host.addEventListener('pointermove', (ev) => {
   if (S.pan) return;
   const c = cellAt(ev);
   S.hover = c;
@@ -1445,10 +1455,10 @@ const endStroke = (ev?) => {
     S.drag = null;
   }
 };
-canvas.addEventListener('pointerup', endStroke);
-canvas.addEventListener('pointercancel', () => endStroke());
-canvas.addEventListener('pointerleave', () => { S.hover = null; draw(); });
-canvas.addEventListener('dblclick', (ev) => {
+v3host.addEventListener('pointerup', endStroke);
+v3host.addEventListener('pointercancel', () => endStroke());
+v3host.addEventListener('pointerleave', () => { S.hover = null; draw(); });
+v3host.addEventListener('dblclick', (ev) => {
   const c = cellAt(ev);
   if (!c || S.W.tiles[c.y][c.x] !== 'D') return;
   const to = doorTarget(c.x, c.y);
@@ -1460,7 +1470,7 @@ function setTool(id) {
   S.tool = id;
   S.shape = null;
   for (const [k, b] of Object.entries(toolBtns)) b.classList.toggle('is-active', k === id);
-  canvas.dataset.tool = id;
+  v3host.dataset.tool = id;
   const tip = TOOLS.find((t) => t[0] === id)?.[3];
   if (tip) status(tip);
 }
@@ -1488,14 +1498,6 @@ addEventListener('keydown', (ev) => {
   if (mod && k === 's') { ev.preventDefault(); if (!saveBtn.disabled) saveToGitHub(); return; }
   if (mod && k === 'p') { ev.preventDefault(); search.focus(); search.select(); return; }
   if (typing || !S.W) return;
-  if (k === '3' && !mod) { ev.preventDefault(); setView3D(!v3.on); return; }
-  if (v3.on) {
-    const d: Record<string, [number, number]> = { arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0], arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1] };
-    if (d[k] && !mod) ev.preventDefault();
-    if (d[k] && !mod) moveCam(...d[k]);
-    if (k === 'escape') setView3D(false);
-    return; // en la vista 3D no se edita
-  }
   if (mod && k === 'z') { ev.preventDefault(); ev.shiftKey ? redo() : undo(); return; }
   if (mod && k === 'y') { ev.preventDefault(); redo(); return; }
   if (mod && k === 'c') { ev.preventDefault(); copyArea(); return; }
@@ -1512,6 +1514,8 @@ addEventListener('keydown', (ev) => {
   }
   const arrows = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[k];
   if (arrows && S.sel) { ev.preventDefault(); nudge(arrows[0], arrows[1]); return; }
+  const pan = arrows ?? ({ a: [-1, 0], d: [1, 0], w: [0, -1], s: [0, 1] } as Record<string, number[]>)[k];
+  if (pan) { ev.preventDefault(); const step = Math.max(1, Math.round(S.cam.dist / 10)); panCam(pan[0] * step, pan[1] * step); return; }
   const tool = { b: 'paint', l: 'line', r: 'rect', g: 'fill', m: 'select', i: 'pick', v: 'move' }[k];
   if (tool) setTool(tool);
   else if (k === 'k') { const ids = LAYERS.map(([id]) => id); setLayer(ids[(ids.indexOf(S.layer) + 1) % ids.length]); }
@@ -1523,8 +1527,8 @@ addEventListener('keydown', (ev) => {
   else if (k === 'e') { S.showGame = !S.showGame; gameChk.checked = S.showGame; status(S.showGame ? 'Se ve lo que el juego pone solo (en naranja).' : 'Solo se ve lo que está en el editor.'); draw(); }
   else if (k === '[' || k === ']') { const sizes = [1, 2, 3, 5]; const i = Math.max(0, Math.min(sizes.length - 1, sizes.indexOf(S.brush) + (k === ']' ? 1 : -1))); S.brush = sizes[i]; brushSel.value = String(S.brush); draw(); }
   else if (/^[1-9]$/.test(k) && S.layer === 'tiles' && S.recent[+k - 1]) pickTile(S.recent[+k - 1]);
-  else if (k === '+' || k === '=') setZoom(S.zoom + 1);
-  else if (k === '-') setZoom(S.zoom - 1);
+  else if (k === '+' || k === '=') { S.cam.dist /= 1.25; syncZoomSel(); }
+  else if (k === '-') { S.cam.dist *= 1.25; syncZoomSel(); }
   else if (k === '0') fitBtn.click();
   else if (k === '?') toggleHelp();
   else if (k === 'escape') { if (!helpEl.hidden) toggleHelp(false); else if (S.area) { S.area = null; renderArea(); draw(); } else if (S.sel) { S.sel = null; draw(); renderEntities(); renderInspector(); } }
@@ -1614,8 +1618,7 @@ function runChecks() {
     : h('p', { class: 'me-ok', text: 'Todo en orden: se llega a todas las salidas, puertas, personas y objetos.' }));
 }
 function scrollToCell(x, y) {
-  const Zt = T * S.zoom;
-  stage.scrollTo({ left: x * Zt - stage.clientWidth / 2 + Zt / 2 + 12, top: y * Zt - stage.clientHeight / 2 + Zt / 2 + 12, behavior: 'smooth' });
+  S.cam.x = x + 0.5; S.cam.z = y + 0.5;
   S.hover = { x, y };
   draw();
 }
@@ -1686,7 +1689,7 @@ function openMap(id, remember = false) {
   renderLinks();
   draw();
   liveReview();
-  stage.scrollTo(0, 0);
+  fitView();
   sizeInfo.textContent = `Ahora: ${S.W.tiles[0].length}×${S.W.tiles.length} casillas.`;
   const nG = S.Xraw.tiles.length + S.Xraw.top.length + S.Xraw.npcs.length + S.Xraw.moved.length + S.Xraw.items.length + S.Xraw.warps.length;
   status(`${nameOf(id)}: ${S.W.tiles[0].length}×${S.W.tiles.length} casillas.${nG ? ` En naranja, ${nG} cosa${nG === 1 ? '' : 's'} que el juego pone solo (tecla E; con Mover se corren o se sacan).` : ''}`);
@@ -1775,6 +1778,7 @@ async function ghError(res) {
 // Locked until a GitHub token with write access to the repo is verified (checked again on every visit).
 function start() {
   lock.remove();
+  mountView();
   setTool('paint');
   renderLibrary();
   syncPending();

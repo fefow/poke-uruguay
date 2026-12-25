@@ -61,7 +61,7 @@ async function boot(w) {
   if (w.page) await w.page.close().catch(() => {});
   if (!browser.isConnected()) browser = await chromium.launch(); // a crashed browser takes every tab with it
   const page = (w.page = await browser.newPage({ viewport: { width: 960, height: 540 } }));
-  await page.addInitScript(() => { try { localStorage.setItem('pu-vista-3d', '0'); localStorage.setItem('urumon:settings', JSON.stringify({ textSpeed: 3, battleSpeed: 6, music: 0, sfx: 0, ambient: 0, anims: false })); } catch { /* */ } });
+  await page.addInitScript(() => { try { localStorage.setItem('urumon:settings', JSON.stringify({ textSpeed: 3, battleSpeed: 6, music: 0, sfx: 0, ambient: 0, anims: false })); } catch { /* */ } });
   await page.addInitScript(agentSrc);
   page.on('crash', () => console.log('  (la pestaña se colgó: crash de Chromium)'));
   page.on('pageerror', (e) => w.errs.push({ kind: 'error', msg: String(e.message).slice(0, 300) }));
