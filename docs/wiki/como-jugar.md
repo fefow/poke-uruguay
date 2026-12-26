@@ -27,7 +27,9 @@ El mundo y los combates se ven en 3D. Hace falta un navegador con aceleración p
 
 ## El menú de pausa
 
-PokeDex, Equipo, Mochila, **Diario**, Mapa, Volar y Bicicleta aparecen a medida que conseguís cada cosa. También están tu **Ficha de entrenador**, **Guardar**, **Opciones** y **Cuenta**.
+PokeDex, Equipo, Mochila, **Diario**, Mapa, Volar y Bicicleta aparecen a medida que conseguís cada cosa. También están tu **Ficha de entrenador**, **Guardar**, **Opciones**, **Ayuda (wiki)** y **Cuenta**.
+
+**Ayuda (wiki)** abre esta wiki encima del juego, sin salir de la partida. Con **◀ Volver al juego** (o `Escape`, o el botón Atrás del control) volvés exactamente donde estabas, y la próxima vez la wiki se abre en la última página que leíste.
 
 ## Guardar la partida
 

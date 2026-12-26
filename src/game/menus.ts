@@ -204,12 +204,38 @@ function pauseEntry(label: string, icon: string) {
   return { label, content: h('span', { class: 'pm-row' }, ico, h('span', { class: 'label', text: fmt(label) })) };
 }
 
-/** Wiki para jugadores (dist/wiki/, ver tools/wiki.mjs): se abre en otra pestaña y el juego queda donde estaba. */
-async function openWiki() {
-  const win = window.open(new URL('wiki/', location.href).href, '_blank'); // sin 'noopener': con él window.open siempre devuelve null
-  if (win) win.opener = null;
-  else await say(['Tu navegador bloqueó la pestaña nueva.', 'La wiki está en la dirección del juego, agregando wiki/ al final.']);
-  return false;
+/** Wiki para jugadores (dist/wiki/, ver tools/wiki.mjs). Se abre encima del juego, en un marco de la misma página: el juego sigue cargado
+ *  debajo y «Volver al juego» lo deja exactamente donde estaba. Antes se abría en otra pestaña y, en el celular (y más en la app agregada a la
+ *  pantalla de inicio), volver cargaba el juego de nuevo desde el principio. Recuerda la última página leída para la próxima vez. */
+let wikiLast = '';
+function openWiki() {
+  const base = new URL('wiki/', location.href);
+  const src = wikiLast && wikiLast.startsWith(base.href) ? wikiLast : base.href;
+  return new Promise<false>((resolve) => {
+    const back = h('button', { type: 'button', class: 'wiki-back', text: '◀ Volver al juego' }) as HTMLButtonElement;
+    const frame = h('iframe', { class: 'wiki-frame', title: 'Wiki de Poke Uruguay', src }) as HTMLIFrameElement;
+    const box = h('div', { class: 'wiki-overlay', role: 'dialog', 'aria-label': 'Wiki de Poke Uruguay' },
+      h('div', { class: 'wiki-bar' }, back, h('span', { class: 'wiki-bar-title', text: 'Wiki de Poke Uruguay' })), frame);
+    // una capa de controles propia: el juego no se mueve mientras la wiki está abierta, y Atrás (X/Escape) o Menú la cierran
+    const pop = input.push((a: string) => { if (a === 'b' || a === 'start') close(); });
+    // la wiki avisa desde adentro (su propio «Volver al juego» o Escape) con un mensaje
+    const msg = (e: MessageEvent) => { if (e.origin === location.origin && e.source === frame.contentWindow && e.data === 'wiki-cerrar') close(); };
+    let done = false;
+    function close() {
+      if (done) return;
+      done = true;
+      try { wikiLast = frame.contentWindow?.location.href ?? wikiLast; } catch { /* otra dirección: se vuelve a la portada */ }
+      pop();
+      removeEventListener('message', msg);
+      frame.src = 'about:blank'; // suelta la memoria de la página antes de sacarla
+      box.remove();
+      resolve(false);
+    }
+    back.addEventListener('click', close);
+    addEventListener('message', msg);
+    document.body.append(box);
+    back.focus();
+  });
 }
 
 /** Silbato del Hornero: pick a visited city to fly to. Returns the destination or null. */
