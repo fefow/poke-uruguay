@@ -516,7 +516,9 @@ export function openSummary(index, list = state().party) {
       const stepMon = (d: number) => { i = (i + d + list.length) % list.length; cur = -1; pick = -1; sfx('select'); render(); };
       const btnPrev = list.length > 1 ? h('button', { type: 'button', class: 'sum-nav', 'aria-label': 'Anterior', text: '‹', onclick: () => stepMon(-1) }) : null;
       const btnNext = list.length > 1 ? h('button', { type: 'button', class: 'sum-nav', 'aria-label': 'Siguiente', text: '›', onclick: () => stepMon(1) }) : null;
+      const backBtn = el.querySelector(':scope > .panel-back'); // replaceChildren would wipe the phone "Volver"
       el.replaceChildren(
+        ...(backBtn ? [backBtn] : []),
         h('header', { class: 'panel-title' },
           h('span', { class: 'sum-head-left' }, btnPrev, h('span', { text: `#${pad(sp.id)} ${displayName(c)}` }), btnNext),
           h('span', { text: `Nv${c.level}` })),
