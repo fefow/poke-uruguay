@@ -10,7 +10,7 @@ import { charSprite } from '../gfx/characters.ts';
 import { drawPortrait, preloadPortrait } from '../gfx/trainer-portraits.ts';
 import { uiIconCanvas } from '../gfx/ui-icons.ts';
 import { setRenderer, getRenderer, W, H, FW, FH, OX, OY, fullView, dayTint } from '../gfx/screen.ts';
-import { drawBattle3D } from '../gfx/battle-3d.ts';
+import { drawBattle3D, releaseBattle3D } from '../gfx/battle-3d.ts';
 import { vignette } from '../gfx/fx.ts';
 import { pickStyle, drawEffect, FX_MS } from './battle-fx.ts';
 import { h, wait as baseWait, clamp } from '../core/util.ts';
@@ -544,6 +544,7 @@ export async function runBattle({ foes, wild, trainer = null, bg = 'field', canL
     hud = null;
     engine = null;
     setRenderer(prevRenderer);
+    releaseBattle3D();
     if (prevMusic) playMusic(prevMusic);
   }
 }

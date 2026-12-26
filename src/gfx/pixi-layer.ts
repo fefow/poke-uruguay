@@ -4,7 +4,7 @@
 // battles are 3D (world-3d.ts); this layer is off on those frames.
 // If WebGL is unavailable the plain 2D canvas stays visible.
 import 'pixi.js/unsafe-eval'; // no new Function(): the page CSP forbids eval
-import { Application, Sprite, Texture, Filter, GlProgram } from 'pixi.js';
+import { Application, Sprite, Texture, Filter, GlProgram, TexturePool } from 'pixi.js';
 import { W, H, FW, FH, viewRevision, skyHour, smoothstep } from './screen.ts';
 import { settings } from '../game/state.ts';
 
@@ -109,8 +109,23 @@ function syncSize() {
   live.uTexel = [1 / FW, 1 / FH];
 }
 
+/**
+ * The 3D world or a battle took over the screen: this canvas is hidden, but its full-size drawing buffer and the
+ * filter's pooled render targets stayed in memory (~20 MB on a phone). Shrink it to 1x1 until it is needed again;
+ * the next renderPixi() grows it back before drawing.
+ */
+let asleep = false;
+export function sleepPixi() {
+  if (!app || asleep) return;
+  asleep = true;
+  app.renderer.resize(1, 1);
+  TexturePool.clear(true);
+  sizeRev = -1;
+}
+
 export function renderPixi() {
   if (!app) return;
+  asleep = false;
   syncSize();
   tex.source.update();
   app.renderer.render(app.stage);

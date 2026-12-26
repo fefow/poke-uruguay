@@ -211,6 +211,9 @@ function initAtmosphere() {
 
 /** El mundo se ve solo en 3D: hay vista si WebGL anduvo en este equipo. */
 export const is3D = () => !!renderer;
+let lowPerf3D = false;
+/** Celular o «Monitor de rendimiento»: sombras más chicas y menos resolución. */
+export const isLowPerf3D = () => lowPerf3D;
 export const has3D = is3D;
 
 export function mount3D(host: HTMLElement) {
@@ -219,6 +222,7 @@ export function mount3D(host: HTMLElement) {
     canvas.id = 'three';
     const coarseTouch = typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
     const lowPerf = coarseTouch || settings.perf;
+    lowPerf3D = lowPerf;
     const rw = lowPerf ? 1280 : RW, rh = lowPerf ? 720 : RH;
     renderScale = rw / 480;
     renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });

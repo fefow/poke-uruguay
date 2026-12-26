@@ -1,6 +1,6 @@
 // Boot: loader -> title -> game loop.
 import { mountScreen, render, setAfterRender } from './gfx/screen.ts';
-import { mountPixi, renderPixi } from './gfx/pixi-layer.ts';
+import { mountPixi, renderPixi, sleepPixi } from './gfx/pixi-layer.ts';
 import { mount3D, drew3DThisFrame } from './gfx/world-3d.ts';
 import { buildTileset, tileCanvas, TILE_INFO, collAt } from './gfx/tiles.ts';
 import { validateSave } from './save/validate.ts';
@@ -114,6 +114,7 @@ async function boot() {
     const on = has3D && drew3DThisFrame(performance.now());
     $('#screen').classList.toggle('three-on', on);
     if (!on && pixiOk) renderPixi();
+    else if (on && pixiOk) sleepPixi();
   });
   mountUI($('#ui'));
   mountFitText();

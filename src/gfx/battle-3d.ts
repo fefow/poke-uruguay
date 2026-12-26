@@ -3,7 +3,7 @@
 // el paisaje uruguayo low-poly y las dos plataformas ubicadas debajo de cada criatura.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { render3DScene, fitCamera, paint, at, box, hostTree, palm, rnd } from './world-3d.ts';
+import { render3DScene, fitCamera, paint, at, box, hostTree, palm, rnd, isLowPerf3D } from './world-3d.ts';
 import { skyHour, FW, FH, OX, OY } from './screen.ts';
 
 type Pal = [string, string, string, string]; // cielo arriba, cielo abajo, suelo lejos, suelo cerca
@@ -103,7 +103,13 @@ function disposeScene() {
     }
   });
   if (scene.background && (scene.background as any).isTexture) (scene.background as THREE.Texture).dispose();
+  // Each scene has its own sun: its shadow map (a 2048x2048 render target, ~30 MB of GPU memory) is only freed
+  // by the light's dispose(). Without it every new battle background leaked one, and iOS killed the tab.
+  sun?.dispose();
+  glow?.dispose();
+  hemi?.dispose();
   scene = null;
+  builtFor = '';
   clouds = [];
   water = null;
   spinners = [];
@@ -172,7 +178,8 @@ function build(bg: string, pal: Pal) {
   sun = new THREE.DirectionalLight(0xfff0d8, dark ? 0.45 : 2.45);
   sun.position.set(-6, 12, 7);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  const sm = isLowPerf3D() ? 1024 : 2048; // phones: a quarter of the memory, same as the world
+  sun.shadow.mapSize.set(sm, sm);
   Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 50 });
   sun.shadow.bias = -0.001;
   glow = new THREE.PointLight(dark ? 0x9c7cff : 0x9ad0ff, dark ? 26 : 0, 18, 1.5);
@@ -446,6 +453,11 @@ function strip(g: THREE.BufferGeometry) {
 const _fogMistCol = new THREE.Color(0xc4d0de);
 const _stormTop = new THREE.Color(0x283650);
 const _stormBot = new THREE.Color(0x647896);
+
+/** Al terminar el combate se suelta su escenario (geometrías, materiales y el mapa de sombras): no ocupa memoria mientras se camina. */
+export function releaseBattle3D() {
+  disposeScene();
+}
 
 /** Dibuja el escenario 3D del combate. */
 export function drawBattle3D(bg: string, pal: Pal, t: number, shake: number, tinted: boolean, weather = 'clear') {
