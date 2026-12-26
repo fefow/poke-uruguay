@@ -1591,6 +1591,8 @@ body.gb .bag-tabs span { cursor: pointer; pointer-events: auto; padding: 1.4cqi 
   & b { font-size: 24px; font-weight: 600; } & .acct-slot-sub { margin: 0; }
   &:hover, &:focus-visible { border-color: var(--a-accent); background: oklch(0.76 0.12 235 / .08); color: var(--a-text); transform: translateY(-4px); } }
 .acct-slot-plus { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; font-size: 36px; color: var(--a-accent); background: oklch(0.76 0.12 235 / .12); border: 1px solid oklch(0.76 0.12 235 / .35); }
+.acct-slot.is-empty.is-checking { cursor: progress; opacity: .6; & .acct-slot-plus { animation: acct-pulse 1.1s ease-in-out infinite alternate; } }
+@keyframes acct-pulse { from { opacity: .45; } to { opacity: 1; } }
 .acct-slot.is-skeleton { background: linear-gradient(100deg, oklch(1 0 0 / .04) 30%, oklch(1 0 0 / .09) 50%, oklch(1 0 0 / .04) 70%); background-size: 300% 100%; animation: acct-shimmer 1.4s linear infinite; border: 1px solid var(--a-line); }
 @keyframes acct-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 .acct-empty-state { grid-column: 1 / -1; grid-row: 1 / -1; display: grid; place-items: center; align-content: center; gap: 14px; text-align: center; color: var(--a-soft);
