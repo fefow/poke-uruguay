@@ -435,7 +435,16 @@ export async function credits() {
   let scroll = 0;
   let speed = 1;
   document.body.classList.add('gb-credits'); // phones: shows Z and X while the credits run
-  const pop = input.push((a) => { if (a === 'a') speed = speed === 1 ? 4 : 1; else if (a === 'b') scroll = total + 1; });
+  let skipped = false;
+  const skip = () => { skipped = true; scroll = total + 1; };
+  const pop = input.push((a) => { if (a === 'a') speed = speed === 1 ? 4 : 1; else if (a === 'b' || a === 'start') skip(); });
+  // Phones: tapping the «Saltar» corner skips too (bottom-left, away from the creature parade).
+  const onTap = (e: PointerEvent) => {
+    const r = (e.target as HTMLElement)?.closest?.('canvas')?.getBoundingClientRect();
+    if (!r) return;
+    if ((e.clientX - r.left) / r.width < 0.3 && (e.clientY - r.top) / r.height > 0.85) skip();
+  };
+  window.addEventListener('pointerdown', onTap, true);
   const parade = DEX_ORDER.filter((k) => !SPECIES[k].legendary);
   setRenderer((g, t) => {
     drawSky(g, t);
@@ -450,6 +459,8 @@ export async function credits() {
     });
     const k = parade[Math.floor(t / 1200) % parade.length];
     g.drawImage(creatureSprite(k), W - 90, H - 86, 80, 80);
+    const touch = document.body.classList.contains('gb');
+    text(g, touch ? 'Tocá acá para saltar' : `${keyName('b')} / Esc: saltar · ${keyName('a')}: acelerar`, 10, H - 16, { size: 6, color: '#d8d8e8' });
   });
   await new Promise((res) => {
     let last = performance.now();
@@ -463,6 +474,8 @@ export async function credits() {
     tick();
   });
   pop();
+  window.removeEventListener('pointerdown', onTap, true);
+  if (skipped) { document.body.classList.remove('gb-credits'); await fadeOut(400); return; }
   setRenderer((g) => {
     g.fillStyle = '#000';
     g.fillRect(0, 0, W, H);
