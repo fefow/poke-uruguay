@@ -1969,12 +1969,10 @@ body.gb:has(.panel, .menu, .dialog:not([hidden])) .gb-quick { display: none; }
     oklch(0.19 0.035 265 / 0.94);
   border: 1px solid var(--m-line-2);
   border-radius: 2.4cqi;
+  /* no backdrop-filter, no CSS filter and no 100vmax shadow on these boxes: each one makes a big extra compositing
+     surface and iOS kills the tab for memory (the dim behind panels is the veil in the 16:9 block) */
   box-shadow: 0 2.4cqi 6cqi oklch(0 0 0 / 0.5), inset 0 1px 0 oklch(1 0 0 / 0.08);
-  backdrop-filter: blur(14px) saturate(1.2);
 }
-/* panels keep the dimmed world behind them */
-.panel:not(.panel-qty, .panel-name) { box-shadow: 0 2.4cqi 6cqi oklch(0 0 0 / 0.5), inset 0 1px 0 oklch(1 0 0 / 0.08), 0 0 0 100vmax oklch(0.08 0.03 270 / 0.6); }
-.panel.is-suspended { filter: brightness(0.82) saturate(0.8); }
 .panel .small, .panel .panel-foot, .panel .hint { color: var(--ink-soft); }
 
 /* ---- lists (every choose() menu) */
@@ -2083,7 +2081,7 @@ li.is-active .opt-go { background: var(--sun); color: oklch(0.25 0.06 80); }
     radial-gradient(120% 70% at 0% 100%, oklch(0.55 0.14 250 / 0.3), transparent 60%),
     oklch(0.2 0.04 265 / 0.96);
   border: 1px solid oklch(0.86 0.15 88 / 0.45);
-  box-shadow: 0 2.4cqi 6cqi oklch(0 0 0 / 0.5), inset 0 1px 0 oklch(1 0 0 / 0.1), 0 0 0 100vmax oklch(0.08 0.03 270 / 0.6);
+  box-shadow: 0 2.4cqi 6cqi oklch(0 0 0 / 0.5), inset 0 1px 0 oklch(1 0 0 / 0.1);
   & .panel-title { color: var(--ink); font-size: 3.4cqi; }
   & .card-tab { background: oklch(0.86 0.15 88 / 0.18); color: var(--sun); border: 1px solid oklch(0.86 0.15 88 / 0.4); border-radius: 99px; font-weight: 700; }
   & .card-body dt, & .card-body dd { background: var(--m-card); color: var(--ink); border-bottom: 1px solid var(--m-line); }
@@ -2126,7 +2124,7 @@ body.gb .menu:not(.menu-battle, .menu-moves) .menu-list li { margin-block: 0.2cq
 body.gb .menu:not(.menu-battle, .menu-moves) .menu-list li.is-active { background: var(--m-sel); box-shadow: inset 0 0 0 1px oklch(0.78 0.12 235 / 0.6); }
 body.gb .menu:not(.menu-battle, .menu-moves) .menu-list li:active { translate: 0 0.2cqi; }
 body.gb .menu:not(.menu-battle, .menu-moves) .menu-list li.is-disabled { background: oklch(1 0 0 / 0.03); }
-.menu-back, body.gb .panel-back { font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif; font-weight: 700; color: var(--ink); background: oklch(0.19 0.035 265 / 0.94); border: 1px solid var(--m-line-2, oklch(1 0 0 / 0.18)); border-radius: 99px; box-shadow: 0 0.8cqi 2cqi oklch(0 0 0 / 0.4); backdrop-filter: blur(10px); }
+.menu-back, body.gb .panel-back { font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif; font-weight: 700; color: var(--ink); background: oklch(0.19 0.035 265 / 0.94); border: 1px solid var(--m-line-2, oklch(1 0 0 / 0.18)); border-radius: 99px; box-shadow: 0 0.8cqi 2cqi oklch(0 0 0 / 0.4); }
 body.gb .panel-back { color: oklch(0.96 0.012 250); }
 .menu-back:active { translate: 0 0.2cqi; box-shadow: none; }
 .menu-touch-hint { font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif; background: oklch(0.19 0.035 265 / 0.9); border: 1px solid oklch(1 0 0 / 0.14); }
