@@ -49,6 +49,12 @@ const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), [tabindex="0"]
  * Mounts a full-screen layer and routes keyboard + game input to it.
  * Returns the element and a close function.
  */
+// While a login or save-slot screen covers the stage, the title scene under it does not need to animate:
+// redrawing it every frame under a blurred full-screen layer is what made these screens stutter.
+let layersOpen = 0;
+/** True while the login or save-slot screen is on top (main.ts then stops redrawing the title behind it). */
+export const accountLayerOpen = () => layersOpen > 0;
+
 function mountLayer(cls: string, onBack: () => void) {
   const screen = document.querySelector('#screen') ?? document.body;
   const el: HTMLElement = h('div', { class: `acct ${cls}`, role: 'dialog', 'aria-modal': 'true' });
@@ -112,6 +118,7 @@ function mountLayer(cls: string, onBack: () => void) {
     } else if (a === 'b' || a === 'start') back();
   });
   screen.append(el);
+  layersOpen++;
   requestAnimationFrame(() => el.classList.add('is-in'));
   // Touch keyboard: it covers most of a landscape phone, so while a field is focused the layer shrinks to the visible
   // part of the screen (visualViewport) and shows only the fields and the submit button, so what is typed stays in view.
@@ -132,7 +139,11 @@ function mountLayer(cls: string, onBack: () => void) {
   vv?.addEventListener('scroll', syncKb);
   el.addEventListener('focusin', kbLater);
   el.addEventListener('focusout', kbLater);
+  let closed = false;
   const close = () => {
+    if (closed) return;
+    closed = true;
+    layersOpen = Math.max(0, layersOpen - 1);
     vv?.removeEventListener('resize', syncKb); vv?.removeEventListener('scroll', syncKb);
     pop(); el.remove();
   };
@@ -380,8 +391,10 @@ function ago(ts?: number) {
   return new Date(ts).toLocaleDateString('es-UY', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-export function savesHub({ slots, account, cloud, canLogin, load, remove, notice = '', version = '' }: {
+export function savesHub({ slots, account, cloud, canLogin, load, cached = null, remove, notice = '', version = '' }: {
   slots: number;
+  /** Slot list from the last read this session: drawn at once while the fresh list loads. */
+  cached?: SlotInfo[] | null;
   account: string | null;
   cloud: boolean;
   canLogin: boolean;
@@ -393,7 +406,11 @@ export function savesHub({ slots, account, cloud, canLogin, load, remove, notice
   return new Promise((resolve) => {
     let saves: SlotInfo[] = [];
     let layer;
-    const finish = (a: HubAction) => { layer.close(); resolve(a); };
+    let done = false;
+    // Drawn from the cached list: until the fresh list arrives an empty slot cannot start a game, because the
+    // player may have saved there from another device and a new game would overwrite it.
+    let checking = false;
+    const finish = (a: HubAction) => { if (done) return; done = true; layer.close(); resolve(a); };
 
     const grid = h('div', { class: 'acct-grid', role: 'list' });
     const banner = h('div', { class: 'acct-alert', role: 'status', hidden: true });
@@ -408,9 +425,11 @@ export function savesHub({ slots, account, cloud, canLogin, load, remove, notice
       const s = saves.find((x) => x.slot === n);
       const num = h('span', { class: 'acct-slot-num', text: String(n).padStart(2, '0') });
       if (!s) {
-        const b = h('button', { type: 'button', class: 'acct-slot is-empty', role: 'listitem', 'aria-label': `Ranura ${n}: vacía. Empezar una partida nueva` },
-          num, h('span', { class: 'acct-slot-plus' }, icon('plus')), h('b', { text: 'Nueva partida' }), h('span', { class: 'acct-slot-sub', text: 'Ranura libre' }));
-        b.addEventListener('click', () => { sfx('confirm'); finish({ type: 'new', slot: n }); });
+        const b = h('button', { type: 'button', class: `acct-slot is-empty${checking ? ' is-checking' : ''}`, role: 'listitem', 'data-slot': String(n),
+          'aria-label': checking ? `Ranura ${n}: comprobando` : `Ranura ${n}: vacía. Empezar una partida nueva` },
+          num, h('span', { class: 'acct-slot-plus' }, icon('plus')), h('b', { text: 'Nueva partida' }), h('span', { class: 'acct-slot-sub', text: checking ? 'Comprobando…' : 'Ranura libre' }));
+        if (checking) b.setAttribute('disabled', '');
+        b.addEventListener('click', () => { if (checking) return; sfx('confirm'); finish({ type: 'new', slot: n }); });
         return b;
       }
       const sm = s.summary ?? {};
@@ -464,7 +483,7 @@ export function savesHub({ slots, account, cloud, canLogin, load, remove, notice
 
     const render = (focusSlot?: number) => {
       grid.replaceChildren(...Array.from({ length: slots }, (_, i) => card(i + 1)));
-      counter.textContent = `${saves.length} de ${slots} ranuras usadas`;
+      counter.textContent = `${saves.length} de ${slots} ranuras usadas${checking ? ' · actualizando…' : ''}`;
       if (focusSlot) {
         const el = grid.children[focusSlot - 1] as HTMLElement;
         (el?.matches('button') ? el : el?.querySelector('button'))?.focus({ preventScroll: true });
@@ -473,18 +492,40 @@ export function savesHub({ slots, account, cloud, canLogin, load, remove, notice
 
     const skeleton = () => grid.replaceChildren(...Array.from({ length: slots }, () => h('div', { class: 'acct-slot is-skeleton', 'aria-hidden': 'true' })));
 
-    const fetchSaves = async () => {
-      skeleton();
-      counter.textContent = 'Cargando partidas…';
+    const inRange = (list: SlotInfo[]) => list.filter((s) => s.slot >= 1 && s.slot <= slots);
+    const sameList = (a: SlotInfo[], b: SlotInfo[]) => JSON.stringify(a) === JSON.stringify(b);
+    const fetchSaves = async (fromCache = false) => {
+      if (!fromCache) {
+        skeleton();
+        counter.textContent = 'Cargando partidas…';
+      }
       try {
-        saves = (await load()).filter((s) => s.slot >= 1 && s.slot <= slots);
-        render();
-        layer.focusFirst('.acct-grid button');
+        const fresh = inRange(await load());
+        if (done) return;
+        const wasChecking = checking;
+        checking = false;
+        if (fromCache && sameList(fresh, saves)) {
+          // Same list: only turn the empty slots back on, keeping what has focus.
+          (grid as HTMLElement).querySelectorAll<HTMLButtonElement>('.acct-slot.is-checking').forEach((b) => {
+            b.classList.remove('is-checking'); b.removeAttribute('disabled');
+            b.setAttribute('aria-label', `Ranura ${b.dataset.slot}: vacía. Empezar una partida nueva`);
+            b.querySelector('.acct-slot-sub').textContent = 'Ranura libre';
+          });
+          counter.textContent = `${saves.length} de ${slots} ranuras usadas`;
+          return;
+        }
+        const focused = (document.activeElement as HTMLElement)?.closest?.('[data-slot]') as HTMLElement | null;
+        const keep = fromCache && wasChecking && focused && grid.contains(focused) ? Number(focused.dataset.slot) : undefined;
+        saves = fresh;
+        render(keep);
+        if (!keep) layer.focusFirst('.acct-grid button');
       } catch (err) {
+        if (done) return;
+        checking = false;
         if (cloud && err?.status === 401) { finish({ type: 'expired' }); return; }
         // Never show empty slots after a failed read: starting a game there could overwrite a save.
         const retry = h('button', { type: 'button', class: 'acct-btn acct-btn-primary', text: 'Reintentar' });
-        retry.addEventListener('click', fetchSaves);
+        retry.addEventListener('click', () => fetchSaves());
         grid.replaceChildren(h('div', { class: 'acct-empty-state' },
           icon('alert', 'acct-ico acct-ico-big'),
           h('b', { text: 'No se pudieron cargar tus partidas' }),
@@ -521,6 +562,13 @@ export function savesHub({ slots, account, cloud, canLogin, load, remove, notice
         h('span', {}, h('kbd', { text: 'Supr' }), ' borrar'),
         version ? h('span', { class: 'acct-ver', text: `Versión ${version}` }) : null)));
     if (notice) showBanner(notice, 'ok');
-    fetchSaves();
+    if (cached) {
+      // Coming back to this screen: show the last list at once and refresh it underneath.
+      saves = inRange(cached);
+      checking = true;
+      render();
+      layer.focusFirst('.acct-grid button');
+      fetchSaves(true);
+    } else fetchSaves();
   });
 }

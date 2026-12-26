@@ -33,6 +33,7 @@ PokeDex, Equipo, Mochila, **Diario**, Mapa, Volar y Bicicleta aparecen a medida 
 
 - Podés jugar con cuenta (usuario y contraseña, para seguir desde otro dispositivo) o sin cuenta (se guarda solo en ese navegador).
 - Cada cuenta tiene **10 ranuras** de partida. **Guardar** desde el menú guarda siempre en la ranura que estás jugando; no pisa las otras.
+- Para **borrar una partida**, usá el tacho de su tarjeta (o la tecla Supr). El juego siempre te pide confirmarlo antes, porque no se puede deshacer.
 - Guardá seguido, sobre todo antes de un gimnasio o un jefe.
 
 ## Curar al equipo
@@ -90,6 +91,10 @@ Cuando una misión que ya tenés anotada en el Diario (un favor que te pidieron 
 ## Día, noche y clima
 
 El juego tiene su propio reloj y calendario. De noche la gente de la calle dice otras cosas, pero **nadie pierde una pista por ser de noche**: quien da información la sigue dando. Llueve y hay niebla; la niebla del Equipo PP se despeja a medida que cerrás sus plantas.
+
+## Los créditos
+
+Se pueden saltar cuando quieras: con `X` o `Esc` en el teclado, o tocando la esquina inferior izquierda en el celular (la indicación está siempre en pantalla). `Z` los acelera.
 
 ## Sonido
 

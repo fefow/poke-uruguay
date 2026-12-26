@@ -16,10 +16,18 @@ let provider = null;
 let cloud = false;
 let buildHash = 'dev';
 
+// Last slot list read in this session, so the save screen can draw at once when the player comes back to it
+// (from Opciones, Créditos, a failed load) instead of waiting for the server again. Any write drops it.
+type SlotRow = { slot: number; summary: any; savedAt?: number };
+let listCache: { key: string; rows: SlotRow[] } | null = null;
+let listGen = 0; // bumped by every write, so a read that started before it is not cached
+const dropListCache = () => { listCache = null; listGen++; };
+
 const makeCloud = () => new SupabaseProvider({ ...SAVE_CONFIG.supabase, getAccessToken } as any);
 
 /** Where saves go right now: the signed-in account (cloud) or this device only. */
 export function setSaveBackend(kind: 'cloud' | 'local') {
+  dropListCache();
   cloud = kind === 'cloud' && SAVE_CONFIG.backend === 'supabase';
   provider = cloud ? makeCloud() : new LocalStorageProvider();
 }
@@ -93,7 +101,21 @@ export class SaveError extends Error {
   }
 }
 
+const cacheKey = () => `${cloud ? 'cloud' : 'local'}:${currentUser() ?? '-'}`;
+/** The slot list from the last read, or null when there is none or something was saved or deleted since. */
+export function cachedSaves(): SlotRow[] | null {
+  return listCache && listCache.key === cacheKey() ? listCache.rows.map((r) => ({ ...r })) : null;
+}
+
 export async function listSaves() {
+  const key = cacheKey();
+  const gen = listGen;
+  const rows = await readSlots();
+  if (gen === listGen) listCache = { key, rows: rows.map((r) => ({ ...r })) };
+  return rows;
+}
+
+async function readSlots(): Promise<SlotRow[]> {
   const list = await provider.list();
   if (!cloud) return list;
   // a slot whose device copy is newer shows that progress
@@ -139,12 +161,15 @@ export async function saveGame(slot, state) {
     data,
   };
   (envelope as any).sig = await sign({ build: envelope.build, data });
+  dropListCache();
   const backedUp = writeBackup(slot, envelope);
   try {
     await provider.save(slot, envelope);
   } catch (err) {
     const why = explainSaveError(err);
     throw new SaveError(why, { backedUp, transient: /too many saves/.test(String(err?.message)), cause: err });
+  } finally {
+    dropListCache();
   }
   return envelope;
 }
@@ -217,6 +242,7 @@ export async function migrateLocalToCloud() {
 }
 
 export async function deleteSave(slot) {
+  dropListCache();
   try { backupStore.removeItem(backupKey(slot)); } catch { /* nothing stored */ }
   return provider.remove(slot);
 }
