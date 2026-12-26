@@ -236,7 +236,7 @@ export function updateSidebar(now, inGame) {
   teamEl.replaceChildren(...S.party.map((c, idx) => {
     const max = maxHp(c), pct = Math.max(0, Math.min(1, c.hp / max));
     const li = h('li', { class: c.hp <= 0 ? 'is-down' : '', 'data-tip': `${displayName(c)} · ${c.hp}/${max} PS${c.status ? ' · ' + c.status : ''}` },
-      h('img', { src: creatureIcon(c.species), alt: '', width: 56, height: 56 }),
+      h('img', { src: creatureIcon(c.species, !!c.shiny), alt: '', width: 56, height: 56 }),
       h('div', { class: 'hud-team-info' },
         h('div', { class: 'hud-team-name' }, h('span', { text: displayName(c) }), h('span', { class: 'hud-lv', text: `Nv${c.level}` })),
         h('span', { class: `tb-bar${pct < 0.25 ? ' is-low' : pct < 0.5 ? ' is-mid' : ''}`, style: { '--hp': pct.toFixed(3) } }),

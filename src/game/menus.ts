@@ -401,9 +401,9 @@ export function openParty({ mode = 'field', active = -1, title, onUse, compat = 
         const lo = expForLevel(c.level), hi = expForLevel(c.level + 1);
         const expPct = c.level >= 100 ? 1 : clamp((c.exp - lo) / (hi - lo), 0, 1);
         const li = h('li', { class: `party-row ${shown.hp <= 0 ? 'is-fainted' : ''} ${i === active ? 'is-current' : ''} ${swapFrom === i ? 'is-swapping' : ''} ${cp ? (cp.ok ? 'is-compat' : 'is-incompat') : ''}` },
-          h('img', { src: creatureIcon(c.species), alt: '', class: 'party-icon', width: 80, height: 80 }),
+          h('img', { src: creatureIcon(c.species, !!c.shiny), alt: '', class: 'party-icon', width: 80, height: 80 }),
           h('div', { class: 'party-main' },
-            h('div', { class: 'party-name' }, h('span', { text: displayName(c) }), c.status ? h('span', { class: 'status-chip', 'data-status': c.status, text: STATUS_SHORT[c.status] }) : null),
+            h('div', { class: 'party-name' }, h('span', { text: displayName(c) }), c.shiny ? h('b', { class: 'shiny-star', title: 'Variocolor', text: '★' }) : null, c.status ? h('span', { class: 'status-chip', 'data-status': c.status, text: STATUS_SHORT[c.status] }) : null),
             h('div', { class: 'party-sub' },
               h('span', { class: 'party-lv', text: `Nv${c.level}` }),
               c.held ? h('span', { class: 'party-held', title: ITEMS[c.held]?.name }, h('img', { src: itemIcon(c.held), alt: '' }), h('span', { text: ITEMS[c.held]?.name ?? c.held })) : null),
@@ -546,13 +546,14 @@ export function openSummary(index, list = state().party) {
       el.replaceChildren(
         ...(backBtn ? [backBtn] : []),
         h('header', { class: 'panel-title' },
-          h('span', { class: 'sum-head-left' }, btnPrev, h('span', { text: `#${pad(sp.id)} ${displayName(c)}` }), btnNext),
+          h('span', { class: 'sum-head-left' }, btnPrev, h('span', { text: `#${pad(sp.id)} ${displayName(c)}` }), c.shiny ? h('b', { class: 'shiny-star', title: 'Variocolor', text: '★' }) : null, btnNext),
           h('span', { text: `Nv${c.level}` })),
         h('div', { class: 'summary-grid' },
           h('div', { class: 'summary-art' },
-            h('img', { src: creatureIcon(c.species), alt: sp.name, width: 80, height: 80 }),
+            h('img', { src: creatureIcon(c.species, !!c.shiny), alt: sp.name, width: 80, height: 80 }),
             h('div', { class: 'chips' }, sp.types.map(typeChip)),
             h('p', { class: 'small', text: `Especie: ${sp.name}` }),
+            c.shiny ? h('p', { class: 'small sum-shiny', text: '★ Variocolor: un ejemplar de colores poco comunes' }) : null,
             h('p', { class: 'small', text: `Instinto: ${tr.name}` }),
             h('p', { class: 'small sum-trait-desc', text: tr.desc }),
             h('p', { class: 'small', text: `Naturaleza: ${natureText(natKey)}` }),
@@ -932,7 +933,8 @@ export function openDex() {
   return panel('panel-dex', (el, close) => {
     const seen = new Set(S.dex.seen);
     const caught = new Set(S.dex.caught);
-    const head = h('header', { class: 'panel-title' }, h('span', { text: 'PokeDex' }), h('span', { text: `Vistos ${seen.size} · Atrapados ${caught.size}` }));
+    const shinyCount = [...S.party, ...S.box].filter((c) => c.shiny).length; // variocolor creatures the player keeps
+    const head = h('header', { class: 'panel-title' }, h('span', { text: 'PokeDex' }), h('span', { text: `Vistos ${seen.size} · Atrapados ${caught.size}${shinyCount ? ` · ★ ${shinyCount}` : ''}` }));
     let keys: string[] = DEX_ORDER.slice();
     const list = h('ul', { class: 'dex-list' });
     // Left column: follows the highlighted row. Nothing is revealed for creatures not yet seen.
@@ -1698,10 +1700,10 @@ export async function openPC() {
     const makeRow = (c: any, active: boolean, swapping: boolean, onClick: () => void) => {
       const sp = SPECIES[c.species];
       const li = h('li', { class: `pc-row${active ? ' is-active' : ''}${swapping ? ' is-swapping' : ''}${c.hp <= 0 ? ' is-fainted' : ''}` },
-        h('img', { src: creatureIcon(c.species), alt: sp.name, class: 'pc-icon', width: 48, height: 48 }),
+        h('img', { src: creatureIcon(c.species, !!c.shiny), alt: sp.name, class: 'pc-icon', width: 48, height: 48 }),
         h('div', { class: 'pc-row-main' },
           h('div', { class: 'pc-row-top' },
-            h('span', { class: 'pc-name', text: displayName(c) }),
+            h('span', { class: 'pc-name', text: displayName(c) }), c.shiny ? h('b', { class: 'shiny-star', title: 'Variocolor', text: '★' }) : null,
             h('span', { class: 'pc-lv', text: `Nv${c.level}` })),
           h('div', { class: 'pc-row-sub' },
             ...sp.types.map((t) => h('span', { class: 'type-chip pc-type-chip', style: { '--type': TYPES[t].color }, text: TYPES[t].name })),

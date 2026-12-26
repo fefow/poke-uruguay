@@ -32,7 +32,7 @@ setFaceLookup((name) => W_.npcs.filter((n) => n.visible && (n.def.name ?? n.def.
 import { nightTalk, nightLine } from '../data/night-talk.ts';
 import { sortija, jineteada, slots } from './minigames.ts';
 import { state, flag, setFlag, addItem, hasItem, removeItem, markCaught, markSeen, loseMoney, spend, PARTY_MAX, badgeCount, settings } from './state.ts';
-import { createCreature, heal as healCreature, displayName, maxHp, gainExp, canEvolve, relearnableMoves } from './creature.ts';
+import { createCreature, rollShiny, heal as healCreature, displayName, maxHp, gainExp, canEvolve, relearnableMoves } from './creature.ts';
 import { natureOf, NATURES } from '../data/natures.ts';
 import { MOVES } from '../data/moves.ts';
 import { runBattle, learnFlow } from './battle-scene.ts';
@@ -1700,7 +1700,7 @@ async function fish() {
     // Fishing contest: the catch goes straight to the box and is judged afterwards.
     const S = state();
     if (fishLeft() <= 0) return say('Llegó tarde: se acabó el tiempo y la línea quedó floja.');
-    const c = createCreature(e.sp, worldRng.int(e.lo, e.hi));
+    const c = rollShiny(createCreature(e.sp, worldRng.int(e.lo, e.hi)));
     c.ot = S.player.id;
     markCaught(c.species);
     S.stats.caught++;
@@ -1716,7 +1716,7 @@ async function fish() {
 }
 
 async function wildBattle(sp, lvl) {
-  const c = createCreature(sp, lvl);
+  const c = rollShiny(createCreature(sp, lvl));
   const res = await runBattle({ foes: [c], wild: true, bg: battleBg(), weather: battleWeather() });
   if (res === 'lose') await blackout();
 }
@@ -2043,7 +2043,7 @@ export const api = {
   },
   /** A wild creature met on purpose (a swarm in a story). Losing sends the party to rest as usual. Returns 'win', 'caught', 'run' or 'lose'. */
   async wildBattle(sp, lvl) {
-    const c = createCreature(sp, lvl);
+    const c = rollShiny(createCreature(sp, lvl));
     const res = await runBattle({ foes: [c], wild: true, bg: battleBg(), music: 'battle', weather: battleWeather() });
     if (res === 'lose') await blackout();
     return res;

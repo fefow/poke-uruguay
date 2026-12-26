@@ -226,7 +226,7 @@ function leagueWon(lines: [number, string][], ms: number) {
       const party = state()?.party ?? [];
       party.slice(0, 6).forEach((c, i) => {
         const x = 240 - party.slice(0, 6).length * 25 + i * 50, bob = Math.abs(Math.sin(t / 260 + i)) * 4 * clamp((p - 0.4) * 4, 0, 1);
-        g.drawImage(creatureSprite(c.species), x, 164 - bob, 48, 48);
+        g.drawImage(creatureSprite(c.species, { shiny: !!c.shiny }), x, 164 - bob, 48, 48);
       });
       // confetti
       if (p > 0.2) for (let i = 0; i < 70; i++) {

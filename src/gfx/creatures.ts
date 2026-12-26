@@ -575,9 +575,69 @@ export const FACES_RIGHT: ReadonlySet<string> = new Set([
   'boleador', 'caudillo', 'guijarro',
 ]);
 
-/** Front sprite (faces left). back=true returns a mirrored version for the player side. */
-export function creatureSprite(key, { back = false } = {}) {
-  return creatureSpriteRaw(key, { back: FACES_RIGHT.has(key) ? !back : back });
+/** Front sprite (faces left). back=true returns a mirrored version for the player side. shiny=true: the variocolor palette. */
+export function creatureSprite(key, { back = false, shiny = false } = {}) {
+  const base = creatureSpriteRaw(key, { back: FACES_RIGHT.has(key) ? !back : back });
+  return shiny ? shinyOf(key, back, base) : base;
+}
+
+// ---------------------------------------------------------------- VARIOCOLOR
+// A rare wild creature with other colours. The palette is recoloured pixel by pixel (same pixel grid,
+// so it stays crisp at integer zoom): every species turns its hue by its own fixed amount, greys take
+// a soft tint, and the dark outline, the eyes and the white highlights stay as they are.
+const SHINY_TURNS = [48, 96, 150, 205, 262, 312];
+const SHINY_TINTS = [44, 200, 290, 330, 160, 18];
+const shinyCache = new Map();
+function hashKey(key) {
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+function rgb2hsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+  const l = (mx + mn) / 2;
+  if (mx === mn) return [0, 0, l];
+  const d = mx - mn;
+  const s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+  const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s, l];
+}
+function hsl2rgb(h, s, l) {
+  const k = (n) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1))));
+  return [f(0), f(8), f(4)];
+}
+/** Hue turn and grey tint of a species' variocolor palette (exported for tests). */
+export function shinyPalette(key) {
+  const h = hashKey(key);
+  return { turn: SHINY_TURNS[h % SHINY_TURNS.length], tint: SHINY_TINTS[(h >>> 8) % SHINY_TINTS.length] };
+}
+function shinyOf(key, back, base) {
+  const ck = `${key}|${back}`;
+  const hit = shinyCache.get(ck);
+  if (hit && hit.src === base) return hit.out;
+  const { turn, tint } = shinyPalette(key);
+  const out = document.createElement('canvas');
+  out.width = base.width; out.height = base.height;
+  const g = out.getContext('2d');
+  g.drawImage(base, 0, 0);
+  const img = g.getImageData(0, 0, out.width, out.height);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] === 0) continue;
+    const [hh, s, l] = rgb2hsl(d[i], d[i + 1], d[i + 2]);
+    if (l < 0.16 || l > 0.93) continue; // outline, pupils and highlights keep their colour
+    let nh, ns;
+    if (s < 0.14) { nh = tint; ns = 0.18 + s; } // greys and whites take a soft tint
+    else { nh = (hh + turn) % 360; ns = Math.min(1, s * 1.08); }
+    const [r, gg, b] = hsl2rgb(nh, ns, l);
+    d[i] = r; d[i + 1] = gg; d[i + 2] = b;
+  }
+  g.putImageData(img, 0, 0);
+  shinyCache.set(ck, { src: base, out });
+  return out;
 }
 
 /** Sprite exactly as stored/generated (no facing correction). Used by the sprite editor. */
@@ -622,9 +682,10 @@ export function creatureSpriteRaw(key, { back = false } = {}) {
 
 const urlCache = new Map();
 /** Data URL for DOM <img> usage (menus, dex). */
-export function creatureIcon(key) {
-  if (!urlCache.has(key)) urlCache.set(key, creatureSprite(key).toDataURL());
-  return urlCache.get(key);
+export function creatureIcon(key, shiny = false) {
+  const k = shiny ? `shiny|${key}` : key;
+  if (!urlCache.has(k)) urlCache.set(k, creatureSprite(key, { shiny }).toDataURL());
+  return urlCache.get(k);
 }
 
 /** Black silhouette for unseen dex entries. */

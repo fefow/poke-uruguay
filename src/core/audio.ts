@@ -192,6 +192,12 @@ const SFX = {
   run: (t) => [0, 1, 2].forEach((i) => tone(600 - i * 120, t + i * 0.06, 0.06, { duty: 0.125, vol: 0.35 })),
   expTick: (t) => tone(1760, t, 0.02, { duty: 0.125, vol: 0.18 }),
   lowhp: (t) => { tone(1568, t, 0.07, { duty: 0.5, vol: 0.25 }); tone(1568, t + 0.12, 0.07, { duty: 0.5, vol: 0.25 }); },
+  // Variocolor: two quick glittering runs up high, with a thin shimmer under them
+  shiny: (t) => {
+    ['E6', 'B6', 'E7', 'B6'].forEach((n, i) => P(n, t + i * 0.055, 0.07, { duty: 0.125, vol: 0.32 }));
+    ['G#6', 'C#7', 'G#7'].forEach((n, i) => tone(freq(n), t + 0.3 + i * 0.07, 0.16, { type: 'triangle', vol: 0.45 }));
+    noise(t + 0.02, 0.6, 0.12, sfxGain, { hp: 7000 });
+  },
   save: (t) => ['E5', 'G5', 'C6'].forEach((n, i) => P(n, t + i * 0.08, 0.1, { duty: 0.125 })),
   // Attack effects, one per animation style, timed to the drawn effect.
   dash: (t) => noise(t, 0.12, 0.35, sfxGain, { hp: 2500 }),

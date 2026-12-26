@@ -21,6 +21,8 @@ export interface Creature {
   ot: string | null;
   /** Equipped item key (an ITEMS entry of pocket 'held'). */
   held?: string | null;
+  /** Variocolor: a rare wild creature with other colours (cosmetic only). */
+  shiny?: boolean;
 }
 
 export interface Battler {

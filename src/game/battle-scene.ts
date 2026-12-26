@@ -129,8 +129,8 @@ function drawBattleActors(g, t) {
     g.drawImage(spr, 0, 0, 16, 17, Math.round(60 + A.playerTrainerX), 180 - 51, 48, 51);
   }
   // creatures: breathing idle + per-side transform (offset, squash and stretch, rotation, glow)
-  if (A.foe && A.foeVis) drawCreature(g, creatureSprite(A.foe), 236, 106, SPRITE, 'foe', t, 0);
-  if (A.ply && A.plyVis) drawCreature(g, creatureSprite(A.ply, { back: true }), 84, 184, SPRITE, 'ply', t, 1);
+  if (A.foe && A.foeVis) drawCreature(g, creatureSprite(A.foe, { shiny: A.foeShiny }), 236, 106, SPRITE, 'foe', t, 0);
+  if (A.ply && A.plyVis) drawCreature(g, creatureSprite(A.ply, { back: true, shiny: A.plyShiny }), 84, 184, SPRITE, 'ply', t, 1);
   if (A.proj) drawProjectile(g, A.proj);
   if (A.eff) drawEffect(g, A.eff);
   if (A.ball) drawBall(g, A.ball.x, A.ball.y, A.ball.shake, A.ball.item);
@@ -268,7 +268,7 @@ const STAGE_SHORT: Record<string, string> = { atk: 'Atq', def: 'Def', spa: 'AtE'
 function buildHud() {
   const box = (side) => {
     const el = h('div', { class: `bhud bhud-${side}` },
-      h('div', { class: 'bhud-row' }, h('span', { class: 'bhud-name' }), h('span', { class: 'bhud-status' }), h('span', { class: 'bhud-lv' })),
+      h('div', { class: 'bhud-row' }, h('span', { class: 'bhud-name' }), h('span', { class: 'bhud-shiny', hidden: true, title: 'Variocolor', text: '★' }), h('span', { class: 'bhud-status' }), h('span', { class: 'bhud-lv' })),
       h('div', { class: 'bhud-subrow' }, h('div', { class: 'bhud-types' }), h('div', { class: 'bhud-stages' })),
       h('div', { class: 'bhud-meta' }, h('div', { class: 'bhud-trait', hidden: true }), h('div', { class: 'bhud-held', hidden: true })),
       h('div', { class: 'hpbar' }, h('span', { class: 'hpbar-label', text: 'PS' }), h('div', { class: 'hpbar-track' }, h('div', { class: 'hpbar-fill' }))),
@@ -318,6 +318,8 @@ function setHud(which, c, { instant = false, hp = c?.hp } = {}) {
   const nm = displayName(c);
   if (nameEl.textContent !== nm) nameEl.textContent = nm;
   el.querySelector('.bhud-lv').textContent = `Nv${c.level}`;
+  const shinyEl = el.querySelector('.bhud-shiny');
+  if (shinyEl) shinyEl.hidden = !c.shiny;
   el.querySelector('.bhud-types').replaceChildren(...SPECIES[c.species].types.map((t) => h('span', { class: 'type-chip', style: { '--type': TYPES[t].color }, text: TYPES[t].name })));
   const traitEl = el.querySelector('.bhud-trait');
   if (traitEl) {
@@ -426,7 +428,7 @@ export async function runBattle({ foes, wild, trainer = null, bg = 'field', canL
   engine = new BattleEngine({ party: S.party, foes, wild, trainer, weather });
   engine.noFlee = !!S.safari?.contest;
   logInfo(`Batalla ${wild ? 'salvaje' : `vs ${trainer?.name ?? 'entrenador'}`}: ${foes.map((f) => `${f.species} nv${f.level}`).join(', ')}`);
-  Object.assign(A, { bg, weather, foe: null, ply: null, foeX: 0, plyX: 0, foeY: 0, plyY: 0, foeSX: 1, foeSY: 1, foeRot: 0, foeGlow: 0, plySX: 1, plySY: 1, plyRot: 0, plyGlow: 0, proj: null, eff: null, parts: [], pops: [], foeVis: true, plyVis: true, foeAlpha: 1, plyAlpha: 1, foeFlash: 0, plyFlash: 0, foeTrainer: null, trainerX: 0, ball: null, fx: null, shakeScreen: 0, tint: null, showPlayerTrainer: true, playerTrainerX: 0 });
+  Object.assign(A, { bg, weather, foe: null, ply: null, foeShiny: false, plyShiny: false, foeX: 0, plyX: 0, foeY: 0, plyY: 0, foeSX: 1, foeSY: 1, foeRot: 0, foeGlow: 0, plySX: 1, plySY: 1, plyRot: 0, plyGlow: 0, proj: null, eff: null, parts: [], pops: [], foeVis: true, plyVis: true, foeAlpha: 1, plyAlpha: 1, foeFlash: 0, plyFlash: 0, foeTrainer: null, trainerX: 0, ball: null, fx: null, shakeScreen: 0, tint: null, showPlayerTrainer: true, playerTrainerX: 0 });
   if (trainer) preloadPortrait(trainer.look ?? 'boy');
   preloadPortrait(S.player.look, true);
   // Each kind of opponent has its own theme: wild, trainers, rival, gym leaders, PP bosses, and Champion/Alto Mando.
@@ -457,8 +459,10 @@ export async function runBattle({ foes, wild, trainer = null, bg = 'field', canL
     // ---- intro
     if (wild) {
       A.foe = foes[0].species;
+      A.foeShiny = !!foes[0].shiny;
       A.foeX = 160;
       await tween(650, (p) => (A.foeX = 160 * (1 - p)), easeOut);
+      if (A.foeShiny) await shinyShine(1);
       creatureCry(foes[0]);
       markSeen(foes[0].species);
       setHud('foe', foes[0], { instant: true });
@@ -524,6 +528,8 @@ export async function runBattle({ foes, wild, trainer = null, bg = 'field', canL
     } else if (result === 'win') {
       S.stats.battlesWon++;
     } else if (result === 'caught') {
+      // EXP for a capture too (as for a win): catching is never the slow way to keep up with the trainers
+      if (engine.p?.c?.hp > 0) await awardExp(foes[0], leveled);
       await handleCatch(foes[0]);
     } else if (result === 'lose') {
       if (!canLose) {
@@ -639,6 +645,7 @@ function creatureCry(c, faint = false) {
 
 async function sendOutFoe(c) {
   A.foe = c.species;
+  A.foeShiny = !!c.shiny;
   if (settings.anims) {
     A.foeVis = false;
     A.ball = { x: 236, y: 60, shake: 0 };
@@ -649,12 +656,14 @@ async function sendOutFoe(c) {
   A.foeVis = true;
   creatureCry(c);
   await popIn('foe');
+  if (A.foeShiny) await shinyShine(1);
   markSeen(c.species);
   setHud('foe', c, { instant: true });
 }
 
 async function sendOutPlayer(c, at = null) {
   A.ply = c.species;
+  A.plyShiny = !!c.shiny;
   if (settings.anims) {
     A.plyVis = false;
     A.ball = { x: 30, y: 110, shake: 0 };
@@ -665,6 +674,7 @@ async function sendOutPlayer(c, at = null) {
   A.plyVis = true;
   creatureCry(c);
   await popIn('ply');
+  if (A.plyShiny) await shinyShine(0);
   // `at` is the HP and status when the creature came out: attacks later in the same turn show up on their own.
   setHud('ply', at ? { ...c, status: at.status } : c, { instant: true, hp: at ? at.hp : c.hp });
 }
@@ -1024,6 +1034,26 @@ function sparkle(side, colors = ['#ffe05a', '#fff', '#7ac8f0']) {
     A.parts.push({ x: x + (Math.random() - 0.5) * 50, y: y + Math.random() * 20, vx: (Math.random() - 0.5) * 20, vy: -30 - Math.random() * 50, c: colors[i % colors.length], t0: now + i * 18, life: 700 + Math.random() * 300, s: i % 4 ? 1 : 2 });
   }
 }
+/**
+ * Variocolor: a ring of four-point stars flashes around the creature with its own chime, the moment it
+ * comes out (the classic "this one is different" cue). `side` 0 = player, 1 = foe.
+ */
+async function shinyShine(side) {
+  const [x, y] = side === 0 ? [84, 150] : [236, 80];
+  const now = performance.now();
+  A.parts ??= [];
+  const cols = ['#fff', '#fff6a8', '#9ae8ff', '#ffd0f4'];
+  for (let w = 0; w < 3; w++) {
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + w * 0.4;
+      const r = 26 + w * 6;
+      A.parts.push({ x: x + Math.cos(a) * r, y: y - 2 + Math.sin(a) * r * 0.8, vx: Math.cos(a) * 14, vy: Math.sin(a) * 10 - 6, c: cols[(i + w) % cols.length], t0: now + w * 190 + i * 22, life: 520, s: 2, star: true, grav: 0 });
+    }
+  }
+  sfx('shiny');
+  await wait(900);
+}
+
 function drawBursts(g) {
   const now = performance.now();
   if (A.parts?.length) {
@@ -1033,7 +1063,14 @@ function drawBursts(g) {
       const k = (now - p.t0) / 1000;
       g.globalAlpha = 1 - (now - p.t0) / p.life;
       g.fillStyle = p.c;
-      g.fillRect(Math.round(p.x + p.vx * k), Math.round(p.y + p.vy * k + 60 * k * k), p.s, p.s);
+      const px = Math.round(p.x + p.vx * k), py = Math.round(p.y + p.vy * k + (p.grav ?? 60) * k * k);
+      if (p.star) {
+        // four-point star: a plus that shrinks as it fades (whole pixels only)
+        const arm = Math.max(1, Math.round(5 * (1 - (now - p.t0) / p.life)));
+        g.fillRect(px - arm, py, arm * 2 + 1, 1);
+        g.fillRect(px, py - arm, 1, arm * 2 + 1);
+        g.fillRect(px - 1, py - 1, 3, 3);
+      } else g.fillRect(px, py, p.s, p.s);
     }
     g.globalAlpha = 1;
   }
@@ -1369,7 +1406,7 @@ export async function evolutionScene(c, forcedTo = null) {
     g.fillStyle = 'rgba(255,240,170,0.10)';
     for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); g.beginPath(); g.moveTo(0, 0); g.lineTo(150, -9); g.lineTo(150, 9); g.fill(); }
     g.restore();
-    const spr = creatureSprite(showing);
+    const spr = creatureSprite(showing, { shiny: !!c.shiny });
     const lit = glow > 0 ? whiteOf(spr) : null;
     // while evolving the creature turns into a pulsing white silhouette that swells and shrinks
     const sz = SPRITE * 2 * (1 + glow * 0.08 * Math.sin(t / 70));

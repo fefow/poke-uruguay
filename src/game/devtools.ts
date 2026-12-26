@@ -13,7 +13,7 @@ import { itemIcon } from '../gfx/items.ts';
 import { h } from '../core/util.ts';
 import { sfx } from '../core/audio.ts';
 import { validateSave } from '../save/validate.ts';
-import { createCreature, heal, expForLevel, legalMoves, MAX_LEVEL } from './creature.ts';
+import { createCreature, heal, expForLevel, legalMoves, MAX_LEVEL, shinyDebug } from './creature.ts';
 import { state, addItem, earn, markCaught, markSeen, PARTY_MAX } from './state.ts';
 import { panel, toast } from './ui.ts';
 import { flyPoints } from './world.ts';
@@ -148,13 +148,14 @@ const STARTER_LINES = {
 const LEGENDS = ['pamperon', 'ballenaplata', 'soldemayo', 'yaguarete', 'ombu'];
 
 /** Adds a creature to the team (or the box when the team is full). Returns where it went, or why it could not. */
-function giveCreature(key: string, lv: number): { where?: string; error?: string; level?: number } {
+function giveCreature(key: string, lv: number, shiny = false): { where?: string; error?: string; level?: number } {
   const S = state();
   const l = Math.max(MIN_LEVEL[key] ?? 1, Math.min(MAX_LEVEL, lv));
   let where = '';
   const error = safely(() => {
     const c = createCreature(key, l);
     c.ot = S.player.id;
+    if (shiny) c.shiny = true;
     // a starter line only once, and only the one chosen
     const line = Object.entries(STARTER_LINES).find(([, l2]) => l2.includes(key));
     if (line && !STARTERS.some((st) => S.flags[`starter_${st}`])) S.flags[`starter_${line[0]}`] = true;
@@ -265,6 +266,7 @@ export function openDevMenu(): Promise<any> {
       { key: 'level', label: 'Poner el equipo al nivel elegido', sub: 'Ajusta ataques si hace falta', search: 'nivel subir bajar' },
       { key: 'team', label: 'Armar un equipo de 6 al nivel elegido', sub: 'Reemplaza el equipo actual (con el inicial elegido)', search: 'equipo armar' },
       { key: 'money', label: '+$50000', search: 'dinero plata' },
+      { key: 'shiny_next', label: 'Próximo salvaje variocolor', sub: 'La próxima criatura salvaje que aparezca tiene los colores raros', search: 'variocolor shiny brillante salvaje' },
       { key: 'basics', label: 'Pokeballs y remedios', sub: '30 de cada Pokeball, mates, alfajores, aloe', search: 'objetos pokeball remedios' },
       { key: 'medals', label: 'Todas las medallas y Liga abierta', search: 'medallas liga' },
       { key: 'champion', label: 'Liga ganada (campeón)', sub: 'Toda la historia, Alto Mando y rival vencidos: habilita el Cardenal Azul', search: 'campeon liga alto mando' },
@@ -288,6 +290,8 @@ export function openDevMenu(): Promise<any> {
     const story = h('input', { type: 'checkbox', checked: true }) as HTMLInputElement;
     const lvLabel = h('label', { class: 'dev-field' }, 'Nivel ', lvl);
     const qtyLabel = h('label', { class: 'dev-field' }, 'Cantidad ', qty);
+    const shinyChk = h('input', { type: 'checkbox' }) as HTMLInputElement;
+    const shinyLabel = h('label', { class: 'dev-field' }, shinyChk, ' Variocolor');
     const storyLabel = h('label', { class: 'dev-field' }, story, ' Armar equipo al nivel de la parada');
     const go = h('button', { class: 'btn dev-go', type: 'button' });
     const take = h('button', { class: 'btn dev-alt', type: 'button', text: 'Quitar' });
@@ -356,7 +360,7 @@ export function openDevMenu(): Promise<any> {
       sel = 0;
       opts.replaceChildren();
       if (t === 'viajar') { go.textContent = 'Viajar'; opts.append(go); }
-      if (t === 'pokemon') opts.append(lvLabel, go);
+      if (t === 'pokemon') opts.append(lvLabel, shinyLabel, go);
       if (t === 'objetos') opts.append(qtyLabel, max, take, go);
       if (t === 'equipo') { go.textContent = 'Aplicar'; opts.append(lvLabel, go); }
       if (t === 'historia') { go.textContent = 'Ir con la historia hecha'; opts.append(storyLabel, go); }
@@ -384,7 +388,7 @@ export function openDevMenu(): Promise<any> {
         return;
       }
       if (tab === 'pokemon') {
-        const res = giveCreature(r.key, num(lvl, 1, MAX_LEVEL));
+        const res = giveCreature(r.key, num(lvl, 1, MAX_LEVEL), shinyChk.checked);
         if (res.error) {
           sfx('buzzer');
           const hint = r.key === 'pamperon' ? ' Primero: Equipo → Liga ganada.' : '';
@@ -414,6 +418,7 @@ export function openDevMenu(): Promise<any> {
           if (r.key === 'level') { if (!S.party.length) buildTeam(lv); else levelTeam(lv); msg = `Equipo en nivel ${lv} (o el mínimo de cada especie).`; }
           if (r.key === 'team') { buildTeam(lv); msg = `Equipo nuevo de 6 en nivel ${lv}.`; }
           if (r.key === 'money') { giveMoney(50000); msg = `+$50000 (tenés $${S.player.money}).`; }
+          if (r.key === 'shiny_next') { shinyDebug.next = true; msg = 'La próxima criatura salvaje va a ser variocolor.'; }
           if (r.key === 'basics') {
             for (const [k, q] of [['esfera', 30], ['superesfera', 30], ['ultraesfera', 30], ['mate', 15], ['mate_dulce', 15], ['alfajor', 10], ['aloe', 10]] as [string, number][]) if (ITEMS[k]) addItem(k, q);
             msg = 'Pokeballs y remedios en la mochila.';
