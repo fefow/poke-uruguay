@@ -414,7 +414,9 @@ button { font: inherit; color: inherit; }
     var(--ink) border-box;
   transition: opacity 0.15s, scale 0.15s;
   @starting-style { opacity: 0; scale: 0.98; }
-  &.is-suspended { filter: saturate(0.6) brightness(0.96); }
+  /* waiting on a sub-menu: a flat veil, never a CSS filter (a filter renders the panel into an extra
+     offscreen surface; on iPhone that, plus the 3D battle, got the tab killed and the game reloaded) */
+  &.is-suspended::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: oklch(0.5 0.02 270 / 0.12); pointer-events: none; }
 }
 .panel-title {
   display: flex;
@@ -1188,8 +1190,11 @@ body.gb .title-foot { font-size: 30px; right: 28px; }
 .menu-moves { height: 28%; }
 
 /* menus and panels: wider than the centred column on the 16:9 stage, with the world dimmed behind them */
-.panel:not(.panel-card):not(.panel-qty):not(.panel-name) { inset: 1.5cqi -10cqi; box-shadow: 0 0 0 100vmax oklch(0.1 0.03 270 / 0.55); }
-.panel-card { box-shadow: inset 0 0 0 0.5cqi #fff6b0, inset 0 0 0 1cqi #e0b020, 0 0 0 100vmax oklch(0.1 0.03 270 / 0.55); }
+.panel:not(.panel-card):not(.panel-qty):not(.panel-name) { inset: 1.5cqi -10cqi; }
+/* The dim behind panels is one veil the size of the screen (.ui is the centred 1248px column, --bx/--by the extra stage), under the panels (z 35). It used to be a
+   100vmax box-shadow on each panel: every panel, while it faded in or waited on a sub-menu, became a
+   compositing surface about 3000x2800 px (x3 on an iPhone), and iOS killed the tab in battle (bag -> Mate). */
+.ui:has(> .panel:not(.panel-qty):not(.panel-name))::before { content: ''; position: absolute; inset: calc(0px - var(--by)) calc(-336px - var(--bx)); z-index: 34; background: oklch(0.1 0.03 270 / 0.55); pointer-events: none; }
 
 /* new move shown while choosing which one to forget */
 .move-new { position: absolute; z-index: 67; left: -16cqi; bottom: calc(28% + 4cqi); inline-size: 62cqi; padding: 1.6cqi 2.4cqi; border-radius: 1.6cqi; background: var(--paper); border: 0.5cqi solid #e0b020; box-shadow: 0 0 0 0.4cqi var(--ink); display: grid; gap: 0.8cqi;
