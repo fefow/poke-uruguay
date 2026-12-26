@@ -272,6 +272,9 @@ idx??=await (await fetch('buscar.json')).json();const words=v.split(/\\s+/);
 const hits=idx.filter(s=>{const t=norm(s.t+' '+s.x);return words.every(w=>t.includes(w));}).sort((a,b)=>(norm(b.t).includes(v)?1:0)-(norm(a.t).includes(v)?1:0)).slice(0,12);
 res.innerHTML=hits.length?hits.map(h=>'<li><a href="'+h.p+'.html#'+h.a+'">'+h.t+'<span class="pg">'+h.n+'</span></a></li>').join(''):'<li class="apagado">Sin resultados</li>';});
 document.querySelector('.menu-btn')?.addEventListener('click',()=>document.querySelector('nav.lado').classList.toggle('abierto'));
+if(window.parent!==window){const cerrar=e=>{e?.preventDefault();parent.postMessage('wiki-cerrar',location.origin);};
+document.querySelector('.jugar')?.addEventListener('click',cerrar);
+addEventListener('keydown',e=>{if(e.key==='Escape')cerrar(e);});}
 `;
 
 function page(p, body, heads, updated) {
