@@ -92,6 +92,10 @@ Cuando una misión que ya tenés anotada en el Diario (un favor que te pidieron 
 
 El juego tiene su propio reloj y calendario. De noche la gente de la calle dice otras cosas, pero **nadie pierde una pista por ser de noche**: quien da información la sigue dando. Llueve y hay niebla; la niebla del Equipo PP se despeja a medida que cerrás sus plantas.
 
+## Los créditos
+
+Se pueden saltar cuando quieras: con `X` o `Esc` en el teclado, o tocando la esquina inferior izquierda en el celular (la indicación está siempre en pantalla). `Z` los acelera.
+
 ## Sonido
 
 En **Opciones › Sonido** hay un volumen para cada cosa: **Música**, **Efectos de sonido** (pasos, menús, objetos, curar), **Combate y gritos** (golpes, ataques y gritos de las criaturas) y **Clima y ambiente** (lluvia, viento, olas, pájaros y truenos).
