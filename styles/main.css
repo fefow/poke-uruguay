@@ -1950,3 +1950,200 @@ body.gb:has(.panel, .menu, .dialog:not([hidden])) .gb-quick { display: none; }
   & .tb-ico svg { width: 14px; height: 14px; }
   &.is-on { background: var(--sun); color: var(--ink); border-color: var(--ink); }
 }
+
+/* ================================================================ modern menus (v374)
+   Menus and panels (pause, sub menus, yes/no, shop, bag, team, summary, PokeDex, journal, options, sound, card, PC,
+   map, fog meter, controls, quantity, name entry) drop the handheld look (paper box, double frame, pixel font) for the
+   same dark glass as the login screen: Outfit, soft borders, rounded cards, celeste accent and sun gold.
+   Battle menus (actions, moves) and the dialog box keep their own style. */
+.menu:not(.menu-battle, .menu-moves), .panel, .shop-desc, .slot-preview, .menu-touchbar, .move-new {
+  --paper: oklch(0.97 0.01 250);
+  --ink: oklch(0.96 0.012 250);
+  --ink-soft: oklch(0.76 0.03 255);
+  --m-faint: oklch(0.62 0.03 260);
+  --m-card: oklch(1 0 0 / 0.055);
+  --m-card-2: oklch(1 0 0 / 0.09);
+  --m-line: oklch(1 0 0 / 0.1);
+  --m-line-2: oklch(1 0 0 / 0.18);
+  --m-accent: oklch(0.78 0.12 235);
+  --m-accent-2: oklch(0.6 0.16 252);
+  --m-sel: linear-gradient(90deg, oklch(0.62 0.15 248 / 0.55), oklch(0.62 0.15 248 / 0.22));
+  --celeste-deep: var(--m-accent);
+  font-family: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.menu:not(.menu-battle, .menu-moves), .panel, .shop-desc, .slot-preview, .move-new {
+  background:
+    radial-gradient(120% 70% at 0% 0%, oklch(0.45 0.13 250 / 0.22), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, oklch(0.6 0.14 60 / 0.1), transparent 60%),
+    oklch(0.19 0.035 265 / 0.94);
+  border: 1px solid var(--m-line-2);
+  border-radius: 2.4cqi;
+  /* no backdrop-filter, no CSS filter and no 100vmax shadow on these boxes: each one makes a big extra compositing
+     surface and iOS kills the tab for memory (the dim behind panels is the veil in the 16:9 block) */
+  box-shadow: 0 2.4cqi 6cqi oklch(0 0 0 / 0.5), inset 0 1px 0 oklch(1 0 0 / 0.08);
+}
+.panel .small, .panel .panel-foot, .panel .hint { color: var(--ink-soft); }
+
+/* ---- lists (every choose() menu) */
+.menu:not(.menu-battle, .menu-moves) {
+  padding: 1.4cqi;
+  & .menu-title { font-family: inherit; font-size: 2.3cqi; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--m-accent); padding: 0.4cqi 1.4cqi 1.2cqi; }
+  & .menu-list { display: grid; gap: 0.4cqi; }
+  & .menu-list li { align-items: center; padding: 0.9cqi 1.8cqi 0.9cqi 2.6cqi; border-radius: 1.3cqi; font-weight: 500; transition: background 0.12s, translate 0.12s; }
+  & .menu-list li::before { display: none; }
+  & .menu-list li:hover:not(.is-disabled) { background: var(--m-card-2); }
+  & .menu-list li.is-active { background: var(--m-sel); box-shadow: inset 0 0 0 1px oklch(0.78 0.12 235 / 0.45); translate: 0.4cqi 0; }
+  & .menu-list li.is-active::after { content: ''; position: absolute; left: 0.5cqi; top: 22%; bottom: 22%; width: 0.5cqi; border-radius: 99px; background: var(--sun); }
+  & .menu-list li.is-disabled { color: var(--m-faint); }
+  & .hint { font-size: 0.8em; }
+  & .menu-more::after { color: var(--m-accent); text-shadow: none; }
+}
+.menu-pause { min-width: 40cqi; font-size: 3.6cqi;
+  & .menu-list li { justify-content: flex-start; gap: 2cqi; padding-block: 0.7cqi; }
+  & .pm-row { display: flex; align-items: center; gap: 2cqi; min-width: 0; }
+  & .pm-ico { inline-size: 3.6cqi; block-size: 3.6cqi; flex: none; background: currentColor; color: var(--ink-soft); -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+  & li.is-active .pm-ico { color: var(--sun); }
+}
+.menu-yesno { min-width: 22cqi; }
+
+/* ---- panel frame */
+.panel { padding: 2.4cqi 3cqi; gap: 1.6cqi; }
+.panel-title { font-family: inherit; font-size: 3.6cqi; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); border-bottom: 1px solid var(--m-line); padding-bottom: 1.2cqi;
+  & span, & small { font-weight: 600; color: var(--ink-soft); } }
+.panel-foot { font-size: 2.4cqi; color: var(--m-faint); }
+
+/* ---- tabs (bag, journal) */
+.panel .bag-tabs { display: flex; gap: 0.6cqi; padding: 0.5cqi; border-radius: 1.6cqi; background: oklch(0 0 0 / 0.25); border: 1px solid var(--m-line); width: fit-content; max-width: 100%; flex-wrap: wrap;
+  & span { padding: 0.6cqi 2cqi; border-radius: 1.2cqi; background: none; color: var(--ink-soft); font-size: 2.8cqi; font-weight: 600; transition: background 0.15s, color 0.15s; }
+  & .is-active { background: linear-gradient(180deg, oklch(0.84 0.11 230), oklch(0.7 0.14 245)); color: oklch(0.18 0.05 260); box-shadow: 0 0.6cqi 1.6cqi oklch(0.6 0.15 245 / 0.35); } }
+
+/* ---- generic rows (bag, options, journal, sound) */
+.panel :is(.bag-list, .options-list) { display: grid; align-content: start; gap: 0.5cqi;
+  & li { align-items: center; padding: 1cqi 2cqi; border-radius: 1.3cqi; font-size: 3.2cqi; font-weight: 500; background: var(--m-card); border: 1px solid transparent; transition: background 0.12s, border-color 0.12s; }
+  & li:hover { background: var(--m-card-2); }
+  & li.is-active { background: var(--m-sel); border-color: oklch(0.78 0.12 235 / 0.45); }
+  & b { font-weight: 700; color: var(--ink); } }
+.panel .bag-desc { background: oklch(0 0 0 / 0.28); color: var(--ink); border: 1px solid var(--m-line); border-radius: 1.6cqi; font-size: 3cqi; min-height: 8cqi; padding: 1.4cqi 2.2cqi; }
+.opt-val { display: inline-flex; align-items: center; gap: 1.2cqi; font-weight: 700; color: var(--ink); }
+.opt-arrow { display: inline-grid; place-items: center; inline-size: 3.2cqi; block-size: 3.2cqi; border-radius: 0.9cqi; background: var(--m-card-2); color: var(--ink-soft); font-size: 1.8cqi; }
+li.is-active .opt-arrow { background: oklch(1 0 0 / 0.16); color: var(--sun); }
+.opt-slider { position: relative; display: block; inline-size: 22cqi; block-size: 1.2cqi; border-radius: 99px; background: oklch(0 0 0 / 0.35); overflow: hidden;
+  &::after { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: 99px; background: linear-gradient(90deg, var(--m-accent-2), var(--m-accent)); } }
+.opt-num { min-inline-size: 3.4cqi; text-align: right; font-variant-numeric: tabular-nums; }
+.opt-go { display: inline-flex; align-items: center; gap: 0.8cqi; padding: 0.3cqi 1.6cqi; border-radius: 99px; background: var(--m-card-2); font-weight: 600; font-size: 2.6cqi; }
+li.is-active .opt-go { background: var(--sun); color: oklch(0.25 0.06 80); }
+
+/* ---- team */
+.panel .party-row { background: var(--m-card); border: 1px solid var(--m-line); border-radius: 1.8cqi; padding: 1.2cqi 1.4cqi; transition: background 0.12s, border-color 0.12s, translate 0.12s;
+  &:hover { background: var(--m-card-2); }
+  &.is-active { background: var(--m-sel); border-color: oklch(0.78 0.12 235 / 0.6); translate: 0 -0.3cqi; }
+  &.is-current { box-shadow: inset 0.6cqi 0 0 var(--sun); }
+  &.is-fainted { background: oklch(0.6 0.2 25 / 0.14); border-color: oklch(0.6 0.2 25 / 0.35); }
+  &.is-swapping { outline: 2px dashed var(--sun); } }
+.panel .party-lv, .panel .pc-lv { font-family: inherit; font-weight: 700; color: var(--sun); }
+.panel :is(.hpbar-track) { background: oklch(0 0 0 / 0.4); border-color: oklch(1 0 0 / 0.08); }
+.panel .hpbar-label { font-family: inherit; font-weight: 800; color: oklch(0.2 0.05 260); background: var(--sun); }
+.panel .expbar { background: oklch(0 0 0 / 0.35); }
+.panel .expbar-fill { background: linear-gradient(90deg, var(--m-accent-2), var(--m-accent)); }
+.panel .party-held, .panel .bhud-held { background: oklch(0.86 0.15 88 / 0.16); color: oklch(0.9 0.1 88); border: 1px solid oklch(0.86 0.15 88 / 0.3); }
+.panel .party-compat.is-ok { color: oklch(0.8 0.15 150); }
+.panel .party-compat.is-no { color: oklch(0.75 0.16 28); }
+
+/* ---- summary */
+.panel .summary-art img, .panel .dex-info .dex-art { background: radial-gradient(circle, oklch(0.6 0.12 240 / 0.45) 35%, transparent 70%); }
+.panel .summary-stats .row { border-bottom: 1px solid var(--m-line); }
+.panel .summary-stats .sum-stat-up :is(span, b) { color: oklch(0.8 0.15 150); }
+.panel .summary-stats .sum-stat-down :is(span, b) { color: oklch(0.75 0.15 28); }
+.panel .mv-bar { background: var(--m-card); border: 1px solid var(--m-line); & span { color: var(--ink-soft); } &.is-on { background: var(--m-sel); border-color: oklch(0.78 0.12 235 / 0.5); & span { color: var(--ink); } } }
+.panel .summary-moves li { background: var(--m-card); border: 1px solid var(--m-line); border-radius: 1.3cqi; }
+.panel :is(.sum-nav, .dex-cry-btn, .qty-btn, .dev-tab) { font-family: inherit; background: var(--m-card-2); color: var(--ink); border: 1px solid var(--m-line-2); border-radius: 1cqi;
+  &:hover { background: oklch(1 0 0 / 0.16); } }
+.panel .qty-btn.is-ok, .panel .dev-tab.is-on { background: linear-gradient(180deg, oklch(0.84 0.11 230), oklch(0.7 0.14 245)); color: oklch(0.18 0.05 260); border-color: transparent; }
+.panel .qty-btn.is-cancel { background: oklch(1 0 0 / 0.04); }
+.panel .mi-tag { background: var(--m-card-2); color: var(--ink); }
+.panel .mv-pp.is-low { color: oklch(0.85 0.14 80); }
+.panel .mv-pp.is-empty { color: oklch(0.75 0.17 28); }
+
+/* ---- PokeDex */
+.panel .dex-info { background: var(--m-card); border: 1px solid var(--m-line); border-radius: 1.8cqi; }
+.panel .dex-list li { border-radius: 1.1cqi; &:hover { background: var(--m-card-2); } &.is-active { background: var(--m-sel); box-shadow: inset 0 0 0 1px oklch(0.78 0.12 235 / 0.45); } }
+.panel .dex-list .num { font-family: inherit; font-weight: 700; color: var(--m-faint); font-variant-numeric: tabular-nums; }
+.panel .dex-list .ball { border-color: oklch(1 0 0 / 0.6); }
+.panel .base-stats i { background: linear-gradient(90deg, var(--m-accent) calc(var(--v) * 100%), oklch(0 0 0 / 0.35) 0); }
+.panel :is(.dex-search, .dex-type, .dex-status, .text-input, .dev-search, .dev-num) { font-family: inherit; background: oklch(0 0 0 / 0.3); color: var(--ink); border: 1.5px solid var(--m-line-2); border-radius: 1.1cqi; color-scheme: dark;
+  &:focus, &:focus-visible { outline: none; border-color: var(--m-accent); box-shadow: 0 0 0 0.5cqi oklch(0.76 0.12 235 / 0.22); } }
+.panel .dex-filter { padding: 0; }
+
+/* ---- journal */
+.panel-journal .journal-summary { color: var(--ink-soft); font-weight: 500; }
+.panel .journal-tag { background: var(--m-card-2); color: var(--ink); border: 1px solid var(--m-line); }
+.panel .journal-tag:is(.is-ok, .is-done) { background: oklch(0.78 0.15 155 / 0.18); color: oklch(0.88 0.1 155); border-color: oklch(0.78 0.15 155 / 0.35); }
+.panel .journal-tag.is-ready { background: oklch(0.86 0.15 88 / 0.2); color: oklch(0.92 0.1 88); border-color: oklch(0.86 0.15 88 / 0.4); }
+.panel .journal-tag.is-partial { background: oklch(0.7 0.12 290 / 0.2); color: oklch(0.88 0.07 290); border-color: oklch(0.7 0.12 290 / 0.4); }
+.panel .journal-tag:is(.is-muted, .is-pending) { background: oklch(1 0 0 / 0.05); color: var(--m-faint); }
+.panel .bp-box { background: oklch(0 0 0 / 0.28); border: 1px solid var(--m-line); border-radius: 1.6cqi; }
+
+/* ---- trainer card: a dark card with a gold edge instead of the yellow striped one */
+.panel-card {
+  background:
+    radial-gradient(120% 90% at 100% 0%, oklch(0.86 0.15 88 / 0.16), transparent 55%),
+    radial-gradient(120% 70% at 0% 100%, oklch(0.55 0.14 250 / 0.3), transparent 60%),
+    oklch(0.2 0.04 265 / 0.96);
+  border: 1px solid oklch(0.86 0.15 88 / 0.45);
+  box-shadow: 0 2.4cqi 6cqi oklch(0 0 0 / 0.5), inset 0 1px 0 oklch(1 0 0 / 0.1);
+  & .panel-title { color: var(--ink); font-size: 3.4cqi; }
+  & .card-tab { background: oklch(0.86 0.15 88 / 0.18); color: var(--sun); border: 1px solid oklch(0.86 0.15 88 / 0.4); border-radius: 99px; font-weight: 700; }
+  & .card-body dt, & .card-body dd { background: var(--m-card); color: var(--ink); border-bottom: 1px solid var(--m-line); }
+  & .card-body dt { color: var(--ink-soft); letter-spacing: 0.06em; font-weight: 600; }
+  & .card-medals-title { font-family: inherit; font-weight: 700; color: oklch(0.25 0.06 80); background: var(--sun); }
+  & .badges { background: var(--m-card); border: 1px solid var(--m-line); }
+}
+.panel .card-portrait { border: 0.4cqi solid var(--sun); background: radial-gradient(circle, oklch(0.55 0.12 240 / 0.6) 30%, oklch(0.25 0.06 265) 100%); box-shadow: 0 0 3cqi oklch(0.86 0.15 88 / 0.25); }
+.panel .badges li { color: var(--m-faint); }
+.panel .badges li.is-earned { color: var(--ink); }
+.panel .badges .badge-slot { background: oklch(0 0 0 / 0.3); border: 1px dashed var(--m-line-2); }
+.panel .champion-line { font-family: inherit; font-weight: 700; color: var(--sun); }
+
+/* ---- PC, fog meter, controls, quantity, name entry, shop text */
+.panel .pc-col { background: oklch(0 0 0 / 0.2); border: 1px solid var(--m-line); border-radius: 1.6cqi; }
+.panel .pc-row { background: var(--m-card); border: 1px solid transparent; border-radius: 1.1cqi;
+  &.is-active { background: var(--m-sel); border-color: oklch(0.78 0.12 235 / 0.5); }
+  &.is-swapping { background: oklch(0.86 0.15 88 / 0.16); border-color: var(--sun); }
+  &.is-fainted { background: oklch(0.6 0.2 25 / 0.14); } }
+.panel .pc-held { color: oklch(0.88 0.1 88); }
+.panel .pc-swap-banner { background: oklch(0.86 0.15 88 / 0.16); border: 1px solid oklch(0.86 0.15 88 / 0.45); color: var(--ink); }
+.panel .fog-meter, .panel .fog-done li { background: var(--m-card); }
+.panel .fog-gauge { background: oklch(0 0 0 / 0.35); }
+.panel .controls-list dt { color: var(--sun); font-weight: 700; }
+.panel .controls-list { font-size: 2.6cqi; }
+.panel-qty .qty-row { font-weight: 700; }
+.panel-name .menu-title { font-family: inherit; font-size: 3cqi; font-weight: 600; color: var(--ink-soft); }
+.panel .btn { font-family: inherit; font-size: 2.8cqi; font-weight: 700; border: 0; border-radius: 1.4cqi; color: oklch(0.18 0.05 260); background: linear-gradient(180deg, oklch(0.84 0.11 230), oklch(0.7 0.14 245)); box-shadow: 0 1cqi 2.4cqi oklch(0.6 0.15 245 / 0.4); }
+.panel .dev-row:nth-child(even) { background: oklch(1 0 0 / 0.03); }
+.panel .dev-row.is-sel { background: var(--m-sel); outline-color: var(--m-accent); }
+.panel .dev-list { border: 1px solid var(--m-line); }
+.panel .dev-alt { background: var(--m-card-2); color: var(--ink); }
+.shop-desc { font-size: 3.2cqi; }
+.slot-preview .slot-card .champ { color: var(--sun); }
+.panel .map-info { background: oklch(0 0 0 / 0.3); border: 1px solid var(--m-line); border-radius: 1.6cqi; }
+.panel .map-svg { border: 1px solid var(--m-line-2); border-radius: 1.6cqi; }
+
+/* ---- phones: rows read as buttons, "Volver" chips match the glass */
+body.gb .menu:not(.menu-battle, .menu-moves) .menu-list li { margin-block: 0.2cqi; background: var(--m-card); box-shadow: inset 0 0 0 1px var(--m-line); }
+body.gb .menu:not(.menu-battle, .menu-moves) .menu-list li.is-active { background: var(--m-sel); box-shadow: inset 0 0 0 1px oklch(0.78 0.12 235 / 0.6); }
+body.gb .menu:not(.menu-battle, .menu-moves) .menu-list li:active { translate: 0 0.2cqi; }
+body.gb .menu:not(.menu-battle, .menu-moves) .menu-list li.is-disabled { background: oklch(1 0 0 / 0.03); }
+.menu-back, body.gb .panel-back { font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif; font-weight: 700; color: var(--ink); background: oklch(0.19 0.035 265 / 0.94); border: 1px solid var(--m-line-2, oklch(1 0 0 / 0.18)); border-radius: 99px; box-shadow: 0 0.8cqi 2cqi oklch(0 0 0 / 0.4); }
+body.gb .panel-back { color: oklch(0.96 0.012 250); }
+.menu-back:active { translate: 0 0.2cqi; box-shadow: none; }
+.menu-touch-hint { font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif; background: oklch(0.19 0.035 265 / 0.9); border: 1px solid oklch(1 0 0 / 0.14); }
+@media (prefers-reduced-motion: reduce) { .menu .menu-list li, .panel .party-row { transition: none; translate: none !important; } }
+.menu:not(.menu-battle, .menu-moves, .menu-pause) { font-size: 3.4cqi; }
+.panel .dex-filter { font-size: 2.6cqi; gap: 1cqi; }
+.panel :is(.dex-search, .dex-type, .dex-status) { padding: 0.8cqi 1.4cqi; }
+.panel .type-chip, .panel .status-chip { font-family: inherit; font-weight: 700; letter-spacing: 0.02em; }
+body.gb.gb-off .panel .panel-back, body.gb:has(.panel) .panel .panel-back { color: oklch(0.96 0.012 250); background: oklch(1 0 0 / 0.08); border: 1px solid oklch(1 0 0 / 0.2); border-radius: 99px; font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif; font-weight: 700; }
+.menu-back { display: inline-flex; align-items: center; white-space: nowrap; }
+.menu-touch-hint { white-space: nowrap; }

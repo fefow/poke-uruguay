@@ -166,7 +166,7 @@ export async function openPauseMenu() {
     entries.push(['Ayuda (wiki)', openWiki]);
     if (sessionExitHandler) entries.push(['Cuenta', openAccountMenu]);
     entries.push(['Volver', null]);
-    const i = await choose(entries.map((e) => e[0]), { cls: 'menu-pause', title: `${capital(weekday())} ${dateText()}` });
+    const i = await choose(entries.map((e, k) => pauseEntry(e[0], k === entries.length - 1 ? 'Volver' : e[0] === S.player.name ? 'Ficha' : e[0])), { cls: 'menu-pause', title: `${capital(weekday())} ${dateText()}` });
     if (i < 0 || !entries[i][1]) return;
     const res = await entries[i][1]!();
     if (res === true) return;
@@ -175,6 +175,33 @@ export async function openPauseMenu() {
       return flyTo(flight);
     }
   }
+}
+
+// Line icons for the pause menu (drawn with the text colour through a CSS mask).
+const PAUSE_ICONS: Record<string, string> = {
+  PokeDex: '<rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3.5"/><path d="M8 17h8"/>',
+  Equipo: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h5.5M15 12h5.5"/><circle cx="12" cy="12" r="2.6"/>',
+  Mochila: '<path d="M7 8V6a5 5 0 0 1 10 0v2"/><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M9 13h6"/>',
+  Diario: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
+  Mapa: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  Volar: '<path d="M3 13c4-1 6-4 9-8 1 4 0 7-2 9l9-1c-2 4-6 6-11 6-3 0-5-2-5-6z"/>',
+  Bicicleta: '<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8 8 5H6M12 16l3-8"/>',
+  Desarrollo: '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
+  Ficha: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 16c.8-1.6 2-2.4 3.5-2.4s2.7.8 3.5 2.4M14.5 10h4M14.5 13.5h3"/>',
+  Guardar: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
+  Opciones: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/>',
+  'Ayuda (wiki)': '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4"/><path d="M12 16.8v.2"/>',
+  Cuenta: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.3 4-5 7.5-5s6.1 1.7 7.5 5"/>',
+  Volver: '<path d="M10 6 4 12l6 6M4 12h11a5 5 0 0 1 0 10"/>',
+};
+const iconUrl = (paths: string) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>${paths.replace(/"/g, "'")}</svg>`)}")`;
+/** One pause-menu row: icon + label (falls back to the plain label when there is no icon for it). */
+function pauseEntry(label: string, icon: string) {
+  const paths = PAUSE_ICONS[icon];
+  if (!paths) return label;
+  const ico = h('span', { class: 'pm-ico', 'aria-hidden': 'true' });
+  ico.style.setProperty('--i', iconUrl(paths));
+  return { label, content: h('span', { class: 'pm-row' }, ico, h('span', { class: 'label', text: fmt(label) })) };
 }
 
 /** Wiki para jugadores (dist/wiki/, ver tools/wiki.mjs): se abre en otra pestaña y el juego queda donde estaba. */
@@ -1340,12 +1367,23 @@ export function openFogMeter() {
   });
 }
 
+/** Value cell of an options row: a button-like chip for actions, ‹ value › for choices, and a bar for volumes. */
+function optValue(r: { get: () => string; noArrows?: boolean }, vol?: number) {
+  if (r.noArrows) return [h('span', { class: 'opt-go', text: r.get() })];
+  const arrow = (t: string) => h('span', { class: 'opt-arrow', 'aria-hidden': 'true', text: t });
+  if (vol != null) {
+    const bar = h('span', { class: 'opt-slider' });
+    bar.style.setProperty('--v', String(vol));
+    return [arrow('◀'), bar, h('span', { class: 'opt-num', text: String(Math.round(vol * 10)) }), arrow('▶')];
+  }
+  return [arrow('◀'), h('span', { text: r.get() }), arrow('▶')];
+}
+
 // ---------------------------------------------------------------- SOUND
 /** Sound panel: one slider per bus (music, effects, battle and cries, weather and ambience). */
 export function openSound() {
   return panel('panel-options', (el, close) => {
-    const bar = (v) => '█'.repeat(Math.round(v * 10)) + '░'.repeat(10 - Math.round(v * 10));
-    const slider = (key, label, hint, test?: () => void): any => ({ label, hint, key, test, get: () => `${bar(settings[key])} ${Math.round(settings[key] * 10)}`, step: (d) => (settings[key] = clamp(Math.round((settings[key] + d * 0.1) * 10) / 10, 0, 1)) });
+    const slider = (key, label, hint, test?: () => void): any => ({ label, hint, key, test, get: () => `${Math.round(settings[key] * 10)}`, step: (d) => (settings[key] = clamp(Math.round((settings[key] + d * 0.1) * 10) / 10, 0, 1)) });
     const rows: any[] = [
       slider('music', 'Música', 'Volumen de la música de fondo.'),
       slider('sfx', 'Efectos de sonido', 'Pasos, menús, objetos y los demás sonidos del mundo.', () => sfx('select')),
@@ -1353,8 +1391,8 @@ export function openSound() {
       slider('ambient', 'Clima y ambiente', 'Lluvia, viento, olas, pájaros y truenos. Si tapa el resto, bajalo.', () => sfx('select')),
       { label: 'Restablecer', hint: 'Vuelve a los volúmenes que trae el juego.', get: () => 'Aplicar', noArrows: true, step: () => { Object.assign(settings, { music: 0.5, sfx: 0.7, battleVol: 1, ambient: 0.25 }); } },
     ];
-    const items = rows.map((r) => h('li', {}, h('span', { text: r.label }), h('b', { text: '' })));
-    const refresh = () => rows.forEach((r, i) => (items[i].querySelector('b').textContent = r.noArrows ? `▶ ${r.get()}` : `◀ ${r.get()} ▶`));
+    const items = rows.map((r) => h('li', {}, h('span', { text: r.label }), h('b', { class: 'opt-val' })));
+    const refresh = () => rows.forEach((r, i) => items[i].querySelector('b').replaceChildren(...optValue(r, r.key ? settings[r.key] : undefined)));
     refresh();
     const hint = h('p', { class: 'bag-desc' });
     el.append(h('header', { class: 'panel-title', text: 'Sonido' }), h('ul', { class: 'options-list' }, items), hint,
@@ -1392,8 +1430,8 @@ export function openOptions() {
       { label: 'Controles', hint: 'Muestra las teclas del juego.', get: () => 'Ver', step: () => { openControls(); }, noArrows: true },
       ...(state() && sessionExitHandler ? [{ label: 'Cuenta', hint: 'Cambiar de cuenta, cerrar sesión o volver a tus partidas.', get: () => currentUser() ?? 'Sin cuenta', step: async () => { if (await suspend(el, openAccountMenu)) close(true); }, noArrows: true }] : []),
     ];
-    const items = rows.map((r) => h('li', {}, h('span', { text: r.label }), h('b', { text: '' })));
-    const refresh = () => rows.forEach((r, i) => (items[i].querySelector('b').textContent = r.noArrows ? `▶ ${r.get()}` : `◀ ${r.get()} ▶`));
+    const items = rows.map((r) => h('li', {}, h('span', { text: r.label }), h('b', { class: 'opt-val' })));
+    const refresh = () => rows.forEach((r, i) => items[i].querySelector('b').replaceChildren(...optValue(r)));
     refresh();
     const hint = h('p', { class: 'bag-desc' });
     const showHint = (i) => (hint.textContent = rows[i].hint ?? '');
