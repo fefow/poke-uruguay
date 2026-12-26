@@ -2147,3 +2147,7 @@ body.gb .panel-back { color: oklch(0.96 0.012 250); }
 body.gb.gb-off .panel .panel-back, body.gb:has(.panel) .panel .panel-back { color: oklch(0.96 0.012 250); background: oklch(1 0 0 / 0.08); border: 1px solid oklch(1 0 0 / 0.2); border-radius: 99px; font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif; font-weight: 700; }
 .menu-back { display: inline-flex; align-items: center; white-space: nowrap; }
 .menu-touch-hint { white-space: nowrap; }
+
+/* phones: the "Volver" chip sits top-right; keep titles clear of it and make it an easy tap target */
+body.gb .panel:has(> .panel-back) > .panel-title { padding-right: 18cqi; }
+body.gb .panel > .panel-back { font-size: 3cqi; padding: 1cqi 3cqi; min-height: 5.6cqi; }
