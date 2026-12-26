@@ -8,6 +8,7 @@ Hay **{{auto:total-criaturas}} criaturas**, todas inspiradas en la fauna real de
 - **De noche** salen más Siniestro, Veneno y Psíquico. Las cuevas son siempre de noche.
 - **Solo por evolución:** no aparece salvaje; hay que atrapar la forma anterior y entrenarla.
 - Las cinco leyendas tienen su página: [Las cinco leyendas](leyendas.md).
+- Cualquier criatura salvaje puede salir **variocolor** (de colores raros, con una ★): ver [Atrapar criaturas](como-jugar.md#atrapar-criaturas).
 :::
 
 :::spoiler Ver la lista completa (muestra todas las criaturas, también las que todavía no viste)

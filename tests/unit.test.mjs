@@ -124,6 +124,24 @@ test('valid save passes validation', () => {
   assert.equal(r.ok, true, r.errors.join(', '));
 });
 
+test('variocolor: kept by the save, only a real true, rolled about 1 in SHINY_ODDS', async () => {
+  const { rollShiny, SHINY_ODDS } = await import('../src/game/creature.ts');
+  const s = goodSave();
+  s.party[0].shiny = true;
+  let r = validateSave(s);
+  assert.equal(r.ok, true, r.errors.join(', '));
+  assert.equal(r.data.party[0].shiny, true);
+  s.party[0].shiny = 'si';
+  r = validateSave(s);
+  assert.equal(r.ok, true);
+  assert.equal('shiny' in r.data.party[0], false, 'anything but true is dropped');
+  const rng = new Rng(7);
+  let n = 0;
+  const N = SHINY_ODDS * 40;
+  for (let i = 0; i < N; i++) if (rollShiny(mon('ceibito', 5), rng).shiny) n++;
+  assert.ok(n > 20 && n < 70, `expected ~40 variocolor in ${N}, got ${n}`);
+});
+
 test('validation rejects edited stats/levels/moves/money/items', () => {
   const cases = [
     (s) => (s.party[0].level = 60),

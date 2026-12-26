@@ -89,6 +89,8 @@ Cuando una misión que ya tenés anotada en el Diario (un favor que te pidieron 
 - **De noche** (de 20:00 a 5:30 del reloj del juego) salen más criaturas Siniestro, Veneno y Psíquico, y menos aves y plantas. Las **cuevas son siempre de noche**.
 - Con la caña, parado frente al agua: la **Caña Vieja** solo saca las criaturas más comunes y chicas; la **Caña Buena** saca las de la zona, de más nivel; la **Súper Caña**, todas, incluso las más raras.
 - La lista completa, con dónde aparece cada una, está en [Criaturas](criaturas.md).
+- **Atrapar también da experiencia:** al atrapar una criatura, las tuyas que pelearon ganan la misma EXP que si la hubieran vencido (y con Repartir Exp, todo el equipo).
+- **Criaturas variocolor:** muy de vez en cuando (más o menos una de cada 256 salvajes) aparece una con **colores distintos a los de su especie**. Se reconoce porque al salir la rodea un destello de estrellas con un sonido propio, y lleva una **★** junto al nombre. Es solo un cambio de colores: pelea igual que las demás. Las que tengas se ven con su ★ en el equipo, la ficha, la Caja de la Policlínica y la cuenta de la PokeDex. Las leyendas, los regalos y las criaturas de los entrenadores nunca son variocolor.
 
 ## Día, noche y clima
 

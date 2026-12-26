@@ -396,7 +396,7 @@ export async function hallOfFame() {
     S.party.slice(0, shown).forEach((c, i) => {
       const x = 20 + (i % 3) * 100;
       const y = 40 + Math.floor(i / 3) * 96;
-      g.drawImage(creatureSprite(c.species), x, y, 80, 80);
+      g.drawImage(creatureSprite(c.species, { shiny: !!c.shiny }), x, y, 80, 80);
       text(g, displayName(c), x + 36, y + 74, { size: 6, align: 'center' });
       text(g, `Nv${c.level}`, x + 36, y + 84, { size: 6, align: 'center', color: '#f8d040' });
     });

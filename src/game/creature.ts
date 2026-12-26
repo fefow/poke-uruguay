@@ -113,6 +113,16 @@ export function createCreature(speciesKey: string, level: number, { rng = worldR
   return c;
 }
 
+/** One wild creature in this many is variocolor. */
+export const SHINY_ODDS = 256;
+/** Rolls the variocolor chance for a wild creature that was just created. Returns the same creature. */
+export const shinyDebug = { next: false }; // dev panel: the next wild creature is variocolor
+export function rollShiny<T extends Creature>(c: T, rng: Rng = worldRng): T {
+  if (rng.int(1, SHINY_ODDS) === 1 || shinyDebug.next) c.shiny = true;
+  shinyDebug.next = false;
+  return c;
+}
+
 export const displayName = (c) => c.nickname || SPECIES[c.species].name;
 export const maxHp = (c) => calcStats(c).hp;
 

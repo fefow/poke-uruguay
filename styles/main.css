@@ -350,6 +350,9 @@ button { font: inherit; color: inherit; }
 .bhud-ply { top: 44%; right: 3cqi; }
 .bhud-row { display: flex; align-items: baseline; gap: 1.6cqi; }
 .bhud-name { font-weight: 600; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; line-height: 1.05; }
+.bhud-shiny, .shiny-star { color: #ffd84a; font-weight: 700; text-shadow: 0 0 0.4em rgba(255, 216, 74, 0.55); flex: none; }
+.bhud-shiny { font-size: 0.9em; }
+.sum-shiny { color: #ffd84a; }
 .bhud-status:not(:empty) {
   padding: 0 1cqi;
   border-radius: 0.6cqi;
