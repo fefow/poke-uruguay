@@ -2162,3 +2162,6 @@ body.gb.gb-off .panel .panel-back, body.gb:has(.panel) .panel .panel-back { colo
 .wiki-back:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .wiki-bar-title { color: #d9d3ff; font: 600 15px var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wiki-frame { flex: 1; width: 100%; min-height: 0; border: 0; background: transparent; }
+/* phones: the "Volver" chip sits top-right; keep titles clear of it and make it an easy tap target */
+body.gb .panel:has(> .panel-back) > .panel-title { padding-right: 18cqi; }
+body.gb .panel > .panel-back { font-size: 3cqi; padding: 1cqi 3cqi; min-height: 5.6cqi; }
