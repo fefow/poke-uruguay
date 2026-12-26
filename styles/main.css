@@ -2148,6 +2148,20 @@ body.gb.gb-off .panel .panel-back, body.gb:has(.panel) .panel .panel-back { colo
 .menu-back { display: inline-flex; align-items: center; white-space: nowrap; }
 .menu-touch-hint { white-space: nowrap; }
 
+/* Ayuda (wiki): la wiki se abre en un marco encima del juego (el juego queda cargado debajo, ver openWiki en menus.ts).
+   Va fuera del escenario escalado, en píxeles reales de la pantalla, y por encima del aviso de girar el celular: la wiki se lee también en vertical. */
+.wiki-overlay {
+  position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; background: #101a3a;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.wiki-bar { flex: none; display: flex; align-items: center; gap: 12px; padding: 4px 8px; background: #1d1740; border-bottom: 1px solid #ffffff22; }
+.wiki-back {
+  min-height: 40px; padding: 0 14px; border: 1px solid #ffffff44; border-radius: 10px; background: #f8d040; color: #1d1740;
+  font: 700 16px var(--font-ui); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.wiki-back:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.wiki-bar-title { color: #d9d3ff; font: 600 15px var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wiki-frame { flex: 1; width: 100%; min-height: 0; border: 0; background: transparent; }
 /* phones: the "Volver" chip sits top-right; keep titles clear of it and make it an easy tap target */
 body.gb .panel:has(> .panel-back) > .panel-title { padding-right: 18cqi; }
 body.gb .panel > .panel-back { font-size: 3cqi; padding: 1cqi 3cqi; min-height: 5.6cqi; }
