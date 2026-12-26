@@ -813,7 +813,7 @@ async function chooseMove(c, { forgetting = false, incoming = null }: { forgetti
     const eb = effBadgeFor(d, foeSp);
     const knownFoe = !foeSp || canShowEffectiveness(foeSp);
     const tags = moveTags(d);
-    info.replaceChildren(
+    info.replaceChildren(...[
       h('div', { class: 'mi-head' },
         h('span', { class: 'type-chip', style: { '--type': TYPES[d.type].color }, text: TYPES[d.type].name }),
         h('span', { class: 'mi-cat', text: CAT[d.cat] }),
@@ -824,7 +824,7 @@ async function chooseMove(c, { forgetting = false, incoming = null }: { forgetti
       tags.length ? h('div', { class: 'mi-tags' }, ...tags.map((tg) => h('span', { class: 'mi-tag', text: tg }))) : null,
       allZero ? h('p', { class: 'mi-struggle', text: 'Sin PP — usará Forcejeo' }) : null,
       h('p', { class: 'mi-desc', text: d.desc }),
-    );
+    ].filter(Boolean)); // replaceChildren turns null into the text "null"
   };
   let untip = null;
   if (tuto.on && !tuto.moves && !forgetting) {

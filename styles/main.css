@@ -1185,7 +1185,11 @@ body.gb .title-foot { font-size: 30px; right: 28px; }
 .menu-moves .menu-list { grid-template-columns: repeat(2, minmax(26cqi, max-content)); justify-content: start; }
 .menu-moves .menu-list li { max-inline-size: 45cqi; }
 .move-info { z-index: 67; right: -13cqi; inline-size: 33cqi; padding-right: 1.6cqi; bottom: 4.4cqi; block-size: calc(26% - 2.8cqi); }
-.move-info .mi-head { flex-wrap: wrap; }
+.move-info .mi-head { flex-wrap: wrap; row-gap: 0.4cqi; }
+/* Poder and Precisión side by side: frees a line so the description fits whole inside the card */
+.move-info { grid-template-columns: minmax(0, 1fr); }
+.move-info .mi-stats { grid-template-columns: auto 1fr auto 1fr; gap: 0 1.2cqi; font-size: 2.4cqi; }
+.move-info .mi-stats dd { padding-right: 0.8cqi; }
 .move-info .mi-desc { -webkit-line-clamp: 4; overflow-wrap: anywhere; }
 .menu-moves { height: 28%; }
 
