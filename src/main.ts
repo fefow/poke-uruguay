@@ -28,7 +28,7 @@ import { MAPS } from './data/maps.ts';
 import { initSaves, listSaves, loadGame, saveGame, getBuildHash, setSaveBackend, isCloud, localSavesToMigrate, migrateLocalToCloud, deleteSave } from './save/index.ts';
 import { authScreen, savesHub, confirmModal } from './game/account-screens.ts';
 import { currentUser, signIn, signUp, signOut, clearSession, AuthError } from './save/auth.ts';
-import { installErrorCapture, setContext, mountDebugPanel } from './core/debuglog.ts';
+import { installErrorCapture, setContext, mountDebugPanel, log } from './core/debuglog.ts';
 import { SAVE_CONFIG } from './save/config.ts';
 import { mountTouchPad, TOUCH } from './core/touchpad.ts';
 import { mountFullscreen } from './core/fullscreen.ts';
@@ -56,6 +56,24 @@ setContext(() => {
     playtime: S ? Math.round(S.stats.playtime) : 0,
   };
 });
+
+// iOS reloads a tab whose content process it killed (out of memory) without any error or pagehide, and the
+// player just sees the game load again. A marker in sessionStorage survives that reload and is cleared on a
+// normal exit, so the bug log (uploaded with the others) says where it happened: map, battle, open panels.
+const ALIVE = 'pokeuy:alive';
+try {
+  const prev = sessionStorage.getItem(ALIVE);
+  sessionStorage.removeItem(ALIVE);
+  if (prev) log('warn', 'El navegador recargó la página en medio de la partida (probable falta de memoria)', prev);
+} catch { /* storage blocked */ }
+setInterval(() => {
+  if (mode !== 'game') return;
+  try {
+    const panels = [...document.querySelectorAll('#ui > .panel, #ui > .menu')].map((e) => e.className).join(' | ');
+    sessionStorage.setItem(ALIVE, JSON.stringify({ t: new Date().toISOString(), where: worldState.map?.id ?? '', battle: battle.inBattle(), panels }));
+  } catch { /* storage full or blocked */ }
+}, 1500);
+addEventListener('pagehide', () => { try { sessionStorage.removeItem(ALIVE); } catch { /* */ } });
 
 // ---------------------------------------------------------------- loop
 let last = performance.now();
