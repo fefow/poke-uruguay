@@ -25,8 +25,8 @@ import { mountSidebar, updateSidebar } from './game/sidebar.ts';
 import { VERSION } from './version.ts';
 import { mountFitText } from './core/fit-text.ts';
 import { MAPS } from './data/maps.ts';
-import { initSaves, listSaves, loadGame, saveGame, getBuildHash, setSaveBackend, isCloud, localSavesToMigrate, migrateLocalToCloud, deleteSave } from './save/index.ts';
-import { authScreen, savesHub, confirmModal } from './game/account-screens.ts';
+import { initSaves, listSaves, loadGame, saveGame, getBuildHash, setSaveBackend, isCloud, localSavesToMigrate, migrateLocalToCloud, deleteSave, cachedSaves } from './save/index.ts';
+import { authScreen, savesHub, confirmModal, accountLayerOpen } from './game/account-screens.ts';
 import { currentUser, signIn, signUp, signOut, clearSession, AuthError } from './save/auth.ts';
 import { installErrorCapture, setContext, mountDebugPanel } from './core/debuglog.ts';
 import { SAVE_CONFIG } from './save/config.ts';
@@ -81,6 +81,8 @@ function frame(now) {
     && (!!document.querySelector('.panel:not(.panel-name):not(.panel-qty)') || document.body.classList.contains('gb-credits')));
   updateHud(now);
   updateSidebar(now, mode === 'game');
+  // The login and save-slot screens cover the title: its last frame stays under them instead of being redrawn.
+  if (mode === 'title' && accountLayerOpen()) return;
   render(now);
 }
 
@@ -245,6 +247,7 @@ async function titleLoop({ notice = '', openAuth = false }: { notice?: string; o
       cloud: isCloud(),
       canLogin: SAVE_CONFIG.backend === 'supabase',
       load: () => listSaves(),
+      cached: cachedSaves(),
       remove: (slot) => deleteSave(slot),
       notice,
       version: VERSION,

@@ -65,15 +65,25 @@ export class SupabaseProvider {
   async #req(path, init = {}) {
     // Signed out => the anon key: RLS then returns nothing and rejects every write.
     const token = (await this.#getToken?.()) ?? this.#anonKey;
-    const res = await fetch(`${this.#url}${path}`, {
-      ...init,
-      headers: {
-        apikey: this.#anonKey,
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-        ...(init as any).headers,
-      },
-    });
+    // A server that never answers must not leave the save screen loading forever: give up and let the player retry.
+    const slow = ((init as any).method ?? 'GET') === 'GET' ? 15_000 : 30_000;
+    const signal = typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(slow) : undefined;
+    let res: Response;
+    try {
+      res = await fetch(`${this.#url}${path}`, {
+        ...init,
+        signal,
+        headers: {
+          apikey: this.#anonKey,
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          ...(init as any).headers,
+        },
+      });
+    } catch (err) {
+      if (err?.name === 'TimeoutError' || err?.name === 'AbortError') throw new Error('El servidor de partidas tardó demasiado en responder.', { cause: err });
+      throw err;
+    }
     if (!res.ok) {
       const body = await res.text().catch(() => '');
       throw Object.assign(new Error(`Servidor de partidas: ${res.status} ${body.slice(0, 200)}`), { status: res.status });
