@@ -166,7 +166,7 @@ export async function openPauseMenu() {
     entries.push(['Ayuda (wiki)', openWiki]);
     if (sessionExitHandler) entries.push(['Cuenta', openAccountMenu]);
     entries.push(['Volver', null]);
-    const i = await choose(entries.map((e, k) => pauseEntry(e[0], k === entries.length - 1 ? 'Volver' : e[0] === S.player.name ? 'Ficha' : e[0])), { cls: 'menu-pause', title: `${capital(weekday())} ${dateText()}` });
+    const i = await choose(entries.map((e, k) => pauseEntry(e[0], k === entries.length - 1 ? 'Volver' : e[0] === S.player.name ? 'Ficha' : e[0])), { cls: 'menu-pause', cols: isTouch() ? 2 : 1, title: `${capital(weekday())} ${dateText()}` });
     if (i < 0 || !entries[i][1]) return;
     const res = await entries[i][1]!();
     if (res === true) return;
@@ -1397,10 +1397,24 @@ export function openFogMeter() {
   });
 }
 
+/**
+ * Taps and clicks on an options row: its ◀ ▶ step the value down or up, and a tap on a Sí/No row (a step that takes no
+ * direction) flips it. Choices and volumes only change with their arrows, so a stray tap never turns anything up.
+ * It runs before listNav's own click (capture), which then just selects the row.
+ */
+function optionTaps(items: HTMLElement[], rows: { step: (d?: number) => unknown; noArrows?: boolean }[], apply: (i: number, d: number) => void) {
+  items.forEach((li, i) => li.addEventListener('click', (e) => {
+    if (!li.isConnected || li.closest('.is-suspended') || rows[i].noArrows) return;
+    const arrow = (e.target as Element).closest('.opt-arrow');
+    if (!arrow && rows[i].step.length) return;
+    apply(i, arrow?.classList.contains('is-left') ? -1 : 1);
+  }, true));
+}
+
 /** Value cell of an options row: a button-like chip for actions, ‹ value › for choices, and a bar for volumes. */
 function optValue(r: { get: () => string; noArrows?: boolean }, vol?: number) {
   if (r.noArrows) return [h('span', { class: 'opt-go', text: r.get() })];
-  const arrow = (t: string) => h('span', { class: 'opt-arrow', 'aria-hidden': 'true', text: t });
+  const arrow = (t: string) => h('span', { class: `opt-arrow${t === '◀' ? ' is-left' : ''}`, 'aria-hidden': 'true', text: t });
   if (vol != null) {
     const bar = h('span', { class: 'opt-slider' });
     bar.style.setProperty('--v', String(vol));
@@ -1426,8 +1440,9 @@ export function openSound() {
     refresh();
     const hint = h('p', { class: 'bag-desc' });
     el.append(h('header', { class: 'panel-title', text: 'Sonido' }), h('ul', { class: 'options-list' }, items), hint,
-      panelFoot(`←→ cambiar · ${keyName('b')} volver`, 'Tocá una opción para ajustar · Volver'));
+      panelFoot(`←→ cambiar · ${keyName('b')} volver`, 'Tocá ◀ ▶ para ajustar · Volver'));
     const leave = () => { saveSettings(); setVolumes(settings); close(); };
+    optionTaps(items, rows, (i, d) => { rows[i].step(d); setVolumes(settings); (rows[i].test ?? (() => sfx('select')))(); refresh(); });
     return listNav(items, {
       onMove: (i) => (hint.textContent = rows[i].hint ?? ''),
       onCancel: leave,
@@ -1466,7 +1481,8 @@ export function openOptions() {
     const hint = h('p', { class: 'bag-desc' });
     const showHint = (i) => (hint.textContent = rows[i].hint ?? '');
     el.append(h('header', { class: 'panel-title', text: 'Opciones' }), h('ul', { class: 'options-list' }, items), hint,
-      panelFoot(`←→ cambiar · ${keyName('b')} volver`, 'Tocá una opción para cambiar · Volver'));
+      panelFoot(`←→ cambiar · ${keyName('b')} volver`, 'Tocá ◀ ▶ o la opción para cambiar · Volver'));
+    optionTaps(items, rows, (i, d) => { rows[i].step(d); setVolumes(settings); sfx('select'); refresh(); });
     const nav = listNav(items, {
       onMove: showHint,
       onCancel: () => { saveSettings(); setVolumes(settings); close(); },

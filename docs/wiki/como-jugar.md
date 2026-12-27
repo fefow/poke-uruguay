@@ -21,7 +21,16 @@
 | `N` | Música sí o no |
 | `O` | Opciones |
 
-También funciona con joystick. En el celular aparecen controles táctiles en pantalla (el juego se juega con el teléfono acostado).
+También funciona con joystick.
+
+## Jugar en el celular
+
+El juego se juega con el teléfono acostado. Aparecen controles táctiles en pantalla: la cruz para caminar a la izquierda, `Z` (aceptar) y `X` (correr o volver) a la derecha, **MENÚ** para el menú de pausa y **×2** para la doble velocidad.
+
+- Arriba a la derecha, debajo del nombre del lugar, están los atajos **Diario**, **Mapa** y **Bici** (cuando la tengas).
+- En los menús y paneles se toca directamente la opción. **‹ Volver** cierra lo que está abierto.
+- En **Opciones** y **Sonido**, tocá las flechas ◀ ▶ de cada fila para cambiar el valor; las opciones de Sí/No también cambian tocando la fila.
+- En la ficha de una criatura, los ataques se ven siempre completos: tocá uno y después otro para cambiarlos de lugar.
 
 El mundo y los combates se ven en 3D. Hace falta un navegador con aceleración por hardware (WebGL) activada; si no la tiene, el juego avisa en lugar de mostrar el mapa.
 
