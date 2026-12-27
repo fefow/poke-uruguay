@@ -25,7 +25,7 @@ import { sfx, playMusic, jingle, setAmbience, skippableWait } from '../core/audi
 import { worldRng } from '../core/rng.ts';
 import { h, wait, clamp, sanitizeName } from '../core/util.ts';
 import { info as logInfo } from '../core/debuglog.ts';
-import { say, ask, choose, fmt, fadeOut, fadeIn, uiRoot, closeDialog, toast, textInput, setLineFilter } from './ui.ts';
+import { say, ask, choose, fmt, fadeOut, fadeIn, uiRoot, closeDialog, toast, questToast, textInput, setLineFilter } from './ui.ts';
 import { setTalker, setFaceLookup } from '../data/faces.ts';
 // Faces in the dialog box: the visible people of this map who carry the speaker's name.
 setFaceLookup((name) => W_.npcs.filter((n) => n.visible && (n.def.name ?? n.def.trainer?.name) === name).map((n) => n.def));
@@ -42,7 +42,7 @@ import { EGG } from '../data/egg.ts';
 import { blueprintById, findBlueprintForItem, resolveBlueprint } from '../data/blueprints.ts';
 import { CRANE_DOCK, CRANE_EMPTY, CRANE_MOVING } from '../data/represa.ts';
 import { SCANNER_ON } from '../data/aduana.ts';
-import { questMarks, questKeyOf } from '../data/quest-marks.ts';
+import { questMarks, questKeyOf, questSteps } from '../data/quest-marks.ts';
 import { fullText, sleepUntil, capital, weekday, dateText } from './calendar.ts';
 
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -293,6 +293,7 @@ export function loadMap(id, x, y, dir = 'down') {
 
 /** Clear transient overworld state when returning to the title / account screens. */
 export function resetWorld() {
+  W_.questSeen = undefined;
   clearTimeout(W_.bannerTimer);
   uiRoot().querySelector('.map-banner')?.remove();
   W_.map = null;
@@ -464,8 +465,25 @@ function updateAmbience() {
   setAmbience(next);
 }
 
+/** «Nueva misión / Nuevo favor»: avisa cuando aparece en el Diario una misión que no estaba (se calla al cargar la partida). */
+function announceQuests(now) {
+  if (now - (W_.questAt ?? -1e9) < 400) return;
+  W_.questAt = now;
+  const has = (k: string) => !!flag(k);
+  const steps = questSteps(has).filter((q) => !q.festival);
+  const items = Object.keys(state().bag ?? {}).filter((k) => ITEMS[k]?.pocket === 'quest');
+  const seen: Set<string> | undefined = W_.questSeen;
+  W_.questSeen = new Set([...steps.map((q) => q.title), ...items.map((k) => `item:${k}`)]);
+  if (!seen) return; // first look after loading: nothing is new
+  const fresh = steps.filter((q) => !seen.has(q.title));
+  for (const q of fresh) questToast(q.kind === 'favor' ? 'Nuevo favor recibido' : 'Nueva misión recibida', q.title.replace(/^Favor: /, ''));
+  if (!fresh.length) for (const k of items) if (!seen.has(`item:${k}`)) questToast('Nueva misión recibida', `Encargo: ${ITEMS[k].name}`);
+  if (fresh.length || items.some((k) => !seen.has(`item:${k}`))) sfx('confirm');
+}
+
 export function updateWorld(dt, now) {
   W_.anim += dt;
+  announceQuests(now);
   if (now - (W_.ambAt ?? -1e9) > 1000) { W_.ambAt = now; updateAmbience(); }
   if (W_.map.safari) safariClock();
   fishTimer();
