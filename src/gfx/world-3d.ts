@@ -99,6 +99,7 @@ const _hemiNight = new THREE.Color(0x4e64b8);
 const _spriteTint = new THREE.Color();
 const _white = new THREE.Color(0xffffff);
 const _warmTint = new THREE.Color(0xffdfc2);
+const _lampLight = new THREE.Color(0xffe0b0); // luz de lámpara de casa (interiores de noche)
 const _coolTint = new THREE.Color(0xb8c8f2);
 const _want = new THREE.Vector3();
 const _look = new THREE.Vector3();
@@ -1322,6 +1323,7 @@ function build(v: WorldView) {
     }
   }
   LIFT = 0;
+  if (m.indoor && !m.dark && HOMEY_ROOM.test(m.id ?? '')) wallSconces(m, tiles, parts, glowNight, (l) => lampSpots.push(l));
   if (m.stairs?.length) buildStairs(parts, glow, m.stairs);
   const tollFade: THREE.BufferGeometry[] = [];
   if (m.toll && !m.indoor) buildToll(m, parts, glow, tollFade);
@@ -1710,6 +1712,60 @@ const STACKED_WALL = new Set(['z']);
 /** La N es una maceta en la Policlínica (el tema solo le pone el color de la sala): se arma con el modelo 3D. En los gimnasios es otra cosa. */
 const sameInTheme = (theme: string | null, c: string) => SAME_IN_THEMES.has(c) || (c === 'N' && (theme === 'poli' || theme === 'barco'));
 /** Muro del fondo del frigorífico: dos caños aislados a lo largo, con abrazaderas y, de a ratos, una válvula o un termómetro. */
+/** Casas, tiendas, Policlínicas y salas de atención: de noche se prenden sus lámparas (no gimnasios ni edificios del PP). */
+export const HOMEY_ROOM = /^(casa|shop|poli|lab|terminal|bici|shopping|safari_gate|palacio|faro)(_|$)/;
+
+/**
+ * Apliques de pared en el muro del fondo de la sala: soporte de bronce, pantalla de tela y una lamparita que de noche
+ * se enciende (glowNight), con su halo y luz cálida (lampSpots). Van en casillas de muro liso, separadas entre sí, para
+ * no tapar ventanas, cuadros ni relojes.
+ */
+export function wallSconces(m: any, tiles: string[], parts: THREE.BufferGeometry[], glowNight: THREE.BufferGeometry[], light: (l: { x: number; y: number; z: number; color: number; always: boolean }) => void) {
+  const W = m.w, H = m.h;
+  const ch = (x: number, y: number) => (x < 0 || y < 0 || x >= W || y >= H ? null : tiles[y][x]);
+  const solid = (c: string | null) => c == null || !!TILE_INFO[c]?.solid;
+  const spots = wallSconceSpots(tiles, W, H, ch, solid);
+  const brass = new THREE.Color(0x9a7434), shade = new THREE.Color(0xf2dcae), bulb = new THREE.Color(0xfff2c0);
+  for (const [x, y] of spots) {
+    const cx = x + 0.5, face = y + 1; // frente del muro del fondo
+    parts.push(paint(at(box(0.14, 0.2, 0.04), cx, 0.66, face + 0.02), brass, 0.02, x));
+    parts.push(paint(at(box(0.04, 0.04, 0.14), cx, 0.66, face + 0.09), brass, 0.02, x));
+    const sh = new THREE.CylinderGeometry(0.09, 0.15, 0.17, 8, 1, true);
+    parts.push(paint(at(sh, cx, 0.82, face + 0.16), shade, 0.02, x));
+    glowNight.push(paint(at(new THREE.SphereGeometry(0.06, 6, 4), cx, 0.74, face + 0.16), bulb, 0));
+    light({ x: cx, y: 0.82, z: face + 0.35, color: 0xffd49a, always: false });
+  }
+}
+
+/** Dónde van los apliques: muro liso del fondo de la sala, de a uno cada 4 o 5 casillas, 1 a 3 por sala. */
+export function wallSconceSpots(tiles: string[], W: number, H: number, ch: (x: number, y: number) => string | null, solid: (c: string | null) => boolean) {
+  const out: [number, number][] = [];
+  for (let y = 0; y < H - 1; y++) {
+    const run: number[] = [];
+    for (let x = 0; x < W; x++) {
+      // muro liso 'x' (sin ventana, cuadro ni reloj), macizo hasta arriba y con la sala adelante (piso o un mueble)
+      let outer = true;
+      for (let yy = y - 1; yy >= 0 && outer; yy--) if (!solid(ch(x, yy))) outer = false;
+      const below = ch(x, y + 1);
+      const ok = ch(x, y) === 'x' && outer && below != null && kindOf(below) !== 'wall' && kindOf(below) !== 'roof';
+      if (ok && x > 0 && x < W - 1) run.push(x);
+    }
+    if (!run.length) continue;
+    const want = Math.max(1, Math.min(3, Math.round(W / 5)));
+    let last = -99;
+    const picked: number[] = [];
+    // repartidos a lo ancho: el candidato más cerca de cada punto ideal, con 3 casillas de separación como mínimo
+    for (let i = 0; i < want; i++) {
+      const ideal = ((i + 0.5) * W) / want;
+      let best = -1;
+      for (const x of run) if (x - last >= 3 && (best < 0 || Math.abs(x - ideal) < Math.abs(best - ideal))) best = x;
+      if (best >= 0 && !picked.includes(best)) { picked.push(best); last = best; }
+    }
+    for (const x of picked) out.push([x, y]);
+  }
+  return out;
+}
+
 function frigoPipes(parts: THREE.BufferGeometry[], glow: THREE.BufferGeometry[], x: number, y: number, ch: (x: number, y: number) => string | null) {
   const z = y + 1.04, cx = x + 0.5;
   const pipe = (h: number, r: number, col: number) => parts.push(paint(at(new THREE.CylinderGeometry(r, r, 1, 7).rotateZ(Math.PI / 2), cx, h, z + r - 0.02), new THREE.Color(col), 0.02, x));
@@ -2458,9 +2514,14 @@ export function drawWorld3D(v: WorldView, t: number) {
   hemi.groundColor.setHex(gCol);
   const baseHemi = indoor ? 1.55 : (1.18 - night * 0.76) * (1 - rainDim * 0.2);
   hemi.intensity = 0.06 * darkK + baseHemi * (1 - darkK);
-  hemi.color.copy(_hemiDay).lerp(_hemiDusk, dusk * 0.65).lerp(_skyRain, rainDim * 0.5).lerp(_hemiNight, night);
+  // Adentro la sala está igual de clara a toda hora (luz de casa): la hora de afuera no la azula ni la oscurece;
+  // de noche solo entibia un poco el tono, por las lámparas prendidas.
+  const lampWarm = indoor ? night * 0.4 : 0;
+  if (indoor) hemi.color.copy(_hemiDay).lerp(_lampLight, lampWarm);
+  else hemi.color.copy(_hemiDay).lerp(_hemiDusk, dusk * 0.65).lerp(_skyRain, rainDim * 0.5).lerp(_hemiNight, night);
   sun.intensity = (indoor ? 1.2 : 2.65 * (1 - night * 0.82) * (1 - rainDim * 0.5)) * (1 - darkK);
-  sun.color.copy(_sunDay).lerp(_sunDusk, dusk * 0.85).lerp(_sunRain, rainDim * 0.45).lerp(_sunNight, night);
+  if (indoor) sun.color.copy(_sunDay).lerp(_lampLight, lampWarm);
+  else sun.color.copy(_sunDay).lerp(_sunDusk, dusk * 0.85).lerp(_sunRain, rainDim * 0.45).lerp(_sunNight, night);
   if (glowNightMat) {
     const k = 0.24 + 0.76 * Math.max(0, Math.min(1, (night - 0.1) / 0.6));
     glowNightMat.color.setRGB(k, k, k);
@@ -2516,7 +2577,7 @@ export function drawWorld3D(v: WorldView, t: number) {
     // la última luz se apaga de a poco cuando otro farol queda casi igual de cerca (así no salta al cambiar cuál se ilumina)
     let edgeFade = i >= LAMPS - 2 ? Math.max(0, Math.min(1, 1 - (Math.sqrt(topLampD2[i]) - 10) / 8)) : 1;
     if (i === LAMPS - 1 && foundLamps > LAMPS) edgeFade *= Math.min(1, (Math.sqrt(topLampD2[LAMPS]) - Math.sqrt(topLampD2[i])) / 1.5);
-    l.intensity = (s.always ? 3.2 : 4.2 * night) * (0.9 + 0.1 * Math.sin(t / 130 + s.x * 3)) * edgeFade;
+    l.intensity = (s.always ? 3.2 : (indoor ? 2.4 : 4.2) * night) * (0.9 + 0.1 * Math.sin(t / 130 + s.x * 3)) * edgeFade;
   }
   // Halos suaves sobre faroles, fogones, faros y cristales
   for (const h of lampHalos) {
