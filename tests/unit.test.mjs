@@ -2791,3 +2791,23 @@ test('entrenadores: el aspecto coincide con el género del nombre (mujer con asp
   assert.deepEqual(bad, []);
   assert.ok(FEMALE_LOOKS.has('ciclista'), 'la ciclista del editor tiene casco rosa y cola de caballo');
 });
+
+test('interiores de noche: casas, tiendas y Policlínicas tienen lámparas en el muro del fondo', async () => {
+  const { MAPS } = await import('../src/data/maps.ts');
+  const { TILE_INFO } = await import('../src/gfx/tiles.ts');
+  const { wallSconceSpots, HOMEY_ROOM } = await import('../src/gfx/world-3d.ts');
+  const sinLuz = [];
+  let salas = 0;
+  for (const [id, m] of Object.entries(MAPS)) {
+    if (!m.indoor || m.dark || !HOMEY_ROOM.test(id)) continue;
+    salas++;
+    const W = m.tiles[0].length, H = m.tiles.length;
+    const ch = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? null : m.tiles[y][x]);
+    const spots = wallSconceSpots(m.tiles, W, H, ch, (c) => c == null || !!TILE_INFO[c]?.solid);
+    if (!spots.length) sinLuz.push(id);
+    for (const [x, y] of spots) assert.equal(m.tiles[y][x], 'x', `${id}: la lámpara va en muro liso`);
+  }
+  assert.ok(salas > 80, 'entran casas, tiendas y Policlínicas');
+  assert.deepEqual(sinLuz, [], 'toda sala de casa o tienda tiene al menos una lámpara');
+  assert.ok(!HOMEY_ROOM.test('gym_frb') && !HOMEY_ROOM.test('sede_1'), 'gimnasios y edificios del PP quedan como están');
+});

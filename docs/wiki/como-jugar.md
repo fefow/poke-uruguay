@@ -98,7 +98,7 @@ Cuando una misión que ya tenés anotada en el Diario (un favor que te pidieron 
 
 ## Día, noche y clima
 
-El juego tiene su propio reloj y calendario. De noche la gente de la calle dice otras cosas, pero **nadie pierde una pista por ser de noche**: quien da información la sigue dando. Llueve y hay niebla; la niebla del Equipo PP se despeja a medida que cerrás sus plantas.
+El juego tiene su propio reloj y calendario. De noche la gente de la calle dice otras cosas, pero **nadie pierde una pista por ser de noche**: quien da información la sigue dando. Adentro de las casas, tiendas y Policlínicas siempre hay luz: de noche se prenden las lámparas de la pared. Llueve y hay niebla; la niebla del Equipo PP se despeja a medida que cerrás sus plantas.
 
 ## Los créditos
 
