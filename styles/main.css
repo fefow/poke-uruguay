@@ -313,6 +313,9 @@ button { font: inherit; color: inherit; }
   100% { opacity: 0; transform: translateY(-40%); }
 }
 .toast { left: 50%; translate: -50% 0; animation-duration: 1.8s; }
+.quest-toast { display: grid; gap: 0.5cqi; text-align: center; animation-duration: 4.2s; border-color: oklch(0.82 0.16 85); }
+.quest-toast b { color: oklch(0.85 0.16 85); }
+.quest-toast ~ .quest-toast { top: 12cqi; }
 @keyframes slide-in {
   0% { opacity: 0; transform: translateY(-120%); }
   12%, 85% { opacity: 1; transform: none; }

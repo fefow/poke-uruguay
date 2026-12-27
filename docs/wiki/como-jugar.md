@@ -59,6 +59,10 @@ Es la mejor ayuda dentro del juego:
 - **Planos:** recetas de herramientas que se arman con piezas. Si encontrás una pieza antes de hablar con quien la necesita, aparece un plano incompleto con `???`.
 - Favores entre pueblos, festivales, mini historias y leyendas, con su estado.
 
+### Aviso de misión nueva
+
+Cuando alguien te pide un favor o empezás una misión o un encargo, aparece arriba un cartel dorado: «Nuevo favor recibido» o «Nueva misión recibida», con el nombre. Queda anotado en el Diario (tecla `L`). Al cargar una partida no se avisa de lo que ya tenías.
+
 ### Misiones en la zona
 
 Cuando una misión que ya tenés anotada en el Diario (un favor que te pidieron o una mini historia empezada) sigue en el mapa donde entrás, aparece un aviso: «Misión del Diario en esta zona», con su nombre. La persona con la que tenés que hablar lleva un **globo amarillo con «!»** sobre la cabeza, en 2D y en 3D.

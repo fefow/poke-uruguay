@@ -223,6 +223,13 @@ export async function ask(question, opts: { [k: string]: any } = {}) {
   return r === 0;
 }
 
+/** Cartel de misión nueva: título dorado y el nombre de la misión debajo. Se apilan si llegan varias a la vez. */
+export function questToast(head, title, ms = 4200) {
+  const t = h('div', { class: 'toast quest-toast', role: 'status' }, h('b', { text: `! ${head}` }), h('span', { text: fmt(title) }));
+  root.append(t);
+  setTimeout(() => t.remove(), ms);
+}
+
 export function toast(text, ms = 1800) {
   const t = h('div', { class: 'toast', role: 'status', text: fmt(text) });
   root.append(t);
