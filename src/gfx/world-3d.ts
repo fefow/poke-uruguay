@@ -2402,8 +2402,7 @@ function switchScene(v: WorldView, key: string) {
     if (v.editor) disposeScene(old); else stashScene(old);
     staticGroup = null;
   }
-  if (pre?.key === key) runPre(Infinity);
-  else pre = null; // a medio armar de otro mapa: se descarta
+  if (pre?.key === key) runPre(Infinity); // a medio armar de otro mapa: sigue después
   const kept = sceneCache.get(key);
   if (kept) {
     sceneCache.delete(key);
@@ -2447,7 +2446,13 @@ function runPre(until: number) {
   for (const sm of p.live.staticMats) boardMats.delete(sm);
   const group = p.live.group!;
   // las texturas suben a la placa ahora, no en el primer cuadro del mapa nuevo
-  group.traverse((o: any) => { for (const mt of o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []) if (mt.map) renderer!.initTexture(mt.map); });
+  // y los shaders se compilan y los límites de cada malla se calculan ahora también (si no, cada cosa tarda unos ms
+  // en el cuadro del cruce, que en un celular se sienten)
+  group.traverse((o: any) => {
+    o.geometry?.computeBoundingSphere?.();
+    for (const mt of o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []) if (mt.map) renderer!.initTexture(mt.map);
+  });
+  renderer!.compileAsync(group, camera, scene).catch(() => { /* se compila al dibujar */ }); // sin esperar el enlace (KHR_parallel_shader_compile)
   stashScene({ ...p.live, key: p.key, group });
   return true;
 }
