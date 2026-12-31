@@ -2556,7 +2556,6 @@ function boltFlash(g) {
 // El mundo lo dibuja Three.js (no hay vista 2D); el canvas 2D queda transparente encima para lluvia, rayos y destellos.
 function drawWorld3DFrame(g, t) {
   const m = W_.map;
-  prebuildAhead();
   const wx = m.dark || m.indoor || m.theme === 'cueva' ? 'clear' : mapWx(m);
   const murk = m.indoor ? 0 : murkNow();
   const pp = m.dark || m.indoor || m.theme === 'cueva' ? 0 : fogReading(state().flags).pct / 100;
@@ -2566,6 +2565,7 @@ function drawWorld3DFrame(g, t) {
   const fog = machines ? 'machine' : story ? 'story' : wx === 'fog' || (!m.dark && !m.indoor && plantRunning()) ? 'weather' : null;
   const userZ = Math.min(3, Math.max(1, Math.round(settings.mapZoom ?? 1)));
   drawWorld3D({ map: m, ring: ringOf(m), tiles: W_.tiles, npcs: W_.npcs, items: W_.items, legend: W_.seaShow ?? W_.legend, seaRise: (L) => seaRise(L), murk, player: W_.player, emote: W_.emote, marks: W_.npcs.filter((n) => n.mark && n.visible && W_.emote?.npc !== n), lit: !!W_.lit, bike: !!W_.bike, flash: W_.flash, look: state().player.look || 'player_m', fishing: W_.fishing ?? null, fog, weather: wx as any, ppFog: pp, checkpoint: state().checkpoint?.map === m.id ? state().checkpoint : null, zoom: userZ, entityPos, tileAt, fogRing: fogRoomRing() }, t);
+  prebuildAhead(); // after the frame: a new map's own scene is switched in first
   g.clearRect(0, 0, W, H);
   // La lluvia se dibuja en 3D en espacio de mundo; el rayo sigue iluminando toda la pantalla
   if (wx === 'storm') lightning(g, t);
