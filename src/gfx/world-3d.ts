@@ -11,7 +11,7 @@ import { TOLL_FLOOR, TOLL_ROOF, TOLL_H, TOLL_V, TOLL_BOARD, tollZone } from '../
 import { PROPS_3D, type PropCtx } from './props-3d.ts';
 import { FURN_3D, buildStairs } from './furniture-3d.ts';
 import { stairLift } from '../data/stairs.ts';
-import { checkpointModel, animateCheckpoints, resetCheckpoints } from './checkpoint-3d.ts';
+import { checkpointModel, animateCheckpoints, resetCheckpoints, getCheckpoints, setCheckpoints } from './checkpoint-3d.ts';
 import { SOIL, FURROW } from '../data/gym-puzzles.ts';
 import { cellCanvas, pieceKey } from './edges.ts';
 import { charSprite, protestSprite, walkPose } from './characters.ts';
@@ -377,10 +377,11 @@ function avgColor(key: string, c: HTMLCanvasElement) {
   return col;
 }
 /** Los colores más usados de un objeto sin su suelo (ignora el contorno oscuro). */
-function mainColors(key: string, c: HTMLCanvasElement, fallback: THREE.Color): [THREE.Color, THREE.Color] {
+function mainColors(key: string, c: HTMLCanvasElement | (() => HTMLCanvasElement), fallback: THREE.Color): [THREE.Color, THREE.Color] {
   const k1 = key + '|1', k2 = key + '|2';
   if (modeCache.has(k1)) return [modeCache.get(k1)!, modeCache.get(k2)!];
-  const d = pixels(c);
+  // el dibujo se pide solo la primera vez: dibujarlo de nuevo por cada árbol trababa el cambio de mapa
+  const d = pixels(typeof c === 'function' ? c() : c);
   const count = new Map<number, { n: number; r: number; g: number; b: number }>();
   for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 128) continue;
@@ -893,39 +894,27 @@ function buildToll(m, parts: THREE.BufferGeometry[], glow: THREE.BufferGeometry[
 let keyRows: any[] = [];
 let keyMap = '';
 let keyCached = '';
+const keyOf = (m: any, rows: any[]) => m.id + '|' + craneless(m, rows.map(unplow)).join('/');
 function tilesKey(m: any, rows: any[]) {
   let same = m.id === keyMap && rows.length === keyRows.length;
   for (let i = 0; same && i < rows.length; i++) same = typeof rows[i] === 'string' && rows[i] === keyRows[i];
   if (same) return keyCached;
   keyMap = m.id;
   keyRows = rows.slice();
-  keyCached = m.id + '|' + craneless(m, rows.map(unplow)).join('/');
+  keyCached = keyOf(m, rows);
   return keyCached;
 }
 function build(v: WorldView) {
-  if (staticGroup) {
-    scene.remove(staticGroup);
-    const mats = new Set<THREE.Material>();
-    staticGroup.traverse((o: any) => {
-      if (o.geometry && o.geometry !== objGeo) o.geometry.dispose();
-      if (o.material) {
-        const arr = Array.isArray(o.material) ? o.material : [o.material];
-        for (const mt of arr) mats.add(mt);
-      }
-    });
-    for (const mt of mats) {
-      if (mt.userData?.shared) continue;
-      const mp = (mt as any).map;
-      if (mp && !sharedTexs.has(mp)) mp.dispose();
-      retiredMats.push(mt);
-    }
-    staticTex.length = 0;
-  }
-  for (const sm of staticMats.splice(0)) {
-    boardMats.delete(sm);
-    if (sm.map && !sharedTexs.has(sm.map)) sm.map.dispose();
-    retiredMats.push(sm);
-  }
+  const steps = buildSteps(v);
+  while (!steps.next().done);
+  scene.add(staticGroup!);
+}
+/** Arma la escena del mapa en `staticGroup` (y el resto del estado de la escena) de a pasos: cada `yield` es un lugar
+ * donde prebuild3D puede cortar y seguir en el cuadro siguiente. No la agrega a `scene`. */
+function* buildSteps(v: WorldView): Generator<void, void, void> {
+  // la escena anterior ya la guardó o liberó drawWorld3D (sceneCache)
+  staticTex.length = 0;
+  staticMats.length = 0;
   glowNightMat = null;
   bldMesh = null;
   bldWallMesh = null;
@@ -1094,6 +1083,7 @@ function build(v: WorldView) {
   const waterGeo: THREE.BufferGeometry[] = [];
   // Edificios afuera: cada columna de techo + fachada se arma como una casa 3D con su propio pixel art
   // (fachada vertical con puerta, ventanas, cruz de la policlínica o emblema del gimnasio; techo a dos aguas).
+  yield;
   const bld = m.indoor ? new Set<number>() : buildBuildings(m, tiles, theme, parts, groundColor, lev);
   // Objetos low-poly (props-3d.ts) en lugar del cartel pixel art. Si el tema del mapa redibuja ese tile como otra
   // cosa (la N de los gimnasios no es una maceta), queda el cartel.
@@ -1119,8 +1109,10 @@ function build(v: WorldView) {
     const gen = FURN_3D[c];
     return !!gen && gen({ parts, glow, fade, ch, theme, x, y }) !== false;
   };
+  yield;
   // Objetos de cada tile
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (x === 0) yield;
     if (bld.has(y * W + x)) continue;
     const c: string = tiles[y][x];
     if (TOLL_FLOOR.has(c)) continue; // el peaje se arma aparte (buildToll)
@@ -1129,7 +1121,7 @@ function build(v: WorldView) {
     const cx = x + 0.5, cz = y + 0.5;
     const objKey = `o|${theme}|${c}`;
     const fallback = groundColor(x, y);
-    const colors = () => mainColors(objKey, tileWithoutGround(c, 0, theme), fallback);
+    const colors = () => mainColors(objKey, () => tileWithoutGround(c, 0, theme), fallback);
     const h0 = 0;
     LIFT = m.elev && !m.indoor && k !== 'water' ? lev(x, y) * LEVEL_H - (cliffAt(m, tiles, x, y) ? LEVEL_H / 2 : 0) : 0;
     switch (k) {
@@ -1333,7 +1325,7 @@ function build(v: WorldView) {
   // Más allá del borde (juego, no editor): el comienzo de cada mapa vecino, alineado con su salida, y el monte que
   // rodea el mapa. Versión liviana: suelo con su dibujo, agua, árboles, matas, piedras y edificios como bloques.
   // Así el mapa no termina en un barranco: el camino sigue y al cruzar no hay corte (ver game/edge-link.ts).
-  function buildRing(ring: (x: number, y: number) => RingCell | null) {
+  function* buildRing(ring: (x: number, y: number) => RingCell | null): Generator<void, void, void> {
     const flatGround = (x: number, y: number, key: string, draw: () => HTMLCanvasElement, h: number) => {
       const [u0, v0, u1, v1] = atlas.rect(key, draw);
       const j = (vx: number, vy: number) => h + (h < 0 ? 0 : (rnd(vx, vy, 9) - 0.5) * 0.1);
@@ -1342,6 +1334,7 @@ function build(v: WorldView) {
       tg.tri([B, C, D], [[u1, v1], [u0, v0], [u1, v0]], 1);
     };
     for (let y = -RING.n; y < H + RING.s; y++) for (let x = -RING.w; x < W + RING.e; x++) {
+      if (x === -RING.w) yield;
       if (x >= 0 && y >= 0 && x < W && y < H) continue;
       const rc = ring(x, y);
       if (!rc) continue;
@@ -1366,7 +1359,7 @@ function build(v: WorldView) {
       const [gk, gc] = groundOf();
       flatGround(x, y, gk, gc, 0);
       const objKey = `o|${th}|${c}`;
-      const colors = () => mainColors(objKey, tileWithoutGround(c, 0, th), new THREE.Color(0x5a8a3a));
+      const colors = () => mainColors(objKey, () => tileWithoutGround(c, 0, th), new THREE.Color(0x5a8a3a));
       switch (k) {
         case 'tree': {
           const [a, b] = colors();
@@ -1415,7 +1408,8 @@ function build(v: WorldView) {
   // Por las salidas (m.exits) el suelo sigue hacia afuera como una franja, con flechas en el borde.
   exitMarks = [];
   const openings: { side: string; a: number; b: number }[] = [];
-  if (!m.indoor && v.ring) buildRing(v.ring);
+  if (!m.indoor && v.ring) yield* buildRing(v.ring);
+  yield;
   if (!m.indoor && !v.ring) {
     const walk = (x: number, y: number) => { const c = ch(x, y); return c != null && !!TILE_INFO[c] && !TILE_INFO[c].solid && kindOf(c) !== 'water'; };
     const quad = (A: number[], B: number[], C: number[], D: number[]) => {
@@ -1480,6 +1474,7 @@ function build(v: WorldView) {
       side(s0x, s0z, h0, !n); side(s1x, s1z, h1, n);
     }
   }
+  yield;
   staticGroup = new THREE.Group();
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0 });
   // Surcos: en cada casilla de tierra de una parcela, lomos de tierra con brotes; se ven solo cuando la casilla está arada
@@ -1514,6 +1509,7 @@ function build(v: WorldView) {
       cranePlats.push({ x, y, mesh: pm });
     }
   }
+  yield;
   if (parts.length) {
     const merged = mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)).map(onlyPosColor), false);
     merged.computeVertexNormals();
@@ -1587,6 +1583,7 @@ function build(v: WorldView) {
     staticTex.push(sp as any);
     lampHalos.push({ sprite: sp, always: l.always, base: sz, phase: l.x * 3.1 + l.z * 2.3 });
   }
+  yield;
   const texMesh = tg.mesh(atlas);
   staticGroup.add(texMesh);
   staticTex.push(texMesh);
@@ -1726,6 +1723,7 @@ function build(v: WorldView) {
     staticGroup.add(new THREE.Mesh(g, bm));
   }
   // objetos en pixel art: un cartel por tile, agrupados por tipo de tile (una sola llamada de dibujo cada uno)
+  yield;
   const byChar = new Map<string, { x: number; y: number; lift: number }[]>();
   for (const sp of sprites) (byChar.get(sp.c) ?? byChar.set(sp.c, []).get(sp.c)!).push(sp);
   const mtx = new THREE.Matrix4();
@@ -1750,7 +1748,6 @@ function build(v: WorldView) {
       staticGroup.add(im);
     }
   }
-  scene.add(staticGroup);
 }
 // ---------------------------------------------------------------- edificios con su pixel art
 let bldMesh: THREE.Mesh | null = null;
@@ -2337,6 +2334,140 @@ function seatedSprite(look: string, dir: string) {
   return c;
 }
 
+// ---------------------------------------------------------------- escenas guardadas
+// Armar la escena de un mapa lleva su tiempo (cientos de ms en un celular): al cruzar de un mapa a otro eso se
+// notaba como una trabada. Las escenas de los últimos mapas quedan guardadas (sin liberar) y al volver a uno se
+// reusa la suya; además, mientras se camina, prebuild3D arma de a poco la del mapa vecino al que se va acercando.
+interface Scene3D {
+  key: string; group: THREE.Group; waterMat: typeof waterMat; glowNightMat: typeof glowNightMat;
+  lampSpots: typeof lampSpots; lampHalos: typeof lampHalos; spinners: typeof spinners; flames: typeof flames;
+  liftAt: typeof liftAt; tollRoof: typeof tollRoof; behindFade: typeof behindFade; furrows: typeof furrows;
+  cranePlats: typeof cranePlats; bldMesh: typeof bldMesh; bldWallMesh: typeof bldWallMesh; bldFade: typeof bldFade;
+  exitMarks: typeof exitMarks; staticTex: THREE.Mesh[]; staticMats: THREE.MeshLambertMaterial[]; checkpoints: unknown;
+}
+const sceneCache = new Map<string, Scene3D>();
+/** cuántas escenas quedan guardadas además de la que se ve (menos en equipos lentos, por la memoria) */
+const keepScenes = () => (lowPerf3D ? 2 : 3);
+function captureScene(key: string): Scene3D {
+  for (const sm of staticMats) boardMats.delete(sm);
+  return {
+    key, group: staticGroup!, waterMat, glowNightMat, lampSpots, lampHalos, spinners, flames, liftAt, tollRoof, behindFade,
+    furrows, cranePlats, bldMesh, bldWallMesh, bldFade, exitMarks, staticTex: staticTex.splice(0), staticMats: staticMats.splice(0),
+    checkpoints: getCheckpoints(),
+  };
+}
+function applyScene(s: Scene3D) {
+  ({ waterMat, glowNightMat, lampSpots, lampHalos, spinners, flames, liftAt, tollRoof, behindFade, furrows, cranePlats, bldMesh, bldWallMesh, bldFade, exitMarks } = s);
+  staticGroup = s.group;
+  staticTex.length = 0; staticTex.push(...s.staticTex);
+  staticMats.length = 0; staticMats.push(...s.staticMats);
+  for (const sm of staticMats) boardMats.add(sm);
+  setCheckpoints(s.checkpoints);
+  LIFT = 0;
+}
+function disposeScene(s: Scene3D) {
+  const mats = new Set<THREE.Material>();
+  s.group.traverse((o: any) => {
+    if (o.geometry && o.geometry !== objGeo) o.geometry.dispose();
+    if (o.material) for (const mt of Array.isArray(o.material) ? o.material : [o.material]) mats.add(mt);
+  });
+  for (const mt of mats) {
+    if (mt.userData?.shared) continue;
+    const mp = (mt as any).map;
+    if (mp && !sharedTexs.has(mp)) mp.dispose();
+    retiredMats.push(mt);
+  }
+  for (const sm of s.staticMats) {
+    boardMats.delete(sm);
+    if (sm.map && !sharedTexs.has(sm.map)) sm.map.dispose();
+    retiredMats.push(sm);
+  }
+}
+/** guarda una escena armada; si sobran, libera la más vieja */
+function stashScene(s: Scene3D) {
+  sceneCache.delete(s.key);
+  sceneCache.set(s.key, s);
+  while (sceneCache.size > keepScenes()) {
+    const [k, old] = sceneCache.entries().next().value!;
+    sceneCache.delete(k);
+    disposeScene(old);
+  }
+}
+/** Muestra la escena del mapa: la guardada si la hay, si no la arma. La anterior queda guardada. */
+function switchScene(v: WorldView, key: string) {
+  if (staticGroup) {
+    scene.remove(staticGroup);
+    // en el editor el mapa cambia sin que cambien sus tiles (alturas, dibujos): ahí no se guarda nada
+    const old = captureScene(builtKey);
+    if (v.editor) disposeScene(old); else stashScene(old);
+    staticGroup = null;
+  }
+  if (pre?.key === key) runPre(Infinity);
+  else pre = null; // a medio armar de otro mapa: se descarta
+  const kept = sceneCache.get(key);
+  if (kept) {
+    sceneCache.delete(key);
+    applyScene(kept);
+    scene.add(kept.group);
+  } else build(v);
+}
+// El estado de la escena que vive en variables del módulo: prebuild3D lo intercambia con el de la escena a medio
+// armar en cada paso, así la que se ve no se toca.
+type Live = Omit<Scene3D, 'key' | 'group'> & { group: THREE.Group | null; LIFT: number };
+function swapLive(o: Live) {
+  const cur: Live = {
+    group: staticGroup, waterMat, glowNightMat, lampSpots, lampHalos, spinners, flames, liftAt, tollRoof, behindFade, furrows,
+    cranePlats, bldMesh, bldWallMesh, bldFade, exitMarks, staticTex: staticTex.splice(0), staticMats: staticMats.splice(0),
+    checkpoints: getCheckpoints(), LIFT,
+  };
+  ({ waterMat, glowNightMat, lampSpots, lampHalos, spinners, flames, liftAt, tollRoof, behindFade, furrows, cranePlats, bldMesh, bldWallMesh, bldFade, exitMarks, LIFT } = o);
+  staticGroup = o.group;
+  staticTex.push(...o.staticTex);
+  staticMats.push(...o.staticMats);
+  setCheckpoints(o.checkpoints);
+  return cur;
+}
+let pre: { key: string; steps: Generator<void, void, void>; live: Live } | null = null;
+/** corre la escena a medio armar hasta `until` (ms de performance.now) o hasta terminarla; true si quedó lista */
+function runPre(until: number) {
+  if (!pre) return false;
+  const p = pre;
+  const mine = swapLive(p.live);
+  let done = false;
+  try {
+    do done = !!p.steps.next().done; while (!done && performance.now() < until);
+  } catch (e) {
+    console.warn('prearmado 3D', e);
+    pre = null;
+  } finally {
+    p.live = swapLive(mine);
+  }
+  if (!done || !pre) return false;
+  pre = null;
+  for (const sm of p.live.staticMats) boardMats.delete(sm);
+  const group = p.live.group!;
+  // las texturas suben a la placa ahora, no en el primer cuadro del mapa nuevo
+  group.traverse((o: any) => { for (const mt of o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []) if (mt.map) renderer!.initTexture(mt.map); });
+  stashScene({ ...p.live, key: p.key, group });
+  return true;
+}
+/**
+ * Arma de a poco (unos ms por cuadro) la escena de otro mapa, el vecino al que se acerca el jugador, para que al
+ * cruzar ya esté lista. Si ya está guardada o se está armando, no hace nada.
+ */
+export function prebuild3D(v: Pick<WorldView, 'map' | 'tiles' | 'ring'>) {
+  if (!renderer) return;
+  const key = keyOf(v.map, v.tiles as any[]);
+  if (key === builtKey || sceneCache.has(key) || pre?.key === key) return;
+  const empty: Live = {
+    group: null, waterMat: null, glowNightMat: null, lampSpots: [], lampHalos: [], spinners: [], flames: [], liftAt: () => 0, tollRoof: null,
+    behindFade: null, furrows: [], cranePlats: [], bldMesh: null, bldWallMesh: null, bldFade: null, exitMarks: [], staticTex: [], staticMats: [],
+    checkpoints: [], LIFT: 0,
+  };
+  pre = { key, steps: buildSteps(v as WorldView), live: empty };
+}
+
+
 // ---------------------------------------------------------------- cuadro
 export function drawWorld3D(v: WorldView, t: number) {
   if (!renderer) return;
@@ -2344,7 +2475,7 @@ export function drawWorld3D(v: WorldView, t: number) {
   const m = v.map;
   const key = tilesKey(m, v.tiles as any[]);
   if (key !== builtKey) {
-    build(v);
+    switchScene(v, key);
     builtKey = key;
     litBlend = v.lit ? 1 : 0;
     for (const [, b] of boards) dropBoard(b);
@@ -2812,5 +2943,6 @@ export function drawWorld3D(v: WorldView, t: number) {
   camera.lookAt(camLook);
   renderer.render(scene, camera);
   if (retiredMats.length) disposeRetired();
+  else if (pre && !v.editor) runPre(performance.now() + (lowPerf3D ? 4 : 6)); // el vecino, de a poco (prebuild3D)
   drewAt = performance.now();
 }

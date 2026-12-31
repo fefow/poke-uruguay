@@ -23,6 +23,9 @@ interface Marker {
 }
 let markers: Marker[] = [];
 export const resetCheckpoints = () => { markers = []; };
+/** las balizas de una escena guardada (world-3d.ts guarda y repone la escena entera) */
+export const getCheckpoints = (): unknown => markers;
+export const setCheckpoints = (m: unknown) => { markers = m as Marker[]; };
 
 const C = (h: number) => new THREE.Color(h);
 const glowMat = () => new THREE.MeshBasicMaterial({ color: AMBER.clone(), fog: false, toneMapped: false });
