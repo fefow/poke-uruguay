@@ -1,85 +1,19 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-12-31T14:46:24.042Z",
+  "exported": "2026-12-31T14:51:02.229Z",
   "build": "0ae35440d86e37e5",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0",
   "state": {
     "mode": "game",
-    "where": "rosario (13,8)",
+    "where": "r_colonia_rosario (25,29)",
     "party": [
-      "carpincho nv16 28PS",
-      "chimango nv6 2PS"
+      "carpincho nv16 50PS",
+      "chimango nv6 22PS"
     ],
     "badges": 0,
-    "playtime": 1823
+    "playtime": 1899
   },
   "entries": [
-    {
-      "t": "2026-12-17T12:34:39.689Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.705Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.705Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.721Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.722Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.738Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.738Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.755Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.755Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.771Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.771Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
     {
       "t": "2026-12-17T12:34:39.789Z",
       "level": "warn",
@@ -2417,6 +2351,72 @@
       "level": "warn",
       "msg": "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.",
       "where": "rosario (13,8)"
+    },
+    {
+      "t": "2026-12-31T14:46:25.587Z",
+      "level": "info",
+      "msg": "Entró a r_colonia_rosario",
+      "where": "rosario (0,8)"
+    },
+    {
+      "t": "2026-12-31T14:50:30.430Z",
+      "level": "info",
+      "msg": "Entró a rosario",
+      "where": "r_colonia_rosario (65,18)"
+    },
+    {
+      "t": "2026-12-31T14:50:35.557Z",
+      "level": "info",
+      "msg": "Entró a r_colonia_rosario",
+      "where": "rosario (0,8)"
+    },
+    {
+      "t": "2026-12-31T14:50:40.852Z",
+      "level": "info",
+      "msg": "Entró a colonia",
+      "where": "r_colonia_rosario (63,17)"
+    },
+    {
+      "t": "2026-12-31T14:50:43.182Z",
+      "level": "info",
+      "msg": "Entró a poli_colonia",
+      "where": "colonia (50,19)"
+    },
+    {
+      "t": "2026-12-31T14:50:46.644Z",
+      "level": "info",
+      "msg": "Entró a colonia",
+      "where": "poli_colonia (5,7)"
+    },
+    {
+      "t": "2026-12-31T14:50:51.365Z",
+      "level": "info",
+      "msg": "Entró a r_colonia_rosario",
+      "where": "colonia (71,22)"
+    },
+    {
+      "t": "2026-12-31T14:50:57.526Z",
+      "level": "info",
+      "msg": "Batalla salvaje: dormilon nv4",
+      "where": "r_colonia_rosario (25,29)"
+    },
+    {
+      "t": "2026-12-31T14:50:58.697Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_colonia_rosario (25,29)"
+    },
+    {
+      "t": "2026-12-31T14:50:58.698Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_colonia_rosario (25,29)"
+    },
+    {
+      "t": "2026-12-31T14:51:01.743Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Carpinchón usó Pistola Agua!\" anim dmg1:17 faint \"¡Dormilón salvaje se debilitó!\" exp end",
+      "where": "r_colonia_rosario (25,29)"
     }
   ]
 }
