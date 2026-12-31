@@ -69,7 +69,25 @@ Tabárez tiene la PokeDex, pero antes te pide un favor. Hablá con la gente del 
 El vendedor del almacén de Colonia te da una **carta** para Tabárez. Volvé a **Carmelo** y entregásela: a cambio recibís la **PokeDex** y 5 Pokeballs. Ahora sí, la vecina de Colonia te deja pasar hacia Rosario.
 :::
 
-**Rosario (localidad):** en el **Bosque Grande** te espera Paolo para una revancha corta. Un pescador cuenta de tres hermanos pescadores que regalan cañas (ver [Herramientas](herramientas.md#canas-de-pescar)).
+**Ruta 1 (Colonia a Rosario):** sale al este de Colonia por la costa. El camino principal cruza dos arroyos por sus puentes. Al norte están las **chacras de Colonia Valdense**, con cercos y un camino propio que sigue hasta el **tambo de Nueva Helvecia**. Al sur, un camino de playa va por la orilla del Río de la Plata y vuelve a la ruta antes de Rosario. Junto a la ruta hay una posta con un rancho y, sobre la playa, un **mirador** con escalera.
+
+:::pista
+El camino de las chacras y el de la playa son más largos, pero tienen más para encontrar.
+:::
+:::pista
+Al noroeste, detrás de la posta, un sendero angosto entra al monte hasta un claro. Al noreste, pasando el tambo, otro hueco en el monte esconde algo del Equipo PP.
+:::
+
+**Rosario (localidad):** un pescador cuenta de tres hermanos pescadores que regalan cañas (ver [Herramientas](herramientas.md#canas-de-pescar)).
+
+**Bosque Grande (Rosario a San José):** un monte grande con tres sendas: la del **norte**, la del **medio** (la más corta, pasa por una posta) y la del **sur**, que atraviesa los **eucaliptales** plantados en hileras. Las tres cruzan el **Arroyo Cufré** por un puente y se juntan antes del **peaje de Cufré**, ya cerca de San José. En el medio del bosque te espera Paolo para una revancha corta.
+
+:::pista
+Desde la senda del norte hay un desnivel que baja a la posta del medio: se baja pero no se sube.
+:::
+:::pista
+En el fondo de los eucaliptales, entre las últimas hileras, alguien olvidó algo dulce.
+:::
 
 ## 3. San José de Mayo
 
