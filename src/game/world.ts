@@ -20,7 +20,7 @@ import { vignette,   weatherAt,  lightning } from '../gfx/fx.ts';
 import { fogReading } from '../data/toxicity.ts';
 import { PLACES, ROUTES, DEPARTMENTS, PLACE_DEPT } from '../data/atlas.ts';
 import {  nightLevel } from '../gfx/pixi-layer.ts';
-import { is3D, drawWorld3D } from '../gfx/world-3d.ts';
+import { is3D, drawWorld3D, prebuild3D } from '../gfx/world-3d.ts';
 import { input } from '../core/input.ts';
 import { sfx, playMusic, jingle, setAmbience, skippableWait } from '../core/audio.ts';
 import { worldRng } from '../core/rng.ts';
@@ -233,6 +233,46 @@ function musicFor(id, m) {
   return 'route';
 }
 
+/** The tiles of a map as the player finds it now: thickets cut, scenery changed by the story or by an event. */
+function mapTiles(m) {
+  const S = state(), id = m.id;
+  const tiles = m.tiles.slice();
+  // Thickets already cut with the machete stay cut (flag cl_<map>_<x>_<y>).
+  m.tiles.forEach((row, y) => {
+    for (let x = 0; x < row.length; x++) {
+      if (row[x] === '%' && S.flags[`cl_${id}_${x}_${y}`]) tiles[y] = tiles[y].slice(0, x) + '.' + tiles[y].slice(x + 1);
+    }
+  });
+  // Scenery that changes with the story (e.g. the Buquebus leaves for good): m.flagTiles = [{ flag, x, y, ch }]
+  for (const e of (m as any).flagTiles ?? []) if (S.flags[e.flag]) tiles[e.y] = tiles[e.y].slice(0, e.x) + e.ch + tiles[e.y].slice(e.x + 1);
+  // Scenery that is only there for a while (e.g. the Fiesta de la Patria Gaucha): m.condTiles = [{ cond, x, y, ch }]
+  for (const e of (m as any).condTiles ?? []) if (e.cond()) tiles[e.y] = tiles[e.y].slice(0, e.x) + e.ch + tiles[e.y].slice(e.x + 1);
+  return tiles;
+}
+
+/**
+ * Walking towards an exit of the map, the 3D scene of the map past it is put together a little each frame
+ * (prebuild3D), so crossing the edge does not stall the game while it is built.
+ */
+let preAt = '';
+function prebuildAhead() {
+  const m = W_.map, p = W_.player;
+  if (m.indoor || !m.exits) return;
+  const at = `${m.id}|${p.x}|${p.y}`;
+  if (at === preAt) return;
+  preAt = at;
+  const dist = { n: p.y, s: m.h - 1 - p.y, w: p.x, e: m.w - 1 - p.x };
+  let best = null;
+  for (const side of ['n', 's', 'e', 'w']) {
+    const ex = m.exits[side];
+    const to = ex && MAPS[ex.to];
+    if (!to || to.indoor || to.puzzle || dist[side] > PREBUILD_TILES || !req(ex.req)) continue;
+    if (!best || dist[side] < best.d) best = { d: dist[side], to };
+  }
+  if (best) prebuild3D({ map: best.to, tiles: mapTiles(best.to), ring: ringOf(best.to) });
+}
+const PREBUILD_TILES = 12; // a bit more than half a screen: the scene is ready long before the edge
+
 export function loadMap(id, x, y, dir = 'down') {
   linkWorld();
   const S = state();
@@ -262,16 +302,7 @@ export function loadMap(id, x, y, dir = 'down') {
   if (!m.indoor) S.flags[`v_${id}`] = true;
   W_.map = m;
   // Thickets already cut with the machete stay cut (flag cl_<map>_<x>_<y>).
-  W_.tiles = m.tiles.slice();
-  m.tiles.forEach((row, y) => {
-    for (let x = 0; x < row.length; x++) {
-      if (row[x] === '%' && S.flags[`cl_${id}_${x}_${y}`]) W_.tiles[y] = W_.tiles[y].slice(0, x) + '.' + W_.tiles[y].slice(x + 1);
-    }
-  });
-  // Scenery that changes with the story (e.g. the Buquebus leaves for good): m.flagTiles = [{ flag, x, y, ch }]
-  for (const e of (m as any).flagTiles ?? []) if (S.flags[e.flag]) W_.tiles[e.y] = W_.tiles[e.y].slice(0, e.x) + e.ch + W_.tiles[e.y].slice(e.x + 1);
-  // Scenery that is only there for a while (e.g. the Fiesta de la Patria Gaucha): m.condTiles = [{ cond, x, y, ch }]
-  for (const e of (m as any).condTiles ?? []) if (e.cond()) W_.tiles[e.y] = W_.tiles[e.y].slice(0, e.x) + e.ch + W_.tiles[e.y].slice(e.x + 1);
+  W_.tiles = mapTiles(m);
   // levers that stay put (pz.keep, e.g. the fog valves of the Torre de Niebla) are story flags named after the lever
   W_.gp = m.puzzle ? { on: new Set<string>(m.puzzle.keep ? m.puzzle.levers.filter((l) => S.flags[l.id]).map((l) => l.id) : []), steps: 0, plowed: new Set<string>(), planted: new Set<string>(), carry: false } : null;
   W_.ride = null; // grúa puente: las plataformas vuelven a su lugar al entrar (ver craneRide)
@@ -2525,6 +2556,7 @@ function boltFlash(g) {
 // El mundo lo dibuja Three.js (no hay vista 2D); el canvas 2D queda transparente encima para lluvia, rayos y destellos.
 function drawWorld3DFrame(g, t) {
   const m = W_.map;
+  prebuildAhead();
   const wx = m.dark || m.indoor || m.theme === 'cueva' ? 'clear' : mapWx(m);
   const murk = m.indoor ? 0 : murkNow();
   const pp = m.dark || m.indoor || m.theme === 'cueva' ? 0 : fogReading(state().flags).pct / 100;
@@ -2585,11 +2617,17 @@ function drawFog(g, t, alphaScale = 1) {
 
 
 /** What is drawn past the edge of an outdoor map: the start of each neighbour and the woods round it (edge-link.ts). */
-let ringMap = null, ringFn = null;
+const rings = new Map();
 function ringOf(m) {
   if (m.indoor) return null;
-  if (ringMap !== m) { ringMap = m; ringFn = ringBuilder(m, MAPS); }
-  return ringFn;
+  let fn = rings.get(m);
+  if (!fn) {
+    if (rings.size >= 8) rings.delete(rings.keys().next().value); // the oldest goes (each one keeps its cells)
+    fn = ringBuilder(m, MAPS);
+  }
+  rings.delete(m);
+  rings.set(m, fn);
+  return fn;
 }
 
 function entityPos(e) {

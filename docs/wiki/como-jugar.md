@@ -64,6 +64,7 @@ PokeDex, Equipo, Mochila, **Diario**, Mapa, Volar y Bicicleta aparecen a medida 
 
 - Al acercarte al borde de una ruta o una ciudad ya se ve el comienzo de la zona de al lado: el camino sigue y del otro lado del monte está lo que viene.
 - Caminando por una salida pasás directo a la zona siguiente, sin pantalla negra, y aparecés sobre el mismo camino del otro lado.
+- El juego va preparando la zona de al lado mientras te acercás a la salida, así el paso no se traba. Volver a una zona en la que estuviste hace poco (o salir de una casa) también es al instante.
 - Algunas rutas tienen más de un camino: uno principal y otros que se separan y se vuelven a juntar, con rincones para explorar. Los **desniveles** (bordes de tierra) se bajan de un salto pero no se suben: sirven de atajo.
 
 ## El Diario de viaje (tecla `L`)
