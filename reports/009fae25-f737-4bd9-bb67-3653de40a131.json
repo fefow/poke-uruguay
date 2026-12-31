@@ -1,139 +1,19 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-12-31T14:51:02.229Z",
+  "exported": "2026-12-31T14:52:12.333Z",
   "build": "0ae35440d86e37e5",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0",
   "state": {
     "mode": "game",
-    "where": "r_colonia_rosario (25,29)",
+    "where": "r_rosario_sanjose (8,10)",
     "party": [
-      "carpincho nv16 50PS",
+      "carpincho nv16 24PS",
       "chimango nv6 22PS"
     ],
     "badges": 0,
-    "playtime": 1899
+    "playtime": 1961
   },
   "entries": [
-    {
-      "t": "2026-12-17T12:34:39.789Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.789Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.805Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.805Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.822Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.823Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.839Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.839Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.856Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.856Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.873Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.874Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.890Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.890Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.911Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.911Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.938Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.938Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.948Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
-    {
-      "t": "2026-12-17T12:34:39.949Z",
-      "level": "warn",
-      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
-      "where": "loading"
-    },
     {
       "t": "2026-12-17T12:34:39.971Z",
       "level": "warn",
@@ -2417,6 +2297,126 @@
       "level": "info",
       "msg": "Turno 1: move #2 | \"¡Carpinchón usó Pistola Agua!\" anim dmg1:17 faint \"¡Dormilón salvaje se debilitó!\" exp end",
       "where": "r_colonia_rosario (25,29)"
+    },
+    {
+      "t": "2026-12-31T14:51:03.743Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_colonia_rosario (25,29)"
+    },
+    {
+      "t": "2026-12-31T14:51:10.664Z",
+      "level": "info",
+      "msg": "Batalla salvaje: dormilon nv5",
+      "where": "r_colonia_rosario (40,21)"
+    },
+    {
+      "t": "2026-12-31T14:51:11.857Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_colonia_rosario (40,21)"
+    },
+    {
+      "t": "2026-12-31T14:51:11.857Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_colonia_rosario (40,21)"
+    },
+    {
+      "t": "2026-12-31T14:51:13.908Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Carpinchón usó Pistola Agua!\" anim dmg1:20 faint \"¡Dormilón salvaje se debilitó!\" exp end",
+      "where": "r_colonia_rosario (40,21)"
+    },
+    {
+      "t": "2026-12-31T14:51:16.007Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_colonia_rosario (40,21)"
+    },
+    {
+      "t": "2026-12-31T14:51:27.935Z",
+      "level": "info",
+      "msg": "Entró a rosario",
+      "where": "r_colonia_rosario (65,18)"
+    },
+    {
+      "t": "2026-12-31T14:51:32.494Z",
+      "level": "info",
+      "msg": "Entró a r_rosario_sanjose",
+      "where": "rosario (29,8)"
+    },
+    {
+      "t": "2026-12-31T14:51:38.843Z",
+      "level": "info",
+      "msg": "Batalla vs {rival}: ceibito nv9",
+      "where": "r_rosario_sanjose (6,13)"
+    },
+    {
+      "t": "2026-12-31T14:51:40.019Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_rosario_sanjose (6,13)"
+    },
+    {
+      "t": "2026-12-31T14:51:40.020Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_rosario_sanjose (6,13)"
+    },
+    {
+      "t": "2026-12-31T14:51:45.092Z",
+      "level": "info",
+      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:7 \"No es muy eficaz…\" \"¡Ceibo rival usó Látigo Cepa!\" anim dmg0:8 \"¡Es súper eficaz!\"",
+      "where": "r_rosario_sanjose (6,13)"
+    },
+    {
+      "t": "2026-12-31T14:51:48.485Z",
+      "level": "info",
+      "msg": "Turno 2: move #2 | \"¡Carpinchón usó Pistola Agua!\" anim dmg1:10 \"¡Golpe crítico!\" \"No es muy eficaz…\" \"¡Ceibo rival usó Látigo Cepa!\" anim dmg0:8 \"¡Es súper eficaz!\"",
+      "where": "r_rosario_sanjose (6,13)"
+    },
+    {
+      "t": "2026-12-31T14:51:51.607Z",
+      "level": "info",
+      "msg": "Turno 3: move #2 | \"¡Carpinchón usó Pistola Agua!\" anim dmg1:6 \"No es muy eficaz…\" \"¡Ceibo rival usó Látigo Cepa!\" anim dmg0:8 \"¡Es súper eficaz!\"",
+      "where": "r_rosario_sanjose (6,13)"
+    },
+    {
+      "t": "2026-12-31T14:51:54.957Z",
+      "level": "info",
+      "msg": "Turno 4: move #0 | \"¡Carpinchón usó Placaje!\" anim dmg1:5 faint \"¡Ceibo rival se debilitó!\" exp end",
+      "where": "r_rosario_sanjose (6,13)"
+    },
+    {
+      "t": "2026-12-31T14:51:56.874Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_rosario_sanjose (6,13)"
+    },
+    {
+      "t": "2026-12-31T14:52:07.455Z",
+      "level": "info",
+      "msg": "Batalla salvaje: ternero nv7",
+      "where": "r_rosario_sanjose (8,10)"
+    },
+    {
+      "t": "2026-12-31T14:52:08.625Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_rosario_sanjose (8,10)"
+    },
+    {
+      "t": "2026-12-31T14:52:08.626Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_rosario_sanjose (8,10)"
+    },
+    {
+      "t": "2026-12-31T14:52:10.897Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Ternero salvaje usó Ataque Rápido!\" anim dmg0:2 \"¡Carpinchón usó Pistola Agua!\" anim dmg1:20",
+      "where": "r_rosario_sanjose (8,10)"
     }
   ]
 }
