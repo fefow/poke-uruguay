@@ -19,7 +19,7 @@ const TOLL_NAMES: Record<string, [string, string]> = {
   r_sanramon_canelones: ['SANTA LUCIA', 'Santa Lucía'],
 };
 const TRAIL = new Set(['=', 'b']);
-const SOLID_WALL = new Set(['#', 'F', 'H', 'w', 'R', 'r', 'S', 'K']); // a sign already closes its tile
+const SOLID_WALL = new Set(['#', 'Ñ', 'p', 'q', 'F', 'H', 'w', 'R', 'r', 'S', 'K']); // trees and a sign already close their tile
 const GROUND = new Set(['.', ',', '=', 'f']); // what the plaza may pave over
 const PLAZA = 5; // the plaza spans 5 cells each side of the road's middle: islands on odd offsets, lanes on even ones
 
