@@ -60,6 +60,12 @@ PokeDex, Equipo, Mochila, **Diario**, Mapa, Volar y Bicicleta aparecen a medida 
 - En los **cruces de calles y caminos** hay **postes indicadores**: un poste de madera con tablitas verdes en flecha, una por rumbo. Parate al lado y apretá A para leer a dónde lleva cada una (la ciudad o localidad vecina, y por qué ruta se llega).
 - Solo marcan las salidas del lugar: no hay postes en cuevas, bosques laberínticos ni en el Safari.
 
+## Pasar de una zona a otra
+
+- Al acercarte al borde de una ruta o una ciudad ya se ve el comienzo de la zona de al lado: el camino sigue y del otro lado del monte está lo que viene.
+- Caminando por una salida pasás directo a la zona siguiente, sin pantalla negra, y aparecés sobre el mismo camino del otro lado.
+- Algunas rutas tienen más de un camino: uno principal y otros que se separan y se vuelven a juntar, con rincones para explorar. Los **desniveles** (bordes de tierra) se bajan de un salto pero no se suben: sirven de atajo.
+
 ## El Diario de viaje (tecla `L`)
 
 Es la mejor ayuda dentro del juego:

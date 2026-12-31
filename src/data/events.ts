@@ -377,7 +377,7 @@ export function addCityEvents(OUTDOOR: Record<string, any>) {
     fitToMap(m.tiles, list, taken);
     (m.npcs ??= []).push(...list);
   };
-  put('colonia', [{ x: 20, y: 18, look: 'maestra', dir: 'down', name: 'Guía del casco histórico', script: 'ev_quiz' }]);
+  put('colonia', [{ x: 15, y: 21, fixed: true, look: 'maestra', dir: 'down', name: 'Guía del casco histórico', script: 'ev_quiz' }]);
   // the candombe cuerda of the Barrio Sur, south of Plaza Independencia, with its drums; the two missing drummers and,
   // once each one has been told, the same drummer back beside the leader
   const mvd = OUTDOOR.montevideo;

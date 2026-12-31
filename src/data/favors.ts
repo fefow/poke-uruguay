@@ -20,7 +20,7 @@ type Chain = {
 
 export const FAVORS: Chain[] = [
   {
-    id: 'faro', giver: { map: 'colonia', x: 30, y: 21, look: 'boy', name: 'Aprendiz de farero' },
+    id: 'faro', giver: { map: 'colonia', x: 11, y: 29, look: 'boy', name: 'Aprendiz de farero' },
     mids: [{ map: 'rosario', x: 14, y: 8, look: 'oldman', name: 'Relojero' }],
     ask: ['La lámpara del faro perdió una pieza chica y el farero no duerme tranquilo.', 'Dicen que en Rosario hay un relojero que arregla lo que nadie arregla. Decile que va de mi parte.'],
     wait: ['Sin esa pieza la luz gira a medias. Los barcos del río lo notan.'],

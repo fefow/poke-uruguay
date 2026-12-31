@@ -11,6 +11,7 @@ import { badgeOf, STOPS, STOP_INDEX } from '../data/route.ts';
 import { TYPES } from '../data/types.ts';
 import { ITEMS, isKeyItem } from '../data/items.ts';
 import { T, TILE_INFO,  collAt } from '../gfx/tiles.ts';
+import { arrivalAt, ringBuilder } from './edge-link.ts';
 import {  creatureIcon } from '../gfx/creatures.ts';
 // the overworld draws the whole canvas (FW x FH fills the window), not only the 480x270 safe area
 import { FW as W, FH as H, setRenderer, getRenderer, fullView, text as ctext } from '../gfx/screen.ts';
@@ -245,6 +246,9 @@ export function loadMap(id, x, y, dir = 'down') {
   W_.wxForce = null; W_.murkTo = null; W_.seaShow = null; W_.boltAt = -1e9;
   // a park redrawn since the save (Mi Zoo grew): a visitor saved on what is now a tree or a pond goes back to the entrance
   if ((m as any).start && (TILE_INFO[m.tiles[y]?.[x]]?.solid ?? true)) ({ x, y } = (m as any).start);
+  // a map redrawn bigger since the save (Ruta 21, Colonia...): a player saved on what is now a tree, a wall or past the
+  // edge comes out on the nearest open tile (on the water is fine: the canoe keeps floating there)
+  else if (!m.indoor && blockedSpot(m, x, y)) ({ x, y } = nearestOpen(m, x, y));
   if (!m.safari && S.safari && !S.contest) S.safari = null;
   if (W_.map?.safari && !m.safari) safariStrip();
   const changed = W_.map?.id !== id;
@@ -289,6 +293,27 @@ export function loadMap(id, x, y, dir = 'down') {
   // A note about what is going on in town right now (e.g. the day of the fiesta)
   const note = changed && !m.indoor ? (m as any).enterNote?.() : null;
   if (note) setTimeout(() => toast(note, 3500), 2200);
+}
+
+/** A spot nobody can stand on: off the map, or a solid tile that is not water. */
+function blockedSpot(m, x, y) {
+  const c = m.tiles[y]?.[x];
+  if (c == null) return true;
+  if (c === '~') return false;
+  return collAt(m, x, y) === true || (collAt(m, x, y) !== false && !!TILE_INFO[c]?.solid);
+}
+/** The closest open tile to (x, y), searching outwards ring by ring (the map's own size bounds the search). */
+function nearestOpen(m, x, y) {
+  const w = m.tiles[0].length, h = m.tiles.length;
+  x = Math.max(0, Math.min(w - 1, x)); y = Math.max(0, Math.min(h - 1, y));
+  for (let d = 0; d < Math.max(w, h); d++) {
+    for (let dy = -d; dy <= d; dy++) for (let dx = -d; dx <= d; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue;
+      const c = m.tiles[y + dy]?.[x + dx];
+      if (c != null && c !== '~' && !blockedSpot(m, x + dx, y + dy)) return { x: x + dx, y: y + dy };
+    }
+  }
+  return { x, y };
 }
 
 /** Clear transient overworld state when returning to the title / account screens. */
@@ -584,7 +609,7 @@ function tryMove(d) {
     const ex = m.exits?.[side];
     if (!ex) return bump();
     if (!req(ex.req)) return void runScript(async () => { await say(ex.deny ?? 'No podés pasar.'); });
-    return void runScript(() => crossEdge(side, ex.to));
+    return crossEdge(side, ex.to);
   }
   // Stairs with flights (Torre de Niebla): only along the flights, in and out at the foot of the first one
   if (!stairStepOk(m.stairs, p.x, p.y, nx, ny)) return bump();
@@ -769,23 +794,23 @@ function bump() {
   if (now - bumpAt > 300) bumpAt = now; // no bump sound
 }
 
-async function crossEdge(side, to) {
+function crossEdge(side, to) {
   const m2 = MAPS[to];
   linkWorld();
   const p = W_.player;
-  let x, y;
-  if (side === 'e') { x = 0; y = p.y; }
-  else if (side === 'w') { x = m2.w - 1; y = p.y; }
-  else if (side === 'n') { y = m2.h - 1; x = p.x; }
-  else { y = 0; x = p.x; }
-  x = Math.min(x, m2.w - 1);
-  y = Math.min(y, m2.h - 1);
-  // find nearest walkable tile along the arrival edge
   const afloat = tileAt(p.x, p.y) === '~'; // a sailor arrives on the water of the next map
   // a thicket already cut with the machete (flag cl_<map>_<x>_<y>) counts as open ground: arriving from the other side of
   // a cut zarzal must not drop the player on top of one that is still standing
   const cut = (cx, cy) => m2.tiles[cy]?.[cx] === '%' && flag(`cl_${to}_${cx}_${cy}`);
   const walk = (cx, cy) => m2.tiles[cy]?.[cx] != null && collAt(m2, cx, cy) !== true && (collAt(m2, cx, cy) === false || !TILE_INFO[m2.tiles[cy][cx]]?.solid || cut(cx, cy) || (afloat && m2.tiles[cy][cx] === '~'));
+  // On foot the openings of both maps line up (edge-link.ts): the player comes out in front of the same road. Afloat,
+  // the same coordinate along the edge, as before.
+  let { x, y } = afloat
+    ? side === 'e' ? { x: 0, y: p.y } : side === 'w' ? { x: m2.w - 1, y: p.y } : side === 'n' ? { x: p.x, y: m2.h - 1 } : { x: p.x, y: 0 }
+    : arrivalAt(W_.map, m2, side, p.x, p.y);
+  x = Math.min(x, m2.w - 1);
+  y = Math.min(y, m2.h - 1);
+  // find nearest walkable tile along the arrival edge
   if (!walk(x, y)) {
     for (let d = 1; d < 200; d++) {
       const cand = side === 'e' || side === 'w' ? [[x, y - d], [x, y + d]] : [[x - d, y], [x + d, y]];
@@ -793,9 +818,25 @@ async function crossEdge(side, to) {
       if (ok) { [x, y] = ok; break; }
     }
   }
-  await fadeOut(180);
-  loadMap(to, x, y, { e: 'right', w: 'left', n: 'up', s: 'down' }[side]);
-  await fadeIn(180);
+  const dir = { e: 'right', w: 'left', n: 'up', s: 'down' }[side];
+  if (afloat) {
+    return void runScript(async () => {
+      await fadeOut(180);
+      loadMap(to, x, y, dir);
+      await fadeIn(180);
+    });
+  }
+  // No fade: the start of the next map is already drawn past the edge (world-3d.ts, ringAt), so the player keeps
+  // walking into it, with the step that crosses the edge animated from the last tile of the map left behind.
+  const dur = W_.bike ? BIKE_MS : input.held('b') ? RUN_MS : input.held('run') ? SPACE_MS : WALK_MS;
+  loadMap(to, x, y, dir);
+  const [dx, dy] = DIRS[dir];
+  const q = W_.player;
+  q.from = { x: x - dx, y: y - dy };
+  q.moving = true;
+  q.t = 0;
+  q.dur = dur;
+  q.step++;
 }
 
 async function enterInterior(id) {
@@ -2492,7 +2533,7 @@ function drawWorld3DFrame(g, t) {
   // the same fog as the 2D map: a running PP machine is thickest, then the story fog, then the weather
   const fog = machines ? 'machine' : story ? 'story' : wx === 'fog' || (!m.dark && !m.indoor && plantRunning()) ? 'weather' : null;
   const userZ = Math.min(3, Math.max(1, Math.round(settings.mapZoom ?? 1)));
-  drawWorld3D({ map: m, tiles: W_.tiles, npcs: W_.npcs, items: W_.items, legend: W_.seaShow ?? W_.legend, seaRise: (L) => seaRise(L), murk, player: W_.player, emote: W_.emote, marks: W_.npcs.filter((n) => n.mark && n.visible && W_.emote?.npc !== n), lit: !!W_.lit, bike: !!W_.bike, flash: W_.flash, look: state().player.look || 'player_m', fishing: W_.fishing ?? null, fog, weather: wx as any, ppFog: pp, checkpoint: state().checkpoint?.map === m.id ? state().checkpoint : null, zoom: userZ, entityPos, tileAt, fogRing: fogRoomRing() }, t);
+  drawWorld3D({ map: m, ring: ringOf(m), tiles: W_.tiles, npcs: W_.npcs, items: W_.items, legend: W_.seaShow ?? W_.legend, seaRise: (L) => seaRise(L), murk, player: W_.player, emote: W_.emote, marks: W_.npcs.filter((n) => n.mark && n.visible && W_.emote?.npc !== n), lit: !!W_.lit, bike: !!W_.bike, flash: W_.flash, look: state().player.look || 'player_m', fishing: W_.fishing ?? null, fog, weather: wx as any, ppFog: pp, checkpoint: state().checkpoint?.map === m.id ? state().checkpoint : null, zoom: userZ, entityPos, tileAt, fogRing: fogRoomRing() }, t);
   g.clearRect(0, 0, W, H);
   // La lluvia se dibuja en 3D en espacio de mundo; el rayo sigue iluminando toda la pantalla
   if (wx === 'storm') lightning(g, t);
@@ -2542,6 +2583,14 @@ function drawFog(g, t, alphaScale = 1) {
   g.restore();
 }
 
+
+/** What is drawn past the edge of an outdoor map: the start of each neighbour and the woods round it (edge-link.ts). */
+let ringMap = null, ringFn = null;
+function ringOf(m) {
+  if (m.indoor) return null;
+  if (ringMap !== m) { ringMap = m; ringFn = ringBuilder(m, MAPS); }
+  return ringFn;
+}
 
 function entityPos(e) {
   if (e.moving && e.from) {
