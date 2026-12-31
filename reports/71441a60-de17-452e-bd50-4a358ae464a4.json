@@ -1,151 +1,19 @@
 {
   "app": "poke-uruguay",
-  "exported": "2026-12-31T03:50:44.076Z",
+  "exported": "2026-12-31T03:52:32.204Z",
   "build": "0ae35440d86e37e5",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
   "state": {
     "mode": "game",
-    "where": "r_colonia_rosario (38,19)",
+    "where": "r_colonia_rosario (40,17)",
     "party": [
-      "carpincho nv14 20PS",
+      "carpincho nv15 26PS",
       "chimango nv6 2PS"
     ],
     "badges": 0,
-    "playtime": 1169
+    "playtime": 1273
   },
   "entries": [
-    {
-      "t": "2026-12-01T20:00:17.217Z",
-      "level": "info",
-      "msg": "Entró a gym_riv",
-      "where": "rivera (16,8)"
-    },
-    {
-      "t": "2026-12-01T20:00:39.627Z",
-      "level": "info",
-      "msg": "Batalla vs Emilia: teruterazo nv30, novillo nv31",
-      "where": "gym_riv (21,16)"
-    },
-    {
-      "t": "2026-12-01T20:00:46.469Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:52 \"¡Terogarra rival usó Pico Taladro!\" anim dmg0:40 \"¡Es súper eficaz!\"",
-      "where": "gym_riv (21,16)"
-    },
-    {
-      "t": "2026-12-01T20:00:49.117Z",
-      "level": "info",
-      "msg": "Turno 2: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:29 faint \"¡Terogarra rival se debilitó!\" exp foeNext",
-      "where": "gym_riv (21,16)"
-    },
-    {
-      "t": "2026-12-01T20:00:57.410Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:86 \"¡Es súper eficaz!\" \"¡Novillo rival usó Griterío!\" anim dmg0:19",
-      "where": "gym_riv (21,16)"
-    },
-    {
-      "t": "2026-12-01T20:01:00.963Z",
-      "level": "info",
-      "msg": "Turno 4: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:10 faint \"¡Novillo rival se debilitó!\" exp end",
-      "where": "gym_riv (21,16)"
-    },
-    {
-      "t": "2026-12-01T20:01:04.584Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_riv (21,16)"
-    },
-    {
-      "t": "2026-12-01T20:01:20.083Z",
-      "level": "info",
-      "msg": "Batalla vs Hernán: mulitron nv30, volante nv31",
-      "where": "gym_riv (14,8)"
-    },
-    {
-      "t": "2026-12-01T20:01:25.012Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:14 \"No es muy eficaz…\" \"¡Mulacero rival usó Facón!\" anim dmg0:21",
-      "where": "gym_riv (14,8)"
-    },
-    {
-      "t": "2026-12-01T20:01:27.904Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:73 \"¡Es súper eficaz!\" faint \"¡Mulacero rival se debilitó!\" exp foeNext",
-      "where": "gym_riv (14,8)"
-    },
-    {
-      "t": "2026-12-01T20:01:37.888Z",
-      "level": "info",
-      "msg": "Turno 3: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:45 statusAnim hud \"¡Gato Tigre rival está paralizado!\" \"¡Gato Tigre rival usó Danza Candombe!\" anim stat \"¡Subió el Ataque de Gato Tigre rival!\" stat \"¡Subió la Velocidad de Gato Tigre rival!\"",
-      "where": "gym_riv (14,8)"
-    },
-    {
-      "t": "2026-12-01T20:01:42.883Z",
-      "level": "info",
-      "msg": "Turno 4: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:40 faint \"¡Gato Tigre rival se debilitó!\" exp end",
-      "where": "gym_riv (14,8)"
-    },
-    {
-      "t": "2026-12-01T20:01:47.604Z",
-      "level": "info",
-      "msg": "Fin de batalla: win",
-      "where": "gym_riv (14,8)"
-    },
-    {
-      "t": "2026-12-01T20:01:57.682Z",
-      "level": "info",
-      "msg": "Batalla vs Mariela: capataz nv26, grison nv28, coatimundi nv30, volante nv32",
-      "where": "gym_riv (14,2)"
-    },
-    {
-      "t": "2026-12-01T20:02:03.151Z",
-      "level": "info",
-      "msg": "Turno 1: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:58 \"¡Jabalí rival usó Puño Gaucho!\" anim dmg0:21",
-      "where": "gym_riv (14,2)"
-    },
-    {
-      "t": "2026-12-01T20:02:05.937Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:22 faint \"¡Jabalí rival se debilitó!\" exp foeNext",
-      "where": "gym_riv (14,2)"
-    },
-    {
-      "t": "2026-12-01T20:02:12.758Z",
-      "level": "info",
-      "msg": "Turno 3: move #1 | \"¡Hurón Mayor rival usó Maquinación!\" anim stat \"¡Subió mucho el At. Esp. de Hurón Mayor rival!\" \"¡Puma usó Puño Gaucho!\" anim dmg1:76 \"¡Es súper eficaz!\" faint \"¡Hurón Mayor rival se debilitó!\" exp foeNext",
-      "where": "gym_riv (14,2)"
-    },
-    {
-      "t": "2026-12-01T20:02:21.031Z",
-      "level": "info",
-      "msg": "Turno 4: move #1 | \"¡Puma usó Puño Gaucho!\" anim dmg1:59 \"¡Coatí Mayor rival usó Puño Gaucho!\" anim dmg0:16 faint \"¡Puma se debilitó!\" needSwitch",
-      "where": "gym_riv (14,2)"
-    },
-    {
-      "t": "2026-12-01T20:02:28.474Z",
-      "level": "info",
-      "msg": "Turno 5: move #1 | \"¡Coatí Mayor rival usó Mate Amargo!\" anim heal \"Coatí Mayor rival recuperó energía.\" \"¡Butiazal usó Megaagotar!\" anim dmg1:30",
-      "where": "gym_riv (14,2)"
-    },
-    {
-      "t": "2026-12-01T20:02:32.890Z",
-      "level": "info",
-      "msg": "Turno 6: move #0 | \"¡Coatí Mayor rival usó Puño Gaucho!\" anim dmg0:20 \"¡Butiazal usó Avalancha!\" anim dmg1:19 \"No es muy eficaz…\"",
-      "where": "gym_riv (14,2)"
-    },
-    {
-      "t": "2026-12-01T20:02:36.119Z",
-      "level": "info",
-      "msg": "Turno 7: move #1 | \"¡Coatí Mayor rival usó Mate Amargo!\" anim heal \"Coatí Mayor rival recuperó energía.\" \"¡Butiazal usó Megaagotar!\" anim dmg1:28 heal \"¡Coatí Mayor rival perdió energía!\"",
-      "where": "gym_riv (14,2)"
-    },
-    {
-      "t": "2026-12-01T20:02:40.547Z",
-      "level": "info",
-      "msg": "Turno 8: move #1 | \"¡Coatí Mayor rival usó Mate Amargo!\" anim heal \"Coatí Mayor rival recuperó energía.\" \"¡Butiazal usó Megaagotar!\" anim dmg1:27 heal \"¡Coatí Mayor rival perdió energía!\"",
-      "where": "gym_riv (14,2)"
-    },
     {
       "t": "2026-12-01T20:02:44.824Z",
       "level": "info",
@@ -2420,6 +2288,138 @@
       "level": "info",
       "msg": "Batalla salvaje: garza nv5",
       "where": "r_colonia_rosario (38,19)"
+    },
+    {
+      "t": "2026-12-31T03:50:44.818Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_colonia_rosario (38,19)"
+    },
+    {
+      "t": "2026-12-31T03:50:44.818Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_colonia_rosario (38,19)"
+    },
+    {
+      "t": "2026-12-31T03:50:47.528Z",
+      "level": "info",
+      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:21 faint \"¡Garza salvaje se debilitó!\" exp end",
+      "where": "r_colonia_rosario (38,19)"
+    },
+    {
+      "t": "2026-12-31T03:50:49.999Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_colonia_rosario (38,19)"
+    },
+    {
+      "t": "2026-12-31T03:51:05.979Z",
+      "level": "info",
+      "msg": "Batalla salvaje: picaflorin nv4",
+      "where": "r_colonia_rosario (54,10)"
+    },
+    {
+      "t": "2026-12-31T03:51:06.916Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_colonia_rosario (54,10)"
+    },
+    {
+      "t": "2026-12-31T03:51:06.917Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_colonia_rosario (54,10)"
+    },
+    {
+      "t": "2026-12-31T03:51:10.643Z",
+      "level": "info",
+      "msg": "Turno 1: move #2 | \"¡Carpinchón usó Pistola Agua!\" anim dmg1:17 faint \"¡Picaflor salvaje se debilitó!\" exp end",
+      "where": "r_colonia_rosario (54,10)"
+    },
+    {
+      "t": "2026-12-31T03:51:13.389Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "r_colonia_rosario (54,10)"
+    },
+    {
+      "t": "2026-12-31T03:51:32.851Z",
+      "level": "info",
+      "msg": "Entró a rosario",
+      "where": "r_colonia_rosario (65,18)"
+    },
+    {
+      "t": "2026-12-31T03:51:34.643Z",
+      "level": "info",
+      "msg": "Batalla vs Belén: oveja nv6, ternero nv6",
+      "where": "rosario (8,8)"
+    },
+    {
+      "t": "2026-12-31T03:51:35.591Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "rosario (8,8)"
+    },
+    {
+      "t": "2026-12-31T03:51:35.592Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "rosario (8,8)"
+    },
+    {
+      "t": "2026-12-31T03:51:39.570Z",
+      "level": "info",
+      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:24 faint \"¡Oveja rival se debilitó!\" exp foeNext heal \"Carpinchón recuperó salud con Piel de Bañado.\"",
+      "where": "rosario (8,8)"
+    },
+    {
+      "t": "2026-12-31T03:51:48.584Z",
+      "level": "info",
+      "msg": "Turno 2: move #3 | \"¡Carpinchón usó Burbuja!\" \"¡Ternero rival esquivó el ataque!\" \"¡Ternero rival usó Placaje!\" \"¡Carpinchón esquivó el ataque!\" heal \"Carpinchón recuperó salud con Piel de Bañado.\"",
+      "where": "rosario (8,8)"
+    },
+    {
+      "t": "2026-12-31T03:51:52.520Z",
+      "level": "info",
+      "msg": "Turno 3: move #2 | \"¡Carpinchón usó Pistola Agua!\" anim dmg1:24 faint \"¡Ternero rival se debilitó!\" exp end",
+      "where": "rosario (8,8)"
+    },
+    {
+      "t": "2026-12-31T03:51:55.292Z",
+      "level": "info",
+      "msg": "Fin de batalla: win",
+      "where": "rosario (8,8)"
+    },
+    {
+      "t": "2026-12-31T03:52:19.329Z",
+      "level": "info",
+      "msg": "Entró a r_colonia_rosario",
+      "where": "rosario (0,8)"
+    },
+    {
+      "t": "2026-12-31T03:52:27.772Z",
+      "level": "info",
+      "msg": "Batalla salvaje: dormilon nv4",
+      "where": "r_colonia_rosario (40,17)"
+    },
+    {
+      "t": "2026-12-31T03:52:28.697Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_colonia_rosario (40,17)"
+    },
+    {
+      "t": "2026-12-31T03:52:28.698Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "r_colonia_rosario (40,17)"
+    },
+    {
+      "t": "2026-12-31T03:52:31.169Z",
+      "level": "info",
+      "msg": "Turno 1: move #3 | \"¡Carpinchón usó Burbuja!\" anim dmg1:18 faint \"¡Dormilón salvaje se debilitó!\" exp end",
+      "where": "r_colonia_rosario (40,17)"
     }
   ]
 }
