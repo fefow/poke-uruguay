@@ -1668,7 +1668,7 @@ varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same res
   replaceChar('artigas', 'ƍ', 'ƕ', 1);
   replaceChar('quebrada', 'ƍ', 'Ɩ', 1);
   // Colonia del Sacramento: puesto artesanal del Barrio Histórico
-  placeSafe('colonia', 'ƈ', [[14, 15], [15, 15], [22, 15], [12, 18]]);
+  placeSafe('colonia', 'ƈ', [[18, 27], [15, 27], [18, 21]]);
   // Mercedes: aparición temprana del Campeón Obdulio mirando el río Negro en la costanera
   const mer = OUTDOOR.mercedes;
   if (mer) {
@@ -1697,8 +1697,22 @@ varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same res
     if (!taken.has(`${it.x},${it.y}`)) (m.items ??= []).push(it);
   };
   // Ruta 21 (Carmelo - Colonia): flora ribereña y frasco olvidado en el claro norte
-  addNpc('ruta1', { x: 23, y: 5, look: 'campesina', dir: 'left', name: 'Botánica Rosa', text: ['A orillas del arroyo San Juan crecen ceibos jóvenes y yuyos medicinales que poca gente reconoce.', 'Entre el pasto alto cerca del bosque siempre queda algún frasco olvidado por los viajantes.'] });
-  addItem('ruta1', { x: 13, y: 1, item: 'te_marcela', id: 'ruta1_hid_flora', hidden: true });
+  addNpc('ruta1', { x: 37, y: 43, look: 'campesina', dir: 'left', name: 'Botánica Rosa', text: ['A orillas del arroyo San Juan crecen ceibos jóvenes y yuyos medicinales que poca gente reconoce.', 'Entre el pasto alto cerca del bosque siempre queda algún frasco olvidado por los viajantes.'] });
+  addItem('ruta1', { x: 5, y: 21, item: 'te_marcela', id: 'ruta1_hid_flora', hidden: true });
+  // Ruta 21 grande (piloto de mapas): un entrenador por zona (viñedos, costa, cantera) y algo para encontrar en cada rincón
+  addNpc('ruta1', { x: 25, y: 7, look: 'campesina', dir: 'down', sight: 4, trainer: TR('r1_vina', 'Lucía', 'Viñatera', [['hormiga', 3], ['oruga', 3]], 90, 'Estas parras son de mi familia. Si querés pasar entre ellas, primero una batalla.', 'Bueno, me ganaste limpio.', 'La bodega del fondo hace el tannat más fuerte del departamento.', 'campesina') });
+  addNpc('ruta1', { x: 13, y: 30, look: 'estudiante', dir: 'left', sight: 4, trainer: TR('r1_costa', 'Bruno', 'Estudiante', [['teruterito', 3], ['hornerito', 3]], 90, 'Vine a estudiar las aves de la costa. ¿Probamos?', 'Anotado: perdí.', 'Por la playa se llega igual a Colonia, pero el camino del campo es más corto.') });
+  addNpc('ruta1', { x: 7, y: 36, look: 'pescador', dir: 'right', sight: 3, trainer: TR('r1_pesca', 'Héctor', 'Pescador', [['pejerrey', 4]], 100, 'Shh, que se espantan los pejerreyes. Bueno, ya se espantaron. Peleemos.', 'Hoy no es mi día.', 'Con una caña se pesca en cualquier orilla de la ruta.') });
+  addNpc('ruta1', { x: 36, y: 56, fixed: true, look: 'obrero', dir: 'right', sight: 4, trainer: TR('r1_cantera', 'Walter', 'Obrero', [['tatu', 4], ['hormiga', 4]], 110, 'La cantera está cerrada, pero yo sigo viniendo. Es la costumbre.', 'Piedra dura, criatura blanda.', 'Arriba de la piedra grande hay algo que dejó un compañero. Se sube por la escalera del sur.') });
+  addItem('ruta1', { x: 24, y: 37, item: 'superesfera', id: 'ruta1_claro' });
+  addItem('ruta1', { x: 41, y: 54, item: 'piedra_basalto', id: 'ruta1_cantera' });
+  addItem('ruta1', { x: 11, y: 50, item: 'mate', id: 'ruta1_playa', hidden: true });
+  addItem('ruta1', { x: 31, y: 15, item: 'repelente', id: 'ruta1_vina', hidden: true });
+  addItem('ruta1', { x: 39, y: 30, item: 'pan_casero', id: 'ruta1_estancia' });
+  // Colonia grande: algo para encontrar en el Barrio Histórico, la rambla y la playa
+  addItem('colonia', { x: 11, y: 31, item: 'esfera', id: 'colonia_ruinas', hidden: true });
+  addItem('colonia', { x: 16, y: 40, item: 'mate', id: 'colonia_rambla', hidden: true });
+  addItem('colonia', { x: 69, y: 40, item: 'alfajor', id: 'colonia_playa' });
   // Ruta 30 (Tacuarembó - Rivera): orilla oeste accesible con Canoa + tropero fronterizo
   addItem('ruta30', { x: 1, y: 8, item: 'piedra_agata', id: 'ruta30_canoa0' });
   addNpc('ruta30', { x: 6, y: 8, look: 'gaucho', dir: 'left', name: 'Tropero Leandro', text: ['Esta senda fronteriza cruza montes cerrados y pasos de arroyo que pocos mapas dibujan.', 'Del otro lado del agua, en la costa oeste, dicen que los antiguos troperos dejaron piedras brillantes.'] });

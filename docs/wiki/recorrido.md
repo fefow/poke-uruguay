@@ -41,12 +41,26 @@ Las ciudades con gimnasio abren el camino a la siguiente cuando ganás la medall
 Tu madre te manda al laboratorio. Hablá con Tabárez antes de tocar nada. Si pasás por la casa de Paolo, su hermana **Magdalena** te regala un Té Marcela para el viaje.
 :::
 :::solucion
-Hablá con Tabárez y elegí una de las tres Pokeballs de la mesa: **Ceibo** (Planta), **Tejuchispa** (Fuego) o **Carpincho** (Agua). Paolo elige la que le gana a la tuya y te desafía. Si intentás irte sin elegir, el ayudante Gonzalo te frena en la puerta. Después la salida al este (Ruta 1) queda abierta.
+Hablá con Tabárez y elegí una de las tres Pokeballs de la mesa: **Ceibo** (Planta), **Tejuchispa** (Fuego) o **Carpincho** (Agua). Paolo elige la que le gana a la tuya y te desafía. Si intentás irte sin elegir, el ayudante Gonzalo te frena en la puerta. Después la salida al este (Ruta 21) queda abierta.
+:::
+
+**Ruta 21 (Carmelo a Colonia):** la primera ruta del viaje baja por la costa hacia el sur. Pasa por los viñedos de Carmelo, y después el camino se abre en dos: por la **costa** del Río de la Plata (playa, pescadores) o por el **campo** (una estancia con su potrero y el puente sobre el arroyo). Los dos se vuelven a juntar antes de Colonia. Al este del camino del campo está la vieja **Cantera de Conchillas**.
+
+:::pista
+Entre los dos caminos hay un monte cerrado. Un sendero lo cruza desde los viñedos, con desniveles que se bajan pero no se suben: es el atajo para ir rápido de Carmelo a Colonia.
+:::
+:::pista
+En el medio de ese monte hay un claro con algo en el suelo. También se entra por un hueco entre los árboles, del lado del camino del campo.
+:::
+:::pista
+En la cantera hay una piedra grande con una escalera en el lado sur. Arriba dejaron algo.
 :::
 
 ## 2. Colonia del Sacramento
 
 **Objetivo:** conseguir la PokeDex. Una vecina no te deja seguir por la Ruta 1 hacia Rosario hasta que la tengas.
+
+Colonia está sobre una península. Entrás desde el norte (Ruta 21) y bajás a la **Avenida General Flores**, donde están la Policlínica y el almacén. Al oeste, cruzando el puente del foso por el **Portón de Campo**, empieza el **Barrio Histórico**: la Plaza Mayor, el faro, la Calle de los Suspiros y el puerto con su muelle. Al sur corre la **rambla** a lo largo del río, y al este hay una playa. La salida a la Ruta 1 está al final de la avenida, hacia el este.
 
 :::pista
 Tabárez tiene la PokeDex, pero antes te pide un favor. Hablá con la gente del almacén de Colonia.

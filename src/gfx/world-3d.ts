@@ -25,6 +25,7 @@ import { updateFishing3D, type Fishing3D } from './fishing-3d.ts';
 import { updateCanoe3D } from './canoe-3d.ts';
 import { craneParts, cranePlatform } from './represa-3d.ts';
 import { CRANE_DOCK, CRANE_EMPTY, CRANE_MOVING } from '../data/represa.ts';
+import { RING, type RingCell } from '../game/edge-link.ts';
 
 const PHI_CAM = Math.atan2(0.95, 0.78); // inclinación de la cámara
 const RW = 1920, RH = 1080; // resolución completa: los sprites pixel art quedan nítidos
@@ -771,7 +772,9 @@ function placeFurn(tg: TexGeo, r: Rect, cv: HTMLCanvasElement, tx: number, ty: n
 
 // ---------------------------------------------------------------- construir el mapa
 interface WorldView {
-  map: any; tiles: string[][] | string[]; npcs: any[]; items: any[]; legend: any; player: any;
+  map: any; tiles: string[][] | string[]; npcs: any[];
+  /** lo que se ve más allá del borde (el comienzo de cada mapa vecino y el monte alrededor), ver game/edge-link.ts */
+  ring?: ((x: number, y: number) => RingCell | null) | null; items: any[]; legend: any; player: any;
   emote: any; marks?: any[]; lit: boolean; bike: boolean; flash: number; look: string; zoom: number;
   /** pesca en curso (caña, línea y boya en 3D) o null */
   fishing: Fishing3D | null;
@@ -1327,11 +1330,93 @@ function build(v: WorldView) {
   if (m.stairs?.length) buildStairs(parts, glow, m.stairs);
   const tollFade: THREE.BufferGeometry[] = [];
   if (m.toll && !m.indoor) buildToll(m, parts, glow, tollFade);
+  // Más allá del borde (juego, no editor): el comienzo de cada mapa vecino, alineado con su salida, y el monte que
+  // rodea el mapa. Versión liviana: suelo con su dibujo, agua, árboles, matas, piedras y edificios como bloques.
+  // Así el mapa no termina en un barranco: el camino sigue y al cruzar no hay corte (ver game/edge-link.ts).
+  function buildRing(ring: (x: number, y: number) => RingCell | null) {
+    const flatGround = (x: number, y: number, key: string, draw: () => HTMLCanvasElement, h: number) => {
+      const [u0, v0, u1, v1] = atlas.rect(key, draw);
+      const j = (vx: number, vy: number) => h + (h < 0 ? 0 : (rnd(vx, vy, 9) - 0.5) * 0.1);
+      const A = [x, j(x, y), y], B = [x + 1, j(x + 1, y), y], C = [x, j(x, y + 1), y + 1], D = [x + 1, j(x + 1, y + 1), y + 1];
+      tg.tri([A, C, B], [[u0, v1], [u0, v0], [u1, v1]], 1);
+      tg.tri([B, C, D], [[u1, v1], [u0, v0], [u1, v0]], 1);
+    };
+    for (let y = -RING.n; y < H + RING.s; y++) for (let x = -RING.w; x < W + RING.e; x++) {
+      if (x >= 0 && y >= 0 && x < W && y < H) continue;
+      const rc = ring(x, y);
+      if (!rc) continue;
+      const c = rc.c, k = kindOf(c);
+      const th = themeOf({ theme: rc.theme, set: rc.set }, c);
+      const cx = x + 0.5, cz = y + 0.5;
+      const groundOf = () => {
+        if (k === 'ground' || k === 'grass' || k === 'door' || k === 'ledge') return [`r|${th}|${c}`, () => tileCanvas(c, 0, th, false)] as const;
+        const base = rc.ground && TILE_INFO[rc.ground] && !TILE_INFO[rc.ground].solid ? rc.ground : '.';
+        return [`r|${rc.theme}|${base}`, () => tileCanvas(base, 0, rc.theme, false)] as const;
+      };
+      if (k === 'water') {
+        flatGround(x, y, 'g|~', () => tileCanvas('~', 0, null, false), -0.32);
+        const q = new THREE.PlaneGeometry(1, 1);
+        q.rotateX(-Math.PI / 2);
+        q.translate(cx, -0.12, cz);
+        const col = new Float32Array(q.getAttribute('position').count * 3).fill(1);
+        q.setAttribute('color', new THREE.BufferAttribute(col, 3));
+        waterGeo.push(q);
+        continue;
+      }
+      const [gk, gc] = groundOf();
+      flatGround(x, y, gk, gc, 0);
+      const objKey = `o|${th}|${c}`;
+      const colors = () => mainColors(objKey, tileWithoutGround(c, 0, th), new THREE.Color(0x5a8a3a));
+      switch (k) {
+        case 'tree': {
+          const [a, b] = colors();
+          const leaf = a.getHSL({ h: 0, s: 0, l: 0 }).l > 0.15 ? a : new THREE.Color(0x3f9a3a);
+          const trunk = b.r > b.g ? b : new THREE.Color(0x7a4a2a);
+          const g: THREE.BufferGeometry[] = [];
+          hostTree(g, cx, cz, c === 'q' ? new THREE.Color(0xd8343a) : leaf, trunk, 0);
+          parts.push(g[0]);
+          const r = atlas.rect(objKey, () => tileWithoutGround(c, 0, th), leaf);
+          for (const q of g.slice(1)) { q.computeBoundingBox(); const bb = q.boundingBox!; tg.add(q, r, 'front', { x0: bb.min.x, y0: bb.min.y, z0: bb.min.z, w: bb.max.x - bb.min.x, h: bb.max.y - bb.min.y, d: bb.max.z - bb.min.z }, [0.35, 1], x + y); }
+          break;
+        }
+        case 'palm': palm(parts, cx, cz, new THREE.Color(0x4aa83a), new THREE.Color(0x9a6a3a), 0, windParts); break;
+        case 'bush': {
+          const [a] = colors();
+          const r = atlas.rect(objKey, () => tileWithoutGround(c, 0, th), a);
+          tg.add(at(new THREE.IcosahedronGeometry(0.5, 0), cx, 0.35, cz, rnd(x, y) * 6), r, 'front', { x0: cx - 0.5, y0: -0.15, z0: cz - 0.5, w: 1, h: 1, d: 1 }, [0, 1], x);
+          break;
+        }
+        case 'rock': case 'cliff': {
+          const [a] = colors();
+          const g = new THREE.DodecahedronGeometry(0.45, 0);
+          g.scale(1, 0.75, 1);
+          parts.push(paint(at(g, cx, 0.28, cz, rnd(x, y) * 6), a, 0.08, x + y));
+          break;
+        }
+        case 'roof': case 'wall': case 'tallprop': {
+          const [a, b] = colors();
+          const hh = k === 'roof' ? 1.75 : 1.5;
+          parts.push(paint(at(box(1, hh, 1), cx, hh / 2, cz), (k === 'roof' ? a : b.clone().lerp(new THREE.Color(0xf2e6d0), 0.4)), 0.05, x + y));
+          break;
+        }
+        case 'grass': {
+          const base = avgColor(gk, gc());
+          for (let i = 0; i < 3; i++) {
+            const g = new THREE.ConeGeometry(0.1, 0.38 + rnd(x, y, i) * 0.15, 3);
+            windParts.push(paintWind(at(g, x + 0.15 + rnd(x, y, i + 10) * 0.7, 0.18, y + 0.15 + rnd(x, y, i + 20) * 0.7, rnd(x, y, i) * 3), base.clone().multiplyScalar(0.8 + rnd(x, y, i + 30) * 0.3), 0.08, i, 0));
+          }
+          break;
+        }
+        default: break;
+      }
+    }
+  }
   // Fin del mapa: el terreno se corta en un barranco de tierra que baja al vacío, así se ve dónde termina.
   // Por las salidas (m.exits) el suelo sigue hacia afuera como una franja, con flechas en el borde.
   exitMarks = [];
   const openings: { side: string; a: number; b: number }[] = [];
-  if (!m.indoor) {
+  if (!m.indoor && v.ring) buildRing(v.ring);
+  if (!m.indoor && !v.ring) {
     const walk = (x: number, y: number) => { const c = ch(x, y); return c != null && !!TILE_INFO[c] && !TILE_INFO[c].solid && kindOf(c) !== 'water'; };
     const quad = (A: number[], B: number[], C: number[], D: number[]) => {
       const g = new THREE.BufferGeometry();
@@ -1583,9 +1668,10 @@ function build(v: WorldView) {
   }
   // Más allá del borde del mapa: el fondo del barranco, oscuro, que se pierde en la bruma.
   if (!m.indoor) {
-    const edge = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: new THREE.Color(0x1c2636).lerp(groundColor(0, 0).clone().multiplyScalar(0.3), 0.3), roughness: 1 }));
+    // con el anillo de vecinos (v.ring), más allá queda monte: un llano verde oscuro apenas bajo el suelo, en la bruma
+    const edge = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: v.ring ? new THREE.Color(0x2f5a2a) : new THREE.Color(0x1c2636).lerp(groundColor(0, 0).clone().multiplyScalar(0.3), 0.3), roughness: 1 }));
     edge.rotation.x = -Math.PI / 2;
-    edge.position.set(W / 2, -EDGE_DROP, H / 2);
+    edge.position.set(W / 2, v.ring ? -0.4 : -EDGE_DROP, H / 2);
     edge.receiveShadow = true;
     staticGroup.add(edge);
     // flechas en el suelo de cada salida, apuntando hacia afuera (se animan en drawWorld3D)

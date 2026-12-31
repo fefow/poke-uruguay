@@ -121,8 +121,10 @@ test('playtest ruta completa: todas las ciudades (Carmelo + 19 destinos), locali
   assert.equal(GYM_STOPS.length, 12, 'hay 12 gimnasios');
 
   // Verify Colonia has no overlapping obrero blocker on gate_colonia
-  const colGateNpcs = OUTDOOR.colonia.npcs.filter((n) => n.x === 43 && n.y === 16);
-  assert.equal(colGateNpcs.length, 1, 'Colonia (43,16) tiene un solo NPC (gate_colonia)');
+  const colGate = OUTDOOR.colonia.npcs.find((n) => n.script === 'town_gate');
+  assert.ok(colGate, 'Colonia tiene a quien cierra la salida a Rosario');
+  const colGateNpcs = OUTDOOR.colonia.npcs.filter((n) => n.x === colGate.x && n.y === colGate.y);
+  assert.equal(colGateNpcs.length, 1, `Colonia (${colGate.x},${colGate.y}) tiene un solo NPC (gate_colonia)`);
   assert.equal(colGateNpcs[0].script, 'town_gate');
 
   // Verify world.ts supports warp.req and Silbato del Hornero flying back to Carmelo ('lab') + Policlínicas
