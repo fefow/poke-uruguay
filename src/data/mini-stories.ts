@@ -221,14 +221,14 @@ export const MINI_STORIES: Story[] = [
     gym: { map: 'canelones', to: 'gym_canelones', deny: ['La puerta del gimnasio del INAVI está cerrada.', 'Una nota pegada en el vidrio dice: "Estoy en la vendimia. Tomás."'] },
     people: [
       {
-        key: 'tomas', at: { map: 'sanramon', near: [12, 8] }, look: 'leader_inavi', name: 'Tomás', show: [0, 3],
+        key: 'tomas', at: { map: 'sanramon', near: [23, 15] }, look: 'leader_inavi', name: 'Tomás', show: [0, 3],
         lines: [[1, ['Mientras los enjambres sigan en las parras, no me muevo de acá.']]],
         acts: [
           { at: 0, say: ['Soy Tomás, el del gimnasio de Canelones. Este año la vendimia viene mal.', 'Tres enjambres se instalaron en las parras de San Ramón. Si no se van, se pierde la cosecha entera.'] },
           { at: 2, say: ['Las parras están libres. Ya se puede cosechar.', 'El gimnasio estuvo cerrado demasiado tiempo. Vuelvo a Canelones; te espero allá.'], leave: true },
         ],
       },
-      ...([['e1', 'sanramon', [6, 5], 'avispa'], ['e2', 'sanramon', [20, 11], 'camoati'], ['e3', 'r_sanramon_canelones', null, 'cortadora']] as [string, string, [number, number] | null, string][]).map(([part, map, near, sp]) => ({
+      ...([['e1', 'sanramon', [17, 12], 'avispa'], ['e2', 'sanramon', [31, 18], 'camoati'], ['e3', 'r_sanramon_canelones', [36, 19], 'cortadora']] as [string, string, [number, number] | null, string][]).map(([part, map, near, sp]) => ({
         key: part, at: near ? { map, near } : { map, from: 'sanramon', frac: 0.15 }, look: `animal:${sp}`, animal: true, part,
         lines: [[0, ['Un enjambre zumba sobre las parras. Mejor no molestarlo sin motivo.']]] as [number, string[]][],
         acts: [{ at: 1, part, fight: sp, say: ['Un enjambre zumba sobre las parras, comiéndose la uva.'], fled: ['El enjambre sigue sobre las parras.'], then: ['El enjambre se dispersa y las parras quedan tranquilas.'] }],
@@ -481,7 +481,7 @@ export const MINI_STORIES: Story[] = [
     owned: (f) => !!f.caught_ombu && !f.ev_ms_ombu_1, // caught before this story existed
     people: [
       {
-        key: 'maestra', at: { map: 'sarandi', near: [9, 11] }, look: 'maestra', name: 'Maestra Rosa',
+        key: 'maestra', at: { map: 'sarandi', near: [20, 19] }, look: 'maestra', name: 'Maestra Rosa',
         lines: [
           [1, ['Mientras el campo siga callado, el ombú no se queda. Los gurises lo vieron una sola mañana.']],
           [3, ['Está al este del pueblo, donde termina la plaza y empieza el potrero. Andá despacio: los teros lo cuidan.']],
@@ -500,15 +500,15 @@ export const MINI_STORIES: Story[] = [
         ],
       },
       {
-        key: 'alumna', at: { map: 'sarandi', near: [12, 12] }, look: 'girl', name: 'Alumna', show: [0, 3],
+        key: 'alumna', at: { map: 'sarandi', near: [23, 20] }, look: 'girl', name: 'Alumna', show: [0, 3],
         lines: [[0, ['Yo vi el ombú. Era más grande que la escuela, y debajo había teros durmiendo.']], [1, ['Desde que llegó el Carancho a la Ruta 5 no baja ni un pájaro al potrero. Se para en el alambrado, apenas salís del pueblo por la ruta, y los caza a todos.']]],
       },
       {
-        key: 'vecina', at: { map: 'sarandi', near: [20, 11] }, look: 'campesina', name: 'Vecina', show: [0, 3],
+        key: 'vecina', at: { map: 'sarandi', near: [31, 19] }, look: 'campesina', name: 'Vecina', show: [0, 3],
         lines: [[0, ['El campo está raro. A la tarde no se oye ni un grillo.']], [1, ['Hay una tropa acampada en la Ruta 5, pasando el primer puente, a la orilla de la cañada. Los novillos pisotean el barro y corren a cuanta mulita asoma.', 'Mientras esté ahí, ningún bicho baja a tomar agua.']]],
       },
       {
-        key: 'peon', at: { map: 'r_sarandi_durazno', near: [11, 85] }, look: 'boy', name: 'Peón de estancia',
+        key: 'peon', at: { map: 'r_sarandi_durazno', near: [26, 97] }, look: 'boy', name: 'Peón de estancia',
         lines: [[0, ['Cuido el alambrado de la estancia. Este año hay más caranchos que teros.']], [2, ['Desde que se fue el Carancho, los teros volvieron a gritar a cualquier hora. Da gusto.']]],
         acts: [{
           at: 1, part: 'carancho', say: ['¿El Carancho? Está ahí, en el poste del alambrado. Hace dos semanas que no se mueve.', 'Los pájaros chicos no se animan a bajar al potrero de Sarandí con él vigilando. Yo le tiro piedras y ni se inmuta.'],
@@ -517,9 +517,9 @@ export const MINI_STORIES: Story[] = [
           then: ['Se fue. Ahora los teros van a volver a bajar.'],
         }],
       },
-      { key: 'carancho', at: { map: 'r_sarandi_durazno', near: [12, 83] }, look: 'animal:carancho', animal: true, part: 'carancho', lines: [[0, ['Un Carancho grande, parado en un poste del alambrado, vigila el campo. Los pájaros chicos pasan lejos.']]] },
+      { key: 'carancho', at: { map: 'r_sarandi_durazno', near: [27, 95] }, look: 'animal:carancho', animal: true, part: 'carancho', lines: [[0, ['Un Carancho grande, parado en un poste del alambrado, vigila el campo. Los pájaros chicos pasan lejos.']]] },
       {
-        key: 'tropero', at: { map: 'r_sarandi_durazno', near: [8, 62] }, look: 'gaucho', name: 'Tropero Ciriaco',
+        key: 'tropero', at: { map: 'r_sarandi_durazno', near: [23, 74] }, look: 'gaucho', name: 'Tropero Ciriaco',
         lines: [[0, ['Llevo la tropa a la feria de Durazno. Acá hay agua y pasto, y no tengo apuro.']]],
         acts: [{
           at: 1, part: 'tropa', say: ['¿Que mi tropa espanta a los bichos de la cañada? Los novillos tienen sed, y los bichos que esperen.', 'Este lugar es cómodo y no me pienso mover. Salvo que me ganes. Ahí sí me apuro.'],
@@ -529,7 +529,7 @@ export const MINI_STORIES: Story[] = [
           then: ['La cañada queda para los bichos. Yo sigo viaje.'], leave: true,
         }],
       },
-      { key: 'novillo', at: { map: 'r_sarandi_durazno', near: [6, 61] }, look: 'animal:novillo', animal: true, part: 'tropa', lines: [[0, ['Un novillo de la tropa toma agua en la cañada y pisotea la orilla hasta hacerla barro.']]] },
+      { key: 'novillo', at: { map: 'r_sarandi_durazno', near: [21, 73] }, look: 'animal:novillo', animal: true, part: 'tropa', lines: [[0, ['Un novillo de la tropa toma agua en la cañada y pisotea la orilla hasta hacerla barro.']]] },
     ],
   },
   // ---------------------------------------------------------------- the last chapter, after the Liga: El regreso del pampero
