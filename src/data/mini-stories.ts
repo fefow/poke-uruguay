@@ -81,7 +81,7 @@ export const MINI_STORIES: Story[] = [
         ],
       },
       {
-        key: 'pescadora', at: { map: 'villasoriano', near: [8, 10] }, look: 'girl', name: 'Pescadora', scene: [{ rows: ['β'] }],
+        key: 'pescadora', at: { map: 'villasoriano', near: [18, 19] }, look: 'girl', name: 'Pescadora', scene: [{ rows: ['β'] }],
         lines: [[0, ['El río trae de todo. Hace unos días me encontré una soga de colores colgando de una piedra, río arriba.']], [2, ['Con la soga atada al bote no me animo a soltarla. Los cabos viejos se deshacen en la mano.']], [4, ['Los cabos nuevos aguantan cualquier correntada. Gracias.']]],
         acts: [
           { at: 1, say: ['¿Una soga de escalador? Sí, la tengo. La encontré colgando en la boca de una cueva.', 'Ahora es lo único que tengo para amarrar el bote: los cabos viejos se pudrieron con el agua.'] },
@@ -94,7 +94,7 @@ export const MINI_STORIES: Story[] = [
         acts: [{ at: 2, say: ['¿Cabos de amarre para una pescadora de Villa Soriano? Me quedan unos rollos en el fondo.', 'A la gente del río no se le cobra. Llevalos.'], give: 'cabos' }],
       },
       { key: 'vecina_frb', at: { map: 'fraybentos', near: [30, 14] }, look: 'maestra', name: 'Vecina', show: [1, 5], lines: [[1, ['Al escalador lo vi volver rengo del lado de Palmitas, sin nada al hombro.', 'Lo que se pierde por allá, el río lo baja hasta Villa Soriano.']]] },
-      { key: 'vecino_vs', at: { map: 'villasoriano', near: [18, 6] }, look: 'oldman', name: 'Vecino', lines: [[0, ['Acá vivimos del río. Lo que no llega por agua, llega desde Mercedes.']], [2, ['Para los botes, todo se compra en Mercedes. El almacén tiene un depósito enorme.']]] },
+      { key: 'vecino_vs', at: { map: 'villasoriano', near: [28, 15] }, look: 'oldman', name: 'Vecino', lines: [[0, ['Acá vivimos del río. Lo que no llega por agua, llega desde Mercedes.']], [2, ['Para los botes, todo se compra en Mercedes. El almacén tiene un depósito enorme.']]] },
     ],
   },
   {

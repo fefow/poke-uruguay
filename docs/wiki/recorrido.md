@@ -129,7 +129,7 @@ Los vecinos saben qué le pasó a Marta. Tiene que ver con la localidad que acab
 Volvé a **Palmitas**: en la **cueva**, dos reclutas del PP tienen retenida a Marta. Vencelos y ella vuelve a abrir el gimnasio. Ver [Gimnasios](gimnasios.md#2-mercedes-marta-correo-uruguayo-normal). En la costanera hay un hombre mirando el río: hablale.
 :::
 
-**Villa Soriano y la Ruta 2:** la ruta a Fray Bentos tiene una **balsa trabada**.
+**Villa Soriano y la Ruta 2:** Villa Soriano se estira a lo largo de la costanera del río, con la capilla vieja y el obelisco en la loma al norte. La Ruta 2 es larga: del lado de Villa Soriano hay una posta con el paraje, una pedrera y campos; en el medio, el **Río Negro** se cruza solo en la balsa; del otro lado, dos caminos llegan a Fray Bentos, uno por los cerros y otro por el monte. La ruta a Fray Bentos tiene una **balsa trabada**.
 
 :::pista
 La balsa está sujeta con tres amarras, y en cada orilla hay cabrestantes.
