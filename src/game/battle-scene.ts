@@ -282,7 +282,12 @@ function buildHud() {
   const ply = box('ply');
   const balls = h('div', { class: 'bhud-balls' });
   const plyBalls = h('div', { class: 'bhud-balls bhud-balls-ply' });
-  const weather = h('div', { class: 'bhud-weather', hidden: true });
+  const weather = h('button', { class: 'bhud-weather', type: 'button', hidden: true, 'aria-expanded': 'false' });
+  weather.addEventListener('click', () => {
+    const open = weather.classList.toggle('is-open');
+    weather.setAttribute('aria-expanded', String(open));
+    sfx('select');
+  });
   const layer = h('div', { class: 'battle-layer' }, foe, ply, balls, plyBalls, weather);
   uiRoot().append(layer);
   hud = { layer, foe, ply, balls, plyBalls, weather };
@@ -304,9 +309,10 @@ function setWeatherBadge(wx: BattleWeather = (A.weather ?? engine?.weather ?? 'c
   const label = WEATHER_LABELS[wx] ?? '';
   const hint = WEATHER_HINT[wx] ?? '';
   hud.weather.hidden = !label;
+  hud.weather.disabled = !hint;
   hud.weather.replaceChildren(
-    h('span', { text: label }),
-    hint ? h('small', { class: 'bhud-weather-sub', text: hint }) : '',
+    h('span', { class: 'bhud-weather-head' }, h('span', { text: label }), hint ? h('i', { class: 'bhud-weather-caret', 'aria-hidden': 'true', text: '▾' }) : ''),
+    ...(hint ? [h('small', { class: 'bhud-weather-sub' }, ...hint.split(' · ').map((t) => h('span', { text: t })))] : []),
   );
   hud.weather.dataset.wx = wx;
   if (hint) hud.weather.title = `${label}: ${hint}`;
