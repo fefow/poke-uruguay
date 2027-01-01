@@ -271,6 +271,8 @@ Ganá la medalla (ver [Gimnasios](gimnasios.md#7-treinta-y-tres-juan-a-lavalleja
 
 **Objetivo:** salir de Rocha hacia La Paloma (un guardaparque está preocupado por la laguna) y conseguir lo que hace falta para la ruta de las sierras.
 
+**Lascano**, antes de Rocha, queda al borde de los bañados: hay un campo al sur y agua a los costados. La ruta a Rocha es un monte grande con sendas a los dos lados; a mitad de camino la corta un arroyo que solo se cruza por el puente de madera. La ruta de Rocha a La Paloma va entre palmares de butiá, con sendas por los costados, arenales y una laguna.
+
 :::pista
 La laguna está cubierta de una niebla que «huele a máquina». Alguien del PP vigila el camino.
 :::
