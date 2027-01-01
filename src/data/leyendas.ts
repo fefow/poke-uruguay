@@ -61,7 +61,7 @@ export const LEYENDAS: Legend[] = [
   },
   {
     key: 'ombu', name: 'Ombú', needs: [],
-    teller: { map: 'sarandi', near: [16, 12], look: 'oldman', name: 'Paisano' },
+    teller: { map: 'sarandi', near: [27, 20], look: 'oldman', name: 'Paisano' },
     tale: ['En la llanura un ombú solo se ve desde una legua. Por eso los viejos se guiaban por ellos.', 'Mi abuelo hablaba de uno que no estaba nunca dos veces en el mismo lugar. Decía que toda criatura bajó alguna vez de su sombra.', 'Según él, solo se queda quieto donde las criaturas del campo vuelven a su sombra. Yo nunca lo vi.'],
     lead: ['Queda una leyenda, la más vieja. Dicen que toda criatura descendió de su sombra.', 'La maestra de Sarandí Grande me escribió: sus alumnos vieron un ombú enorme en el potrero, y al otro día no estaba. Desde entonces el campo está callado.'],
     story: 'ev_ms_ombu_3',

@@ -121,7 +121,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'sierra', giver: { map: 'florida', x: 34, y: 24, look: 'maestra', name: 'Directora de escuela' },
-    mids: [{ map: 'casupa', x: 21, y: 15, look: 'boy', name: 'Alumno' }, { map: 'sarandi', x: 12, y: 8, look: 'oldman', name: 'Farmacéutico' }],
+    mids: [{ map: 'casupa', x: 21, y: 15, look: 'boy', name: 'Alumno' }, { map: 'sarandi', x: 23, y: 16, look: 'oldman', name: 'Farmacéutico' }],
     ask: ['Uno de mis alumnos de Casupá no vino a clase. Quiero saber si anda enfermo.', 'Pasá a verlo y si necesita algo, el farmacéutico de Sarandí del Yí sabe más que yo.'],
     wait: ['Es un buen alumno. No falta sin motivo.'],
     mid: [['Tengo fiebre, pero ya me estoy mejorando. ¿Me trae la tarea la maestra?', 'Si puede conseguirme jarabe, mejor. Dicen que en Sarandí venden el bueno.'], ['¿Jarabe para un alumno de Casupá? Claro, aquí está. Que mejore pronto.', 'Avisale a la directora que mañana mismo vuelve a clase.']],
@@ -131,7 +131,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'costa', giver: { map: 'canelones', x: 28, y: 28, look: 'campesina', name: 'Apicultora', scene: [{ rows: ['ה'] }] },
-    mids: [{ map: 'sanramon', x: 12, y: 8, look: 'gaucho', name: 'Quintero' }, { map: 'laspiedras', x: 12, y: 8, look: 'girl', name: 'Vecina' }],
+    mids: [{ map: 'sanramon', x: 23, y: 15, look: 'gaucho', name: 'Quintero' }, { map: 'laspiedras', x: 23, y: 15, look: 'girl', name: 'Vecina' }],
     ask: ['Mis abejas no están produciendo como siempre. Dicen que en San Ramón hay un quintero que usa un truco para mantener las colmenas.', 'Pasá a verlo. Si te regala algo, pasá también por Las Piedras: una vecina tiene el otro ingrediente.'],
     wait: ['Sin buena miel no hay negocio. Y ya ni sé cuánto aguantan.'],
     mid: [['Ah, la apicultora. El truco es plantar romero entre las colmenas. Tomá una bolsita de semillas.', 'Llevalas a Las Piedras: la vecina sabe plantarlas.'], ['¿Semillas de romero? Las planto ahora mismo. Va a tardar un mes, pero funciona.', 'Decile a la apicultora que la voy a ayudar yo.']],

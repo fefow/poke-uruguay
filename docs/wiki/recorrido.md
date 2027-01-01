@@ -317,7 +317,7 @@ Con el **Farol** y la Medalla Maldonado, la **Cueva de las Sierras** queda ilumi
 Gimnasio: ver [Gimnasios](gimnasios.md#9-florida-juan-m-boiso-lanza-volador). Después de la medalla, Boiso te regala el **Silbato del Hornero**: podés volar a cualquier ciudad que ya visitaste (tecla `H`). En la plaza, la leyenda del sol: [El sol de Piedra Alta](leyendas.md#soldemayo-el-sol).
 :::
 
-**Sarandí Grande:** Paolo te espera para otro combate. La leyenda del árbol está acá: [La sombra del ombú](leyendas.md#ombu-el-arbol).
+**Sarandí Grande** tiene chacras al oeste y un campo con una casa vieja al este. La Ruta 5 a Durazno es ancha, con caminos por los dos costados entre estancias; dos arroyos la cortan y cada uno se cruza por un solo puente. Paolo te espera para otro combate. La leyenda del árbol está acá: [La sombra del ombú](leyendas.md#ombu-el-arbol).
 
 ## 18. Durazno (gimnasio 10)
 
@@ -333,6 +333,8 @@ Liberá el **Depósito de la refinería**: vencé a los reclutas y al **Capataz 
 ## 19. Canelones (gimnasio 11)
 
 **Objetivo:** ganar la Medalla Canelones a Tomás (INAVI, Bicho). El gimnasio está cerrado al llegar.
+
+**San Ramón** tiene quintas al norte y un tambo al sur. El camino a Canelones va entre montes de eucalipto, con sendas por los costados entre viñedos y tajamares. Pasando Canelones, **Las Piedras** se abre al arroyo y a los viñedos.
 
 :::pista
 Hay una nota en la puerta. Los vecinos hablan de una plaga en los viñedos de la localidad anterior.
