@@ -51,7 +51,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'carta', giver: { map: 'fraybentos', x: 10, y: 20, look: 'cartero', name: 'Cartero', scene: [{ rows: ['Π'] }] },
-    mids: [{ map: 'villasoriano', x: 12, y: 8, look: 'girl', name: 'Pescadora' }, { map: 'paysandu', x: 40, y: 24, look: 'oldman', name: 'Escribano' }],
+    mids: [{ map: 'villasoriano', x: 22, y: 17, look: 'girl', name: 'Pescadora' }, { map: 'paysandu', x: 40, y: 24, look: 'oldman', name: 'Escribano' }],
     ask: ['Tengo una carta mal despachada. Va a nombre de una pescadora de Villa Soriano, pero la dirección se borró con el agua.', 'Preguntale por ella allá. Y después buscá al escribano de Paysandú, que sabe leer firmas viejas.'],
     wait: ['La carta quedó sin sello. Hay que entregarla en mano o se pierde.'],
     mid: [['¿Una carta para mí? Ya no espero a nadie... salvo a mi hermano de Paysandú.', 'Tal vez el escribano sepa algo. Lleva años leyendo papeles ajenos.'], ['Esa letra es de la pescadora, la reconozco: me debe un acta del año pasado.', 'Decile al cartero que ya está resuelto y que no se olvide de sellar la próxima.']],
