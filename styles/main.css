@@ -1744,12 +1744,21 @@ body.gb:has(.panel) .panel-back { display: block; position: absolute; top: 1.2cq
 .bhud-balls { top: 20.8cqi !important; left: 4.5cqi; right: auto !important; z-index: 2; }
 .bhud-balls i.is-status { background: linear-gradient(oklch(0.75 0.16 85) 50%, #fff 50%); }
 .bhud-weather {
-  position: absolute; top: 3cqi; right: 3cqi; padding: 0.5cqi 1.5cqi;
-  display: inline-flex; align-items: baseline; gap: 1cqi;
-  border-radius: 999px; border: 0.3cqi solid var(--ink); background: oklch(0.24 0.04 250 / 0.86);
+  position: absolute; top: 3cqi; right: 3cqi; padding: 0.5cqi 1.5cqi; max-width: 40cqi;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.6cqi; text-align: right;
+  border-radius: 1.6cqi; border: 0.3cqi solid var(--ink); background: oklch(0.24 0.04 250 / 0.86);
   color: #fff; font-family: var(--font-pixel); font-size: 1.8cqi; letter-spacing: 0.03em;
+  pointer-events: auto; cursor: pointer; touch-action: manipulation; z-index: 3;
 }
-.bhud-weather-sub { font-family: var(--font-ui); font-size: 1.75cqi; opacity: 0.9; font-weight: 500; }
+.bhud-weather:disabled { cursor: default; opacity: 1; color: #fff; }
+.bhud-weather-head { display: inline-flex; align-items: center; gap: 1cqi; }
+.bhud-weather-caret { font-style: normal; transition: rotate .15s; }
+.bhud-weather.is-open .bhud-weather-caret { rotate: 180deg; }
+.bhud-weather-sub { display: none; font-family: var(--font-ui); font-size: 1.75cqi; opacity: 0.95; font-weight: 500; }
+.bhud-weather-sub > span { display: block; }
+.bhud-weather.is-open .bhud-weather-sub { display: grid; gap: 0.3cqi; }
+body.gb .bhud-weather { min-height: 5cqi; padding: 0.8cqi 2cqi; font-size: 2.2cqi; }
+body.gb .bhud-weather-sub { font-size: 2.1cqi; }
 .bhud-weather[data-wx='fog'] { background: oklch(0.38 0.03 260 / 0.9); }
 .bhud-weather[data-wx='storm'] { background: oklch(0.32 0.11 265 / 0.92); color: oklch(0.92 0.14 95); }
 .bhud-weather[data-wx='pampero'] { background: oklch(0.44 0.1 230 / 0.9); }
