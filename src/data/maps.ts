@@ -1717,9 +1717,9 @@ varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same res
   addItem('ruta30', { x: 26, y: 21, item: 'piedra_agata', id: 'ruta30_canoa0' });
   addNpc('ruta30', { x: 31, y: 21, look: 'gaucho', dir: 'left', name: 'Tropero Leandro', text: ['Esta senda fronteriza cruza montes cerrados y pasos de arroyo que pocos mapas dibujan.', 'Del otro lado del agua, en la costa oeste, dicen que los antiguos troperos dejaron piedras brillantes.'] });
   // Camino Casupá - Florida: casco viejo del potrero sur y laguna reflejando las sierras
-  addNpc('r_casupa_florida', { x: 30, y: 20, look: 'gaucho', dir: 'down', name: 'Capataz Néstor', text: ['Estos potreros de piedra tienen más de un siglo. Por el sur todavía quedan galpones y pasadas viejas.', 'Adentro del corral sur siempre queda algo útil para el caminante que se anima a revisar.'] });
-  addItem('r_casupa_florida', { x: 31, y: 22, item: 'pan_casero', id: 'rcf_estancia0' });
-  addNpc('r_casupa_florida', { x: 56, y: 14, look: 'pescador', dir: 'up', name: 'Pescador Fermín', text: ['Las mañanas despejadas esta laguna refleja las sierras como un espejo.', 'Siempre se oye el chapoteo de los sapos y algún yacaré joven en la orilla.'] });
+  addNpc('r_casupa_florida', { x: 45, y: 28, look: 'gaucho', dir: 'down', name: 'Capataz Néstor', text: ['Estos potreros de piedra tienen más de un siglo. Por el sur todavía quedan galpones y pasadas viejas.', 'Adentro del corral sur siempre queda algo útil para el caminante que se anima a revisar.'] });
+  addItem('r_casupa_florida', { x: 46, y: 30, item: 'pan_casero', id: 'rcf_estancia0' });
+  addNpc('r_casupa_florida', { x: 71, y: 22, look: 'pescador', dir: 'up', name: 'Pescador Fermín', text: ['Las mañanas despejadas esta laguna refleja las sierras como un espejo.', 'Siempre se oye el chapoteo de los sapos y algún yacaré joven en la orilla.'] });
 })();
 // The egg: after the first medal, Tabárez's assistant comes walking up to the player as they leave the Trinidad gym
 // (placed after the editor's patches so the gym door is where the player sees it).

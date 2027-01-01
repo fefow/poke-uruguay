@@ -291,7 +291,7 @@ En Rocha, vencé a **Olivera** por tercera vez: apaga el aparato y deja el PP. E
 Gimnasio: ver [Gimnasios](gimnasios.md#8-maldonado-lucia-ose-agua). Opcionales: el **Casino Peninsula** (fichas y premios) y, con la Canoa, el **Canal de Gorriti** hasta **Isla Gorriti**, donde está la leyenda del mar (ver [Las cinco leyendas](leyendas.md#ballenaplata-el-mar)). Con la medalla se abre el camino al oeste, a Piriápolis.
 :::
 
-**Piriápolis:** en el **Observatorio del Cerro** (tres pisos) espera un encuentro importante para la historia. Ver [Equipo PP](equipo-pp.md#observatorio-del-cerro-piriapolis).
+**Piriápolis** tiene la rambla y la playa de punta a punta; al oeste hay una casona y al este la subida al Cerro del Toro. En el **Observatorio del Cerro** (tres pisos) espera un encuentro importante para la historia. Ver [Equipo PP](equipo-pp.md#observatorio-del-cerro-piriapolis).
 
 ## 16. Minas
 
@@ -310,6 +310,8 @@ Con el **Farol** y la Medalla Maldonado, la **Cueva de las Sierras** queda ilumi
 ## 17. Florida (gimnasio 9)
 
 **Objetivo:** ganar la Medalla Florida a Juan M. Boiso Lanza (Volador).
+
+**Casupá** está entre cuchillas, con potreros, un arroyo y una laguna alrededor del pueblo. El camino a Florida es ancho: la ruta vieja va derecho y por el norte y el sur salen sendas entre potreros de piedra, bañados y una estancia.
 
 :::solucion
 Gimnasio: ver [Gimnasios](gimnasios.md#9-florida-juan-m-boiso-lanza-volador). Después de la medalla, Boiso te regala el **Silbato del Hornero**: podés volar a cualquier ciudad que ya visitaste (tecla `H`). En la plaza, la leyenda del sol: [El sol de Piedra Alta](leyendas.md#soldemayo-el-sol).

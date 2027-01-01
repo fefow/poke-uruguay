@@ -111,7 +111,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'cerro_mina', giver: { map: 'minas', x: 26, y: 24, look: 'oldman', name: 'Minero jubilado' },
-    mids: [{ map: 'piriapolis', x: 12, y: 8, look: 'boy', name: 'Vendedor de souvenirs', scene: [{ rows: ['ƈ'] }] }],
+    mids: [{ map: 'piriapolis', x: 24, y: 8, look: 'boy', name: 'Vendedor de souvenirs', scene: [{ rows: ['ƈ'] }] }],
     ask: ['Dejé mi casco de minero en una carpa de Piriápolis. Era de mi padre y no lo quiero perder.', 'Preguntá por el vendedor de souvenirs. Seguro lo vio.'],
     wait: ['Treinta años en la mina y ese casco siempre me protegió.'],
     mid: [['¿Un casco amarillo con una raya roja? Lo guardé en la caja de objetos perdidos.', 'Tomalo y llevalo a Minas. Y decile al jubilado que la próxima, que lo anote.']],
@@ -121,7 +121,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'sierra', giver: { map: 'florida', x: 34, y: 24, look: 'maestra', name: 'Directora de escuela' },
-    mids: [{ map: 'casupa', x: 10, y: 10, look: 'boy', name: 'Alumno' }, { map: 'sarandi', x: 12, y: 8, look: 'oldman', name: 'Farmacéutico' }],
+    mids: [{ map: 'casupa', x: 21, y: 15, look: 'boy', name: 'Alumno' }, { map: 'sarandi', x: 12, y: 8, look: 'oldman', name: 'Farmacéutico' }],
     ask: ['Uno de mis alumnos de Casupá no vino a clase. Quiero saber si anda enfermo.', 'Pasá a verlo y si necesita algo, el farmacéutico de Sarandí del Yí sabe más que yo.'],
     wait: ['Es un buen alumno. No falta sin motivo.'],
     mid: [['Tengo fiebre, pero ya me estoy mejorando. ¿Me trae la tarea la maestra?', 'Si puede conseguirme jarabe, mejor. Dicen que en Sarandí venden el bueno.'], ['¿Jarabe para un alumno de Casupá? Claro, aquí está. Que mejore pronto.', 'Avisale a la directora que mañana mismo vuelve a clase.']],
@@ -141,7 +141,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'ciudad', giver: { map: 'montevideo', x: 8, y: 23, look: 'cop', name: 'Guardia del puerto' },
-    mids: [{ map: 'piriapolis', x: 8, y: 16, look: 'turista', name: 'Viajante' }],
+    mids: [{ map: 'piriapolis', x: 20, y: 16, look: 'turista', name: 'Viajante' }],
     ask: ['Un viajante dejó un bolso en el puerto antes de salir hacia Piriápolis. Tiene papeles que va a necesitar.', 'Si lo encontrás, decile que pase a buscarlo antes de que cierre la oficina.'],
     wait: ['El bolso lleva dos días acá. Papeles de verdad, de esos que no se reponen.'],
     mid: [['¿Mi bolso? Qué cabeza la mía. Decile al guardia que ya paso por ahí.', 'Gracias por avisarme. Tomá, es de lo poco que tengo.']],

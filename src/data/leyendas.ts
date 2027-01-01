@@ -52,7 +52,7 @@ export const LEYENDAS: Legend[] = [
   },
   {
     key: 'yaguarete', name: 'Yaguareté', needs: [],
-    teller: { map: 'casupa', near: [14, 12], look: 'gaucho', name: 'Tropero' },
+    teller: { map: 'casupa', near: [25, 17], look: 'gaucho', name: 'Tropero' },
     tale: ['Mi bisabuelo decía que al último yaguareté lo mataron hace más de cien años.', 'Yo arreo ganado por estas cuchillas desde gurí. Hay noches, cerca de Minas, en que la tropa entera se queda quieta mirando los cerros.', 'A un animal que no existe no se lo mira así.'],
     lead: ['Almada midió algo raro en las sierras de Minas: noches enteras sin un solo grillo.', 'Un investigador de fauna puso cámaras en esos cerros. Si alguien sabe qué anda por ahí, es él.'],
     story: 'ev_ms_yaguarete_4',
