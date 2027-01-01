@@ -2217,7 +2217,7 @@ body.gb .panel-summary .summary-moves { flex: none; overflow: visible; }
 .gb-tip { top: calc(8px + env(safe-area-inset-top)); bottom: auto; font-size: 12px; }
 .gb-tip-x { min-width: 36px; min-height: 36px; font-size: 16px; }
 
-/* ================================================================ modern battle (v401)
+/* ================================================================ modern battle (v402)
    The battle UI drops the handheld look (paper boxes, double frame, pixel font) for the dark glass of the modern
    menus (v374): creature cards, action buttons, move list, move info and the text box, plus the level-up and EXP
    boxes. Layout and logic stay as they were; only the look changes. The weather chip keeps its own style (the
