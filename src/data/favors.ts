@@ -101,7 +101,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'laguna', giver: { map: 'rocha', x: 22, y: 26, look: 'pescador', name: 'Pescador de laguna', scene: [{ rows: ['β'] }] },
-    mids: [{ map: 'lascano', x: 12, y: 8, look: 'guardaparque', name: 'Guardafauna' }, { map: 'paloma', x: 12, y: 8, look: 'girl', name: 'Surfista' }],
+    mids: [{ map: 'lascano', x: 21, y: 15, look: 'guardaparque', name: 'Guardafauna' }, { map: 'paloma', x: 12, y: 8, look: 'girl', name: 'Surfista' }],
     ask: ['Hay una tormenta en camino y mi bote está atado en lugar flojo. Aviso a los de Lascano y La Paloma, pero no llego a todos.', 'Pasales el aviso. Quien reciba el mensaje te lo agradece.'],
     wait: ['El cielo está raro. Esos dos tienen que saberlo.'],
     mid: [['Entendido, aviso a los guardas y aseguro los botes. Pasá por La Paloma, que allá hay gente en el agua.'], ['¿Tormenta? Ya mismo salgo del agua y aviso a los demás surfistas.', 'Decile al pescador que le debo una.']],
