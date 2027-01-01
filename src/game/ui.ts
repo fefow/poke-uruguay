@@ -35,7 +35,8 @@ export function mountUI(el) {
   root.append(dialog);
   // phones: tapping the text box moves the text on, like Z (not while a choice list is waiting under it)
   dialog.addEventListener('pointerdown', (e) => {
-    if (root.querySelector('.menu, .panel')) return;
+    // A panel running a flow (bag item message) is suspended: its own list is not waiting, so the tap must advance the text.
+    if (root.querySelector('.menu, .panel:not(.is-suspended)')) return;
     e.preventDefault();
     input.press('a');
   });

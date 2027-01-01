@@ -22,7 +22,7 @@ Dentro del combate, la efectividad de cada ataque solo se muestra contra especie
 
 ## Clima y hora
 
-Al aire libre, el cielo del momento favorece a algunos tipos. Arriba a la derecha del combate aparece un cartel con el clima y a quién ayuda. Todos los tipos tienen algún momento a favor:
+Al aire libre, el cielo del momento favorece a algunos tipos. Arriba a la derecha del combate aparece un cartel con el clima o la hora. Tocalo (o hacele clic) para desplegar a quién ayuda y a quién perjudica; tocalo de nuevo para plegarlo. Todos los tipos tienen algún momento a favor:
 
 | Cielo | Pegan más fuerte | Resisten mejor | Pierde fuerza |
 | --- | --- | --- | --- |
