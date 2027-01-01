@@ -100,7 +100,7 @@ export function addAmistad(OUTDOOR: Record<string, any>) {
   }
   const paso = OUTDOOR.tranqueras;
   if (paso) {
-    add(paso, [{ x: 16, y: 9, look: 'leader_mgap', dir: 'down', id: 'ramon_paso', name: 'Ramón', arrive: true, cond: (f) => !f.ev_ramon_2 && !f[TACUAREMBO], text: ['Nos vemos en Tacuarembó.'] }]);
+    add(paso, [{ x: 26, y: 16, look: 'leader_mgap', dir: 'down', id: 'ramon_paso', name: 'Ramón', arrive: true, cond: (f) => !f.ev_ramon_2 && !f[TACUAREMBO], text: ['Nos vemos en Tacuarembó.'] }]);
     // he meets the player on their first steps in the village, whichever way they came in
     (paso.triggers ??= []).push({ x: 0, y: 0, w: paso.tiles[0].length, h: paso.tiles.length, script: 'ramon_paso', cond: (f) => !f.ev_ramon_2 && !f[TACUAREMBO] });
   }

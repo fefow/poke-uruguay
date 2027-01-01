@@ -81,7 +81,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'cuchilla', giver: { map: 'tacuarembo', x: 30, y: 16, look: 'gaucho', name: 'Domador', scene: [{ npc: { look: 'animal:alazan', critter: true, dir: 'left', text: ['El caballo del domador levanta una pata: le falta una herradura.'] }, gone: 'ev_fv_cuchilla_z' }] },
-    mids: [{ map: 'tranqueras', x: 12, y: 8, look: 'obrero', name: 'Herrero', scene: [{ rows: ['ᚧ'] }] }, { map: 'tupambae', x: 12, y: 8, look: 'boy', name: 'Aprendiz de peón' }],
+    mids: [{ map: 'tranqueras', x: 22, y: 15, look: 'obrero', name: 'Herrero', scene: [{ rows: ['ᚧ'] }] }, { map: 'tupambae', x: 12, y: 8, look: 'boy', name: 'Aprendiz de peón' }],
     ask: ['Mi caballo perdió una herradura en la cuchilla. Hay un herrero en Tranqueras que hace las mejores.', 'Pedile una de mi parte y después fijate si alguien en Tupambaé puede ayudarme con el arreo.'],
     wait: ['Con una pata sin herradura no hay doma que valga.'],
     mid: [['¿La herradura del domador? Ya la tengo forjada. Llevásela a Tupambaé, a su aprendiz.', 'Que no la pierda como la anterior.'], ['La herradura para el patrón. La llevo yo en cuanto termine el arreo.', 'Decile que ya casi estamos.']],

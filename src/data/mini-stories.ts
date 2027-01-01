@@ -176,7 +176,7 @@ export const MINI_STORIES: Story[] = [
         ],
       },
       {
-        key: 'camionero', at: { map: 'tranqueras', near: [10, 8] }, look: 'camionero', name: 'Camionero', show: [0, 4], scene: TRUCK.map((q) => ({ ...q, gone: 'ev_ms_bici_4' })),
+        key: 'camionero', at: { map: 'tranqueras', near: [20, 15] }, look: 'camionero', name: 'Camionero', show: [0, 4], scene: TRUCK.map((q) => ({ ...q, gone: 'ev_ms_bici_4' })),
         lines: [[0, ['Llevo bicicletas para Tacuarembó, y el camión no arranca.']], [2, ['Una correa así no la tiene cualquiera. Hace falta un taller grande.']]],
         acts: [
           { at: 1, say: ['¿Te manda la de El Pedal? Decile que no me olvidé de ella.', 'Se cortó la correa del motor justo al cruzar el paso. Una correa así no se consigue en un pueblo.'] },
