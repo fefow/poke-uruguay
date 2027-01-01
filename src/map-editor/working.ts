@@ -27,7 +27,7 @@ export function workingMap(o: any, patch: any, doorTo = 'casa_jugador') {
     return { ...it, ...(q && !q.remove ? { x: q.x ?? it.x, y: q.y ?? it.y } : {}), removed: !!q?.remove };
   });
   for (const a of p.addItems ?? []) items.push({ ...a, added: true });
-  const W: any = { tiles, npcs, items, weather: p.weather ?? 'random', ground: p.ground ?? 'auto', shift, doorSide: ['L', 'C', 'R'].includes(p.doorSide) ? p.doorSide : undefined };
+  const W: any = { tiles, npcs, items, weather: p.weather ?? 'random', ground: p.ground ?? 'auto', shift, doorSide: ['L', 'C', 'R'].includes(p.doorSide) ? p.doorSide : undefined, gen: p.gen === 'tidy' ? 'tidy' : undefined };
   const hgt = tiles.length, wid = tiles[0].length;
   const fitsNow = (a) => Array.isArray(a) && a.length === hgt && a.every((r) => typeof r === 'string' && r.length === wid);
   W.top = fitsNow(p.top) ? layerGrid(p.top, wid, hgt) : layerGrid(o.top, wid, hgt, shift);

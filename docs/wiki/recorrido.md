@@ -242,6 +242,8 @@ Conseguí la **Bicicleta** con [Las bicicletas que no llegan](mini-historias.md#
 
 **Objetivo:** salir hacia Arbolito. Nadie se anima: dicen que las Luces Malas no dejan pasar.
 
+**Tupambaé**, al final de la Ciclovía, es un pueblo de pastizales secos con campos al este y al oeste. La ruta a Melo es larga y la cruzan dos ríos, cada uno con un solo puente. Entre los ríos hay caminos al norte y al sur por campos, lagunas y una casa.
+
 :::pista
 En el camino desde Tupambaé hay una roca enorme entre los árboles. Hace falta fuerza y la medalla de Tacuarembó.
 :::
@@ -255,6 +257,8 @@ Mové la roca de la ruta con los **Guantes de Domador** (caminá contra ella). E
 ## 13. Treinta y Tres (gimnasio 7)
 
 **Objetivo:** ganar la Medalla Treinta y Tres a Juan A. Lavalleja (Roca) y despejar la niebla que tapa la ruta a Lascano. En el camino desde Arbolito hay otra planta de niebla con manifestación y palancas.
+
+**Arbolito** tiene tambos y chacras alrededor. La ruta a Treinta y Tres baja entre cerros de piedra y tiene caminos por los costados. La manifestación la corta de lado a lado; del lado de Arbolito también hay palancas.
 
 :::pista
 La niebla baja desde el valle del este, que se abre recién con la medalla.
