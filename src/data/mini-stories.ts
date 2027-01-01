@@ -138,12 +138,12 @@ export const MINI_STORIES: Story[] = [
         ],
       },
       {
-        key: 'carpintero', at: { map: 'baltasar', near: [20, 8] }, look: 'obrero', name: 'Carpintero de ribera', scene: [{ rows: ['β'] }],
+        key: 'carpintero', at: { map: 'baltasar', near: [28, 14] }, look: 'obrero', name: 'Carpintero de ribera', scene: [{ rows: ['β'] }],
         lines: [[0, ['Calafateo cascos desde chico. Brea nunca me falta.']], [1, ['Calafateo cascos desde chico. Brea nunca me falta.']]],
         acts: [{ at: 1, part: 'brea', early: true, earlySay: ['Calafateo cascos desde chico y me sobra un tarro de brea caliente.', 'Llevátelo: si alguien anda arreglando un bote por el norte, le va a hacer falta.'], say: ['¿Un casco rajado en Artigas? Eso se arregla con brea caliente.', 'Llevate este tarro. Que no se enfríe en el camino.'], give: 'brea' }],
       },
       {
-        key: 'remera', at: { map: 'belen', near: [8, 14] }, look: 'girl', name: 'Muchacha de la costa',
+        key: 'remera', at: { map: 'belen', near: [18, 20] }, look: 'girl', name: 'Muchacha de la costa',
         lines: [[0, ['Esta mañana la corriente trajo unos remos hasta la orilla. Los guardé por si aparece el dueño.']]],
         acts: [{ at: 1, part: 'remos', early: true, earlySay: ['Esta mañana la corriente trajo unos remos con iniciales talladas en el mango.', 'Llevátelos por si encontrás al dueño río arriba. Acá no los usa nadie.'], say: ['¿Son de un pescador de Artigas? Tienen las iniciales talladas en el mango.', 'Llevaselos. Acá no los usa nadie.'], give: 'remos' }],
       },
@@ -281,12 +281,12 @@ export const MINI_STORIES: Story[] = [
         ],
       },
       {
-        key: 'costurera', at: { map: 'baltasar', near: [10, 12] }, look: 'artesana', name: 'Costurera',
+        key: 'costurera', at: { map: 'baltasar', near: [18, 18] }, look: 'artesana', name: 'Costurera',
         lines: [[0, ['Coso para el carnaval todo el año. En febrero no duermo.']], [2, ['Ese traje lleva tres meses de aguja. Que lo luzcan bien.']]],
         acts: [{ at: 1, part: 'traje', say: ['¿El traje de la portabandera? Lo terminé anoche. Le cosí amatistas de la cantera en todo el tocado.', 'No tenía quién lo llevara. Cuidalo: pesa más de lo que parece.'], give: 'traje_carnaval' }],
       },
       {
-        key: 'baterista', at: { map: 'belen', near: [16, 8] }, look: 'murguero', name: 'Músico de la batería',
+        key: 'baterista', at: { map: 'belen', near: [26, 14] }, look: 'murguero', name: 'Músico de la batería',
         lines: [[0, ['Ensayamos acá, lejos de la ciudad, para no despertar a nadie.']], [2, ['El surdo ya va para la avenida. Yo salgo detrás.']]],
         acts: [{ at: 1, part: 'surdo', fight: 'mulitin', say: ['El surdo quedó acá después del ensayo, boca abajo en el pasto.', 'Una mulita se metió adentro y lo usa de cueva. Cada vez que lo levanto, se pone a pelear.'], fled: ['La mulita sigue adentro del surdo.'], then: ['Salió disparada para el campo. Llevate el surdo: la directora debe estar contando los minutos.'], give: 'surdo' }],
       },
