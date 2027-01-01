@@ -41,7 +41,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'radio', giver: { map: 'mercedes', x: 28, y: 12, look: 'clerk', name: 'Radioaficionado' },
-    mids: [{ map: 'palmitas', x: 12, y: 8, look: 'maestra', name: 'Maestra rural' }],
+    mids: [{ map: 'palmitas', x: 12, y: 15, look: 'maestra', name: 'Maestra rural' }],
     ask: ['Mi radio capta de todo menos la escuela de Palmitas. Hace una semana que no responden.', 'Pasá a ver cómo están. Si hace falta algo, que la maestra me avise.'],
     wait: ['Sigo girando la perilla y nada. Algo pasa en esa escuelita.'],
     mid: [['Ah, el de la radio. La antena la tumbó el viento, pero los chicos ya la levantaron.', 'Decile que ahora sí, que escuche la frecuencia de la tarde.']],

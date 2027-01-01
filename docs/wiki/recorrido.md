@@ -120,6 +120,8 @@ Para la ruta: escuchá a los dos ex operarios de la planta, trabá las palancas 
 
 **Objetivo:** ganar la Medalla Mercedes a Marta (Normal). El gimnasio está cerrado al llegar.
 
+Al oeste de Trinidad está **Palmitas**, un pueblo de camiones de granos: el acopio con sus silos al noreste, chacras de trigo y soja al sur y un arroyo con monte al norte. El pueblo sigue al oeste hasta la boca de la Cueva de Palmitas, que lleva a Mercedes.
+
 :::pista
 Los vecinos saben qué le pasó a Marta. Tiene que ver con la localidad que acabás de cruzar.
 :::
