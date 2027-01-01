@@ -104,8 +104,13 @@ Hablá con el empleado de la intendencia: un recluta del Equipo PP, **Olivera**,
 
 **Objetivo:** ganar la Medalla Trinidad a Elena (Tierra).
 
+Ecilda Paullier es un pueblo de tambos: potrero con vacas al oeste, una quesería al este y chacras al sur. Al norte empieza el **Monte Espeso**: primero campo abierto con una posta y el Arroyo Porongos (se cruza por puentes de madera), después el monte cerrado. Tres sendas lo atraviesan: la del medio es la más directa, la del oeste es más larga y la del este da un rodeo por dos claros. Al norte, antes de Trinidad, están las Grutas del Palacio, columnas de piedra sobre una meseta a la que se sube por una escalera de piedra.
+
 :::pista
-El camino desde Ecilda Paullier tiene una planta de niebla del PP con una manifestación de vecinos y palancas. Un ex operario de cada lado te dice cuál va primero y cuál al final.
+En el borde del monte hay una manifestación de vecinos contra una planta de niebla del PP, y cortan las tres sendas. Del lado por donde llegás hay tres palancas repartidas por el campo, lejos unas de otras.
+:::
+:::pista
+Un ex operario de cada lado te dice cuál va primero y cuál al final.
 :::
 :::solucion
 Para la ruta: escuchá a los dos ex operarios de la planta, trabá las palancas en el orden que dicen y la planta se apaga; los manifestantes se van. Para el gimnasio: ver [Gimnasios](gimnasios.md#1-trinidad-elena-instituto-de-colonizacion-tierra). Después de la medalla, a la salida del gimnasio el ayudante Gonzalo te entrega un **Huevo**: se abre a los 1000 pasos.

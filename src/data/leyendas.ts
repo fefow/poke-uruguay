@@ -26,7 +26,7 @@ type Legend = {
 export const LEYENDAS: Legend[] = [
   {
     key: 'pamperon', name: 'Cardenal Azul', needs: ['got_pluma'], story: 'ev_ms_cardenal_3',
-    teller: { map: 'ecilda', near: [8, 8], look: 'abuela', name: 'Abuela' },
+    teller: { map: 'ecilda', near: [15, 13], look: 'abuela', name: 'Abuela' },
     tale: ['Mi madre tendía la ropa mirando el cielo. Si pasaba el cardenal azul, la dejaba colgada toda la noche.', 'Decía que detrás de él venía el pampero, y que al otro día amanecía limpio y frío.', 'Hace años que no lo veo pasar. Y hace años que la niebla no se va del todo.'],
     lead: ['Las dos antenas están apagadas. Martín te espera al pie de la Quebrada de los Cuervos.', 'Todo pájaro vuelve a su nido. Llevá la pluma: sin ella no baja.'],
     told: ['Lo trajiste. No encerrado: con vos, que es otra cosa.', 'Díaz quiso una jaula. Vos le ofreciste compañía, y él eligió. Esa es toda la diferencia entre su proyecto y el nuestro.'],

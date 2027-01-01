@@ -257,7 +257,7 @@ export const MINI_STORIES: Story[] = [
         acts: [{ at: 1, part: 'yerba', say: ['¿La yerba de la fiesta? Está embolsada desde el lunes. El que la llevaba a San José se quedó sin carro.', 'Llevala vos. Que no se moje.'], give: 'yerba_fiesta' }],
       },
       {
-        key: 'artesano', at: { map: 'ecilda', near: [16, 10] }, look: 'oldman', name: 'Artesano',
+        key: 'artesano', at: { map: 'ecilda', near: [23, 15] }, look: 'oldman', name: 'Artesano',
         lines: [[0, ['Curo mates de calabaza. Cada uno lleva un mes de trabajo y no hay dos iguales.']], [2, ['El mate grande ya salió para la fiesta. El año que viene hago uno más grande todavía.']]],
         acts: [{ at: 1, part: 'calabaza', fight: 'comadreja', say: ['El mate grande de la fiesta está listo, pero no puedo sacarlo del galpón.', 'Una comadreja hizo nido entre las calabazas y muerde al que se arrima.'], fled: ['La comadreja sigue en el galpón, entre las calabazas.'], then: ['Se fue al monte. Tomá el mate grande: llevalo a San José, que lo esperan.'], give: 'calabaza_fiesta' }],
       },

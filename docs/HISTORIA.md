@@ -1,7 +1,7 @@
 # Poke Uruguay: la historia completa
 
 > **Documento vivo.** Es la fuente de consulta de la historia. Cada cambio de historia (jefes, orden de ciudades, diálogos clave, eventos, misiones, MT, objetos de historia) debe actualizar este archivo **en el mismo PR**. Ver `CLAUDE.md`.
-> Última actualización: 2026-12-31 (v389)
+> Última actualización: 2027-01-01 (v390)
 >
 > Para jugadores: la wiki (`docs/wiki/`, publicada en `/wiki/`) cuenta lo mismo con pistas graduales y sin spoilers a la vista. Cada cambio de este documento también actualiza la wiki.
 >
@@ -76,7 +76,7 @@ Cada pareja de ciudades tiene una localidad en medio. Las ciudades sin gimnasio 
 2. **Colonia del Sacramento.** Hay que traerle a Tabárez la carta del almacén (se la da el vendedor; todas las tiendas del país las atiende el mismo vendedor, de camisa blanca y delantal verde). A cambio: PokeDex y 5 Pokeballs. Una vecina cierra la Ruta 1 (al final de la Avenida General Flores, al este) hasta tener la PokeDex. Desde v386 Colonia es una península con el Barrio Histórico tras el Portón de Campo, y la Ruta 21 (Carmelo a Colonia) tiene dos caminos (costa y campo), viñedos, estancia, la Cantera de Conchillas y un atajo por el monte; la Guía del casco histórico está en la Plaza Mayor y el Aprendiz de farero junto al faro.
 3. **Rosario** (localidad). Desde v389 la Ruta 1 (Colonia a Rosario) tiene camino principal, camino de las chacras de Colonia Valdense hasta el tambo de Nueva Helvecia y camino de playa con mirador; el Bosque Grande (Rosario a San José) tiene tres sendas que cruzan el Arroyo Cufré y se juntan antes del peaje de Cufré. Un pescador cuenta que son tres hermanos y que cada uno regala una caña mejor (Caña Vieja en el muelle de Paysandú, Caña Buena en Minas con 3 medallas, Súper Caña en una casa de Paysandú con 7). En Bosque Grande hay una revancha corta con el rival.
 4. **San José de Mayo.** El recluta **Olivera** se lleva el alambre de la intendencia; se lo vence y se abre el camino. Festival: **Fiesta del Mate**.
-5. **Ecilda Paullier** (localidad).
+5. **Ecilda Paullier** (localidad). Desde v390 el pueblo se abre al campo: tambo con potrero al oeste, quesería al este y chacras al sur. El Monte Espeso (Ecilda a Trinidad) es un monte grande con tres sendas (la del medio, una por el oeste y un rodeo por dos claros al este), el Arroyo Porongos con puentes de madera, una posta con el paraje y las Grutas del Palacio sobre una meseta de piedra al norte. La manifestación contra la planta de niebla del PP corta las tres sendas en el borde sur del monte: tres palancas de cada lado y un ex operario en cada lado.
 6. **Trinidad. Gimnasio 1.** Elena, Instituto de Colonización, **Tierra**. Tras la medalla, el ayudante **Gonzalo** entrega el **Huevo**, que eclosiona a los 1000 pasos en Gato Pajero Nv8.
 7. **Palmitas** (localidad). Cueva donde Marta, del Correo, está retenida por dos reclutas.
 8. **Mercedes. Gimnasio 2.** Marta, Correo Uruguayo, **Normal**. Cerrado hasta liberarla. En la costanera aparece **Obdulio** mirando el río Negro (`ev_obdulio_mer`, antes de la 6.ª medalla), sin revelar todavía que es el Campeón.
