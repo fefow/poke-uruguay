@@ -215,6 +215,8 @@ Vencé a Paolo en la ruta. En el mismo camino hay una planta de niebla del PP co
 
 **Objetivo:** cruzar el río del Paso del Río Tacuarembó, ganar la Medalla Tacuarembó a Ramón (Planta) y seguir hacia Tupambaé. Tupambaé queda al sur y la ruta vieja está cortada: solo se llega por la **Ciclovía de Tacuarembó**, y por ahí no se entra a pie.
 
+El **Paso del Río Tacuarembó** está partido por el río; se cruza por el puente de la calle principal, y a los dos lados hay campos, una estancia y caminos que rodean. La **Ruta 30** hacia Tacuarembó tiene campos y caminos al norte y al sur, una aduana con alambrado de punta a punta y, al final, el río ancho antes de la ciudad.
+
 :::pista
 El río del Paso no tiene puente. Hace falta una embarcación y la medalla que permite usarla.
 :::
