@@ -1753,6 +1753,8 @@ body.gb:has(.panel) .panel-back { display: block; position: absolute; top: 1.2cq
 .bhud-weather[data-wx='fog'] { background: oklch(0.38 0.03 260 / 0.9); }
 .bhud-weather[data-wx='storm'] { background: oklch(0.32 0.11 265 / 0.92); color: oklch(0.92 0.14 95); }
 .bhud-weather[data-wx='pampero'] { background: oklch(0.44 0.1 230 / 0.9); }
+.bhud-weather[data-wx='day'] { background: oklch(0.5 0.12 70 / 0.88); }
+.bhud-weather[data-wx='night'] { background: oklch(0.26 0.06 275 / 0.9); }
 .bhud-trait {
   display: inline-block; margin-top: 0.2cqi; padding: 0.1cqi 0.9cqi; border-radius: 999px;
   background: oklch(0.28 0.04 245 / 0.14); border: 1px solid oklch(0.35 0.04 245 / 0.25);

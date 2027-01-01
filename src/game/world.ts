@@ -493,12 +493,13 @@ function battleWeather() {
     if (/^(torre_|sede_|pp_|anglo_4)$/.test(m.id) || /^(torre_|sede_|pp_)/.test(m.id)) {
       return flag('anglo_clear') ? 'clear' : 'fog';
     }
-    return 'clear';
+    return m.theme === 'cueva' && !m.indoor ? 'night' : 'clear'; // caves are always night; buildings stay neutral
   }
   const wx = m.dark ? 'clear' : mapWx(m);
   if (wx === 'rain' || wx === 'storm' || wx === 'fog') return wx;
   if (m.id === 'quebrada_cuervos' && flag('quebrada_clear')) return 'pampero';
-  return 'clear';
+  // A clear sky favours the day kinds or the night kinds (dark tunnels always count as night).
+  return m.dark || nightLevel() >= 0.5 ? 'night' : 'day';
 }
 
 /** What the player should hear around them, from the map's weather, biome and the in-game clock. */
@@ -1049,7 +1050,7 @@ function onStep() {
     const biome = tileBiome(W_.map, tileAt, p.x, p.y);
     const floor = cave && !surfing && !TILE_INFO[ch]?.solid;
     if (biome && (surfing || grass || floor || biome === 'sand')) {
-      const pick = encounterList(W_.map, biome, isCave(W_.map) ? 1 : W_.map.indoor ? 0 : nightLevel(), p.x, p.y); // caves: always the night crowd
+      const pick = encounterList(W_.map, biome, isCave(W_.map) ? 1 : W_.map.indoor ? 0 : nightLevel(), p.x, p.y, W_.map.indoor || isCave(W_.map) ? 'clear' : mapWx(W_.map)); // caves: always the night crowd
       const rate = surfing ? Math.max(0.1, base * 0.7) : biome === 'sand' ? Math.min(0.08, base) : floor && !grass ? Math.min(0.1, base) : base;
       if (pick.length && worldRng.chance(rate)) {
         const e = worldRng.weighted(pick.map(([sp, lo, hi, w]) => ({ sp, lo, hi, w })));
