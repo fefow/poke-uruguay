@@ -1713,10 +1713,14 @@ varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same res
   addItem('colonia', { x: 11, y: 31, item: 'esfera', id: 'colonia_ruinas', hidden: true });
   addItem('colonia', { x: 16, y: 40, item: 'mate', id: 'colonia_rambla', hidden: true });
   addItem('colonia', { x: 69, y: 40, item: 'alfajor', id: 'colonia_playa' });
-  // Ecilda Paullier, Palmitas y Villa Soriano grandes (tramos 3 a 5): el objeto escondido que tenían sigue estando, en un rincón del campo nuevo
+  // Mapas agrandados (tramos 3 en adelante): el objeto escondido que tenían sigue estando, en un rincón del campo nuevo
   addItem('ecilda', { x: 2, y: 5, item: 'mate', id: 'ecilda_hid0', hidden: true });
   addItem('palmitas', { x: 3, y: 26, item: 'esfera', id: 'palmitas_hid0', hidden: true });
   addItem('villasoriano', { x: 2, y: 8, item: 'mate', id: 'villasoriano_hid0', hidden: true });
+  addItem('young', { x: 29, y: 12, item: 'mate', id: 'young_hid0', hidden: true });
+  addItem('ruta24', { x: 37, y: 41, item: 'esfera', id: 'ruta24_hid0', hidden: true });
+  addItem('guichon', { x: 34, y: 11, item: 'te_marcela', id: 'guichon_hid0', hidden: true });
+  addItem('ruta3', { x: 27, y: 55, item: 'esfera', id: 'ruta3_hid0', hidden: true });
   // Ruta 30 (Tacuarembó - Rivera): orilla oeste accesible con Canoa + tropero fronterizo
   addItem('ruta30', { x: 1, y: 8, item: 'piedra_agata', id: 'ruta30_canoa0' });
   addNpc('ruta30', { x: 6, y: 8, look: 'gaucho', dir: 'left', name: 'Tropero Leandro', text: ['Esta senda fronteriza cruza montes cerrados y pasos de arroyo que pocos mapas dibujan.', 'Del otro lado del agua, en la costa oeste, dicen que los antiguos troperos dejaron piedras brillantes.'] });

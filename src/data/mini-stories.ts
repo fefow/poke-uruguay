@@ -102,7 +102,7 @@ export const MINI_STORIES: Story[] = [
     gym: { map: 'salto', to: 'gym_sal', deny: ['La puerta del gimnasio está cerrada.', 'Un cartel escrito a mano dice: "Salí a escribir. H. Q."'] },
     people: [
       {
-        key: 'quiroga', at: { map: 'guichon', near: [20, 8] }, look: 'leader_quiroga', name: 'Horacio Quiroga', show: [0, 3],
+        key: 'quiroga', at: { map: 'guichon', near: [30, 15] }, look: 'leader_quiroga', name: 'Horacio Quiroga', show: [0, 3],
         lines: [[1, ['Sin ese cuaderno no vuelvo. Ahí está el cuento entero, y no me lo acuerdo de memoria.']]],
         acts: [
           { at: 0, say: ['Vine a las termas a terminar un cuento, lejos del ruido de la ciudad.', 'En la ruta se levantó un viento de los que arrancan sombreros, y el cuaderno salió volando de la valija.'] },

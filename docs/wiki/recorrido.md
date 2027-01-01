@@ -163,6 +163,8 @@ Para cortar el zarzal hace falta algo filoso. Lo tiene alguien que viaja en barc
 
 **Objetivo:** abrir el camino a Termas de Guaviyú. El puerto está lleno de gente de gris.
 
+Al norte de Fray Bentos está **Young**, un pueblo de chacras y silos de grano. La **Ruta 24** sigue hasta Paysandú entre trigales y eucaliptales. La cruza un alambrado de lado a lado con una sola tranquera, que cuida un capataz con su gente. De los dos lados hay caminos que rodean por los campos.
+
 :::pista
 El Equipo PP tomó el muelle. Mientras siga ahí, el camino al norte sigue cortado.
 :::
@@ -173,6 +175,8 @@ Recorré el **muelle**: vencé a los reclutas y aparece el **Contramaestre Vidal
 ## 8. Salto (gimnasio 4)
 
 **Objetivo:** ganar la Medalla Salto a Horacio Quiroga (Psíquico). Al llegar, el gimnasio está cerrado.
+
+Las **Termas de Guaviyú** tienen pozos de agua caliente y palmeras. La **Ruta 3** sube hacia Salto, cruza un río ancho por un puente largo y del otro lado tiene palmares de yatay. A los dos lados del río hay caminos que rodean.
 
 :::pista
 Quiroga se fue a escribir lejos del ruido. Un vecino lo vio salir hacia el sur.
