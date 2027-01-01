@@ -106,7 +106,8 @@ Cuando una misión que ya tenés anotada en el Diario (un favor que te pidieron 
 
 - Aparecen en el **pasto alto**, en el **agua** (con la Canoa o pescando), en **cuevas** y en la **arena de playa** de rutas y localidades.
 - El pasto rodeado de árboles es **monte** (más criaturas de Planta y Bicho); el pasto abierto es **llanura** (más Normal y Volador).
-- **De noche** (de 20:00 a 5:30 del reloj del juego) salen más criaturas Siniestro, Veneno y Psíquico, y menos aves y plantas. Las **cuevas son siempre de noche**.
+- **De noche** (de 20:00 a 5:30 del reloj del juego) salen más criaturas Siniestro, Veneno y Psíquico, y menos aves, plantas, criaturas de Normal y de Fuego; **de día** es al revés. Las **cuevas son siempre de noche**.
+- **El clima también cambia quién sale:** con **lluvia**, más Tierra, Bicho y Planta; con **sudestada**, más Eléctrico (el doble), Acero y Roca; con **niebla**, más Veneno, Siniestro y Psíquico.
 - Con la caña, parado frente al agua: la **Caña Vieja** solo saca las criaturas más comunes y chicas; la **Caña Buena** saca las de la zona, de más nivel; la **Súper Caña**, todas, incluso las más raras.
 - La lista completa, con dónde aparece cada una, está en [Criaturas](criaturas.md).
 - **Atrapar también da experiencia:** al atrapar una criatura, las tuyas que pelearon ganan la misma EXP que si la hubieran vencido (y con Repartir Exp, todo el equipo).
@@ -114,7 +115,7 @@ Cuando una misión que ya tenés anotada en el Diario (un favor que te pidieron 
 
 ## Día, noche y clima
 
-El juego tiene su propio reloj y calendario. De noche la gente de la calle dice otras cosas, pero **nadie pierde una pista por ser de noche**: quien da información la sigue dando. Adentro de las casas, tiendas y Policlínicas siempre hay luz: de noche se prenden las lámparas de la pared. Llueve y hay niebla; la niebla del Equipo PP se despeja a medida que cerrás sus plantas.
+El juego tiene su propio reloj y calendario. De noche la gente de la calle dice otras cosas, pero **nadie pierde una pista por ser de noche**: quien da información la sigue dando. Adentro de las casas, tiendas y Policlínicas siempre hay luz: de noche se prenden las lámparas de la pared. Llueve, hay sudestadas y niebla; la niebla del Equipo PP se despeja a medida que cerrás sus plantas. El clima y la hora también cambian los combates al aire libre: cada tipo tiene su momento a favor (ver [Clima y hora](tipos.md#clima-y-hora)).
 
 ## Los créditos
 

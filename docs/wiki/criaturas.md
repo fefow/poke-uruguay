@@ -5,7 +5,8 @@ Hay **{{auto:total-criaturas}} criaturas**, todas inspiradas en la fauna real de
 :::nota
 - **Pasto alto:** todas las criaturas de tierra del mapa. En el pasto rodeado de árboles (monte) salen más Planta y Bicho; en el pasto abierto (llanura), más Normal y Volador.
 - **(agua):** con la Canoa o la caña. **(pesca):** con caña desde la orilla.
-- **De noche** salen más Siniestro, Veneno y Psíquico. Las cuevas son siempre de noche.
+- **De noche** salen más Siniestro, Veneno y Psíquico; **de día**, más Volador, Planta, Normal y Fuego. Las cuevas son siempre de noche.
+- **Con lluvia, sudestada o niebla** salen más criaturas de ciertos tipos: ver [Atrapar criaturas](como-jugar.md#atrapar-criaturas).
 - **Solo por evolución:** no aparece salvaje; hay que atrapar la forma anterior y entrenarla.
 - Las cinco leyendas tienen su página: [Las cinco leyendas](leyendas.md).
 - Cualquier criatura salvaje puede salir **variocolor** (de colores raros, con una ★): ver [Atrapar criaturas](como-jugar.md#atrapar-criaturas).

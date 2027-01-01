@@ -12,14 +12,49 @@ import { calcStats, displayName, maxHp, expYield } from './creature.ts';
 import { clamp } from '../core/util.ts';
 import type { Creature, Battler, TrainerDef } from '../types.ts';
 
-export type BattleWeather = 'clear' | 'rain' | 'storm' | 'fog' | 'pampero';
+/**
+ * Sky over the fight. 'clear' is neutral (indoors, gyms, buildings); outdoors a clear sky is 'day' (Día despejado) or
+ * 'night' (Noche despejada; caves always count as night), so every hour and every weather favours some types.
+ */
+export type BattleWeather = 'clear' | 'day' | 'night' | 'rain' | 'storm' | 'fog' | 'pampero';
 export const WEATHER_LABELS: Record<BattleWeather, string> = {
   clear: '',
+  day: 'Día despejado',
+  night: 'Noche',
   rain: 'Lluvia',
   storm: 'Sudestada',
   fog: 'Niebla espesa',
   pampero: 'Pampero',
 };
+
+/**
+ * Power of a move by its type under each sky (missing = 1). Every type has at least one sky where it shines: Roca and
+ * Acero do it by holding firm (WEATHER_GUARD) instead of hitting harder. Numbers stay small so no weather decides a fight.
+ */
+export const WEATHER_POWER: Record<BattleWeather, Record<string, number>> = {
+  clear: {},
+  day: { fuego: 1.1, planta: 1.1, volador: 1.1, normal: 1.1 },
+  night: { siniestro: 1.1, psiquico: 1.1, bicho: 1.1, lucha: 1.1 },
+  rain: { agua: 1.2, tierra: 1.1, fuego: 0.8 },
+  storm: { agua: 1.2, fuego: 0.8 },
+  fog: { siniestro: 1.15, veneno: 1.15 },
+  pampero: { volador: 1.2 },
+};
+/** Types that take less damage under a sky: Roca and Acero stand firm in the rain, the sudestada and the pampero. */
+export const WEATHER_GUARD: Record<BattleWeather, Record<string, number>> = {
+  clear: {}, day: {}, night: {}, fog: {},
+  rain: { roca: 0.9, acero: 0.9 },
+  storm: { roca: 0.9, acero: 0.9 },
+  pampero: { roca: 0.9, acero: 0.9 },
+};
+/** Types whose moves never miss under a sky: Eléctrico in the sudestada. */
+export const WEATHER_SURE_HIT: Partial<Record<BattleWeather, string[]>> = { storm: ['electrico'] };
+/** Weather multiplier of one hit: the move's type under the sky times the defender's guard (best guard only). */
+export function weatherMult(weather: BattleWeather, moveType: string, defTypes: string[]) {
+  const power = WEATHER_POWER[weather]?.[moveType] ?? 1;
+  const guards = defTypes.map((t) => WEATHER_GUARD[weather]?.[t] ?? 1);
+  return power * Math.min(1, ...guards);
+}
 
 const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'];
 const STATUS_NAMES = { brn: 'quemado', psn: 'envenenado', par: 'paralizado', slp: 'dormido' };
@@ -71,14 +106,7 @@ export function computeDamage(att, def, move, rng, { forceCrit = null, forceRoll
   if (attTrait === 'pararrayos' && weather === 'storm' && move.type === 'electrico') mult *= 1.2;
   if (defTrait === 'coraza' && crit) mult *= 0.75;
   if (defTrait === 'raiz' && (move.type === 'agua' || move.type === 'tierra')) mult *= 0.85;
-  if (weather === 'rain' || weather === 'storm') {
-    if (move.type === 'agua') mult *= 1.2;
-    else if (move.type === 'fuego') mult *= 0.8;
-  } else if (weather === 'pampero' && move.type === 'volador') {
-    mult *= 1.2;
-  } else if (weather === 'fog' && (move.type === 'siniestro' || move.type === 'veneno')) {
-    mult *= 1.15;
-  }
+  mult *= weatherMult(weather, move.type, dsp.types);
   const roll = forceRoll ?? rng.int(85, 100) / 100;
   const dmg = Math.max(1, Math.floor(base * stab * eff * (crit ? 1.5 : 1) * mult * roll));
   return { dmg, eff, crit };
@@ -222,7 +250,7 @@ export class BattleEngine {
     ev.push({ t: 'text', msg: `¡${uName} usó ${move.name}!` });
     const uTypes = SPECIES[user.c.species].types;
     const uTrait = traitIdOf(user.c.species);
-    const stormSure = this.weather === 'storm' && move.type === 'electrico';
+    const stormSure = !!WEATHER_SURE_HIT[this.weather]?.includes(move.type);
     const fogPenalty = this.weather === 'fog' && !uTypes.includes('veneno') && !uTypes.includes('siniestro') && !uTypes.includes('psiquico') && uTrait !== 'pampero' && uTrait !== 'noctambulo';
     // Accuracy
     if (!move.fx.never && !stormSure && (move.acc < 100 || user.stages.acc !== 0 || target.stages.eva !== 0 || fogPenalty)) {
@@ -598,7 +626,7 @@ export class BattleEngine {
   #scoreMove(move, hpRatio) {
     const target = this.p;
     const defTypes = SPECIES[target.c.species].types;
-    const stormSure = this.weather === 'storm' && move.type === 'electrico';
+    const stormSure = !!WEATHER_SURE_HIT[this.weather]?.includes(move.type);
     const accFactor = move.fx.never || stormSure ? 1 : move.acc / 100;
     if (move.cat !== 'est') {
       const eff = effectiveness(move.type, defTypes);
@@ -608,12 +636,7 @@ export class BattleEngine {
       const burnMult = phys && this.f.c.status === 'brn' ? 0.5 : 1;
       const defTrait = traitIdOf(target.c.species);
       const traitMult = defTrait === 'raiz' && (move.type === 'agua' || move.type === 'tierra') ? 0.85 : 1;
-      let wxMult = 1;
-      if (this.weather === 'rain' || this.weather === 'storm') {
-        if (move.type === 'agua') wxMult = 1.2;
-        else if (move.type === 'fuego') wxMult = 0.8;
-      } else if (this.weather === 'pampero' && move.type === 'volador') wxMult = 1.2;
-      else if (this.weather === 'fog' && (move.type === 'siniestro' || move.type === 'veneno')) wxMult = 1.15;
+      const wxMult = weatherMult(this.weather, move.type, defTypes);
       const ratio = effStat(this.f, phys ? 'atk' : 'spa', this.weather) / effStat(target, phys ? 'def' : 'spd', this.weather);
       let s = move.power * eff * stab * ratio * burnMult * wxMult * traitMult * accFactor * (move.fx.recoil ? 0.85 : 1);
       if ((move.fx.prio ?? 0) > 0 && target.c.hp / maxHp(target.c) <= 0.3 && effStat(this.f, 'spe', this.weather) < effStat(target, 'spe', this.weather)) {

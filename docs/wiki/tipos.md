@@ -19,3 +19,20 @@ Elegí la fila del **ataque** y la columna de la criatura que **recibe**. `2` = 
 ## En combate
 
 Dentro del combate, la efectividad de cada ataque solo se muestra contra especies que ya atrapaste. Las criaturas tienen además una **naturaleza** (25 distintas, cambian un poco sus estadísticas) y un **rasgo** que se ve en combate.
+
+## Clima y hora
+
+Al aire libre, el cielo del momento favorece a algunos tipos. Arriba a la derecha del combate aparece un cartel con el clima y a quién ayuda. Todos los tipos tienen algún momento a favor:
+
+| Cielo | Pegan más fuerte | Resisten mejor | Pierde fuerza |
+| --- | --- | --- | --- |
+| Día despejado | Fuego, Planta, Volador, Normal (+10 %) | | |
+| Noche | Siniestro, Psíquico, Bicho, Lucha (+10 %) | | |
+| Lluvia | Agua (+20 %), Tierra (+10 %) | Roca, Acero (−10 % de daño) | Fuego (−20 %) |
+| Sudestada | Agua (+20 %); los ataques Eléctricos no fallan | Roca, Acero (−10 % de daño) | Fuego (−20 %) |
+| Niebla espesa | Siniestro, Veneno (+15 %) | | todos menos Siniestro, Veneno y Psíquico apuntan peor |
+| Pampero | Volador (+20 %) | Roca, Acero (−10 % de daño) | |
+
+- Las **cuevas** cuentan siempre como noche.
+- Adentro de edificios y gimnasios el cielo no cambia nada (salvo donde el lugar tiene su propio clima).
+- Algunos **rasgos** suman algo más con el clima: por ejemplo, las criaturas de bañado se curan un poco con lluvia.

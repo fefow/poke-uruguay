@@ -291,10 +291,12 @@ function buildHud() {
 
 const WEATHER_HINT: Record<BattleWeather, string> = {
   clear: '',
-  rain: '+Agua · −Fuego',
-  storm: '+Agua·Eléc. · −Fuego',
+  day: '+Fuego·Planta·Volador·Normal',
+  night: '+Siniestro·Psíquico·Bicho·Lucha',
+  rain: '+Agua·Tierra · Roca·Acero resisten · −Fuego',
+  storm: '+Agua·Eléc. · Roca·Acero resisten · −Fuego',
   fog: '+Siniestro·Veneno · −Precisión',
-  pampero: '+Volador · +Vel. Pampero',
+  pampero: '+Volador · Roca·Acero resisten',
 };
 
 function setWeatherBadge(wx: BattleWeather = (A.weather ?? engine?.weather ?? 'clear') as BattleWeather) {

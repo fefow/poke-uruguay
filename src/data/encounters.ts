@@ -56,14 +56,33 @@ function zoneList(m, biome: 'sand' | 'volcanic', types: string[]) {
 const CAVE_TYPES = ['tierra', 'roca', 'veneno', 'bicho'];
 /** Which of a map's wild entries can appear in a given biome. */
 const NIGHT_TYPES = ['siniestro', 'veneno', 'psiquico'];
-const DAY_TYPES = ['volador', 'planta', 'normal'];
+const DAY_TYPES = ['volador', 'planta', 'normal', 'fuego'];
+/** Kinds that come out more with each weather (×1.5; Eléctrico ×2 in the sudestada). Water creatures stay in the water. */
+const WEATHER_TYPES: Record<string, string[]> = {
+  rain: ['tierra', 'bicho', 'planta'],
+  storm: ['electrico', 'acero', 'roca'],
+  fog: ['veneno', 'siniestro', 'psiquico'],
+};
+const clockMult = (types: string[], night: number) => {
+  if (types.some((t) => NIGHT_TYPES.includes(t))) return night ? 1 + 2 * night : 0.5;
+  if (types.some((t) => DAY_TYPES.includes(t))) return night ? 1 - 0.5 * night : 1.25;
+  return 1;
+};
+const weatherMult = (types: string[], wx?: string) => {
+  const boost = wx ? WEATHER_TYPES[wx] : null;
+  if (!boost || !types.some((t) => boost.includes(t))) return 1;
+  return wx === 'storm' && types.includes('electrico') ? 2 : 1.5;
+};
 /**
- * Day and night change who shows up: shadowy creatures come out after dark and are scarcer by day, birds and plants the
- * other way round. `night` is 0 (day) to 1 (full night). Nothing disappears: only the odds shift, so every map keeps its list.
+ * Day and night change who shows up: shadowy creatures come out after dark and are scarcer by day, birds,
+ * plants and fire kinds the other way round. `night` is 0 (day) to 1 (full night). The weather adds its own crowd on
+ * top. Nothing disappears: only the odds shift, so every map keeps its list.
  */
-function byClock(list: any[], night: number) {
-  if (!night) return list.map(([sp, lo, hi, w]) => [sp, lo, hi, (w ?? 1) * (SPECIES[sp].types.some((t) => NIGHT_TYPES.includes(t)) ? 0.5 : SPECIES[sp].types.some((t) => DAY_TYPES.includes(t)) ? 1.25 : 1)]);
-  return list.map(([sp, lo, hi, w]) => [sp, lo, hi, (w ?? 1) * (SPECIES[sp].types.some((t) => NIGHT_TYPES.includes(t)) ? 1 + 2 * night : SPECIES[sp].types.some((t) => DAY_TYPES.includes(t)) ? 1 - 0.5 * night : 1)]);
+function byClock(list: any[], night: number, wx?: string) {
+  return list.map(([sp, lo, hi, w, ...rest]) => {
+    const types = SPECIES[sp].types;
+    return [sp, lo, hi, (w ?? 1) * clockMult(types, night) * weatherMult(types, wx), ...rest];
+  });
 }
 
 /**
@@ -76,19 +95,19 @@ export function parkZone(m, x: number, y: number): { id: string; name: string } 
 }
 const parkWater = (m) => ((m.enc?.list ?? []) as any[]).filter(([sp]) => SPECIES[sp].types.includes('agua'));
 
-export function encounterList(m, biome: Biome, night = 0, x?: number, y?: number) {
+export function encounterList(m, biome: Biome, night = 0, x?: number, y?: number, wx?: string) {
   const isWater = (sp) => SPECIES[sp].types.includes('agua');
   const all: any[] = m.enc?.list ?? [];
   if (m.parkZones && x != null && y != null) {
     if (biome === 'water') return parkWater(m);
     const z = parkZone(m, x, y);
     const own = all.filter((e) => e[4] === z?.id && !isWater(e[0]));
-    if (own.length) return byClock(own, night);
+    if (own.length) return byClock(own, night, wx);
   }
   if (biome === 'water') return waterTable(m, 2);
   const dry = all.filter(([sp]) => !isWater(sp));
-  if (biome === 'sand') return byClock(zoneList(m, 'sand', SAND_TYPES), night);
-  if (biome === 'volcanic') return byClock(zoneList(m, 'volcanic', VOLCANIC_TYPES), night);
+  if (biome === 'sand') return byClock(zoneList(m, 'sand', SAND_TYPES), night, wx);
+  if (biome === 'volcanic') return byClock(zoneList(m, 'volcanic', VOLCANIC_TYPES), night, wx);
   if (biome === 'plain' || biome === 'forest') {
     // Same creatures of the map, other odds: normal and flying kinds roam the open plain, plants and bugs hide in the
     // trees. The ones that do not belong stay possible but rare, so nothing on the map's list becomes unobtainable.
@@ -97,14 +116,14 @@ export function encounterList(m, biome: Biome, night = 0, x?: number, y?: number
       const inForest = has(sp, FOREST_TYPES), inPlain = has(sp, PLAIN_TYPES);
       const fit = biome === 'forest' ? (inForest ? 1.6 : 0.25) : inPlain || !inForest ? 1.3 : 0.2;
       return [sp, lo, hi, (w ?? 1) * fit];
-    }), night);
+    }), night, wx);
   }
   if (biome === 'cave') {
     // Caves are always dark: their creatures follow the night odds whatever the clock says.
     const cave = dry.filter(([sp]) => SPECIES[sp].types.some((t) => CAVE_TYPES.includes(t)));
     return byClock(cave.length ? cave : dry, 1);
   }
-  return byClock(dry, night);
+  return byClock(dry, night, wx);
 }
 
 const WATER_W = [24, 18, 15, 12, 10, 8, 7, 6];

@@ -1858,6 +1858,37 @@ test('clima oriental en combate: lluvia, niebla y viento pampero', () => {
   assert.ok(ev.some((x) => x.t === 'weather' && x.weather === 'pampero'));
 });
 
+test('clima y hora: todos los tipos tienen un cielo a favor, y ningún clima decide solo un combate', async () => {
+  const { WEATHER_POWER, WEATHER_GUARD, WEATHER_SURE_HIT, weatherMult } = await import('../src/game/battle-engine.ts');
+  const { TYPES } = await import('../src/data/types.ts');
+  for (const t of Object.keys(TYPES)) {
+    const helped = Object.keys(WEATHER_POWER).some((w) => (WEATHER_POWER[w][t] ?? 1) > 1 || (WEATHER_GUARD[w][t] ?? 1) < 1 || !!WEATHER_SURE_HIT[w]?.includes(t));
+    assert.ok(helped, `${t}: ningún clima ni hora lo favorece`);
+  }
+  for (const w of Object.keys(WEATHER_POWER)) for (const t of Object.keys(TYPES)) {
+    const m = weatherMult(w, t, ['normal']);
+    assert.ok(m >= 0.8 && m <= 1.2, `${w}/${t}: ${m} fuera de 0.8-1.2`);
+  }
+  // de día el Fuego pega más y de noche el Bicho; la Roca aguanta la sudestada
+  const fire = makeBattler(mon('tejuchispa', 20, 1)), bug = makeBattler(mon('mulitin', 20, 2));
+  const hit = (a, d, mv, weather) => computeDamage(a, d, MOVES[mv], new Rng(5), { forceCrit: false, forceRoll: 1, weather }).dmg;
+  const fireMove = Object.keys(MOVES).find((k) => MOVES[k].type === 'fuego' && MOVES[k].power > 0);
+  assert.ok(hit(fire, bug, fireMove, 'day') > hit(fire, bug, fireMove, 'clear'));
+  assert.ok(hit(fire, bug, fireMove, 'rain') < hit(fire, bug, fireMove, 'clear'));
+  assert.equal(weatherMult('storm', 'agua', ['roca']), 1.2 * 0.9);
+  assert.equal(weatherMult('clear', 'fuego', ['planta']), 1, 'adentro no cambia nada');
+
+  const { encounterList } = await import('../src/data/encounters.ts');
+  const m = { id: 'x', enc: { list: [['tejuchispa', 3, 5, 10], ['mulitin', 3, 5, 10]] } };
+  const w = (list, sp) => list.find((e) => e[0] === sp)[3];
+  const types = (sp) => SPECIES[sp].types;
+  const rain = encounterList(m, 'grass', 0, undefined, undefined, 'rain'), dry = encounterList(m, 'grass', 0);
+  for (const sp of ['tejuchispa', 'mulitin']) {
+    const boosted = types(sp).some((t) => ['tierra', 'bicho', 'planta'].includes(t));
+    assert.equal(w(rain, sp) > w(dry, sp), boosted, `${sp}: lluvia`);
+  }
+});
+
 test('IA inteligente: elige mejor relevo, reserva al As y emite diálogos en combate', () => {
   const playerFire = createCreature('tejuchispa', 30, { rng: new Rng(1), moves: ['parrillada'] });
   const leadWeak = createCreature('ceibito', 5, { rng: new Rng(2), moves: ['placaje'] });
