@@ -96,6 +96,7 @@ Cuando una misión que ya tenés anotada en el Diario (un favor que te pidieron 
 
 ## Combate
 
+- **La pantalla de combate**: arriba a la izquierda está la tarjeta del rival y a la derecha la tuya, con nivel, tipos, rasgo y barra de PS (verde, amarilla o roja según cuánto le queda). Debajo de tu tarjeta, una Pokeball por cada criatura del equipo (gris si está debilitada). Las cuatro acciones tienen su color: **Luchar** rojo, **Mochila** dorado, **Equipo** verde y **Huir** celeste. Cada movimiento se tiñe con el color de su tipo y muestra sus PP; al elegirlo, a la derecha ves su poder, precisión y qué hace.
 - Cada criatura tiene uno o dos tipos. Atacar con un tipo fuerte contra el rival hace el doble; ver la [tabla de tipos](tipos.md). En combate, la efectividad solo se muestra contra especies que ya atrapaste.
 - **Velocidad de combate** ×1, ×2 o ×3 en Opciones. `Espacio` mantenido también acelera.
 - **Repartir Exp** (equipable): si una criatura lo lleva, la experiencia se reparte entre todo el equipo. Al terminar el combate aparece un aviso breve con «Nombre - EXP» de cada criatura que ganó, que se cierra solo a los 2 segundos.

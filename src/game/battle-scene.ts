@@ -818,7 +818,7 @@ async function chooseMove(c, { forgetting = false, incoming = null }: { forgetti
     const eb = effBadgeFor(d, foeSp);
     const stab = d.cat !== 'est' && spTypes.includes(d.type);
     const ppCls = m.pp <= 0 ? 'mv-pp is-empty' : d.pp > 0 && m.pp / d.pp <= 0.25 ? 'mv-pp is-low' : 'mv-pp';
-    const content = h('div', { class: 'mv' },
+    const content = h('div', { class: 'mv', style: { '--mv-type': TYPES[d.type].color } },
       h('span', { class: 'mv-name', text: d.name }),
       h('span', { class: 'mv-sub' },
         h('i', { class: 'mv-dot', style: { '--type': TYPES[d.type].color } }),
