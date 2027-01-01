@@ -81,6 +81,10 @@ export function applyMapEdits(maps, edits) {
     if (fits(e.top)) m.top = [...e.top];
     if (fits(e.coll)) m.coll = [...e.coll];
     if (fits(e.elev)) m.elev = [...e.elev];
+    // a map redrawn over its kept generation (gen: 'tidy'): the generated height, cover and collision layers were made
+    // for the old tiles, so they go unless the patch brings its own
+    else if (grown && e.gen === 'tidy') delete m.elev;
+    if (grown && e.gen === 'tidy') { if (!fits(e.top)) delete m.top; if (!fits(e.coll)) delete m.coll; }
   }
 }
 

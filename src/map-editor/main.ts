@@ -210,6 +210,7 @@ function diff(id, W) {
   }
   if (W.weather && W.weather !== 'random') p.weather = W.weather;
   if (W.ground && W.ground !== 'auto') p.ground = W.ground;
+  if (W.gen) p.gen = W.gen; // el mapa redibujado conserva la generación de antes (ver keepsGeneration)
   if (W.doorSide) p.doorSide = W.doorSide; // lado elegido para la puerta de este edificio (door-variety.ts)
   const gp = thingsPatch(W.game ?? []);
   if (gp) p.game = gp; // lo que el juego pone solo, corrido o sacado

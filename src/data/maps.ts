@@ -749,7 +749,7 @@ import { MAP_BIOME, BIOMES } from './atlas.ts';
 import { ROUTE_OUTDOOR, ROUTE_INTERIOR, rewire, tuneGymTrainer } from './maps-route.ts';
 import { CHAIN, STOPS, GYM_STOPS, mapBand, STOP_INDEX, stopBand, gymAce, badgeOf, openFlag } from './route.ts';
 import { fitDown, fitSpecies } from './levels.ts';
-import { fitToMap, wildList, teamOf, rng, block } from './map-gen.ts';
+import { fitToMap, wildList, teamOf, rng, block, keepsGeneration } from './map-gen.ts';
 import { guideMap, tidyMap, terraceMap, plateauMap, openMap, grassBlocks, offCliffs, townMap } from './guide.ts';
 import { CITY_SETS } from '../gfx/tiles.ts';
 import { signRoute, signCity } from './signs.ts';
@@ -1430,7 +1430,7 @@ const LOCALITY_IDS = new Set(STOPS.filter((st) => st.kind === 'loc').map((st) =>
 for (const [id, m] of Object.entries(OUTDOOR)) {
   if (!(id.startsWith('r_') || id.startsWith('ruta')) || m.theme === 'cueva' || m.dark || m.safari) continue;
   if (m.maze) { addRouteStory(m, id); continue; }
-  const tidy = !MAP_OVERRIDES[id]?.tiles; // maps the editor redrew keep their old generation, so the edits still fit
+  const tidy = keepsGeneration(id); // maps the editor redrew keep their old generation, so the edits still fit
   if (tidy) TIDY.add(id);
   guideMap(m, id, { width: (id === 'r_rosario_sanjose' || id === 'r_ecilda_trinidad' ? 2 : 3) + (tidy ? 2 : 0) });
   flavorRoute(m, id);
@@ -1442,7 +1442,7 @@ for (const stop of STOPS) {
   if (stop.kind !== 'loc' || !OUTDOOR[stop.id]) continue;
   // Tranqueras ya trae su plano cerrado (cerros, campos cercados): sin muros de árboles ni desniveles sueltos
   if (stop.id !== 'baltasar') guideMap(OUTDOOR[stop.id], stop.id, { width: 4, town: true });
-  if (!MAP_OVERRIDES[stop.id]?.tiles) TIDY.add(stop.id);
+  if (keepsGeneration(stop.id)) TIDY.add(stop.id);
 }
 
 // Creatures made in the sprite editor join the wild lists of the maps they were given.
@@ -1713,21 +1713,6 @@ varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same res
   addItem('colonia', { x: 11, y: 31, item: 'esfera', id: 'colonia_ruinas', hidden: true });
   addItem('colonia', { x: 16, y: 40, item: 'mate', id: 'colonia_rambla', hidden: true });
   addItem('colonia', { x: 69, y: 40, item: 'alfajor', id: 'colonia_playa' });
-  // Mapas agrandados (tramos 3 en adelante): el objeto escondido que tenían sigue estando, en un rincón del campo nuevo
-  addItem('ecilda', { x: 2, y: 5, item: 'mate', id: 'ecilda_hid0', hidden: true });
-  addItem('palmitas', { x: 3, y: 26, item: 'esfera', id: 'palmitas_hid0', hidden: true });
-  addItem('villasoriano', { x: 2, y: 8, item: 'mate', id: 'villasoriano_hid0', hidden: true });
-  addItem('young', { x: 29, y: 12, item: 'mate', id: 'young_hid0', hidden: true });
-  addItem('ruta24', { x: 37, y: 41, item: 'esfera', id: 'ruta24_hid0', hidden: true });
-  addItem('guichon', { x: 34, y: 11, item: 'te_marcela', id: 'guichon_hid0', hidden: true });
-  addItem('ruta3', { x: 27, y: 55, item: 'esfera', id: 'ruta3_hid0', hidden: true });
-  addItem('belen', { x: 17, y: 24, item: 'mate', id: 'belen_hid0', hidden: true });
-  addItem('r_belen_artigas', { x: 29, y: 21, item: 'esfera', id: 'r_belen_artigas_hid0', hidden: true });
-  addItem('r_belen_artigas', { x: 66, y: 29, item: 'te_marcela', id: 'r_belen_artigas_hid1', hidden: true });
-  addItem('r_baltasar_rivera', { x: 24, y: 29, item: 'esfera', id: 'r_baltasar_rivera_hid0', hidden: true });
-  addItem('r_baltasar_rivera', { x: 72, y: 15, item: 'mate', id: 'r_baltasar_rivera_hid1', hidden: true });
-  addItem('tranqueras', { x: 30, y: 8, item: 'mate', id: 'tranqueras_hid0', hidden: true });
-  addItem('ruta30', { x: 29, y: 21, item: 'esfera', id: 'ruta30_hid0', hidden: true });
   // Ruta 30 (Tacuarembó - Rivera): orilla oeste accesible con Canoa + tropero fronterizo
   addItem('ruta30', { x: 26, y: 21, item: 'piedra_agata', id: 'ruta30_canoa0' });
   addNpc('ruta30', { x: 31, y: 21, look: 'gaucho', dir: 'left', name: 'Tropero Leandro', text: ['Esta senda fronteriza cruza montes cerrados y pasos de arroyo que pocos mapas dibujan.', 'Del otro lado del agua, en la costa oeste, dicen que los antiguos troperos dejaron piedras brillantes.'] });

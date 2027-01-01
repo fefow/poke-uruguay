@@ -1,6 +1,16 @@
 import { SPECIES } from './species.ts';
 import { MAP_OVERRIDES } from './map-overrides.js';
 
+/**
+ * A map keeps its generation (the one it had before the editor redrew it) when it has no redrawn tiles, or when its
+ * patch says gen: 'tidy'. Maps enlarged around their old layout use it, so the people, items and story pieces the
+ * game places before the patch are the same ones, in the same places, and the patch can move them by name.
+ */
+export function keepsGeneration(id: string): boolean {
+  const o = (MAP_OVERRIDES as Record<string, any>)[id];
+  return !o?.tiles || o.gen === 'tidy';
+}
+
 // Seeded generators for the later maps: routes (wandering paths with grass, trees and ponds)
 // and cities (two streets with the standard gym, Policlínica, shop and house blocks).
 // Everything is deterministic, so a map is the same on every run and in every save.
@@ -151,7 +161,7 @@ export function route({ seed, w = 30, h = 20, axis = 'h', from, to, base = '.', 
     pts.push(c);
   }
   // straight stretches joined at right angles, like a road drawn by hand (maps the editor redrew keep the old wavy line)
-  if (!MAP_OVERRIDES[seed]?.tiles) {
+  if (keepsGeneration(seed)) {
     const rs = rng(`${seed}straight`);
     for (let t = 1, c = from; t < along - 1;) {
       const len = 5 + Math.floor(rs() * 6);

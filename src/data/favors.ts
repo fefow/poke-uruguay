@@ -81,7 +81,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'cuchilla', giver: { map: 'tacuarembo', x: 30, y: 16, look: 'gaucho', name: 'Domador', scene: [{ npc: { look: 'animal:alazan', critter: true, dir: 'left', text: ['El caballo del domador levanta una pata: le falta una herradura.'] }, gone: 'ev_fv_cuchilla_z' }] },
-    mids: [{ map: 'tranqueras', x: 22, y: 15, look: 'obrero', name: 'Herrero', scene: [{ rows: ['ᚧ'] }] }, { map: 'tupambae', x: 12, y: 8, look: 'boy', name: 'Aprendiz de peón' }],
+    mids: [{ map: 'tranqueras', x: 22, y: 15, look: 'obrero', name: 'Herrero', scene: [{ rows: ['ᚧ'] }] }, { map: 'tupambae', x: 22, y: 15, look: 'boy', name: 'Aprendiz de peón' }],
     ask: ['Mi caballo perdió una herradura en la cuchilla. Hay un herrero en Tranqueras que hace las mejores.', 'Pedile una de mi parte y después fijate si alguien en Tupambaé puede ayudarme con el arreo.'],
     wait: ['Con una pata sin herradura no hay doma que valga.'],
     mid: [['¿La herradura del domador? Ya la tengo forjada. Llevásela a Tupambaé, a su aprendiz.', 'Que no la pierda como la anterior.'], ['La herradura para el patrón. La llevo yo en cuanto termine el arreo.', 'Decile que ya casi estamos.']],
@@ -91,7 +91,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'cerro', giver: { map: 'melo', x: 24, y: 26, look: 'oldman', name: 'Cuentero del cerro' },
-    mids: [{ map: 'cerrochato', x: 12, y: 8, look: 'maestra', name: 'Bibliotecaria' }],
+    mids: [{ map: 'cerrochato', x: 22, y: 15, look: 'maestra', name: 'Bibliotecaria' }],
     ask: ['Estoy escribiendo una historia vieja de Cerro Largo y me falta un libro que quedó en Cerro Chato.', 'Pedíselo a la bibliotecaria. Si pregunta quién lo quiere, decile que es el cuentero.'],
     wait: ['Sin ese libro la historia queda a medias. Y a mi edad no sé cuántas más pueda empezar.'],
     mid: [['El libro del cuentero. Hace años que quiere leerlo y nunca viene a buscarlo.', 'Llevásele. Es un préstamo, no un regalo, que se lo recuerdes.']],

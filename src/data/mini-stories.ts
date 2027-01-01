@@ -213,7 +213,7 @@ export const MINI_STORIES: Story[] = [
       },
       { key: 'moro', at: { map: 'tacuarembo', door: 'casa_tac' }, look: 'animal:alazan', animal: true, show: [2], lines: [[2, ['El potro moro come pasto junto a la casa del domador. Esta vez está bien atado.']]] },
       { key: 'peon_tac', at: { map: 'tacuarembo', near: [44, 20] }, look: 'gaucho', name: 'Peón', lines: [[0, ['Anoche pasó un caballo al galope por la calle. Iba para el sur.']]] },
-      { key: 'vecina_tup', at: { map: 'tupambae', near: [14, 8] }, look: 'campesina', name: 'Vecina', show: [0, 2], lines: [[0, ['Algo se comió la mitad de mi huerta. Las huellas son de herradura y siguen hacia el camino a Melo.']]] },
+      { key: 'vecina_tup', at: { map: 'tupambae', near: [24, 15] }, look: 'campesina', name: 'Vecina', show: [0, 2], lines: [[0, ['Algo se comió la mitad de mi huerta. Las huellas son de herradura y siguen hacia el camino a Melo.']]] },
     ],
   },
   {
