@@ -92,11 +92,11 @@ export function addAmistad(OUTDOOR: Record<string, any>) {
   const tq = OUTDOOR.baltasar;
   if (tq) {
     add(tq, [
-      { x: 21, y: 12, look: 'grunt', dir: 'left', fixed: true, id: 'pp_residuo', name: 'Recluta PP', script: 'ramon_recluta', cond: (f) => !f.ev_ramon_1 && !f[RIVERA] },
-      { x: 20, y: 11, look: 'leader_mgap', dir: 'down', fixed: true, id: 'ramon_campo', name: 'Ramón', arrive: true, cond: (f) => !f.ev_ramon_1 && !f[RIVERA], text: ['Gracias otra vez.'] },
+      { x: 29, y: 18, look: 'grunt', dir: 'left', fixed: true, id: 'pp_residuo', name: 'Recluta PP', script: 'ramon_recluta', cond: (f) => !f.ev_ramon_1 && !f[RIVERA] },
+      { x: 28, y: 17, look: 'leader_mgap', dir: 'down', fixed: true, id: 'ramon_campo', name: 'Ramón', arrive: true, cond: (f) => !f.ev_ramon_1 && !f[RIVERA], text: ['Gracias otra vez.'] },
     ]);
     // the recruit calls the player as soon as they walk past the middle of the village
-    (tq.triggers ??= []).push({ x: 17, y: 0, w: 1, h: tq.tiles.length, script: 'ramon_recluta', cond: (f) => !f.ev_ramon_0 && !f.ev_ramon_1 && !f[RIVERA] });
+    (tq.triggers ??= []).push({ x: 25, y: 0, w: 1, h: tq.tiles.length, script: 'ramon_recluta', cond: (f) => !f.ev_ramon_0 && !f.ev_ramon_1 && !f[RIVERA] });
   }
   const paso = OUTDOOR.tranqueras;
   if (paso) {

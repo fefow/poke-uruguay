@@ -61,7 +61,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'cosecha', giver: { map: 'salto', x: 30, y: 16, look: 'gaucho', name: 'Quintero', scene: [{ rows: ['ᚦᚦ'] }] },
-    mids: [{ map: 'belen', x: 10, y: 10, look: 'boy', name: 'Peón de quinta' }],
+    mids: [{ map: 'belen', x: 20, y: 16, look: 'boy', name: 'Peón de quinta' }],
     ask: ['La cosecha de naranjas está lista y falta quien ayude a embolsar. Mi peón se fue a Belén y no volvió.', 'Fijate si anda por allá. Solo necesito saber si va a volver.'],
     wait: ['Las naranjas no esperan. Se pasan en tres días.'],
     mid: [['El patrón de Salto me manda a buscar, ¿eh? Tengo a mi madre enferma, por eso me vine.', 'Decile que vuelvo en cuanto mejore. Que me guarde el lugar.']],
@@ -71,7 +71,7 @@ export const FAVORS: Chain[] = [
   },
   {
     id: 'frontera', giver: { map: 'artigas', x: 24, y: 28, look: 'maestra', name: 'Gemóloga' },
-    mids: [{ map: 'baltasar', x: 12, y: 8, look: 'camionero', name: 'Camionero', scene: TRUCK.map((p) => ({ ...p, gone: 'ev_fv_frontera_z' })), until: 'ev_fv_frontera_z' }],
+    mids: [{ map: 'baltasar', x: 12, y: 10, look: 'camionero', name: 'Camionero', scene: TRUCK.map((p) => ({ ...p, gone: 'ev_fv_frontera_z' })), until: 'ev_fv_frontera_z' }],
     ask: ['Esperaba un cargamento de amatistas y el camión no llegó. Salió de Tranqueras hace dos días.', 'Si lo encontrás, decile que no se preocupe por el retraso, pero que avise.'],
     wait: ['Sin esas piedras no puedo cerrar el pedido de la exposición.'],
     mid: [['Se me recalentó el motor en el camino y tuve que parar acá con las balizas puestas. Ya se enfrió: salgo para Artigas.', 'Decile a la gemóloga que mañana llego con todo.']],

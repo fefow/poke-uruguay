@@ -1721,6 +1721,11 @@ varyDoors(OUTDOOR, INTERIOR); // again for the towns the editor redrew (same res
   addItem('ruta24', { x: 37, y: 41, item: 'esfera', id: 'ruta24_hid0', hidden: true });
   addItem('guichon', { x: 34, y: 11, item: 'te_marcela', id: 'guichon_hid0', hidden: true });
   addItem('ruta3', { x: 27, y: 55, item: 'esfera', id: 'ruta3_hid0', hidden: true });
+  addItem('belen', { x: 17, y: 24, item: 'mate', id: 'belen_hid0', hidden: true });
+  addItem('r_belen_artigas', { x: 29, y: 21, item: 'esfera', id: 'r_belen_artigas_hid0', hidden: true });
+  addItem('r_belen_artigas', { x: 66, y: 29, item: 'te_marcela', id: 'r_belen_artigas_hid1', hidden: true });
+  addItem('r_baltasar_rivera', { x: 24, y: 29, item: 'esfera', id: 'r_baltasar_rivera_hid0', hidden: true });
+  addItem('r_baltasar_rivera', { x: 72, y: 15, item: 'mate', id: 'r_baltasar_rivera_hid1', hidden: true });
   // Ruta 30 (Tacuarembó - Rivera): orilla oeste accesible con Canoa + tropero fronterizo
   addItem('ruta30', { x: 1, y: 8, item: 'piedra_agata', id: 'ruta30_canoa0' });
   addNpc('ruta30', { x: 6, y: 8, look: 'gaucho', dir: 'left', name: 'Tropero Leandro', text: ['Esta senda fronteriza cruza montes cerrados y pasos de arroyo que pocos mapas dibujan.', 'Del otro lado del agua, en la costa oeste, dicen que los antiguos troperos dejaron piedras brillantes.'] });

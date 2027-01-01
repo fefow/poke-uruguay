@@ -189,6 +189,8 @@ Quiroga está en las **Termas de Guaviyú**: perdió su cuaderno en la ruta. Ver
 
 **Objetivo:** salir hacia Tranqueras. Un minero de la cooperativa no deja pasar: la niebla no deja ver el camino.
 
+Al norte de Salto está **Belén**, un pueblo de quintas partido por el río; se cruza por el puente de la calle principal. El camino a Artigas es largo: arroceras, un río que se cruza por un puente y un **zarzal** que corta el campo de punta a punta. Al norte y al sur hay caminos que rodean por los campos, pero el zarzal hay que cortarlo igual.
+
 :::pista
 La niebla sale de una torre del PP en el barrio de las canteras, al este de la plaza. Hay un cartel al lado de la puerta.
 :::
@@ -199,6 +201,8 @@ Entrá a la **Torre de Niebla** y subí sus tres pisos hasta **Bruma** (ver [Equ
 ## 10. Rivera (gimnasio 5)
 
 **Objetivo:** ganar la Medalla Rivera a Mariela (Lucha).
+
+**Tranqueras** es tierra colorada, con cerros al norte y sandiales al sur; al oeste y al este se abren más campos. El camino a Rivera es pedregoso, con lagunas y cerros de piedra, y tiene caminos al norte y al sur. Una pared de piedra lo corta de lado a lado y el único paso es el de la manifestación.
 
 :::pista
 En la ruta antes de la ciudad, Paolo está midiendo el viento. Esperá un combate.
