@@ -2,7 +2,7 @@
 
 ## Cómo se abre la Liga
 
-El **Estadio Centenario** (Parque Batlle, Montevideo) está cerrado hasta que tengas **las 12 medallas** y hayas terminado con la **Torre del puerto**. La gente de Montevideo lo explica. Ver el tramo 20 del [Recorrido](recorrido.md#20-montevideo-gimnasio-12-y-el-final).
+El **Estadio Centenario** (al noreste de Montevideo, sobre su explanada) está cerrado hasta que tengas **las 12 medallas** y hayas terminado con la **Torre del puerto**. La gente de Montevideo lo explica. Ver el tramo 20 del [Recorrido](recorrido.md#20-montevideo-gimnasio-12-y-el-final).
 
 :::nota
 La Liga son combates seguidos sin volver a la Policlínica. Llevá muchas curaciones (Mate dulce, Dulce de leche) y un equipo variado de tipos. Guardá antes de entrar.

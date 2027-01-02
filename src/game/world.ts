@@ -641,6 +641,9 @@ function tryMove(d) {
     const ex = m.exits?.[side];
     if (!ex) return bump();
     if (!req(ex.req)) return void runScript(async () => { await say(ex.deny ?? 'No podés pasar.'); });
+    // En canoa solo se sale por agua que sigue en el mapa de al lado: si del otro lado es tierra (el camino a pie, una
+    // cueva), el borde es la orilla y no se cruza. Al mapa vecino se entra caminando por su abertura.
+    if (tileAt(p.x, p.y) === '~' && !waterAcross(side, ex.to)) return bump();
     return crossEdge(side, ex.to);
   }
   // Stairs with flights (Torre de Niebla): only along the flights, in and out at the foot of the first one
@@ -824,6 +827,15 @@ let bumpAt = 0;
 function bump() {
   const now = performance.now();
   if (now - bumpAt > 300) bumpAt = now; // no bump sound
+}
+
+/** ¿Navegando por `side` se llega a agua del mapa `to`? (misma coordenada a lo largo del borde, como crossEdge a flote). */
+export function waterAcross(side, to) {
+  const m2 = MAPS[to];
+  const p = W_.player;
+  if (!m2 || m2.indoor) return false;
+  const [x, y] = side === 'e' ? [0, p.y] : side === 'w' ? [m2.w - 1, p.y] : side === 'n' ? [p.x, m2.h - 1] : [p.x, 0];
+  return m2.tiles[y]?.[x] === '~';
 }
 
 function crossEdge(side, to) {

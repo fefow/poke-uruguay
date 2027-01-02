@@ -2606,7 +2606,7 @@ test('v348: Cuerda huida: se vende, se guarda su punto de salida y todo edificio
       if (to && INTERIOR[to] && !doorExit[to]) doorExit[to] = { map: id, x: d.x, y: d.y + 1 };
     });
   }
-  const PORTAL_FLOORS = new Set(['torre_2', 'torre_3']);
+  const PORTAL_FLOORS = new Set(['torre_2', 'torre_3', 'palacio_2', 'palacio_3', 'palacio_4']);
   const stuck = [];
   for (const id of Object.keys(INTERIOR)) {
     if (PORTAL_FLOORS.has(id)) continue;

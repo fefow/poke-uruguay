@@ -76,7 +76,7 @@ Pasan una sola vez y son opcionales:
 - **La llamada de candombe** (Montevideo).
 
 :::spoiler Cómo se completa la llamada de candombe
-Al director de la cuerda del Barrio Sur, junto a la Rambla, le faltan dos tambores: el **repique** está en la **playa Pocitos** y el **piano** en el **Parque Batlle**. Avisales a los dos tamborileros: cada uno se va caminando a la cuerda. Con los tres tambores, la cuerda toca y te regala 2 Chivitos y 3 Ultraballs.
+Al director de la cuerda del Barrio Sur, junto a la Rambla, le faltan dos tambores: el **repique** está en la **playa Pocitos** y el **piano** frente al **Mercado del Puerto**. Avisales a los dos tamborileros: cada uno se va caminando a la cuerda. Con los tres tambores, la cuerda toca y te regala 2 Chivitos y 3 Ultraballs.
 :::
 
 ## Atracciones y rumores

@@ -1084,7 +1084,8 @@ function* buildSteps(v: WorldView): Generator<void, void, void> {
   // Edificios afuera: cada columna de techo + fachada se arma como una casa 3D con su propio pixel art
   // (fachada vertical con puerta, ventanas, cruz de la policlínica o emblema del gimnasio; techo a dos aguas).
   yield;
-  const bld = m.indoor ? new Set<number>() : buildBuildings(m, tiles, theme, parts, groundColor, lev);
+  const bld: Set<number> & { look?: BldLook } = m.indoor ? new Set<number>() : buildBuildings(m, tiles, theme, parts, groundColor, lev);
+  const bldLook: BldLook = bld.look ?? { zones: [], bidAt: () => null };
   // Objetos low-poly (props-3d.ts) en lugar del cartel pixel art. Si el tema del mapa redibuja ese tile como otra
   // cosa (la N de los gimnasios no es una maceta), queda el cartel.
   const propCtx: Omit<PropCtx, 'x' | 'y'> = {
@@ -1100,6 +1101,52 @@ function* buildSteps(v: WorldView): Generator<void, void, void> {
     const th = theme ? (THEMES as any)[theme] : null;
     if (th && Object.prototype.hasOwnProperty.call(th, c) && !sameInTheme(theme, c)) return false;
     return gen({ ...propCtx, x, y }) !== false;
+  };
+  // Objetos altos que tapan al jugador (la azotea y la cúpula arriba de un edificio, una torre, el estadio): van aparte,
+  // con el edificio al que pertenecen o con su propio grupo, y se vuelven transparentes como los edificios (fadeByBuilding).
+  const fadeParts: THREE.BufferGeometry[] = [];
+  const groupBid = new Map<number, number>();
+  const FADE_MIN_H = 1.3;
+  const fadeProp = (c: string, x: number, y: number) => {
+    const gen = PROPS_3D[c];
+    if (!gen || m.indoor) return lowPoly(c, x, y);
+    const th = theme ? (THEMES as any)[theme] : null;
+    if (th && Object.prototype.hasOwnProperty.call(th, c) && !sameInTheme(theme, c)) return false;
+    const tmp: THREE.BufferGeometry[] = [];
+    if (gen({ ...propCtx, parts: tmp, x, y }) === false) return false;
+    if (!tmp.length) return true;
+    let top = 0;
+    for (const g of tmp) { g.computeBoundingBox(); top = Math.max(top, g.boundingBox!.max.y - LIFT); }
+    // arriba de un edificio: el que está debajo (bajando por las piezas iguales, como varias filas de azotea)
+    let yy = y + 1;
+    while (yy < H && tiles[yy][x] !== undefined && kindOf(tiles[yy][x]) === kindOf(c) && !isBld(tiles, W, H, x, yy)) yy++;
+    let bidHere = isBld(tiles, W, H, x, yy) ? bldLook.bidAt(x, yy) : null;
+    if (bidHere == null && top < FADE_MIN_H) { parts.push(...tmp); return true; }
+    const rowsHidden = Math.ceil(top / FACADE_H);
+    if (bidHere == null) {
+      // grupo de casilleros iguales pegados (las gradas del estadio, un lienzo de muralla): una sola zona
+      const key = y * W + x;
+      if (!groupBid.has(key)) {
+        const q = [[x, y]];
+        let x0 = x, x1 = x, y0 = y, y1 = y;
+        groupBid.set(key, bldLook.zones.length);
+        while (q.length) {
+          const [qx, qy] = q.pop()!;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const nx = qx + dx, ny = qy + dy, nk = ny * W + nx;
+            if (nx < 0 || ny < 0 || nx >= W || ny >= H || tiles[ny][nx] !== c || groupBid.has(nk)) continue;
+            groupBid.set(nk, bldLook.zones.length); q.push([nx, ny]);
+            x0 = Math.min(x0, nx); x1 = Math.max(x1, nx); y0 = Math.min(y0, ny); y1 = Math.max(y1, ny);
+          }
+        }
+        bldLook.zones.push([x0, x1, y1, y1 - 1]);
+      }
+      bidHere = groupBid.get(key)!;
+    }
+    const z = bldLook.zones[bidHere];
+    z[2] = Math.min(z[2], y - rowsHidden + 1);
+    for (const g of tmp) { g.setAttribute('aBid', new THREE.Float32BufferAttribute(new Array(g.attributes.position.count).fill(bidHere), 1)); fadeParts.push(g); }
+    return true;
   };
   // Muebles y objetos de uso con modelo propio (furniture-3d.ts); si no tienen (o no en este tema), van doblados (foldBox)
   const behind: THREE.BufferGeometry[] = [];
@@ -1266,7 +1313,7 @@ function* buildSteps(v: WorldView): Generator<void, void, void> {
         const cv = f && objectCanvas(c, theme);
         const bb = cv && opaqueBox(`${theme}|${c}`, cv);
         if (f && bb) { placeFurn(fg, atlas.rect(`o|${theme}|${c}`, () => cv), cv, x, y, bb, f, c, ch); break; }
-        if (!lowPoly(c, x, y)) sprites.push({ c, x, y, lift: LIFT });
+        if (!fadeProp(c, x, y)) sprites.push({ c, x, y, lift: LIFT });
         if (k === 'lamp') lampSpots.push({ x: cx, y: LIFT + 1.38, z: y + 0.65, color: 0xffd890, always: false });
         break;
       }
@@ -1309,7 +1356,7 @@ function* buildSteps(v: WorldView): Generator<void, void, void> {
         const cv = f && objectCanvas(c, theme);
         const bb = cv && opaqueBox(`${theme}|${c}`, cv);
         if (f && bb) { placeFurn(fg, atlas.rect(`o|${theme}|${c}`, () => cv), cv, x, y, bb, f, c, ch); break; }
-        if (!lowPoly(c, x, y)) sprites.push({ c, x, y, lift: LIFT });
+        if (!fadeProp(c, x, y)) sprites.push({ c, x, y, lift: LIFT });
         if (c === 'П') lampSpots.push({ x: cx, y: LIFT + 0.55, z: y + 0.6, color: 0xff9a40, always: true });
         break;
       }
@@ -1510,6 +1557,23 @@ function* buildSteps(v: WorldView): Generator<void, void, void> {
     }
   }
   yield;
+  if (fadeParts.length) {
+    const fg2 = mergeGeometries(fadeParts.map((p) => {
+      const q = p.index ? p.toNonIndexed() : p;
+      for (const k of Object.keys(q.attributes)) if (k !== 'position' && k !== 'color' && k !== 'aBid') q.deleteAttribute(k);
+      if (!q.attributes.color) paint(q, new THREE.Color(0xffffff), 0);
+      return q;
+    }), false);
+    fg2.computeVertexNormals();
+    const fm = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0 });
+    fadeByBuilding(fm);
+
+    const mesh = new THREE.Mesh(fg2, fm);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    staticGroup.add(mesh);
+  }
+  if (bldLook.zones.length) bldFade = { zones: bldLook.zones, k: bldLook.zones.map(() => 1) };
   if (parts.length) {
     const merged = mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)).map(onlyPosColor), false);
     merged.computeVertexNormals();
@@ -1756,7 +1820,9 @@ let bldWallMesh: THREE.Mesh | null = null; // frontones y paredes de atrás (col
 // mientras el jugador camina por ahí, se vuelve transparente con un tramado de puntos (como el techo del peaje).
 // El tramado descarta píxeles en vez de mezclar: el edificio sigue siendo opaco para el resto de la escena.
 let bldFade: { zones: [number, number, number, number][]; k: number[] } | null = null;
-const BLD_FADE_SLOTS = 4;
+/** Lo que deja buildBuildings: las zonas de cada edificio y a qué edificio pertenece un casillero (para sumarle objetos). */
+type BldLook = { zones: [number, number, number, number][]; bidAt: (x: number, y: number) => number | null };
+const BLD_FADE_SLOTS = 8;
 const bldFadeU = { value: Array.from({ length: BLD_FADE_SLOTS }, () => new THREE.Vector2(-1, 1)) };
 function fadeByBuilding(mat: THREE.Material) {
   mat.onBeforeCompile = (sh) => {
@@ -2067,7 +2133,8 @@ function buildBuildings(m, tiles, theme: string | null, parts: THREE.BufferGeome
     bldWallMesh.receiveShadow = true;
   }
   bldFade = zones.length ? { zones, k: zones.map(() => 1) } : null;
-  return used;
+  (used as Set<number> & { look?: BldLook }).look = { zones, bidAt: (x: number, y: number) => { const sg = x < 0 || y < 0 || x >= W || y >= H ? null : segAt[y * W + x]; return sg ? bidOf.get(sg) ?? null : null; } };
+  return used as Set<number> & { look?: BldLook };
 }
 
 function onlyPosColor(g: THREE.BufferGeometry) {

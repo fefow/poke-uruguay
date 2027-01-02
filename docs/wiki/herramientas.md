@@ -40,7 +40,7 @@ En Fray Bentos, la **Medalla Fray Bentos** (el zarzal del camino a Young). En el
 Con la mini historia [La canoa del Cuareim](mini-historias.md#la-canoa-del-cuareim), en Artigas.
 :::
 :::spoiler Qué medalla pide y dónde hace falta
-La **Medalla Rivera**. Hace falta para cruzar el río del **Paso del Río Tacuarembó**, camino a Tacuarembó. Los nadadores de mares y ríos solo aparecen cuando ya podés navegar.
+La **Medalla Rivera**. Hace falta para cruzar el río del **Paso del Río Tacuarembó**, camino a Tacuarembó. Los nadadores de mares y ríos solo aparecen cuando ya podés navegar. En canoa no se sale del mapa por la orilla: solo se pasa al mapa de al lado si el agua sigue del otro lado; a los caminos y cuevas se entra caminando.
 :::
 
 ## Guantes de Domador (Fuerza)

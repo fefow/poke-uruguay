@@ -140,7 +140,7 @@ export const FAVORS: Chain[] = [
     reward: [['superesfera', 2], ['mate_dulce', 2]],
   },
   {
-    id: 'ciudad', giver: { map: 'montevideo', x: 8, y: 23, look: 'cop', name: 'Guardia del puerto' },
+    id: 'ciudad', giver: { map: 'montevideo', x: 12, y: 33, look: 'cop', name: 'Guardia del puerto' },
     mids: [{ map: 'piriapolis', x: 20, y: 16, look: 'turista', name: 'Viajante' }],
     ask: ['Un viajante dejó un bolso en el puerto antes de salir hacia Piriápolis. Tiene papeles que va a necesitar.', 'Si lo encontrás, decile que pase a buscarlo antes de que cierre la oficina.'],
     wait: ['El bolso lleva dos días acá. Papeles de verdad, de esos que no se reponen.'],
