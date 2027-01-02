@@ -1,11 +1,11 @@
 {
   "app": "poke-uruguay",
-  "exported": "2027-01-02T02:45:04.661Z",
+  "exported": "2027-01-02T02:46:24.980Z",
   "build": "0ae35440d86e37e5",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
   "state": {
     "mode": "game",
-    "where": "gorriti (32,21)",
+    "where": "gorriti_mar (33,9)",
     "party": [
       "carpinchon nv77 150PS",
       "lobito nv70 0PS",
@@ -15,39 +15,9 @@
       "ballenaplata nv50 31PS"
     ],
     "badges": 12,
-    "playtime": 9279
+    "playtime": 9355
   },
   "entries": [
-    {
-      "t": "2026-12-01T20:03:42.046Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "gym_riv (14,19)"
-    },
-    {
-      "t": "2026-12-01T20:03:59.815Z",
-      "level": "warn",
-      "msg": "Autoguardado falló: no hay conexión con el servidor",
-      "where": "rivera (32,14)"
-    },
-    {
-      "t": "2026-12-01T21:16:35.811Z",
-      "level": "info",
-      "msg": "Entró a rivera",
-      "where": "title"
-    },
-    {
-      "t": "2026-12-01T21:16:49.203Z",
-      "level": "info",
-      "msg": "Entró a safari_gate",
-      "where": "rivera (54,8)"
-    },
-    {
-      "t": "2026-12-01T21:17:13.601Z",
-      "level": "info",
-      "msg": "Entró a safari",
-      "where": "safari_gate (15,5)"
-    },
     {
       "t": "2026-12-01T21:17:51.983Z",
       "level": "info",
@@ -2425,6 +2395,36 @@
       "level": "warn",
       "msg": "Autoguardado falló: se guardó hace un instante",
       "where": "gorriti (32,17)"
+    },
+    {
+      "t": "2027-01-02T02:45:44.680Z",
+      "level": "warn",
+      "msg": "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.",
+      "where": "gorriti (32,8)"
+    },
+    {
+      "t": "2027-01-02T02:45:45.892Z",
+      "level": "info",
+      "msg": "Entró a gorriti_mar",
+      "where": "gorriti (32,0)"
+    },
+    {
+      "t": "2027-01-02T02:46:20.463Z",
+      "level": "info",
+      "msg": "Batalla salvaje: dorado nv46",
+      "where": "gorriti_mar (33,9)"
+    },
+    {
+      "t": "2027-01-02T02:46:21.422Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "gorriti_mar (33,9)"
+    },
+    {
+      "t": "2027-01-02T02:46:21.422Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "gorriti_mar (33,9)"
     }
   ]
 }
