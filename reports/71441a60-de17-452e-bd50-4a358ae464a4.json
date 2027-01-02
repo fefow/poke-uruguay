@@ -1,13 +1,13 @@
 {
   "app": "poke-uruguay",
-  "exported": "2027-01-02T02:46:24.980Z",
+  "exported": "2027-01-02T02:47:54.403Z",
   "build": "0ae35440d86e37e5",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
   "state": {
     "mode": "game",
-    "where": "gorriti_mar (33,9)",
+    "where": "piriapolis (25,13)",
     "party": [
-      "carpinchon nv77 150PS",
+      "carpinchon nv78 153PS",
       "lobito nv70 0PS",
       "pibe nv70 152PS",
       "tormenton nv42 128PS",
@@ -15,117 +15,9 @@
       "ballenaplata nv50 31PS"
     ],
     "badges": 12,
-    "playtime": 9355
+    "playtime": 9443
   },
   "entries": [
-    {
-      "t": "2026-12-01T21:17:51.983Z",
-      "level": "info",
-      "msg": "Batalla salvaje: sapo nv28",
-      "where": "safari (53,28)"
-    },
-    {
-      "t": "2026-12-01T21:17:55.612Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:50 \"¡Sapo salvaje usó Bomba Lodo!\" anim dmg0:13 statusAnim hud \"¡Puma está envenenado!\" statusAnim dmg0:14 \"Puma sufre por el veneno.\"",
-      "where": "safari (53,28)"
-    },
-    {
-      "t": "2026-12-01T21:18:02.160Z",
-      "level": "info",
-      "msg": "Turno 2: item | \"Usaste Galleta de Campaña.\" \"¡Sapo se encariña con la galleta!\" \"¡Sapo salvaje usó Bomba Lodo!\" anim dmg0:13 statusAnim dmg0:14 \"Puma sufre por el veneno.\"",
-      "where": "safari (53,28)"
-    },
-    {
-      "t": "2026-12-01T21:18:08.027Z",
-      "level": "info",
-      "msg": "Turno 3: ball | throw shakes \"¡Atrapaste a Sapo!\" end",
-      "where": "safari (53,28)"
-    },
-    {
-      "t": "2026-12-01T21:18:10.339Z",
-      "level": "info",
-      "msg": "Fin de batalla: caught",
-      "where": "safari (53,28)"
-    },
-    {
-      "t": "2026-12-01T21:18:12.115Z",
-      "level": "info",
-      "msg": "Batalla salvaje: irupe nv29",
-      "where": "safari (51,28)"
-    },
-    {
-      "t": "2026-12-01T21:18:18.437Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:49 \"¡Irupé salvaje usó Somnífero!\" anim \"¡Pero no tuvo efecto!\" statusAnim dmg0:14 \"Puma sufre por el veneno.\"",
-      "where": "safari (51,28)"
-    },
-    {
-      "t": "2026-12-01T21:18:23.413Z",
-      "level": "info",
-      "msg": "Turno 2: ball | throw shakes \"¡Se escapó de la Pokeball!\" \"¡Irupé salvaje usó Megaagotar!\" anim dmg0:13 heal \"¡Puma perdió energía!\" statusAnim dmg0:14 \"Puma sufre por el veneno.\"",
-      "where": "safari (51,28)"
-    },
-    {
-      "t": "2026-12-01T21:18:30.829Z",
-      "level": "info",
-      "msg": "Turno 3: switch #4 | \"¡Puma, volvé!\" recall send \"¡Adelante, Sapo!\" \"¡Irupé salvaje usó Megaagotar!\" anim dmg0:10 \"No es muy eficaz…\" heal \"¡Sapo perdió energía!\"",
-      "where": "safari (51,28)"
-    },
-    {
-      "t": "2026-12-01T21:18:37.776Z",
-      "level": "info",
-      "msg": "Turno 4: move #3 | \"¡Irupé salvaje usó Somnífero!\" anim statusAnim hud \"¡Sapo está dormido!\" \"Sapo está dormido.\" statusAnim",
-      "where": "safari (51,28)"
-    },
-    {
-      "t": "2026-12-01T21:18:41.040Z",
-      "level": "info",
-      "msg": "Turno 5: move #3 | \"¡Irupé salvaje usó Cascada!\" anim dmg0:16 faint \"¡Sapo se debilitó!\" needSwitch",
-      "where": "safari (51,28)"
-    },
-    {
-      "t": "2026-12-01T21:18:49.730Z",
-      "level": "info",
-      "msg": "Turno 6: move #3 | \"¡Patriarca usó Hidropulso!\" anim dmg1:23 \"No es muy eficaz…\" \"¡Irupé salvaje usó Somnífero!\" anim statusAnim hud \"¡Patriarca está dormido!\"",
-      "where": "safari (51,28)"
-    },
-    {
-      "t": "2026-12-01T21:18:55.066Z",
-      "level": "info",
-      "msg": "Turno 7: item | \"Usaste Galleta de Campaña.\" \"¡Irupé se encariña con la galleta!\" \"¡Irupé salvaje usó Somnífero!\" anim \"¡Pero no tuvo efecto!\"",
-      "where": "safari (51,28)"
-    },
-    {
-      "t": "2026-12-01T21:19:00.166Z",
-      "level": "info",
-      "msg": "Turno 8: ball | throw shakes \"¡Atrapaste a Irupé!\" end",
-      "where": "safari (51,28)"
-    },
-    {
-      "t": "2026-12-01T21:19:02.435Z",
-      "level": "info",
-      "msg": "Fin de batalla: caught",
-      "where": "safari (51,28)"
-    },
-    {
-      "t": "2026-12-01T21:19:05.901Z",
-      "level": "info",
-      "msg": "Batalla salvaje: chajareal nv29",
-      "where": "safari (44,33)"
-    },
-    {
-      "t": "2026-12-01T21:19:10.977Z",
-      "level": "info",
-      "msg": "Turno 1: move #2 | \"¡Puma usó Golpe Cuerpo!\" anim dmg1:40 \"¡Chajá Centinela salvaje usó Ataque Ala!\" anim dmg0:16 \"¡Es súper eficaz!\" faint \"¡Puma se debilitó!\" needSwitch",
-      "where": "safari (44,33)"
-    },
-    {
-      "t": "2026-12-01T21:19:17.345Z",
-      "level": "info",
-      "msg": "Turno 2: move #1 | \"¡Irupé usó Megaagotar!\" anim dmg1:14 \"¡Golpe crítico!\" \"No es muy eficaz…\" heal \"¡Chajá Centinela salvaje perdió energía!\" \"¡Chajá Centinela salvaje usó Puño Gaucho!\" anim dmg0:25",
-      "where": "safari (44,33)"
-    },
     {
       "t": "2026-12-01T21:19:22.267Z",
       "level": "info",
@@ -2425,6 +2317,114 @@
       "level": "warn",
       "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
       "where": "gorriti_mar (33,9)"
+    },
+    {
+      "t": "2027-01-02T02:46:25.260Z",
+      "level": "info",
+      "msg": "Turno 1: move #0 | \"¡Dorado salvaje usó Danza Candombe!\" anim stat \"¡Subió el Ataque de Dorado salvaje!\" stat \"¡Subió la Velocidad de Dorado salvaje!\" \"¡Carpinchal usó Golpe Cuerpo!\" anim dmg1:105 statusAnim hud \"¡Dorado salvaje está paralizado!\"",
+      "where": "gorriti_mar (33,9)"
+    },
+    {
+      "t": "2027-01-02T02:46:33.184Z",
+      "level": "info",
+      "msg": "Turno 2: ball | throw shakes \"¡Atrapaste a Dorado!\" end",
+      "where": "gorriti_mar (33,9)"
+    },
+    {
+      "t": "2027-01-02T02:46:35.827Z",
+      "level": "info",
+      "msg": "Fin de batalla: caught",
+      "where": "gorriti_mar (33,9)"
+    },
+    {
+      "t": "2027-01-02T02:46:47.273Z",
+      "level": "info",
+      "msg": "Batalla salvaje: albatros nv45",
+      "where": "gorriti_mar (33,1)"
+    },
+    {
+      "t": "2027-01-02T02:46:48.789Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "gorriti_mar (33,1)"
+    },
+    {
+      "t": "2027-01-02T02:46:48.789Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "gorriti_mar (33,1)"
+    },
+    {
+      "t": "2027-01-02T02:46:51.007Z",
+      "level": "info",
+      "msg": "Turno 1: run | \"¡Escapaste sin problemas!\" end",
+      "where": "gorriti_mar (33,1)"
+    },
+    {
+      "t": "2027-01-02T02:46:51.451Z",
+      "level": "info",
+      "msg": "Fin de batalla: run",
+      "where": "gorriti_mar (33,1)"
+    },
+    {
+      "t": "2027-01-02T02:46:57.062Z",
+      "level": "info",
+      "msg": "Entró a punta",
+      "where": "gorriti_mar (33,0)"
+    },
+    {
+      "t": "2027-01-02T02:46:59.273Z",
+      "level": "info",
+      "msg": "Entró a gorriti_mar",
+      "where": "punta (33,55)"
+    },
+    {
+      "t": "2027-01-02T02:47:00.116Z",
+      "level": "info",
+      "msg": "Entró a punta",
+      "where": "gorriti_mar (33,0)"
+    },
+    {
+      "t": "2027-01-02T02:47:24.396Z",
+      "level": "info",
+      "msg": "Entró a paloma",
+      "where": "punta (71,10)"
+    },
+    {
+      "t": "2027-01-02T02:47:25.401Z",
+      "level": "info",
+      "msg": "Entró a punta",
+      "where": "paloma (0,7)"
+    },
+    {
+      "t": "2027-01-02T02:47:38.580Z",
+      "level": "info",
+      "msg": "Entró a piriapolis",
+      "where": "punta (0,9)"
+    },
+    {
+      "t": "2027-01-02T02:47:49.220Z",
+      "level": "info",
+      "msg": "Batalla vs Gabriela: albatros nv44, carabela nv44",
+      "where": "piriapolis (25,13)"
+    },
+    {
+      "t": "2027-01-02T02:47:50.165Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSource' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "piriapolis (25,13)"
+    },
+    {
+      "t": "2027-01-02T02:47:50.165Z",
+      "level": "warn",
+      "msg": "PixiJS Warning:  [BindGroup] a 'textureSampler' was destroyed while still bound to a shader. Remove it from the shader before destroying it.",
+      "where": "piriapolis (25,13)"
+    },
+    {
+      "t": "2027-01-02T02:47:52.837Z",
+      "level": "info",
+      "msg": "Turno 0: run | \"¡No podés huir de un combate contra un entrenador!\"",
+      "where": "piriapolis (25,13)"
     }
   ]
 }
