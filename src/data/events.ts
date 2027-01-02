@@ -65,7 +65,7 @@ const topOf = (id: string) => O(...(mapBand(id) as [number, number]));
 
 export const EVENT_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void>> = {
   // Montevideo: the llamada of the Barrio Sur. The leader of the cuerda has the chico drum but is missing the repique (down
-  // on the beach) and the piano (in Parque Batlle). Each drummer, told that the cuerda is leaving, walks off and turns up
+  // on the beach) and the piano (at the Mercado del Puerto). Each drummer, told that the cuerda is leaving, walks off and turns up
   // beside the leader; with the three drums together the cuerda plays and the leader shares a prize.
   async ev_candombe(api) {
     const who = 'Director de la cuerda';
@@ -73,12 +73,12 @@ export const EVENT_SCRIPTS: Record<string, (api: any, npc?: any) => Promise<void
     if (!api.flag('ev_candombe_ok')) {
       await api.say('Esta tarde sale la llamada desde acá, del Barrio Sur. Pero la cuerda está incompleta.', { name: who, keep: true });
       await api.say('Yo tengo el chico. Me faltan el repique y el piano, y sin los tres tambores no hay candombe.', { name: who, keep: true });
-      await api.say('El del repique bajó a la playa a templar el cuero al sol. El del piano dijo algo del parque y no lo vi más. Si los cruzás, avisales que ya salimos.', { name: who });
+      await api.say('El del repique bajó a la playa a templar el cuero al sol. El del piano se fue a comer al Mercado del Puerto y no lo vi más. Si los cruzás, avisales que ya salimos.', { name: who });
       api.setFlag('ev_candombe_ok');
       return;
     }
     const rep = api.flag('ev_candombe_rep'), pia = api.flag('ev_candombe_pia');
-    if (!rep || !pia) return api.say(!rep && !pia ? 'Todavía faltan el repique y el piano. Uno en la playa, el otro por el parque.' : !rep ? 'El piano ya llegó. Falta el repique, que sigue en la playa.' : 'El repique ya llegó. Falta el piano, que anda por el parque.', { name: who });
+    if (!rep || !pia) return api.say(!rep && !pia ? 'Todavía faltan el repique y el piano. Uno en la playa, el otro en el Mercado del Puerto.' : !rep ? 'El piano ya llegó. Falta el repique, que sigue en la playa.' : 'El repique ya llegó. Falta el piano, que sigue en el Mercado del Puerto.', { name: who });
     await api.say('¡Ahora sí! Chico, repique y piano. Arrancamos.', { name: who });
     api.sfx('candombe');
     await api.say('La cuerda empieza a tocar. El ritmo rebota en las fachadas y los vecinos salen a los balcones a mirar.');
@@ -378,19 +378,19 @@ export function addCityEvents(OUTDOOR: Record<string, any>) {
     (m.npcs ??= []).push(...list);
   };
   put('colonia', [{ x: 15, y: 21, fixed: true, look: 'maestra', dir: 'down', name: 'Guía del casco histórico', script: 'ev_quiz' }]);
-  // the candombe cuerda of the Barrio Sur, south of Plaza Independencia, with its drums; the two missing drummers and,
-  // once each one has been told, the same drummer back beside the leader
+  // the candombe cuerda of the Barrio Sur, on the Rambla below the Teatro Solís, with its drums; the two missing drummers
+  // (one at the Mercado del Puerto, one on Playa Pocitos) and, once each one has been told, the same drummer back beside the leader
   const mvd = OUTDOOR.montevideo;
   if (mvd) {
     const rows = mvd.tiles.map((r) => [...r]);
-    for (const x of [23, 26]) if (rows[28]?.[x] === '_') rows[28][x] = 'Ԑ';
+    for (const x of [46, 49]) if (rows[53]?.[x] === '?') rows[53][x] = 'Ԑ';
     mvd.tiles = rows.map((r) => r.join(''));
-    put('montevideo', [{ x: 24, y: 28, look: 'murguero', dir: 'down', name: 'Director de la cuerda', script: 'ev_candombe' }]);
+    put('montevideo', [{ x: 47, y: 53, look: 'murguero', dir: 'down', name: 'Director de la cuerda', script: 'ev_candombe' }]);
     put('montevideo', [
-      { x: 47, y: 37, look: 'murguero', dir: 'down', name: 'Tamborilero del repique', script: 'ev_candombe_tambor', tid: 'rep', id: 'candombe_rep', cond: (f) => !f.ev_candombe_rep },
-      { x: 17, y: 10, look: 'murguero', dir: 'down', name: 'Tamborilero del piano', script: 'ev_candombe_tambor', tid: 'pia', id: 'candombe_pia', cond: (f) => !f.ev_candombe_pia },
-      { x: 25, y: 29, look: 'murguero', dir: 'up', name: 'Tamborilero del repique', text: ['El repique conversa con el chico y con el piano. Por eso se llama así: repica.'], cond: (f) => !!f.ev_candombe_rep },
-      { x: 23, y: 29, look: 'murguero', dir: 'up', name: 'Tamborilero del piano', text: ['Ya estamos todos. El piano manda el paso.'], cond: (f) => !!f.ev_candombe_pia },
+      { x: 78, y: 57, look: 'murguero', dir: 'down', name: 'Tamborilero del repique', script: 'ev_candombe_tambor', tid: 'rep', id: 'candombe_rep', cond: (f) => !f.ev_candombe_rep },
+      { x: 20, y: 33, look: 'murguero', dir: 'down', name: 'Tamborilero del piano', script: 'ev_candombe_tambor', tid: 'pia', id: 'candombe_pia', cond: (f) => !f.ev_candombe_pia },
+      { x: 48, y: 54, look: 'murguero', dir: 'up', name: 'Tamborilero del repique', text: ['El repique conversa con el chico y con el piano. Por eso se llama así: repica.'], cond: (f) => !!f.ev_candombe_rep },
+      { x: 46, y: 54, look: 'murguero', dir: 'up', name: 'Tamborilero del piano', text: ['Ya estamos todos. El piano manda el paso.'], cond: (f) => !!f.ev_candombe_pia },
     ]);
   }
   put('sanjose', [{ x: 22, y: 14, look: 'gaucho', dir: 'left', name: 'Payador', script: 'ev_payada' }]);

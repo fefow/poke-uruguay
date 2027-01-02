@@ -84,98 +84,124 @@ const BASE_OUTDOOR: Record<string, MapDef> = {
     ],
   },
 
-  // Montevideo, the capital and the end of the trip (64x42). The road from Las Piedras comes in from the west through Parque
-  // Batlle onto Avenida Italia; the Bulevar Artigas runs down to the Rambla. North-west: Parque Batlle and the Estadio Centenario (the Liga). Centre: Plaza Independencia with the
-  // Artigas monument, the Palacio Salvo and the Teatro Solís, and the old wall of the Ciudadela with its gate into the Ciudad
-  // Vieja (cobbles, the Mercado del Puerto, Plaza Matriz, the port and, later, the tower of the Equipo PP). East: Avenida 18
-  // de Julio with the Shopping, the Policlínica and the Palacio de la Luz (gym). South: the Rambla and Playa Pocitos. Across
-  // the bay, the Cerro and its fortress.
+  // Montevideo, the capital and the end of the trip (96x64, v403): all city, no parks. The avenue from the Camino Maldonado
+  // comes in from the west; a grid of asphalt streets with sidewalks, street trees and lamps, and blocks of brick and
+  // concrete high-rises with shops on the ground floor. North-east: the Estadio Centenario on its paved esplanade (the Liga).
+  // Centre: Avenida 18 de Julio with the Policlínica and the Shopping, the Plaza Independencia with Artigas and the Puerta de
+  // la Ciudadela, the Palacio Salvo beside it and the Palacio de la Luz (gym) further east. South-west: the Ciudad Vieja on
+  // cobbles (Mercado del Puerto, Plaza Matriz, the tower of the Equipo PP) and, on the bay, the port with its quay, cranes,
+  // containers and the pier. Across the bay, the Cerro and its fortress. South: the Rambla, and Playa Pocitos to the east.
   montevideo: {
     name: 'Montevideo',
     music: 'town',
     bg: 'city',
     theme: 'ciudad',
     tiles: [
-      'ÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖ"""""""""""""""""""""""""""""""""""""""""""',
-      'Ö..Ö...........=...Ö._{{{{{{_{{{{{{{_{{{{{{{{_{{{_{{{{{_{{{{{{_"',
-      'Ö.Ö......ԍ.....=.Ö..._]]]]]]_]]]]]]]_]]]]]]]]_]]]_]]]]]_]]]]]]_"',
-      'Ö....ZZҀҀҀҀҀZZ.=..Ö.._]]]]]]_]]]]]]]_]]]]]]]]_]]]_]]]]]_]]]]]]_"',
-      'ÖÖ...ZZҀҀҀҀҀZZ.=....._]]]]]]_]]]]]]]_]]]]]]]]_]]]_]]]]]_]]]]]]_"',
-      'Ö.S..ҁҁ҂ҁҁҁ҂ҁҁ.=.....___"_______"_______"____"___"__"_____"____"',
-      'Ö.Ö..ҁҁҁҁDҁҁҁҁ.=.....000000000000000000000000000000000000000000"',
-      '=====================------------------------------------------"',
-      'Ö.Ö.Δ.........Δ......000000000000000000000000000000000000000000"',
-      'Ö.................Ö.._______________0:0_______0:0_______0:0____"',
-      'ÖÖ.Ö.Ö.Ω.Ɔ.Ω.Ö..Ö....__ЙЙ_______Ԋ__Π0:0_______0:0_______0:0____"',
-      'Ö..................Ö.__________ԉԉԉ__0:0{{{{{{_0:0_{{{{{_0{{{{{_"',
-      '~~~~~~}ccccccccccccccԀ________ԌԋԋԋԌ_0:0]]]]]]С0:0_]]]]]_0]]]]]_"',
-      '~~~~~~}cԂԂԂԃԂԂԂcoooooԀԆԆԆԇԆԆԆ_ԌԋԋԋԌ_0:0]]]]]]_0:0_CCCCC_0]]]]]_"',
-      'μμμ~~~}γԂԂԂԂԂԂԂcHwwwHԀԈԈԈԈԈԈԈ_ԌԋԋԋԌ_0:0]]]]]]_0:0_CCQCC_0]]]]]_"',
-      'μμμ~~~}γԄԄԅԄԅԄԄccccccԀ________ԌԋDԋԌ_0:0{{{{{{{0:0_IIDII_0]]]]]_"',
-      'μμμ~~~}ccccccccccccccԀС___________С_0:0UUUUUUU0:0Π______0]]]]]_"',
-      'μԏμ~β~}cЗcЗccЗccuuuuuԀ|___________|_0:0tttDttt0:0_______0]]]]]_"',
-      'μμμ~~~}cccccccccuuuuuԀ_..._____...__0:0__"__"_0:0__"__"_0:0_"_С"',
-      'μμμ~~~}γccccccccHwDwHԀ_.p.Δ___Δ.p.__0:0000000000000000000:00000"',
-      'μμμ~~~}gggggcccccccccԀ_..._____...__0:0/-----/---/-----/0:0/---"',
-      'μμμ~~~}HwwwHcΣccccΣccԀ_____ΩΓΩ______0:0000000000000000000:00000"',
-      'μμμ~~~}cccccccc¤¤ccccԁ______________0:0_|__|__0:0_ԎԎԎԎԎ_0:0__|_"',
-      '~~~~~~}γcccccΔc¤¤cΔccԀ______________0:0{{{{{{_0:0_ԎԎԎԎԎ_0{{{{{_"',
-      '~~~β~~}rrrrrcccccccccԀ_..._____...__0:0]]]]]]_0:0JJJJJJJ0]]]]]_"',
-      '~~~~~~}HwwwHcΣccccΣccԀ_.p.Δ___Δ.p.__0:0]]]]]]_0:0ιJJdJJι0]]]]]_"',
-      'ѱѱѴѱѱ~}ccccccccccccccԀ_..._____...__0:0]]]]]]_0:0ιjιDιjι0]]]]]_"',
-      'ѵѵѵѵѵ~}cccccccccvvvvcԀ|___________|_0:0]]]]]]_0:0_______0]]]]]_"',
-      '~~~~~~}cccccccccHwwHcԀ______________0:0_______0:0_______0:0____"',
-      '~~~~β~}cccccccccccccc___"_Ь_"_Ь_"___0:0_______0:0_______0:0____"',
-      '~~~~~~000000000000000000000000000000000000000000000000000000000"',
-      '~~~~~~---------------------------------------/---/-------------"',
-      '~~~~~~000000000000000000000000000000000000000000000000000000000"',
-      '~~β~~~???|??????|??????|??????|??????|??????|??????|??????|????"',
-      '~~~~~~??????????????S??????????????????????????????????????????"',
-      '~~~~~~[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[Ɖ[sssssЖssssss}}ssssssЖss"',
-      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssЖsssssЖsss}}sssЖsssss~',
-      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssss}}sssssssss~',
-      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~}}~~~~~~~~~~',
-      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~}}~~~~~~~~~~',
-      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~}}~~~~~~~~~~',
-      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+      '{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{"{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{',
+      '{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{_ⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁⰁ',
+      'ⰁⰁⰁ{{{{{{ⰁⰁⰁⰁ{{{{{{{{{{ⰀⰀⰀ{{{{]]]]{{{ⰁⰁⰁ{{{ⰀⰀⰀ{{{{{{{{{{ⰀⰀⰀⰀ{{_Ⰵ"ⰅⰅⰅ"ⰅⰅⰅ"ⰅⰅⰅ"ⰅⰅⰅ"ⰅⰅⰅ"ⰅⰅⰅ"ⰅⰅⰅ"ⰅⰅ"',
+      'ⰁⰁⰁ{{{{{{ⰁⰁⰁⰁ{{{{{{{ⰁⰁⰁⰀⰀⰀⰀⰀⰀⰀ]]]]{{{ⰁⰁⰁ{{{ⰀⰀⰀⰀⰀ{{{{ⰁⰁⰁⰁⰀⰀⰀⰀ{{_ⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ"',
+      'ⰁⰁⰁⰁⰁⰀⰀⰀⰀⰁⰁⰁⰁⰀⰀⰀⰀⰁⰁⰁⰁⰁⰁⰀⰀⰀⰀⰀⰀⰀ]]]]ⰀⰀⰀⰁⰁⰁⰁⰁⰁⰀⰀⰀⰀⰀⰀⰀⰀⰀⰁⰁⰁⰁⰀⰀⰀⰀⰀⰀ_Ⰵ"ⰅⰅⰅⰅⰅⰅⰅⰅⰆⰆⰆⰆⰆⰆⰆⰆⰆⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ"Ⰵ"',
+      'ⰂⰃⰂⰂⰃⰂⰃⰂⰂⰂⰃⰂⰂⰂⰃⰂⰂⰂⰃⰂⰂⰃⰂⰂⰃⰂⰂⰃⰂⰂⰂⰃⰂⰂⰂⰃⰂⰂⰃⰂⰂⰃⰂⰂⰃⰂⰂⰃⰂⰃⰂⰂⰂⰃⰂⰂⰂⰃⰂⰂⰂⰃ_ⰅⰅⰅⰅⰅⰅⰅⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ"',
+      '________________|_____|_____|_____|_____|_____|_____|_____|___"ⰅⰅⰅⰅⰅⰅⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰅⰅⰅⰅⰅⰅⰅⰅⰅ"',
+      '00000000000/000/00000000000/000/00000000000/000/00000000000/000ⰅⰅⰅⰅⰅⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰅⰅⰅⰅⰅⰅⰅⰅ"',
+      '-----------/000/-----------/000/-----------/000/-----------/000Ⰵ"ⰅⰅⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰅⰅⰅⰅⰅ"Ⰵ"',
+      '00000000000/000/00000000000/000/00000000000/000/00000000000/000ⰅⰅⰅⰅⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰅⰅⰅⰅⰅⰅⰅ"',
+      '___S________///"_____"_____"///"_____"_____"///"_____"_____"///ⰅⰅⰅⰅⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰅⰅⰅⰅⰅⰅⰅ"',
+      '{{{{{{{{{{{_0:0_{{{{{{{{{{{_0:0_{{{{{{{{{{{_0:0_{{{{{{{{{{{_0:0ⰅⰅⰅⰅⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰅⰅⰅⰅⰅⰅⰅ"',
+      'ⰀⰀⰀ{{{]]]]]_0:0_{{{{{{{{{{{_0:0_{{{{{{{{{{{_0:0_{{{{{{{{{{{_0:0Ⰵ"ⰅⰅⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰅⰅⰅⰅⰅ"Ⰵ"',
+      'ⰀⰀⰀⰁⰁⰁ]]]]]_0:0_{{{{{{{{{{{_0:0_{{{{{{{{{{{_0:0_]]]]]{ԎԎԎԎԎ_0:0ⰅⰅⰅⰅⰅⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰅⰅⰅⰅⰅⰅⰅⰅ"',
+      'ⰂⰃⰂⰂⰃⰂⰂⰃⰂⰂⰃ_0:0_ⰁⰁ{{{{{{{{{_0:0_{{{{{{{{{ⰀⰀ_0:0_]]]]]{ԎԎԎԎԎ_0:0ⰅⰅⰅⰅⰅⰅⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰅⰅⰅⰅⰅⰅⰅⰅⰅ"',
+      '"___|______"0:0_ⰁⰁ{{{{{{{{{_0:0_{{{{{{{{{ⰀⰀ_0:0_]]]]]{ԎԎԎԎԎ_0:0ⰅⰅⰅⰅⰅⰅⰅⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰆⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ"',
+      '~~~~~~~~~~ⰈⰉⰉⰉⰉ_ⰁⰁⰁⰁⰁ]]]{{{_0:0_{{{ⰁⰁⰁⰀⰀⰀⰀⰀ_0:0_ⰂⰂⰂⰂⰂⰁԎԎԎԎԎ_0:0Ⰵ"ⰅⰅⰅⰅⰅⰅⰅⰅⰆⰆⰆⰆDⰆⰆⰆⰆⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ"Ⰵ"',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ_ⰁⰁⰁⰁⰁ]]]ⰀⰀⰀ_0:0_ⰁⰁⰁⰁⰁⰁⰀⰀⰀⰀⰀ_0:0_CCCCCⰁԎԎԎԎԎ_0:0ⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ"',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ_ⰁⰁⰁⰁⰁ]]]ⰀⰀⰀ_0:0_ⰁⰁⰁⰁⰁⰁⰀⰀⰀⰀⰀ_0:0_CCQCCⰁUUUUU_0:0ⰅⰅⰅⰋⰅⰅⰅΣⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅΣⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ"',
+      '~~~~~~~~~~ⰈⰊⰉⰉⰉ_ⰂⰃⰂⰃⰂⰂⰃⰂⰂⰃⰂ_0:0_ⰂⰃⰂⰂⰃⰂⰂⰃⰂⰂⰃ_0:0_IIDIIⰂttDtt_0:0Ⰵ"ⰅⰅⰅ"ⰅⰅⰅΔⰅⰅⰅ"ⰅⰅⰅ"ⰅΔⰅ"ⰅⰅⰅ"ⰅⰅⰅ"ⰅⰅ"',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ"___|Ⰷ______"///"___|Ⰷ______"///"___|_______"///ⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ"',
+      '~ԏ~~~~~~~~ⰉⰉⰉⰉⰉ/00000000000/000/00000000000/000/00000000000/000/00000000000/000/000000000000000"',
+      'μμμ~~~~~~~ⰈⰉⰉⰉⰉ/-----------/000/-----------/000/-----------/000/-----------/000/---------------"',
+      'μμμμ~~~~~~ⰉⰉⰉⰉⰉ/00000000000/000/00000000000/000/00000000000/000/00000000000/000/000000000000000"',
+      'μμμ~~~~~~~ⰉⰉⰉγγ"_____"_____"ccc"_____"__Ⰻ__"///"ⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ"///"_____"_____"///"_____"_____"___"',
+      'μμ~~~~~~~~ⰈⰉⰉγⰉ_HԂԂԂԂԂԂԂԂԂH_ccc_HwHwcccccHw_0:0ⰅԀⰅΣⰅⰅⰅ"ⰅⰅⰅΣⰅ0:0_{{{Ԋ{{{{{{{_0:0_{{{JJJJJJJ{{{{{{',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ_rԂԂԂԂԂԂԂԂԂr_ccc_rrrrcccccrr_0:0ⰅԀⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ0:0_{{ԉԉԉ{{{{{{_0:0_{{{JJJJJJJ{{{{{{',
+      '~~~~~~~~~~ⰉⰊⰉⰉⰉ_rԂԂԂԂԂԂԂԂԂr_ccc_rrrrcccccrr_0:0ⰅԀⰅⰅⰅΔⰅⰅⰅΔⰅⰅⰅ0:0_ԌԋԋԋԋԋԌ{{{{_0:0_{{{JJJJJJJ{{{{{{',
+      '~~~~~~~~~~ⰈⰉⰉⰉⰉ_wԂԂԂԂԃԂԂԂԂw_ccc_wHwHcccccwH_0:0ⰅԀⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ0:0_ԌԋԋԋԋԋԌԎԎԎԎ_0:0_{{{JJJJJJJ{{{{{{',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ_HԂԂԂԂԂԂԂԂԂH_ccc_HwHwcccccHw_0:0ⰅԁⰅⰅⰅⰅⰅΓⰅⰅⰅⰅⰅ0:0_ԌԋԋԋԋԋԌԎԎԎԎ_0:0_{{{ԎԎԎdԎԎԎ{{{{{{',
+      '~~~~~~β~~~ⰉⰉⰉγγ_uԂԂԂԂԂԂԂԂԂu_ccc_uurrcccccoo_0:0ⰅԀⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ0:0_ԌԋԋԋԋԋԌԎԎԎԎ_0:0_ⰀⰀⰀԎԎԎԎԎԎԎ]]]{{{',
+      '~~~~~~~~~~ⰈⰉⰉⰉγ_uԄԄԄԄԄԄԄԄԄu_ccc_uurr_____oo_0:0ⰅԀⰅⰅⰅΔⰅⰅⰅΔⰅⰅⰅ0:0_ԌԋԋԋԋԋԌԎԎԎԎ_0:0_ⰀⰀⰀԎԎԎԎԎԎԎ]]]ⰀⰀⰀ',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ_wԄԄԅԄԄԄԅԄԄw_ccc_wHwH_____wH_0:0ⰅԀⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ0:0_ԌԋԋԋԋԋԌԎԎԎԎ_0:0_ⰀⰀⰀԎԎԎԎԎԎԎ]]]ⰀⰀⰀ',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ_H_________H_ccc_HwHw_____Hw_0:0ⰅԀⰅΣⰅⰅⰅ"ⰅⰅⰅΣⰅ0:0_ԌԋԋDԋԋԌⰂⰂⰂⰂ_0:0_ⰂⰃⰂιjιDιjιⰂⰃⰂⰂⰃⰂ',
+      '~~~~~~~~~~ⰈⰉⰉⰉⰉ"___|_______"ccc"___|_______"///"ⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ"///"______Ⰻ____"///"___|_____|_____"',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉccccccccccccccccccccccccccccc000/00000000000/000/00000000000/000/000000000000000"',
+      '~~ѱѱѴѱѱѱ~~ⰉⰉⰉⰉⰉccccccccccccccccccccccccccccc000/-----------/000/-----------/000/---------------"',
+      '~~ѵѵѵѵѵѵ~~ⰈⰉⰉⰉⰉccccccccccccccccccccccccccccc000/00000000000/000/00000000000/000/000000000000000"',
+      '~~~~~~~~~~ⰉⰉⰉγγ"_____"_____"ccc"ccccccccccc"///"_____"_____"///"_____"_____"///"_____"_____"___"',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ_HwHⰅⰅⰅⰅⰅHwH_cccⰅ{{{{{{{{{{{Ⰵ0:0_{ⰅⰅⰅⰅⰅⰅⰅⰅⰅ{_0:0_{{{{{{{{{{{_0:0_{{{{{{{{{{{{{{{{',
+      '~~~}}}}}}}ⰉⰉⰉⰉⰉ_rrrⰅⰅⰅⰅⰅuuu_cccⰅ{{{{{{{{{{{Ⰵ0:0_{ⰅⰅⰅⰅⰅⰅⰅⰅⰅ{_0:0_{{{{{{{{{{{_0:0_{{{{{{{{{{{{{{{{',
+      '~~~}Ⰸ}}Ⰸ}}ⰉⰉⰉⰉⰉ_rrrⰅⰅⰅⰅⰅuuu_cccⰅHwHwHwHwHwHⰅ0:0_{ⰅԆԆԆԆԆԆԆⰅ{_0:0_{{{{{{{{{{{_0:0_{{{{{{{{{{{{{{{{',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ_wHwⰅⰅⰅⰅⰅwHw_cccⰅⰅⰅⰅⰅⰅΣⰅⰅⰅⰅⰅⰅ0:0_{ⰅԆԆԆԇԆԆԆⰅ{_0:0_{{{{{{{{{{{_0:0_{{{ⰀⰀⰀ{{{{{{{{{{',
+      '~~~~~~~~~~ⰈⰊⰉⰉⰉ_HwHⰅⰅⰅⰅⰅHwH_cccⰅⰅ"ⰅⰅⰅⰅⰅⰅⰅ"ⰅⰅ0:0_ⰀⰅԆԆԆԆԆԆԆⰅ{_0:0_{{{{{{{{{{{_0:0_{{{ⰀⰀⰀ{{{{{{ⰀⰀⰀⰀ',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ_oooⰅⰅⰅⰅⰅrrr_cccⰅⰅⰅⰅΔⰅⰌⰅΔⰅⰅⰅⰅ0:0_ⰀⰅԈԈԈԈԈԈԈⰅⰀ_0:0_ⰁⰁⰀⰀⰀⰁⰁⰁⰁⰀⰀ_0:0_]]]ⰀⰀⰀⰁⰁⰁⰁ{{ⰀⰀⰀⰀ',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ_ooorrrrrrrr_cccⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ0:0_ⰀⰅԈԈԈԈԈԈԈⰅⰀ_0:0_ⰁⰁⰀⰀⰀⰁⰁⰁⰁⰀⰀ_0:0_]]]ⰀⰀⰀⰁⰁⰁⰁⰁⰁⰀⰀⰀⰀ',
+      '~~~~β~~~~~ⰈⰉⰉⰉⰉ_wHwrrrrrwHw_cccⰅⰅ"ⰅⰅⰅⰅⰅⰅⰅ"ⰅⰅ0:0_ⰀⰅΔⰅⰅΣⰅⰅΔⰅⰀ_0:0_ⰁⰁⰀⰀⰀⰁⰁⰁⰁⰀⰀ_0:0_]]]ⰀⰀⰀⰁⰁⰁⰁⰁⰁⰀⰀⰀⰀ',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ_HwHHwDwHHwH_cccⰅⰅⰅⰅⰅⰅΣⰅⰅⰅⰅⰅⰅ0:0_ⰂⰅⰅⰅⰅⰅⰅⰅⰅⰅⰂ_0:0_ⰂⰃⰂⰃⰂⰂⰃⰂⰂⰂⰃ_0:0_ⰂⰃⰂⰂⰃⰂⰂⰃⰂⰂⰂⰃⰂⰃⰂⰂ',
+      '~~~~~~~~~~ⰉⰉⰉⰉⰉ"___|_______"ccc"ⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅⰅ"///"___|_______"///"___|_______"///"___|_____|_____"',
+      '~~~~~~~~~~0/000/00000000000/000/00000000000/000/00000000000/000/00000000000/000/000000000000000"',
+      '~~~~~~~~~~-/000/-----------/000/-----------/000/-----------/000/-----------/000/---------------"',
+      '~~~~~~~~~~0/000/00000000000/000/00000000000/000/00000000000/000/00000000000/000/000000000000000"',
+      '~~~~~~~~~~____|______|______|_S____|______|______|______|______|______|______|______|______|___"',
+      '~~~~~~~~~~????????Δ??????????Δ??????????Ɖ??????????Δ??????????Δ??????????Δ??????????Δ??????????"',
+      '~~~~~~~~~~?????????????????????????????????????????????????????????????????????????????????????"',
+      '~~~~~~~~~~[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[??[[[[[[[[[[[[[[??[[[[[[[[',
+      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssssssssssssssssssssssss~',
+      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssssssssssssssssssssssss~',
+      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssssssssssssssssssssssss~',
+      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssssssssssssssssssssssss~',
+      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+      '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
     ],
-    // Row-major order of the door tiles: Estadio, Palacio Salvo, Policlínica, Shopping, casa, Palacio de la Luz (gimnasio).
+    // Row-major order of the door tiles: Estadio, Policlínica, Shopping, Palacio Salvo, Palacio de la Luz (gimnasio), casa.
     // The tower of the Equipo PP is stamped later (placeSede) and its door is spliced in at its place.
     doors: [
       { to: 'liga_1', req: (f) => f.badge12 && f.anglo_clear, deny: ['El Estadio Centenario está cerrado.', 'Solo entran quienes tengan las 12 medallas y hayan detenido al Dr. Díaz, el fundador del Equipo PP.'] },
-      'palacio', 'poli_mvd', 'shop_mvd', 'casa_mvd', 'gym_mvd',
+      'poli_mvd', 'shop_mvd', 'palacio', 'gym_mvd', 'casa_mvd',
     ],
     fish: [['pejerrey', 8, 10, 55], ['aguaviva', 8, 10, 30], ['anguila', 9, 11, 15]],
     signs: [
-      'MONTEVIDEO\nCapital de la República.\n↓ Avenida 18 de Julio · Plaza Independencia · Rambla',
+      'MONTEVIDEO\nCapital de la República.\n→ Avenida 18 de Julio · Plaza Independencia · Estadio Centenario',
       'RAMBLA DE MONTEVIDEO\n22 km de costa para caminar con el mate bajo el brazo.\n← Ciudad Vieja y puerto   Playa Pocitos →',
     ],
     exits: {
       w: { to: 'r_laspiedras_montevideo' },
     },
-    items: [{ x: 53, y: 40, item: 'superesfera', id: 'mvd_item1' }],
+    items: [{ x: 3, y: 41, item: 'superesfera', id: 'mvd_item1' }],
     npcs: [
-      { x: 3, y: 8, look: 'cop', dir: 'left', name: 'Policía de tránsito', text: ['Bienvenido a Montevideo.', 'Por la Avenida Italia llegás al Bulevar Artigas, que baja derecho hasta 18 de Julio y la Rambla. La Policlínica queda sobre 18 de Julio.'] },
-      { x: 8, y: 8, look: 'hincha', dir: 'up', name: 'Hincha', text: ['El Centenario se construyó para el primer Mundial, en 1930. Y la copa se quedó acá.', 'La torre de arriba es la Torre de los Homenajes.'] },
-      { x: 12, y: 9, look: 'hincha', wander: true, name: 'Hincha', text: ['Los días de clásico no se consigue lugar ni en el ómnibus.', 'Dicen que la Liga se juega adentro del estadio. Solo entran los que juntaron las doce medallas.'] },
-      { x: 3, y: 6, look: 'girl', wander: true, name: 'Corredora', text: ['Doy la vuelta al Parque Batlle todas las mañanas. Los eucaliptos dan sombra todo el año.'] },
-      { x: 33, y: 16, look: 'oldman', text: ['El Palacio Salvo fue el edificio más alto de Sudamérica.', 'Adentro trabaja gente que sabe mucho de criaturas.'] },
-      { x: 55, y: 27, look: 'boy', text: ['El gimnasio de Montevideo es el Palacio de la Luz, la sede de UTE.', 'La presidenta, Sofía, usa criaturas de tipo Eléctrico. Las de Tierra no reciben su electricidad.'] },
-      { x: 6, y: 22, look: 'sailor', dir: 'left', name: 'Marinero', text: ['Ese es el Buquebus de la carrera a Buenos Aires. La terminal de acá está cerrada por reformas.', 'Los barcos a Buenos Aires salen desde Colonia del Sacramento.'] },
-      { x: 31, y: 34, look: 'girl', wander: true, text: ['En la Rambla, la gente toma mate y mira el río.', 'El Río de la Plata es marrón por los sedimentos, aunque parezca un mar.'] },
-      { x: 14, y: 34, look: 'abuela', dir: 'down', name: 'Vecina', text: ['Todas las tardes bajo a la Rambla con el termo. El atardecer sobre el río no se paga.'] },
-      { x: 52, y: 39, look: 'pescador', dir: 'down', name: 'Pescador', text: ['Desde la punta del muelle salen pejerreyes cuando sopla del sur.', 'Con una buena caña, hasta una anguila.'] },
-      { x: 44, y: 36, look: 'turista', wander: true, name: 'Turista', text: ['En verano en la playa Pocitos no queda un metro libre. Hoy se puede caminar.'] },
-      { x: 40, y: 34, look: 'ciclista', wander: true, name: 'Ciclista', text: ['Pedaleo la Rambla de punta a punta. A la ida, viento a favor; a la vuelta, en contra. Siempre.'] },
-      { x: 24, y: 16, look: 'maestra', dir: 'up', name: 'Actriz', text: ['Esta noche hay función en el Teatro Solís. Tiene más de ciento cincuenta años y la sala se sigue llenando.'] },
-      { x: 28, y: 23, look: 'oldman', dir: 'up', name: 'Guía', text: ['Bajo el monumento a Artigas está su mausoleo. Hay guardia de honor día y noche.', 'La puerta de piedra del oeste es lo que queda de la Ciudadela, la muralla de la ciudad colonial.'] },
-      { x: 25, y: 22, look: 'turista', wander: true, name: 'Turista', text: ['Saqué cien fotos del Palacio Salvo y en ninguna entra entero.'] },
-      { x: 19, y: 16, look: 'artesana', dir: 'down', name: 'Artesana', text: ['Del otro lado de la puerta empieza la Ciudad Vieja. Los fines de semana la peatonal se llena de artesanos y músicos.'] },
-      { x: 11, y: 16, look: 'cocinero', dir: 'down', name: 'Parrillero', text: ['En el Mercado del Puerto la parrilla no se apaga nunca. Pasá con hambre.', 'Adentro no entra nadie más: está lleno desde el mediodía.'] },
-      { x: 14, y: 18, look: 'turista', dir: 'up', name: 'Turista', text: ['Pedí un chivito y me trajeron comida para tres.'] },
-      { x: 16, y: 25, look: 'nino', wander: true, name: 'Botija', text: ['La fuente de la Plaza Matriz tiene más monedas que agua.'] },
-      { x: 8, y: 19, look: 'obrero', dir: 'left', name: 'Estibador', text: ['Los contenedores bajan de los barcos y suben a los camiones. En el puerto no se para nunca.'] },
-      { x: 34, y: 33, look: 'champion', dir: 'down', name: 'Obdulio', cond: (f) => !f.champion, script: 'obdulio_rambla' },
+      { x: 5, y: 6, look: 'cop', dir: 'left', name: 'Policía de tránsito', text: ['Bienvenido a Montevideo.', 'Esta avenida entra derecho a la ciudad. La Avenida 18 de Julio la cruza de punta a punta y la Rambla bordea toda la costa.', 'La Policlínica y el Shopping quedan sobre 18 de Julio.'] },
+      { x: 74, y: 18, look: 'hincha', dir: 'up', name: 'Hincha', text: ['El Centenario se construyó para el primer Mundial, en 1930. Y la copa se quedó acá.', 'La torre blanca de la tribuna es la Torre de los Homenajes.'] },
+      { x: 82, y: 17, look: 'hincha', wander: true, name: 'Hincha', text: ['Los días de clásico no se consigue lugar ni en el ómnibus.', 'Dicen que la Liga se juega adentro del estadio. Solo entran los que juntaron las doce medallas.'] },
+      { x: 65, y: 14, look: 'girl', wander: true, name: 'Corredora', text: ['Doy la vuelta al Estadio todas las mañanas. Alrededor del óvalo son casi dos kilómetros.'] },
+      { x: 66, y: 34, look: 'oldman', text: ['El Palacio Salvo fue el edificio más alto de Sudamérica.', 'Adentro hay oficinas, departamentos y, arriba de todo, un mirador. Se sube por la escalera.'] },
+      { x: 84, y: 34, look: 'boy', text: ['El gimnasio de Montevideo es el Palacio de la Luz, la sede de UTE.', 'La presidenta, Sofía, usa criaturas de tipo Eléctrico. Las de Tierra no reciben su electricidad.'] },
+      { x: 11, y: 36, look: 'sailor', dir: 'left', name: 'Marinero', text: ['Ese es el Buquebus de la carrera a Buenos Aires. La terminal de acá está cerrada por reformas.', 'Los barcos a Buenos Aires salen desde Colonia del Sacramento.'] },
+      { x: 31, y: 54, look: 'girl', wander: true, text: ['En la Rambla, la gente toma mate y mira el río.', 'El Río de la Plata es marrón por los sedimentos, aunque parezca un mar.'] },
+      { x: 14, y: 53, look: 'abuela', dir: 'down', name: 'Vecina', text: ['Todas las tardes bajo a la Rambla con el termo. El atardecer sobre el río no se paga.'] },
+      { x: 3, y: 40, look: 'pescador', dir: 'left', name: 'Pescador', text: ['Desde la punta del muelle salen pejerreyes cuando sopla del sur.', 'Con una buena caña, hasta una anguila.'] },
+      { x: 76, y: 58, look: 'turista', wander: true, name: 'Turista', text: ['En verano en la playa Pocitos no queda un metro libre. Hoy se puede caminar.'] },
+      { x: 60, y: 54, look: 'ciclista', wander: true, name: 'Ciclista', text: ['Pedaleo la Rambla de punta a punta. A la ida, viento a favor; a la vuelta, en contra. Siempre.'] },
+      { x: 52, y: 47, look: 'maestra', dir: 'up', name: 'Actriz', text: ['Esta noche hay función en el Teatro Solís. Tiene más de ciento cincuenta años y la sala se sigue llenando.'] },
+      { x: 54, y: 30, look: 'oldman', dir: 'up', name: 'Guía', text: ['Bajo el monumento a Artigas está su mausoleo. Hay guardia de honor día y noche.', 'La puerta de piedra del oeste es lo que queda de la Ciudadela, la muralla de la ciudad colonial.'] },
+      { x: 51, y: 28, look: 'turista', wander: true, name: 'Turista', text: ['Saqué cien fotos del Palacio Salvo y en ninguna entra entero.'] },
+      { x: 47, y: 30, look: 'artesana', dir: 'down', name: 'Artesana', text: ['Del otro lado de la puerta empieza la Ciudad Vieja. Los fines de semana la peatonal se llena de artesanos y músicos.'] },
+      { x: 19, y: 33, look: 'cocinero', dir: 'up', name: 'Parrillero', text: ['En el Mercado del Puerto la parrilla no se apaga nunca. Pasá con hambre.', 'Adentro no entra nadie más: está lleno desde el mediodía.'] },
+      { x: 23, y: 33, look: 'turista', dir: 'up', name: 'Turista', text: ['Pedí un chivito y me trajeron comida para tres.'] },
+      { x: 36, y: 46, look: 'nino', wander: true, name: 'Botija', text: ['La fuente de la Plaza Matriz tiene más monedas que agua.'] },
+      { x: 12, y: 26, look: 'obrero', dir: 'left', name: 'Estibador', text: ['Los contenedores bajan de los barcos y suben a los camiones. En el puerto no se para nunca.'] },
+      { x: 12, y: 28, look: 'obrero', dir: 'left', name: 'Gruista', text: ['Desde la cabina de la grúa se ve toda la bahía. Con viento fuerte, la pluma se mueve como una caña.'] },
+      { x: 41, y: 24, look: 'oldman', dir: 'left', name: 'Canillita', text: ['¡Diario, diario! Hoy en tapa: la niebla ya no deja ver el Cerro desde la Rambla.', 'Dicen que sale de la torre del puerto. Yo vendo diarios: de eso no sé nada.'] },
+      { x: 21, y: 20, look: 'maestra', dir: 'down', name: 'Pasajera', text: ['El ómnibus tendría que haber pasado hace veinte minutos. En Montevideo se espera mirando la esquina.'] },
+      { x: 24, y: 53, look: 'champion', dir: 'down', name: 'Obdulio', cond: (f) => !f.champion, script: 'obdulio_rambla' },
     ],
   },
 
@@ -567,24 +593,6 @@ const BASE_INTERIOR: Record<string, MapDef> = {
     name: 'Casa en Treinta y Tres',
     npcs: [{ x: 6, y: 3, look: 'gaucho', dir: 'left', text: ['Los Treinta y Tres Orientales cruzaron el río en 1825.', 'Coraje como ese se llama "garra charrúa".'] }],
   }),
-  palacio: room([
-    'xԼXxԼxxԼXxԼx',
-    'BBBiiiiiiBBB',
-    'iiiiiiiiiiii',
-    'iiTTiiiiTTii',
-    'iiiiiiiiiiii',
-    'NiiiiAAiiiiN',
-    'iiiiiAAiiiii',
-    'iiiiimmiiiii',
-  ], {
-    name: 'Palacio Salvo',
-    npcs: [
-      { x: 6, y: 2, look: 'clerk', dir: 'down', text: ['Bienvenido al Palacio Salvo.', 'Si tenés el Mapa de Uruguay, mirá cuántos lugares ya visitaste.'] },
-      { x: 2, y: 2, look: 'prof', dir: 'down', text: ['En este palacio guardamos registros de todas las criaturas del país.', 'Algunas evolucionan al subir de nivel. Entrenalas con paciencia.'] },
-      { x: 9, y: 2, look: 'boy', dir: 'down', text: ['Dato útil: si una criatura está dormida o paralizada, es más fácil capturarla.'] },
-      { x: 6, y: 4, look: 'girl', dir: 'down', text: ['El tipo Lucha es fuerte contra Normal, Roca y Siniestro.', 'Pero sufre contra Volador y Psíquico.'] },
-    ],
-  }),
   faro_cabo: room([
     'xԽxXXxԾx',
     'iiiiiiii',
@@ -743,6 +751,7 @@ import { ACT2_OUTDOOR, ACT2_INTERIOR } from './maps-act2.ts';
 import { RADIO } from './radio.ts';
 import { ADUANA } from './aduana.ts';
 import { TORRE } from './torre.ts';
+import { PALACIO } from './palacio.ts';
 import { SAFARI_MAPS, SAFARI_GATE_MAP } from './safari.ts';
 import { SPECIES, STARTERS } from './species.ts';
 import { MAP_BIOME, BIOMES } from './atlas.ts';
@@ -778,7 +787,7 @@ import { scatterDecor } from './decor.ts';
 import { REPRESA_OUTDOOR, REPRESA_INTERIOR } from './represa.ts';
 
 export const OUTDOOR: Record<string, MapDef> = { ...BASE_OUTDOOR, ...ACT2_OUTDOOR, ...SAFARI_MAPS, ...ROUTE_OUTDOOR, ...REPRESA_OUTDOOR };
-export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTERIOR, ...RADIO, ...ADUANA, ...TORRE, ...SAFARI_GATE_MAP, ...ROUTE_INTERIOR, ...REPRESA_INTERIOR };
+export const INTERIOR: Record<string, MapDef> = { ...BASE_INTERIOR, ...ACT2_INTERIOR, ...RADIO, ...ADUANA, ...TORRE, ...PALACIO, ...SAFARI_GATE_MAP, ...ROUTE_INTERIOR, ...REPRESA_INTERIOR };
 rewire(OUTDOOR);
 export const MAPS: Record<string, MapDef> = { ...OUTDOOR, ...INTERIOR };
 import { addMaldonado, addGorritiNet } from './gorriti.ts';
@@ -873,7 +882,7 @@ const PLACES = {
   minas: ['pp_1', 'pp_2'],
   melo: ['anima_1', 'anima_2', 'anima_3'],
   durazno: ['gym_dur', 'refineria_dur'],
-  montevideo: ['gym_mvd'],
+  montevideo: ['gym_mvd', 'palacio', 'palacio_2', 'palacio_3', 'palacio_4'],
   trinidad: ['gym_trinidad'],
   mercedes: ['gym_mercedes'],
   florida: ['gym_florida'],
@@ -972,7 +981,7 @@ for (const [mapId, script, flag] of RIVAL_AT) {
 // row-major place.
 (function placeSede() {
   const m = OUTDOOR.montevideo;
-  const x0 = 9, y0 = 26;
+  const x0 = 36, y0 = 31;
   const before = (x, y) => m.tiles.slice(0, y).join('').split('D').length - 1 + (m.tiles[y].slice(0, x).split('D').length - 1);
   const pat = block('radio');
   pat.forEach((row, dy) => {

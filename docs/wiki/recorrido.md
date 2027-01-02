@@ -347,6 +347,8 @@ Tomás está en **San Ramón**: ver [La vendimia](mini-historias.md#la-vendimia)
 
 **Objetivo:** ganar la Medalla Montevideo a Sofía (UTE, Eléctrico), entrar a la **Torre del puerto** y llegar a la Liga.
 
+Montevideo es la ciudad más grande del juego y es toda ciudad: calles con veredas y árboles en las esquinas, edificios altos y locales en la planta baja. Se entra por el oeste, por la avenida que viene del Camino Maldonado. **18 de Julio** cruza la ciudad de punta a punta (Policlínica y Shopping); en el centro está la **Plaza Independencia** con el monumento a Artigas y la Puerta de la Ciudadela; al lado, el **Palacio Salvo**, que se sube por escalera hasta el mirador. Al noreste, el **Estadio Centenario** sobre su explanada. Al suroeste, la **Ciudad Vieja** empedrada (Mercado del Puerto, Plaza Matriz) y el **puerto** con sus grúas y el muelle. Al sur, la **Rambla** y la playa Pocitos.
+
 :::pista
 El camino desde Las Piedras (Camino Maldonado) tiene una cueva con tres veteranos y un guardia de la Liga.
 :::
@@ -356,7 +358,7 @@ La Torre del puerto se abre con las doce medallas y con la Fábrica de Minas lib
 :::solucion
 1. Gimnasio en el **Palacio de la Luz**: ver [Gimnasios](gimnasios.md#12-montevideo-sofia-ute-electrico).
 2. En la Rambla, el hombre que viste en Mercedes te da un Chivito y señala el cielo sobre el puerto.
-3. **Torre del puerto** (Ciudad Vieja, junto al muelle), tres pisos: Bruma en el primero; Brumario y Garúa en el segundo (llega Paolo y cura a tu equipo); el **Dr. Díaz** en la cúpula. Al vencerlo se apaga la niebla.
+3. **Torre del puerto** (Ciudad Vieja, cerca del puerto), tres pisos: Bruma en el primero; Brumario y Garúa en el segundo (llega Paolo y cura a tu equipo); el **Dr. Díaz** en la cúpula. Al vencerlo se apaga la niebla.
 4. Se abre el **Estadio Centenario**: ver [Liga y después](post-liga.md).
 :::
 

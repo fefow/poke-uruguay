@@ -3599,6 +3599,105 @@ Object.assign(OVER, {
   },
 });
 
+// ---- Montevideo, la capital más ciudad (v403): fachadas de ladrillo y de hormigón, planta baja con locales, baldosas de
+// plaza, el Estadio Centenario (el modelo 3D lo arma props-3d.ts), el puerto (hormigón, bolardos, grúa) y la calle
+// (parada de ómnibus, quiosco de diarios, fuente).
+Object.assign(TILE_INFO, {
+  'Ⰰ': { name: 'edificio de ladrillo', solid: true },
+  'Ⰱ': { name: 'edificio gris con balcones', solid: true },
+  'Ⰲ': { name: 'edificio: planta baja con vidriera', solid: true },
+  'Ⰳ': { name: 'edificio: planta baja con café', solid: true },
+  'Ⰵ': { name: 'baldosas de plaza' },
+  'Ⰶ': { name: 'Estadio Centenario', solid: true },
+  'Ⰹ': { name: 'muelle de hormigón' },
+  'Ⰷ': { name: 'parada de ómnibus', solid: true, over: true },
+  'Ⰸ': { name: 'bolardo del puerto', solid: true, over: true },
+  'Ⰺ': { name: 'grúa del puerto', solid: true, over: true },
+  'Ⰻ': { name: 'quiosco de diarios', solid: true, over: true },
+  'Ⰼ': { name: 'fuente de la plaza', solid: true, over: true },
+});
+const flagstones = (g, r) => {
+  speckle(g, r, '#8c8a86', ['#82807c', '#96948f', '#7a7874'], 10);
+  for (const y of [0, 8]) px(g, 0, y, '#6e6c68', T, 1);
+  for (const [x, y] of [[0, 0], [8, 8]]) px(g, x, y, '#6e6c68', 1, 8);
+  px(g, 1, 1, '#a2a09a', 6, 1); px(g, 9, 9, '#a2a09a', 6, 1);
+};
+/** Fachada de edificio de departamentos: fondo, cornisa y dos ventanas por piso (con o sin balcón). */
+const flats = (g, wall, line, frame, glass, balcony) => {
+  px(g, 0, 0, wall, T, T);
+  px(g, 0, 0, line, T, 1); px(g, 0, 15, line, T, 1);
+  for (const x of [2, 9]) {
+    px(g, x, 3, frame, 5, 8); px(g, x + 1, 4, glass, 3, 6); px(g, x + 1, 4, '#9ab4c8', 1, 2);
+    if (balcony) { px(g, x - 1, 11, '#3a3a40', 7, 1); px(g, x - 1, 12, '#5a5a62', 7, 1); for (let i = 0; i < 7; i += 2) px(g, x - 1 + i, 10, '#3a3a40', 1, 1); }
+    else px(g, x - 1, 11, line, 7, 1);
+  }
+};
+Object.assign(DRAW, {
+  'Ⰰ': (g) => {
+    flats(g, '#7a4434', '#5a2e24', '#3a2a26', '#2e3e52', false);
+    for (let y = 1; y < 15; y += 3) for (let x = (y % 2) * 2; x < T; x += 5) px(g, x, y, '#6a3a2c', 3, 1); // hiladas de ladrillo
+    for (const x of [2, 9]) { px(g, x, 3, '#3a2a26', 5, 8); px(g, x + 1, 4, '#2e3e52', 3, 6); px(g, x + 1, 4, '#8aa4bc', 1, 2); }
+  },
+  'Ⰱ': (g) => flats(g, '#8a8c90', '#6a6c72', '#4a4c52', '#2a3a4e', true),
+  'Ⰲ': (g) => {
+    // planta baja: vidriera grande con marco oscuro, mercadería y el cartel del local arriba
+    px(g, 0, 0, '#5a5a62', T, T);
+    px(g, 0, 0, '#3a3a40', T, 3); px(g, 2, 1, '#e8c21c', 12, 1);
+    px(g, 1, 4, '#2a2a30', 14, 11); px(g, 2, 5, '#6a9ab8', 12, 8); px(g, 2, 5, '#a8d0e8', 3, 3);
+    px(g, 7, 5, '#2a2a30', 1, 8); px(g, 3, 10, '#c87a3a', 3, 3); px(g, 10, 9, '#d83a4a', 3, 4);
+    px(g, 0, 15, '#2a2a30', T, 1);
+  },
+  'Ⰳ': (g) => {
+    // planta baja: café con toldo a rayas, puerta vidriada y una mesita en la vereda
+    px(g, 0, 0, '#6a5a4e', T, T);
+    for (let x = 0; x < T; x += 4) { px(g, x, 0, '#b8323a', 2, 5); px(g, x + 2, 0, '#efe6d8', 2, 5); }
+    px(g, 0, 5, '#4a3a30', T, 1);
+    px(g, 2, 7, '#2a2420', 5, 8); px(g, 3, 8, '#e8b860', 3, 7);
+    px(g, 9, 7, '#2a2420', 5, 5); px(g, 10, 8, '#f2d08a', 3, 3);
+    px(g, 0, 15, '#2a2420', T, 1);
+  },
+  'Ⰵ': flagstones,
+  'Ⰶ': (g, r) => {
+    // hormigón de las tribunas: gradas grises con las juntas
+    speckle(g, r, '#c8c4bc', ['#bcb8b0', '#d4d0c8'], 8);
+    for (let y = 2; y < T; y += 4) { px(g, 0, y, '#8a8680', T, 1); px(g, 0, y + 1, '#e4e0d8', T, 1); }
+  },
+  'Ⰹ': (g, r) => {
+    speckle(g, r, '#9a9890', ['#8e8c84', '#a6a49c', '#84827a'], 14);
+    px(g, 0, 0, '#b4b2aa', T, 1); px(g, 0, 7, '#85837b', T, 1); px(g, 7, 0, '#85837b', 1, 7); px(g, 3, 8, '#85837b', 1, 8);
+  },
+});
+Object.assign(OVER, {
+  'Ⰷ': (g) => {
+    shade(g, 8, 15, 7, 1.2);
+    px(g, 1, 3, OUTLINE, 14, 2); px(g, 2, 3, '#d8dce4', 12, 1); // techo
+    px(g, 13, 4, OUTLINE, 2, 11); px(g, 2, 5, '#5a8ab8', 10, 7); px(g, 3, 6, '#a8d0ee', 3, 3); // panel de vidrio
+    px(g, 2, 11, '#6a4a2a', 10, 2); px(g, 2, 13, OUTLINE, 1, 2); px(g, 11, 13, OUTLINE, 1, 2); // banco
+    px(g, 4, 0, OUTLINE, 5, 3); px(g, 5, 1, '#f2c02a', 3, 1); // cartel de la línea
+  },
+  'Ⰸ': (g) => {
+    shade(g, 8, 14, 4, 1);
+    px(g, 5, 7, OUTLINE, 6, 8); px(g, 6, 8, '#3a3e48', 4, 6); px(g, 4, 6, OUTLINE, 8, 2); px(g, 5, 6, '#5a5e68', 6, 1);
+  },
+  'Ⰺ': (g) => {
+    shade(g, 8, 15, 7, 1.2);
+    px(g, 2, 12, OUTLINE, 3, 4); px(g, 11, 12, OUTLINE, 3, 4);
+    px(g, 3, 4, '#e8a41c', 2, 9); px(g, 11, 4, '#e8a41c', 2, 9); px(g, 2, 3, OUTLINE, 12, 2); px(g, 3, 3, '#f2b82a', 10, 1);
+    px(g, 0, 1, OUTLINE, 16, 2); px(g, 1, 1, '#f2b82a', 14, 1); px(g, 7, 3, '#3a3a40', 1, 5); px(g, 6, 8, '#5a5a62', 3, 2);
+  },
+  'Ⰻ': (g) => {
+    shade(g, 8, 15, 6, 1.2);
+    px(g, 2, 2, OUTLINE, 12, 13); px(g, 3, 3, '#2e6a4a', 10, 3); px(g, 3, 6, '#f2ead8', 10, 7);
+    for (let i = 0; i < 3; i++) px(g, 4 + i * 3, 7, ['#d83a2a', '#2a6ad8', '#e8c21c'][i], 2, 4);
+    px(g, 3, 13, '#2e6a4a', 10, 1);
+  },
+  'Ⰼ': (g) => {
+    shade(g, 8, 13, 7, 2);
+    px(g, 1, 8, OUTLINE, 14, 6); px(g, 2, 9, '#b8b2a4', 12, 4); px(g, 3, 9, '#4a8ad8', 10, 2);
+    px(g, 7, 2, OUTLINE, 2, 7); px(g, 6, 2, '#8ad0f8', 4, 2); px(g, 7, 4, '#b8b2a4', 2, 4);
+  },
+});
+
 // The cave between Piriápolis and Minas: stone floor, rubble where creatures hide, rock walls and crystals.
 const caveFloor = (g, r) => speckle(g, r, '#5a5560', ['#524d58', '#625d68', '#4a4650'], 14);
 const caveWall = (g, r) => {

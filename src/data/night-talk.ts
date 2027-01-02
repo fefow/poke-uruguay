@@ -38,19 +38,26 @@ export const NIGHT_TALK: Record<string, string[]> = {
      "Si tus criaturas están debilitadas, en Montevideo está la Policlínica. Atiende a toda hora."],
   "Bienvenido a Montevideo.":
     ["Bienvenido a Montevideo. De noche la ciudad no se apaga.",
-     "Por la Avenida Italia llegás al Bulevar Artigas, que baja derecho hasta 18 de Julio y la Rambla. La Policlínica queda sobre 18 de Julio y atiende toda la noche."],
+     "Esta avenida entra derecho a la ciudad. La Avenida 18 de Julio la cruza de punta a punta y la Rambla bordea la costa. La Policlínica queda sobre 18 de Julio y atiende toda la noche."],
   "El Centenario se construyó para el primer Mundial, en 1930. Y la copa se quedó acá.":
     ["De noche prenden los focos del Centenario y se ve desde medio barrio.",
      "El primer Mundial se jugó acá, en 1930. La torre de arriba es la Torre de los Homenajes."],
   "Los días de clásico no se consigue lugar ni en el ómnibus.":
     ["Hoy no hay partido y el estadio está a oscuras. Los días de clásico ni a esta hora se consigue ómnibus.",
      "Dicen que la Liga se juega adentro. Solo entran los que juntaron las doce medallas."],
-  "Doy la vuelta al Parque Batlle todas las mañanas. Los eucaliptos dan sombra todo el año.":
-    ["De noche el Parque Batlle queda en silencio. Yo prefiero dar la vuelta temprano.",
-     "Bajo los eucaliptos se oyen las lechuzas."],
+  "Doy la vuelta al Estadio todas las mañanas. Alrededor del óvalo son casi dos kilómetros.":
+    ["De noche la explanada del Estadio queda en silencio. Yo prefiero dar la vuelta temprano.",
+     "Con los focos apagados, el óvalo parece una montaña de hormigón."],
+  "Desde la cabina de la grúa se ve toda la bahía. Con viento fuerte, la pluma se mueve como una caña.":
+    ["De noche el puerto trabaja con reflectores. Desde la grúa se ven las luces del Cerro del otro lado de la bahía."],
+  "¡Diario, diario! Hoy en tapa: la niebla ya no deja ver el Cerro desde la Rambla.":
+    ["Me quedan los diarios de la tarde. En tapa: la niebla ya no deja ver el Cerro desde la Rambla.",
+     "Dicen que sale de la torre del puerto. Yo vendo diarios: de eso no sé nada."],
+  "El ómnibus tendría que haber pasado hace veinte minutos. En Montevideo se espera mirando la esquina.":
+    ["De noche los ómnibus pasan cada media hora. En Montevideo se espera mirando la esquina."],
   "El Palacio Salvo fue el edificio más alto de Sudamérica.":
     ["De noche el Palacio Salvo tiene las ventanas prendidas como un barco.",
-     "Adentro trabaja gente que sabe mucho de criaturas. Algunos se quedan hasta tarde."],
+     "Adentro hay oficinas, departamentos y un mirador arriba de todo. Algunos se quedan hasta tarde."],
   "El gimnasio de Montevideo es el Palacio de la Luz, la sede de UTE.":
     ["El Palacio de la Luz no se apaga nunca: es la sede de UTE.",
      "La presidenta, Sofía, usa criaturas de tipo Eléctrico. Las de Tierra no reciben su electricidad."],
@@ -729,7 +736,7 @@ export const NIGHT_SWAP: Record<string, string> = {
   'Vine a ver el atardecer y encontré un rival.': 'Vine a ver las estrellas sobre el cerro y encontré un rival.',
   'Un carpincho tomando sol en la costa, como si el puerto fuera suyo.': 'Un carpincho dormido en la costa, como si el puerto fuera suyo.',
   'Esta tarde sale la llamada desde acá, del Barrio Sur. Pero la cuerda está incompleta.': 'Esta noche sale la llamada desde acá, del Barrio Sur. Pero la cuerda está incompleta.',
-  'El del repique bajó a la playa a templar el cuero al sol. El del piano dijo algo del parque y no lo vi más. Si los cruzás, avisales que ya salimos.': 'El del repique bajó a la playa a templar el cuero con un fuego de leña. El del piano dijo algo del parque y no lo vi más. Si los cruzás, avisales que ya salimos.',
+  'El del repique bajó a la playa a templar el cuero al sol. El del piano se fue a comer al Mercado del Puerto y no lo vi más. Si los cruzás, avisales que ya salimos.': 'El del repique bajó a la playa a templar el cuero con un fuego de leña. El del piano se fue a comer al Mercado del Puerto y no lo vi más. Si los cruzás, avisales que ya salimos.',
   'El cuero se templa al sol o con fuego. Acá en la playa sale solo, sin apuro.': 'De noche el cuero se templa con fuego. Acá en la playa, con unas maderas, sale solo y sin apuro.',
   'Hay costillar al fuego desde el mediodía. A la noche se arma la ronda alrededor del fogón.': 'Hay costillar al fuego desde el mediodía. Ahora se arma la ronda alrededor del fogón.',
   'Un lobo marino toma sol y te mira sin apuro. Mejor no molestarlo.': 'Un lobo marino duerme sobre la roca y abre un ojo cuando pasás. Mejor no molestarlo.',

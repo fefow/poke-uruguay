@@ -526,8 +526,12 @@ def('Z', ({ parts, ch, x, y }) => {
   }
 });
 // Azotea: el techo plano de un edificio alto, a la altura de su fachada, con tanque de agua.
-def('{', ({ parts, bldBelow, facadeH, x, y }) => {
-  const cx = x + 0.5, cz = y + 0.5, n = bldBelow(x, y), h = n ? n * facadeH : 0.15;
+// Varias filas de azotea seguidas son la planta del mismo edificio: todas a la altura de la fachada de abajo (así la
+// manzana se ve maciza desde la calle de atrás, y no como un patio bajo con tanques).
+def('{', ({ parts, bldBelow, facadeH, ch, x, y }) => {
+  let k = 0;
+  while (ch(x, y + 1 + k) === '{') k++;
+  const cx = x + 0.5, cz = y + 0.5, n = bldBelow(x, y + k), h = n ? n * facadeH : 0.15;
   put(parts, box(1, h, 1), cx, h / 2, cz, 0xbfae94, 0.03);
   put(parts, box(1, 0.04, 1), cx, h + 0.02, cz, 0x6c6c78, 0.06, x);
   if (rnd(x, y, 1) > 0.5) put(parts, box(0.3, 0.26, 0.26), cx - 0.2, h + 0.15, cz - 0.1, 0xb8bcc8, 0.04);
@@ -945,3 +949,157 @@ for (const c of POST_CHARS) {
     });
   });
 }
+
+// ---------------------------------------------------------------- Montevideo (v403)
+/** Triángulos sueltos con su color (para piezas armadas a mano, como las gradas del estadio). */
+function colored(tris: { p: number[]; c: THREE.Color }[]) {
+  const pos: number[] = [], col: number[] = [];
+  for (const t of tris) { pos.push(...t.p); for (let i = 0; i < t.p.length / 3; i++) col.push(t.c.r, t.c.g, t.c.b); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  return g;
+}
+/** Cuadrilátero a-b-c-d (en ese orden alrededor) como dos triángulos, visto de los dos lados. */
+const quad2 = (a: number[], b: number[], c: number[], d: number[], col: THREE.Color) => [
+  { p: [...a, ...b, ...c, ...a, ...c, ...d], c: col },
+  { p: [...a, ...c, ...b, ...a, ...d, ...c], c: col },
+];
+/** La zona de casilleros iguales pegados a (x, y): su rectángulo y si (x, y) es el primero en orden de lectura. */
+function regionOf(ch: (x: number, y: number) => string | null, x: number, y: number) {
+  const c = ch(x, y);
+  const seen = new Set<string>([`${x},${y}`]);
+  const q = [[x, y]];
+  let x0 = x, x1 = x, y0 = y, y1 = y, first = true;
+  while (q.length) {
+    const [qx, qy] = q.pop()!;
+    if (qy < y || (qy === y && qx < x)) first = false;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = qx + dx, ny = qy + dy, k = `${nx},${ny}`;
+      if (seen.has(k) || ch(nx, ny) !== c) continue;
+      seen.add(k); q.push([nx, ny]);
+      x0 = Math.min(x0, nx); x1 = Math.max(x1, nx); y0 = Math.min(y0, ny); y1 = Math.max(y1, ny);
+    }
+  }
+  return { x0, x1, y0, y1, first };
+}
+// Estadio Centenario: el óvalo de hormigón de las tribunas con la cancha adentro, el muro de afuera con sus nervios, las
+// torres de luz y, en la tribuna del frente (la Olímpica), la Torre de los Homenajes con la bandera. Lo arma el primer
+// casillero de la zona; la puerta (el casillero D del medio de abajo) es el portón de entrada bajo la torre.
+def('Ⰶ', ({ parts, glow, glowNight, ch, x, y, lamp }) => {
+  const r = regionOf(ch, x, y);
+  if (!r.first) return true;
+  // la zona del mapa es el rectángulo del óvalo (las esquinas son plaza): se toma el rectángulo con la fila de la puerta
+  const bx0 = r.x0, bx1 = r.x1 + 1, by0 = r.y0, by1 = r.y1 + 1;
+  const cx = (bx0 + bx1) / 2, cz = (by0 + by1) / 2, A = (bx1 - bx0) / 2 - 0.05, B = (by1 - by0) / 2 - 0.05;
+  const N = 64, K = 7, IN = 0.6, OUT = 0.96, H0 = 0.12, H1 = 1.75, WALL = 1.95;
+  const tris: { p: number[]; c: THREE.Color }[] = [];
+  const P = (t: number, f: number, h: number) => [cx + Math.cos(t) * A * f, h, cz + Math.sin(t) * B * f];
+  const seat = [C(0xcdc8be), C(0xbdb8ae)], riser = C(0x8e8a82), wallC = C(0xe8e4da), rib = C(0xb8b4aa), rim = C(0xf6f4ee);
+  // sectores de color como las tribunas (Olímpica, Amsterdam, Colombes, América): franjas suaves, casi todo hormigón
+  const sector = (t: number) => { const s = Math.floor(((t / (Math.PI * 2)) * 4 + 0.125) % 4); return [C(0xcfc9bd), C(0xc6c8ca), C(0xcfc9bd), C(0xc8c6c0)][s]; };
+  for (let i = 0; i < N; i++) {
+    const t0 = (i / N) * Math.PI * 2, t1 = ((i + 1) / N) * Math.PI * 2;
+    for (let k = 0; k < K; k++) {
+      const f0 = IN + ((OUT - IN) * k) / K, f1 = IN + ((OUT - IN) * (k + 1)) / K;
+      const h0 = H0 + ((H1 - H0) * k) / K, h1 = H0 + ((H1 - H0) * (k + 1)) / K;
+      const sc = (k % 2 ? seat[1] : seat[0]).clone().lerp(sector(t0), 0.5);
+      tris.push(...quad2(P(t0, f0, h1), P(t1, f0, h1), P(t1, f1, h1), P(t0, f1, h1), sc)); // grada
+      tris.push(...quad2(P(t0, f0, h0), P(t1, f0, h0), P(t1, f0, h1), P(t0, f0, h1), riser)); // escalón
+    }
+    // pasillo alto y muro de afuera, con un nervio cada dos tramos
+    tris.push(...quad2(P(t0, OUT, H1), P(t1, OUT, H1), P(t1, 1, WALL - 0.1), P(t0, 1, WALL - 0.1), rim));
+    tris.push(...quad2(P(t0, 1, 0), P(t1, 1, 0), P(t1, 1, WALL), P(t0, 1, WALL), i % 2 ? wallC : rib));
+    tris.push(...quad2(P(t0, 1, WALL), P(t1, 1, WALL), P(t1, 1.02, WALL), P(t0, 1.02, WALL), rim));
+    // aberturas oscuras de los vomitorios en el muro, a media altura
+    if (i % 4 === 1) tris.push(...quad2(P(t0 + 0.01, 1.005, 0.7), P(t1 - 0.01, 1.005, 0.7), P(t1 - 0.01, 1.005, 1.05), P(t0 + 0.01, 1.005, 1.05), C(0x4a4640)));
+  }
+  parts.push(at(colored(tris), 0, 0, 0));
+  // la cancha: pasto a franjas, las líneas blancas y los arcos
+  const pw = A * IN * 1.35, pd = B * IN * 1.3;
+  for (let i = 0; i < 8; i++) put(parts, box(pw / 8, 0.04, pd), cx - pw / 2 + (i + 0.5) * (pw / 8), 0.05, cz, i % 2 ? 0x3f8f3a : 0x4c9c44, 0.02, i);
+  for (const dz of [-pd / 2, pd / 2]) put(parts, box(pw, 0.05, 0.04), cx, 0.08, cz + dz, 0xf2f2f2, 0);
+  for (const dx of [-pw / 2, 0, pw / 2]) put(parts, box(0.04, 0.05, pd), cx + dx, 0.08, cz, 0xf2f2f2, 0);
+  put(parts, new THREE.TorusGeometry(pd * 0.22, 0.02, 3, 16).rotateX(Math.PI / 2), cx, 0.08, cz, 0xf2f2f2, 0);
+  for (const s of [-1, 1]) {
+    put(parts, box(0.04, 0.05, pd * 0.45), cx + s * (pw / 2 - pw * 0.12), 0.08, cz, 0xf2f2f2, 0);
+    put(parts, box(0.04, 0.24, 0.5), cx + s * (pw / 2 + 0.02), 0.17, cz, 0xf8f8f8, 0);
+  }
+  // torres de luz en las diagonales
+  for (const t of [Math.PI * 0.2, Math.PI * 0.8, Math.PI * 1.2, Math.PI * 1.8]) {
+    const [lx, , lz] = P(t, 1.04, 0);
+    put(parts, cyl(0.05, 0.08, 3.1, 5), lx, 1.55, lz, 0x8a8e96, 0.02);
+    put(parts, box(0.5, 0.3, 0.08), lx, 3.15, lz, 0x5a5e68, 0.02);
+    put(glowNight ?? glow, box(0.44, 0.22, 0.02), lx, 3.15, lz + 0.05, 0xfff6d8, 0);
+    lamp(lx, 3.1, lz + 0.4, 0xfff2d0, false);
+  }
+  // Torre de los Homenajes, sobre la tribuna Olímpica (la del frente), arriba del portón de entrada
+  const tx = cx, tz = by1 - 1.2, TH = 5.4;
+  put(parts, box(1.5, 0.5, 0.9), tx, 0.25, tz + 0.4, 0xe0dcd2, 0.02);
+  put(parts, box(0.8, TH, 0.46), tx, TH / 2, tz, 0xf6f4ee, 0.02);
+  // el frente: una ranura vertical oscura de ventanas y los nueve pisos marcados, para que se lea como torre
+  put(parts, box(0.14, TH - 1.2, 0.02), tx, (TH - 1.2) / 2 + 0.7, tz + 0.24, 0x3a4458, 0);
+  for (const s of [-1, 1]) {
+    // las aletas verticales a los costados del fuste, más cortas hacia afuera
+    put(parts, box(0.08, TH - 0.6, 0.66), tx + s * 0.46, (TH - 0.6) / 2, tz, 0xe2ded4, 0.02);
+    put(parts, box(0.08, TH - 1.6, 0.56), tx + s * 0.6, (TH - 1.6) / 2, tz, 0xd8d4ca, 0.02);
+  }
+  for (let i = 1; i < 9; i++) put(parts, box(0.84, 0.05, 0.5), tx, i * (TH / 9), tz + 0.01, 0xbcb8ae, 0);
+  put(parts, box(0.4, 0.3, 0.3), tx, TH + 0.15, tz, 0xf6f4ee, 0.02);
+  put(parts, cyl(0.02, 0.02, 1.1, 4), tx, TH + 0.85, tz, 0x3a3a40, 0);
+  for (let i = 0; i < 5; i++) put(parts, box(0.5, 0.06, 0.01), tx + 0.27, TH + 1.34 - i * 0.065, tz, i % 2 ? 0x2a5ac8 : 0xffffff, 0);
+  put(parts, box(0.13, 0.13, 0.015), tx + 0.08, TH + 1.3, tz, 0xf2c02a, 0);
+  put(glowNight ?? glow, box(0.08, 0.08, 0.08), tx, TH + 0.42, tz, 0xff3a2a, 0);
+  // el portón de la entrada en el muro, con su arco
+  const dz = by1 - 0.05;
+  put(parts, box(1.0, 1.05, 0.12), tx, 0.52, dz - 0.1, 0x2a2622, 0.02);
+  put(parts, box(1.24, 0.16, 0.2), tx, 1.12, dz - 0.08, 0xf6f4ee, 0.02);
+  for (const s of [-1, 1]) put(parts, box(0.12, 1.05, 0.2), tx + s * 0.56, 0.52, dz - 0.08, 0xe8e4da, 0.02);
+  return true;
+});
+// Grúa del puerto: pórtico amarillo sobre rieles con la pluma hacia el agua (al oeste) y el contrapeso atrás.
+def('Ⰺ', ({ parts, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  for (const [dx, dz] of [[-0.35, -0.35], [0.35, -0.35], [-0.35, 0.35], [0.35, 0.35]]) put(parts, box(0.09, 2.2, 0.09), cx + dx, 1.1, cz + dz, 0xe8a41c, 0.03);
+  for (const h of [0.9, 2.2]) { put(parts, box(0.8, 0.1, 0.1), cx, h, cz - 0.35, 0xd8941a, 0.02); put(parts, box(0.8, 0.1, 0.1), cx, h, cz + 0.35, 0xd8941a, 0.02); }
+  put(parts, box(0.9, 0.5, 0.9), cx, 2.5, cz, 0xf2b82a, 0.03);
+  put(parts, box(0.4, 0.3, 0.5), cx + 0.1, 2.9, cz, 0x3a3a40, 0.02); // cabina
+  put(parts, box(3.2, 0.14, 0.2), cx - 1.6, 2.75, cz, 0xe8a41c, 0.03); // pluma
+  put(parts, box(0.7, 0.4, 0.5), cx + 0.75, 2.6, cz, 0x6a6e78, 0.03); // contrapeso
+  put(parts, cyl(0.012, 0.012, 1.6, 3), cx - 2.8, 1.95, cz, 0x2a2a30, 0);
+  put(parts, box(0.3, 0.12, 0.3), cx - 2.8, 1.12, cz, 0x5a5e68, 0.02);
+});
+// Bolardo: el hongo de hierro donde se amarran los barcos.
+def('Ⰸ', ({ parts, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, cyl(0.12, 0.15, 0.32, 8), cx, 0.16, cz, 0x3a3e48, 0.03);
+  put(parts, cyl(0.19, 0.17, 0.08, 8), cx, 0.36, cz, 0x4a4e58, 0.03);
+  put(parts, new THREE.TorusGeometry(0.15, 0.025, 3, 8).rotateX(Math.PI / 2), cx, 0.22, cz, 0xc8b08a, 0);
+});
+// Parada de ómnibus: techito, panel de vidrio atrás, banco y el cartel de las líneas.
+def('Ⰷ', ({ parts, glass, glowNight, glow, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  for (const dx of [-0.42, 0.42]) put(parts, box(0.05, 0.95, 0.05), cx + dx, 0.475, cz - 0.2, 0x5a5e68, 0.02);
+  put(parts, box(0.98, 0.05, 0.55), cx, 0.97, cz - 0.02, 0xd8dce4, 0.02);
+  put(glass, box(0.86, 0.7, 0.03), cx, 0.5, cz - 0.24, 0x8ac0e0, 0);
+  put(parts, box(0.7, 0.05, 0.2), cx, 0.32, cz - 0.1, 0x8a5a34, 0.03);
+  put(parts, box(0.05, 0.9, 0.05), cx + 0.46, 0.45, cz + 0.3, 0x5a5e68, 0.02);
+  put(glowNight ?? glow, box(0.22, 0.16, 0.03), cx + 0.46, 0.95, cz + 0.3, 0xf2c02a, 0);
+});
+// Quiosco de diarios: casilla verde con el techo saliente y las revistas colgadas.
+def('Ⰻ', ({ parts, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, box(0.78, 0.8, 0.6), cx, 0.4, cz, 0x2e6a4a, 0.03);
+  put(parts, box(0.95, 0.06, 0.78), cx, 0.84, cz, 0x24543a, 0.02);
+  put(parts, box(0.7, 0.4, 0.02), cx, 0.5, cz + 0.31, 0xf2ead8, 0.02);
+  [0xd83a2a, 0x2a6ad8, 0xe8c21c].forEach((c, i) => put(parts, box(0.16, 0.24, 0.01), cx - 0.2 + i * 0.2, 0.52, cz + 0.325, c, 0));
+});
+// Fuente de la plaza: pileta de granito con el agua y el surtidor en el medio.
+def('Ⰼ', ({ parts, water, x, y }) => {
+  const cx = x + 0.5, cz = y + 0.5;
+  put(parts, cyl(0.48, 0.5, 0.22, 10), cx, 0.11, cz, 0xb8b2a4, 0.03);
+  put(water, cyl(0.42, 0.42, 0.02, 10), cx, 0.2, cz, 0x4a8ad8, 0);
+  put(parts, cyl(0.07, 0.1, 0.55, 6), cx, 0.45, cz, 0xb8b2a4, 0.03);
+  put(parts, cyl(0.2, 0.08, 0.06, 8), cx, 0.72, cz, 0xb8b2a4, 0.03);
+  put(water, cone(0.12, 0.25, 6), cx, 0.86, cz, 0x8ad0f8, 0);
+});
